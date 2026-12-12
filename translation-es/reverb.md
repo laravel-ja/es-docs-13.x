@@ -1,48 +1,48 @@
 # Laravel Reverb
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Configuration](#configuration)
-    - [Application Credentials](#application-credentials)
-    - [Allowed Origins](#allowed-origins)
-    - [Additional Applications](#additional-applications)
+- [Introducción](#introduction)
+- [Instalación](#installation)
+- [Configuración](#configuration)
+    - [Credenciales de la aplicación](#application-credentials)
+    - [Orígenes permitidos](#allowed-origins)
+    - [Aplicaciones adicionales](#additional-applications)
     - [SSL](#ssl)
-- [Running the Server](#running-server)
-    - [Debugging](#debugging)
-    - [Restarting](#restarting)
-- [Monitoring](#monitoring)
-- [Running Reverb in Production](#production)
-    - [Open Files](#open-files)
-    - [Event Loop](#event-loop)
-    - [Web Server](#web-server)
-    - [Ports](#ports)
-    - [Process Management](#process-management)
-    - [Scaling](#scaling)
-- [Events](#events)
+- [Ejecución del servidor](#running-server)
+    - [Depuración](#debugging)
+    - [Reinicio](#restarting)
+- [Monitoreo](#monitoring)
+- [Ejecución de Reverb en producción](#production)
+    - [Archivos abiertos](#open-files)
+    - [Bucle de eventos](#event-loop)
+    - [Servidor web](#web-server)
+    - [Puertos](#ports)
+    - [Gestión de procesos](#process-management)
+    - [Escalado](#scaling)
+- [Eventos](#events)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-[Laravel Reverb](https://github.com/laravel/reverb) brings blazing-fast and scalable real-time WebSocket communication directly to your Laravel application, and provides seamless integration with Laravel's existing suite of [event broadcasting tools](/docs/{{version}}/broadcasting).
+[Laravel Reverb](https://github.com/laravel/reverb) trae comunicación WebSocket en tiempo real extremadamente rápida y escalable directamente a tu aplicación Laravel, y proporciona una integración perfecta con el conjunto existente de [herramientas de difusión de eventos](/docs/{{version}}/broadcasting) de Laravel.
 
 <a name="installation"></a>
-## Installation
+## Instalación
 
-You may install Reverb using the `install:broadcasting` Artisan command:
+Puedes instalar Reverb usando el comando Artisan `install:broadcasting`:
 
 ```shell
 php artisan install:broadcasting
 ```
 
 <a name="configuration"></a>
-## Configuration
+## Configuración
 
-Behind the scenes, the `install:broadcasting` Artisan command will run the `reverb:install` command, which will install Reverb with a sensible set of default configuration options. If you would like to make any configuration changes, you may do so by updating Reverb's environment variables or by updating the `config/reverb.php` configuration file.
+Por detrás, el comando Artisan `install:broadcasting` ejecutará el comando `reverb:install`, que instalará Reverb con un conjunto sensato de opciones de configuración predeterminadas. Si quieres realizar algún cambio de configuración, puedes hacerlo actualizando las variables de entorno de Reverb o actualizando el archivo de configuración `config/reverb.php`.
 
 <a name="application-credentials"></a>
-### Application Credentials
+### Credenciales de la aplicación
 
-In order to establish a connection to Reverb, a set of Reverb "application" credentials must be exchanged between the client and server. These credentials are configured on the server and are used to verify the request from the client. You may define these credentials using the following environment variables:
+Para establecer una conexión con Reverb, el cliente y el servidor deben intercambiar un conjunto de credenciales de "aplicación" de Reverb. Estas credenciales se configuran en el servidor y se utilizan para verificar la solicitud del cliente. Puedes definir estas credenciales usando las siguientes variables de entorno:
 
 ```ini
 REVERB_APP_ID=my-app-id
@@ -51,9 +51,9 @@ REVERB_APP_SECRET=my-app-secret
 ```
 
 <a name="allowed-origins"></a>
-### Allowed Origins
+### Orígenes permitidos
 
-You may also define the origins from which client requests may originate by updating the value of the `allowed_origins` configuration value within the `apps` section of the `config/reverb.php` configuration file. Any requests from an origin not listed in your allowed origins will be rejected. You may allow all origins using `*`:
+También puedes definir los orígenes desde los que pueden originarse las solicitudes del cliente actualizando el valor de `allowed_origins` dentro de la sección `apps` del archivo de configuración `config/reverb.php`. Cualquier solicitud proveniente de un origen que no esté en tu lista de orígenes permitidos será rechazada. Puedes permitir todos los orígenes usando `*`:
 
 ```php
 'apps' => [
@@ -66,11 +66,11 @@ You may also define the origins from which client requests may originate by upda
 ```
 
 <a name="additional-applications"></a>
-### Additional Applications
+### Aplicaciones adicionales
 
-Typically, Reverb provides a WebSocket server for the application in which it is installed. However, it is possible to serve more than one application using a single Reverb installation.
+Por lo general, Reverb proporciona un servidor WebSocket para la aplicación en la que está instalado. Sin embargo, es posible atender más de una aplicación usando una sola instalación de Reverb.
 
-For example, you may wish to maintain a single Laravel application which, via Reverb, provides WebSocket connectivity for multiple applications. This can be achieved by defining multiple `apps` in your application's `config/reverb.php` configuration file:
+Por ejemplo, es posible que quieras mantener una única aplicación Laravel que, a través de Reverb, proporcione conectividad WebSocket para múltiples aplicaciones. Esto se puede lograr definiendo múltiples `apps` en el archivo de configuración `config/reverb.php` de tu aplicación:
 
 ```php
 'apps' => [
@@ -88,17 +88,17 @@ For example, you may wish to maintain a single Laravel application which, via Re
 <a name="ssl"></a>
 ### SSL
 
-In most cases, secure WebSocket connections are handled by the upstream web server (Nginx, etc.) before the request is proxied to your Reverb server.
+En la mayoría de los casos, las conexiones WebSocket seguras las gestiona el servidor web ascendente (Nginx, etc.) antes de que la solicitud se redirija (proxy) a tu servidor Reverb.
 
-However, it can sometimes be useful, such as during local development, for the Reverb server to handle secure connections directly. If you are using [Laravel Herd's](https://herd.laravel.com) secure site feature or you are using [Laravel Valet](/docs/{{version}}/valet) and have run the [secure command](/docs/{{version}}/valet#securing-sites) against your application, you may use the Herd / Valet certificate generated for your site to secure your Reverb connections. To do so, set the `REVERB_HOST` environment variable to your site's hostname or explicitly pass the hostname option when starting the Reverb server:
+Sin embargo, a veces puede ser útil, por ejemplo durante el desarrollo local, que el servidor Reverb gestione las conexiones seguras directamente. Si usas la función de sitio seguro de [Laravel Herd](https://herd.laravel.com) o si usas [Laravel Valet](/docs/{{version}}/valet) y has ejecutado el [comando secure](/docs/{{version}}/valet#securing-sites) en tu aplicación, puedes usar el certificado de Herd / Valet generado para tu sitio para proteger tus conexiones de Reverb. Para hacerlo, establece la variable de entorno `REVERB_HOST` con el nombre de host de tu sitio o pasa explícitamente la opción hostname al iniciar el servidor Reverb:
 
 ```shell
 php artisan reverb:start --host="0.0.0.0" --port=8080 --hostname="laravel.test"
 ```
 
-Since Herd and Valet domains resolve to `localhost`, running the command above will result in your Reverb server being accessible via the secure WebSocket protocol (`wss`) at `wss://laravel.test:8080`.
+Como los dominios de Herd y Valet se resuelven a `localhost`, ejecutar el comando anterior hará que tu servidor Reverb sea accesible a través del protocolo WebSocket seguro (`wss`) en `wss://laravel.test:8080`.
 
-You may also manually choose a certificate by defining `tls` options in your application's `config/reverb.php` configuration file. Within the array of `tls` options, you may provide any of the options supported by [PHP's SSL context options](https://www.php.net/manual/en/context.ssl.php):
+También puedes elegir un certificado manualmente definiendo opciones `tls` en el archivo de configuración `config/reverb.php` de tu aplicación. Dentro del arreglo de opciones `tls`, puedes proporcionar cualquiera de las opciones compatibles con las [opciones de contexto SSL de PHP](https://www.php.net/manual/en/context.ssl.php):
 
 ```php
 'options' => [
@@ -109,25 +109,25 @@ You may also manually choose a certificate by defining `tls` options in your app
 ```
 
 <a name="running-server"></a>
-## Running the Server
+## Ejecución del servidor
 
-The Reverb server can be started using the `reverb:start` Artisan command:
+El servidor Reverb se puede iniciar usando el comando Artisan `reverb:start`:
 
 ```shell
 php artisan reverb:start
 ```
 
-By default, the Reverb server will be started at `0.0.0.0:8080`, making it accessible from all network interfaces.
+Por defecto, el servidor Reverb se iniciará en `0.0.0.0:8080`, lo que lo hará accesible desde todas las interfaces de red.
 
-If you need to specify a custom host or port, you may do so via the `--host` and `--port` options when starting the server:
+Si necesitas especificar un host o puerto personalizados, puedes hacerlo mediante las opciones `--host` y `--port` al iniciar el servidor:
 
 ```shell
 php artisan reverb:start --host=127.0.0.1 --port=9000
 ```
 
-Alternatively, you may define `REVERB_SERVER_HOST` and `REVERB_SERVER_PORT` environment variables in your application's `.env` configuration file.
+Alternativamente, puedes definir las variables de entorno `REVERB_SERVER_HOST` y `REVERB_SERVER_PORT` en el archivo de configuración `.env` de tu aplicación.
 
-The `REVERB_SERVER_HOST` and `REVERB_SERVER_PORT` environment variables should not be confused with `REVERB_HOST` and `REVERB_PORT`. The former specify the host and port on which to run the Reverb server itself, while the latter pair instruct Laravel where to send broadcast messages. For example, in a production environment, you may route requests from your public Reverb hostname on port `443` to a Reverb server operating on `0.0.0.0:8080`. In this scenario, your environment variables would be defined as follows:
+Las variables de entorno `REVERB_SERVER_HOST` y `REVERB_SERVER_PORT` no deben confundirse con `REVERB_HOST` y `REVERB_PORT`. Las primeras especifican el host y el puerto en los que se ejecuta el propio servidor Reverb, mientras que el segundo par le indica a Laravel a dónde enviar los mensajes de difusión. Por ejemplo, en un entorno de producción, puedes enrutar las solicitudes desde tu nombre de host público de Reverb en el puerto `443` a un servidor Reverb que funciona en `0.0.0.0:8080`. En este escenario, tus variables de entorno se definirían de la siguiente manera:
 
 ```ini
 REVERB_SERVER_HOST=0.0.0.0
@@ -138,31 +138,31 @@ REVERB_PORT=443
 ```
 
 <a name="debugging"></a>
-### Debugging
+### Depuración
 
-To improve performance, Reverb does not output any debug information by default. If you would like to see the stream of data passing through your Reverb server, you may provide the `--debug` option to the `reverb:start` command:
+Para mejorar el rendimiento, Reverb no muestra ninguna información de depuración por defecto. Si quieres ver el flujo de datos que pasa por tu servidor Reverb, puedes proporcionar la opción `--debug` al comando `reverb:start`:
 
 ```shell
 php artisan reverb:start --debug
 ```
 
 <a name="restarting"></a>
-### Restarting
+### Reinicio
 
-Since Reverb is a long-running process, changes to your code will not be reflected without restarting the server via the `reverb:restart` Artisan command.
+Como Reverb es un proceso de larga duración, los cambios en tu código no se reflejarán sin reiniciar el servidor mediante el comando Artisan `reverb:restart`.
 
-The `reverb:restart` command ensures all connections are gracefully terminated before stopping the server. If you are running Reverb with a process manager such as Supervisor, the server will be automatically restarted by the process manager after all connections have been terminated:
+El comando `reverb:restart` garantiza que todas las conexiones terminen de forma segura antes de detener el servidor. Si ejecutas Reverb con un administrador de procesos como Supervisor, el servidor se reiniciará automáticamente por el administrador de procesos después de terminar todas las conexiones:
 
 ```shell
 php artisan reverb:restart
 ```
 
 <a name="monitoring"></a>
-## Monitoring
+## Monitoreo
 
-Reverb may be monitored via an integration with [Laravel Pulse](/docs/{{version}}/pulse). By enabling Reverb's Pulse integration, you may track the number of connections and messages being handled by your server.
+Reverb se puede supervisar mediante una integración con [Laravel Pulse](/docs/{{version}}/pulse). Al habilitar la integración de Reverb con Pulse, puedes rastrear la cantidad de conexiones y mensajes que gestiona tu servidor.
 
-To enable the integration, you should first ensure you have [installed Pulse](/docs/{{version}}/pulse#installation). Then, add any of Reverb's recorders to your application's `config/pulse.php` configuration file:
+Para habilitar la integración, primero debes asegurarte de haber [instalado Pulse](/docs/{{version}}/pulse#installation). Luego, agrega cualquiera de los registradores de Reverb al archivo de configuración `config/pulse.php` de tu aplicación:
 
 ```php
 use Laravel\Reverb\Pulse\Recorders\ReverbConnections;
@@ -181,7 +181,7 @@ use Laravel\Reverb\Pulse\Recorders\ReverbMessages;
 ],
 ```
 
-Next, add the Pulse cards for each recorder to your [Pulse dashboard](/docs/{{version}}/pulse#dashboard-customization):
+A continuación, agrega las tarjetas de Pulse para cada registrador a tu [panel de Pulse](/docs/{{version}}/pulse#dashboard-customization):
 
 ```blade
 <x-pulse>
@@ -191,31 +191,31 @@ Next, add the Pulse cards for each recorder to your [Pulse dashboard](/docs/{{ve
 </x-pulse>
 ```
 
-Connection activity is recorded by polling for new updates on a periodic basis. To ensure this information is rendered correctly on the Pulse dashboard, you must run the `pulse:check` daemon on your Reverb server. If you are running Reverb in a [horizontally scaled](#scaling) configuration, you should only run this daemon on one of your servers.
+La actividad de conexiones se registra sondeando periódicamente en busca de nuevas actualizaciones. Para garantizar que esta información se muestre correctamente en el panel de Pulse, debes ejecutar el demonio `pulse:check` en tu servidor Reverb. Si ejecutas Reverb en una configuración con [escalado horizontal](#scaling), solo debes ejecutar este demonio en uno de tus servidores.
 
 <a name="production"></a>
-## Running Reverb in Production
+## Ejecución de Reverb en producción
 
-Due to the long-running nature of WebSocket servers, you may need to make some optimizations to your server and hosting environment to ensure your Reverb server can effectively handle the optimal number of connections for the resources available on your server.
+Debido a la naturaleza de larga duración de los servidores WebSocket, es posible que necesites hacer algunas optimizaciones en tu servidor y entorno de alojamiento para garantizar que tu servidor Reverb pueda manejar eficazmente la cantidad óptima de conexiones para los recursos disponibles en tu servidor.
 
 > [!NOTE]
-> [Laravel Cloud](https://cloud.laravel.com) offers fully managed WebSocket infrastructure powered by Laravel Reverb clusters, allowing you to scale and ship Reverb enabled applications without managing infrastructure.
+> [Laravel Cloud](https://cloud.laravel.com) ofrece infraestructura WebSocket totalmente gestionada impulsada por clústeres de Laravel Reverb, lo que te permite escalar y publicar aplicaciones habilitadas para Reverb sin gestionar la infraestructura.
 
 <a name="open-files"></a>
-### Open Files
+### Archivos abiertos
 
-Each WebSocket connection is held in memory until either the client or server disconnects. In Unix and Unix-like environments, each connection is represented by a file. However, there are often limits on the number of allowed open files at both the operating system and application level.
+Cada conexión WebSocket se mantiene en memoria hasta que el cliente o el servidor se desconecta. En entornos Unix y similares a Unix, cada conexión está representada por un archivo. Sin embargo, a menudo hay límites en la cantidad de archivos abiertos permitidos tanto a nivel del sistema operativo como de la aplicación.
 
 <a name="operating-system"></a>
-#### Operating System
+#### Sistema operativo
 
-On a Unix based operating system, you may determine the allowed number of open files using the `ulimit` command:
+En un sistema operativo basado en Unix, puedes determinar la cantidad permitida de archivos abiertos usando el comando `ulimit`:
 
 ```shell
 ulimit -n
 ```
 
-This command will display the open file limits allowed for different users. You may update these values by editing the `/etc/security/limits.conf` file. For example, updating the maximum number of open files to 10,000 for the `forge` user would look like the following:
+Este comando mostrará los límites de archivos abiertos permitidos para diferentes usuarios. Puedes actualizar estos valores editando el archivo `/etc/security/limits.conf`. Por ejemplo, actualizar la cantidad máxima de archivos abiertos a 10,000 para el usuario `forge` se vería así:
 
 ```ini
 # /etc/security/limits.conf
@@ -224,20 +224,20 @@ forge        hard  nofile  10000
 ```
 
 <a name="event-loop"></a>
-### Event Loop
+### Bucle de eventos
 
-Under the hood, Reverb uses a ReactPHP event loop to manage WebSocket connections on the server. By default, this event loop is powered by `stream_select`, which doesn't require any additional extensions. However, `stream_select` is typically limited to 1,024 open files. As such, if you plan to handle more than 1,000 concurrent connections, you will need to use an alternative event loop not bound to the same restrictions.
+Internamente, Reverb usa un bucle de eventos de ReactPHP para gestionar las conexiones WebSocket en el servidor. Por defecto, este bucle de eventos está impulsado por `stream_select`, que no requiere ninguna extensión adicional. Sin embargo, `stream_select` normalmente está limitado a 1,024 archivos abiertos. Por lo tanto, si planeas manejar más de 1,000 conexiones simultáneas, necesitarás usar un bucle de eventos alternativo no sujeto a las mismas restricciones.
 
-Reverb will automatically switch to an `ext-uv` powered loop when available. This PHP extension is available for install via PECL:
+Reverb cambiará automáticamente a un bucle impulsado por `ext-uv` cuando esté disponible. Esta extensión de PHP está disponible para instalarse mediante PECL:
 
 ```shell
 pecl install uv
 ```
 
 <a name="web-server"></a>
-### Web Server
+### Servidor web
 
-In most cases, Reverb runs on a non web-facing port on your server. So, in order to route traffic to Reverb, you should configure a reverse proxy. Assuming Reverb is running on host `0.0.0.0` and port `8080` and your server utilizes the Nginx web server, a reverse proxy can be defined for your Reverb server using the following Nginx site configuration:
+En la mayoría de los casos, Reverb se ejecuta en un puerto no expuesto a la web en tu servidor. Por lo tanto, para enrutar el tráfico a Reverb, debes configurar un proxy inverso. Suponiendo que Reverb se ejecuta en el host `0.0.0.0` y el puerto `8080` y tu servidor utiliza el servidor web Nginx, un proxy inverso se puede definir para tu servidor Reverb usando la siguiente configuración de sitio de Nginx:
 
 ```nginx
 server {
@@ -261,9 +261,9 @@ server {
 ```
 
 > [!WARNING]
-> Reverb listens for WebSocket connections at `/app` and handles API requests at `/apps`. You should ensure the web server handling Reverb requests can serve both of these URIs. If you are using [Laravel Forge](https://forge.laravel.com) to manage your servers, your Reverb server will be correctly configured by default.
+> Reverb escucha conexiones WebSocket en `/app` y gestiona solicitudes de API en `/apps`. Debes asegurarte de que el servidor web que gestiona las solicitudes de Reverb puede atender ambos URI. Si usas [Laravel Forge](https://forge.laravel.com) para gestionar tus servidores, tu servidor Reverb se configurará correctamente por defecto.
 
-Typically, web servers are configured to limit the number of allowed connections in order to prevent overloading the server. To increase the number of allowed connections on an Nginx web server to 10,000, the `worker_rlimit_nofile` and `worker_connections` values of the `nginx.conf` file should be updated:
+Normalmente, los servidores web están configurados para limitar la cantidad de conexiones permitidas con el fin de evitar sobrecargar el servidor. Para aumentar la cantidad de conexiones permitidas en un servidor web Nginx a 10,000, los valores `worker_rlimit_nofile` y `worker_connections` del archivo `nginx.conf` deben actualizarse:
 
 ```nginx
 user forge;
@@ -278,24 +278,24 @@ events {
 }
 ```
 
-The configuration above will allow up to 10,000 Nginx workers per process to be spawned. In addition, this configuration sets Nginx's open file limit to 10,000.
+La configuración anterior permitirá generar hasta 10,000 workers de Nginx por proceso. Además, esta configuración establece el límite de archivos abiertos de Nginx en 10,000.
 
 <a name="ports"></a>
-### Ports
+### Puertos
 
-Unix-based operating systems typically limit the number of ports which can be opened on the server. You may see the current allowed range via the following command:
+Los sistemas operativos basados en Unix normalmente limitan la cantidad de puertos que se pueden abrir en el servidor. Puedes ver el rango actualmente permitido mediante el siguiente comando:
 
 ```shell
 cat /proc/sys/net/ipv4/ip_local_port_range
 # 32768	60999
 ```
 
-The output above shows the server can handle a maximum of 28,231 (60,999 - 32,768) connections since each connection requires a free port. Although we recommend [horizontal scaling](#scaling) to increase the number of allowed connections, you may increase the number of available open ports by updating the allowed port range in your server's `/etc/sysctl.conf` configuration file.
+El resultado anterior muestra que el servidor puede manejar un máximo de 28,231 (60,999 - 32,768) conexiones, ya que cada conexión requiere un puerto libre. Aunque recomendamos el [escalado horizontal](#scaling) para aumentar la cantidad de conexiones permitidas, puedes aumentar la cantidad de puertos abiertos disponibles actualizando el rango de puertos permitido en el archivo de configuración `/etc/sysctl.conf` de tu servidor.
 
 <a name="process-management"></a>
-### Process Management
+### Gestión de procesos
 
-In most cases, you should use a process manager such as Supervisor to ensure the Reverb server is continually running. If you are using Supervisor to run Reverb, you should update the `minfds` setting of your server's `supervisor.conf` file to ensure Supervisor is able to open the files required to handle connections to your Reverb server:
+En la mayoría de los casos, debes usar un administrador de procesos como Supervisor para garantizar que el servidor Reverb se ejecute continuamente. Si usas Supervisor para ejecutar Reverb, debes actualizar el ajuste `minfds` del archivo `supervisor.conf` de tu servidor para garantizar que Supervisor pueda abrir los archivos necesarios para manejar las conexiones a tu servidor Reverb:
 
 ```ini
 [supervisord]
@@ -304,43 +304,43 @@ minfds=10000
 ```
 
 <a name="scaling"></a>
-### Scaling
+### Escalado
 
-If you need to handle more connections than a single server will allow, you may scale your Reverb server horizontally. Utilizing the publish / subscribe capabilities of Redis, Reverb is able to manage connections across multiple servers. When a message is received by one of your application's Reverb servers, the server will use Redis to publish the incoming message to all other servers.
+Si necesitas manejar más conexiones de las que permite un solo servidor, puedes escalar tu servidor Reverb horizontalmente. Utilizando las capacidades de publicación / suscripción de Redis, Reverb puede gestionar conexiones en múltiples servidores. Cuando uno de los servidores Reverb de tu aplicación recibe un mensaje, el servidor usará Redis para publicar el mensaje entrante en todos los demás servidores.
 
-To enable horizontal scaling, you should set the `REVERB_SCALING_ENABLED` environment variable to `true` in your application's `.env` configuration file:
+Para habilitar el escalado horizontal, debes establecer la variable de entorno `REVERB_SCALING_ENABLED` a `true` en el archivo de configuración `.env` de tu aplicación:
 
 ```env
 REVERB_SCALING_ENABLED=true
 ```
 
-Next, you should have a dedicated, central Redis server to which all of the Reverb servers will communicate. Reverb will use the [default Redis connection configured for your application](/docs/{{version}}/redis#configuration) to publish messages to all of your Reverb servers.
+A continuación, debes tener un servidor Redis dedicado y central al que se comunicarán todos los servidores Reverb. Reverb usará la [conexión Redis predeterminada configurada para tu aplicación](/docs/{{version}}/redis#configuration) para publicar mensajes en todos tus servidores Reverb.
 
-Once you have enabled Reverb's scaling option and configured a Redis server, you may simply invoke the `reverb:start` command on multiple servers that are able to communicate with your Redis server. These Reverb servers should be placed behind a load balancer that distributes incoming requests evenly among the servers.
+Una vez que hayas habilitado la opción de escalado de Reverb y configurado un servidor Redis, simplemente puedes invocar el comando `reverb:start` en múltiples servidores que puedan comunicarse con tu servidor Redis. Estos servidores Reverb deben colocarse detrás de un balanceador de carga que distribuya las solicitudes entrantes de manera uniforme entre los servidores.
 
 <a name="events"></a>
-## Events
+## Eventos
 
-Reverb dispatches internal events during the lifecycle of a connection and message handling. You may [listen for these events](/docs/{{version}}/events) to perform actions when connections are managed or messages are exchanged.
+Reverb despacha eventos internos durante el ciclo de vida de una conexión y la gestión de mensajes. Puedes [escuchar estos eventos](/docs/{{version}}/events) para realizar acciones cuando se gestionan las conexiones o se intercambian los mensajes.
 
-The following events are dispatched by Reverb:
+Los siguientes eventos son despachados por Reverb:
 
 #### `Laravel\Reverb\Events\ChannelCreated`
 
-Dispatched when a channel is created. This typically occurs when the first connection subscribes to a specific channel. The event receives the `Laravel\Reverb\Protocols\Pusher\Channel` instance.
+Se despacha cuando se crea un canal. Esto normalmente ocurre cuando la primera conexión se suscribe a un canal específico. El evento recibe la instancia `Laravel\Reverb\Protocols\Pusher\Channel`.
 
 #### `Laravel\Reverb\Events\ChannelRemoved`
 
-Dispatched when a channel is removed. This typically occurs when the last connection unsubscribes from a channel. The event receives the `Laravel\Reverb\Protocols\Pusher\Channel` instance.
+Se despacha cuando se elimina un canal. Esto normalmente ocurre cuando la última conexión cancela su suscripción a un canal. El evento recibe la instancia `Laravel\Reverb\Protocols\Pusher\Channel`.
 
 #### `Laravel\Reverb\Events\ConnectionPruned`
 
-Dispatched when a stale connection is pruned by the server. The event receives the `Laravel\Reverb\Contracts\Connection` instance.
+Se despacha cuando el servidor elimina una conexión obsoleta. El evento recibe la instancia `Laravel\Reverb\Contracts\Connection`.
 
 #### `Laravel\Reverb\Events\MessageReceived`
 
-Dispatched when a message is received from a client connection. The event receives the `Laravel\Reverb\Contracts\Connection` instance and the raw string `$message`.
+Se despacha cuando se recibe un mensaje de una conexión de cliente. El evento recibe la instancia `Laravel\Reverb\Contracts\Connection` y la cadena sin procesar `$message`.
 
 #### `Laravel\Reverb\Events\MessageSent`
 
-Dispatched when a message is sent to a client connection. The event receives the `Laravel\Reverb\Contracts\Connection` instance and the raw string `$message`.
+Se despacha cuando se envía un mensaje a una conexión de cliente. El evento recibe la instancia `Laravel\Reverb\Contracts\Connection` y la cadena sin procesar `$message`.
