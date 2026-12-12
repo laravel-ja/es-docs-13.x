@@ -1,28 +1,28 @@
-# Image Manipulation
+# Manipulación de imágenes
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Configuration](#configuration)
-- [Reading Images](#reading-images)
-    - [Uploaded Files](#uploaded-files)
-    - [Storage Files](#storage-files)
-    - [Other Sources](#other-sources)
-- [Manipulating Images](#manipulating-images)
-    - [Resizing Images](#resizing-images)
-    - [Other Transformations](#other-transformations)
-- [Encoding Images](#encoding-images)
-- [Storing Images](#storing-images)
-- [Inspecting Images](#inspecting-images)
-- [Image Drivers](#image-drivers)
-    - [Custom Image Drivers](#custom-image-drivers)
-    - [Custom Transformations](#custom-transformations)
+- [Introducción](#introduction)
+- [Instalación](#installation)
+    - [Configuración](#configuration)
+- [Lectura de imágenes](#reading-images)
+    - [Archivos subidos](#uploaded-files)
+    - [Archivos almacenados](#storage-files)
+    - [Otras fuentes](#other-sources)
+- [Manipulación de imágenes](#manipulating-images)
+    - [Cambio de tamaño de imágenes](#resizing-images)
+    - [Otras transformaciones](#other-transformations)
+- [Codificación de imágenes](#encoding-images)
+- [Almacenamiento de imágenes](#storing-images)
+- [Inspección de imágenes](#inspecting-images)
+- [Drivers de imágenes](#image-drivers)
+    - [Drivers de imágenes personalizados](#custom-image-drivers)
+    - [Transformaciones personalizadas](#custom-transformations)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Laravel provides a fluent image manipulation API that allows you to resize, crop, encode, and store images using the same expressive conventions found throughout the framework. Laravel's image features are powered by [Intervention Image](https://image.intervention.io/) and support the GD and Imagick PHP extensions.
+Laravel proporciona una API fluida de manipulación de imágenes que te permite cambiar el tamaño, recortar, codificar y almacenar imágenes usando las mismas convenciones expresivas presentes en todo el framework. Las funciones de imagen de Laravel están impulsadas por [Intervention Image](https://image.intervention.io/) y admiten las extensiones PHP GD e Imagick.
 
-The image API is useful when working with uploaded files, files stored on Laravel [filesystem disks](/docs/{{version}}/filesystem), local files, remote URLs, or raw image bytes:
+La API de imágenes es útil al trabajar con archivos subidos, archivos almacenados en [discos de sistema de archivos](/docs/{{version}}/filesystem) de Laravel, archivos locales, URL remotas o bytes de imagen sin procesar:
 
 ```php
 use Illuminate\Support\Facades\Image;
@@ -35,43 +35,43 @@ $path = Image::fromStorage('avatars/photo.jpg', 'public')
 ```
 
 > [!NOTE]
-> Image manipulation can be CPU and memory-intensive. Consider performing large image processing workloads on a [queued job](/docs/{{version}}/queues) instead of during the HTTP request that receives the upload.
+> La manipulación de imágenes puede consumir muchos recursos de CPU y memoria. Considera realizar cargas de trabajo grandes de procesamiento de imágenes en un [trabajo en cola](/docs/{{version}}/queues) en lugar de durante la solicitud HTTP que recibe la subida.
 
 <a name="installation"></a>
-## Installation
+## Instalación
 
-Before using Laravel's image manipulation features, install the Intervention Image package via Composer:
+Antes de usar las funciones de manipulación de imágenes de Laravel, instala el paquete Intervention Image mediante Composer:
 
 ```shell
 composer require intervention/image:^4.0
 ```
 
-You should also ensure your PHP installation has either the GD or Imagick extension installed, depending on which driver your application will use.
+También debes asegurarte de que tu instalación de PHP tenga instalada la extensión GD o Imagick, según el driver que vaya a usar tu aplicación.
 
 <a name="configuration"></a>
-### Configuration
+### Configuración
 
-Laravel's image configuration file is located at `config/images.php`. If your application does not have an `images` configuration file, you may publish it using the `config:publish` Artisan command:
+El archivo de configuración de imágenes de Laravel se encuentra en `config/images.php`. Si tu aplicación no tiene un archivo de configuración `images`, puedes publicarlo usando el comando Artisan `config:publish`:
 
 ```shell
 php artisan config:publish images
 ```
 
-The image configuration file allows you to specify your application's default image driver. You may also specify the default driver using the `IMAGE_DRIVER` environment variable. The supported drivers are `gd` and `imagick`:
+El archivo de configuración de imágenes te permite especificar el driver de imágenes predeterminado de tu aplicación. También puedes especificar el driver predeterminado usando la variable de entorno `IMAGE_DRIVER`. Los drivers admitidos son `gd` e `imagick`:
 
 ```ini
 IMAGE_DRIVER=imagick
 ```
 
 <a name="reading-images"></a>
-## Reading Images
+## Lectura de imágenes
 
-The `Image` facade provides several methods for reading images from common sources. Image contents are loaded lazily, so the source is typically not read until the image is processed or its bytes are requested.
+La facade `Image` proporciona varios métodos para leer imágenes desde fuentes comunes. El contenido de la imagen se carga de forma diferida, por lo que normalmente la fuente no se lee hasta que la imagen se procesa o se solicitan sus bytes.
 
 <a name="uploaded-files"></a>
-### Uploaded Files
+### Archivos subidos
 
-You may retrieve an uploaded image from an incoming request using the `image` method. This method returns an `Illuminate\Image\Image` instance for the uploaded file, or `null` if the file is not present:
+Puedes recuperar una imagen subida desde una solicitud entrante usando el método `image`. Este método devuelve una instancia de `Illuminate\Image\Image` para el archivo subido, o `null` si el archivo no está presente:
 
 ```php
 use Illuminate\Http\Request;
@@ -88,7 +88,7 @@ Route::post('/avatar', function (Request $request) {
 });
 ```
 
-Alternatively, you may create an image instance from an `Illuminate\Http\UploadedFile` instance using the `fromUpload` method:
+Alternativamente, puedes crear una instancia de imagen desde una instancia de `Illuminate\Http\UploadedFile` usando el método `fromUpload`:
 
 ```php
 use Illuminate\Support\Facades\Image;
@@ -96,16 +96,16 @@ use Illuminate\Support\Facades\Image;
 $image = Image::fromUpload($request->file('avatar'));
 ```
 
-When an image is created from an uploaded file, you may retrieve the underlying uploaded file using the `file` method:
+Cuando se crea una imagen desde un archivo subido, puedes recuperar el archivo subido subyacente usando el método `file`:
 
 ```php
 $file = $image->file();
 ```
 
 <a name="storage-files"></a>
-### Storage Files
+### Archivos almacenados
 
-You may create an image instance from a file stored on one of your application's [filesystem disks](/docs/{{version}}/filesystem) using the `fromStorage` method. The first argument is the path to the file, while the second argument is the disk name:
+Puedes crear una instancia de imagen desde un archivo almacenado en uno de los [discos de sistema de archivos](/docs/{{version}}/filesystem) de tu aplicación usando el método `fromStorage`. El primer argumento es la ruta al archivo, mientras que el segundo argumento es el nombre del disco:
 
 ```php
 use Illuminate\Support\Facades\Image;
@@ -113,7 +113,7 @@ use Illuminate\Support\Facades\Image;
 $image = Image::fromStorage('avatars/photo.jpg', disk: 'public');
 ```
 
-You may also create image instances directly from a filesystem disk instance using the `image` method:
+También puedes crear instancias de imagen directamente desde una instancia de disco del sistema de archivos usando el método `image`:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -122,9 +122,9 @@ $image = Storage::disk('public')->image('avatars/photo.jpg');
 ```
 
 <a name="other-sources"></a>
-### Other Sources
+### Otras fuentes
 
-The `Image` facade also includes methods for creating image instances from raw bytes, local file paths, remote URLs, and Base64 encoded strings:
+La facade `Image` también incluye métodos para crear instancias de imagen desde bytes sin procesar, rutas de archivos locales, URL remotas y cadenas codificadas en Base64:
 
 ```php
 use Illuminate\Support\Facades\Image;
@@ -136,9 +136,9 @@ $image = Image::fromUrl('https://example.com/photo.jpg');
 ```
 
 <a name="manipulating-images"></a>
-## Manipulating Images
+## Manipulación de imágenes
 
-Image instances are immutable. Each manipulation method returns a new image instance with the transformation appended to its processing pipeline, allowing methods to be chained fluently:
+Las instancias de imagen son inmutables. Cada método de manipulación devuelve una nueva instancia de imagen con la transformación agregada a su canal de procesamiento, lo que permite encadenar los métodos de forma fluida:
 
 ```php
 $image = $request->image('avatar')
@@ -147,12 +147,12 @@ $image = $request->image('avatar')
     ->sharpen(10);
 ```
 
-Transformations are processed in the order they are added to the image pipeline and the image is only encoded once at the end.
+Las transformaciones se procesan en el orden en que se agregan al canal de procesamiento de la imagen y la imagen solo se codifica una vez al final.
 
 <a name="resizing-images"></a>
-### Resizing Images
+### Cambio de tamaño de imágenes
 
-The `resize` method resizes an image to the given dimensions. You may provide both a width and height, or provide only one dimension using named arguments:
+El método `resize` cambia el tamaño de una imagen a las dimensiones dadas. Puedes proporcionar tanto un ancho como un alto, o proporcionar solo una dimensión usando argumentos con nombre:
 
 ```php
 $image = $image->resize(800, 600);
@@ -160,7 +160,7 @@ $image = $image->resize(width: 800);
 $image = $image->resize(height: 600);
 ```
 
-The `scale` method proportionally scales an image down so that it fits within the given dimensions. This method will never increase the size of an image:
+El método `scale` reduce proporcionalmente una imagen para que se ajuste dentro de las dimensiones dadas. Este método nunca aumentará el tamaño de una imagen:
 
 ```php
 $image = $image->scale(800, 600);
@@ -168,13 +168,13 @@ $image = $image->scale(width: 800);
 $image = $image->scale(height: 600);
 ```
 
-The `cover` method resizes and crops an image to completely cover the given dimensions:
+El método `cover` cambia el tamaño y recorta una imagen para cubrir completamente las dimensiones dadas:
 
 ```php
 $image = $image->cover(400, 400);
 ```
 
-The `contain` method resizes an image to fit within the given dimensions while preserving the entire image. If necessary, empty space will be filled using the optional background color:
+El método `contain` cambia el tamaño de una imagen para que se ajuste dentro de las dimensiones dadas preservando la imagen completa. Si es necesario, el espacio vacío se rellenará usando el color de fondo opcional:
 
 ```php
 $image = $image->contain(400, 400);
@@ -182,9 +182,9 @@ $image = $image->contain(400, 400, '#ffffff');
 $image = $image->contain(400, 400, 'dominant');
 ```
 
-You may specify `dominant` as the background color to fill empty space using the image's dominant color.
+Puedes especificar `dominant` como color de fondo para rellenar el espacio vacío usando el color dominante de la imagen.
 
-You may crop an image using the `crop` method. The first two arguments are the desired width and height, and the optional third and fourth arguments specify the crop's `x` and `y` coordinates:
+Puedes recortar una imagen usando el método `crop`. Los dos primeros argumentos son el ancho y el alto deseados, y el tercer y cuarto argumentos opcionales especifican las coordenadas `x` e `y` del recorte:
 
 ```php
 $image = $image->crop(300, 200);
@@ -192,9 +192,9 @@ $image = $image->crop(300, 200, x: 50, y: 25);
 ```
 
 <a name="other-transformations"></a>
-### Other Transformations
+### Otras transformaciones
 
-Laravel also provides a variety of additional image transformation methods:
+Laravel también proporciona una variedad de métodos adicionales de transformación de imágenes:
 
 ```php
 $image = $image->orient();
@@ -208,12 +208,12 @@ $image = $image->flipVertically();
 $image = $image->flipHorizontally();
 ```
 
-The `orient` method rotates the image according to its EXIF orientation data. The `rotate` method rotates the image clockwise by the given angle and accepts an optional background color. The `blur` and `sharpen` methods accept values between `0` and `100`.
+El método `orient` rota la imagen según sus datos de orientación EXIF. El método `rotate` rota la imagen en el sentido de las agujas del reloj según el ángulo dado y acepta un color de fondo opcional. Los métodos `blur` y `sharpen` aceptan valores entre `0` y `100`.
 
 <a name="conditional-transformations"></a>
-#### Conditional Transformations
+#### Transformaciones condicionales
 
-Image instances support Laravel's `Conditionable` trait, allowing you to conditionally apply transformations using the `when` and `unless` methods:
+Las instancias de imagen admiten el trait `Conditionable` de Laravel, lo que te permite aplicar transformaciones condicionalmente usando los métodos `when` y `unless`:
 
 ```php
 $image = $request->image('avatar')
@@ -222,9 +222,9 @@ $image = $request->image('avatar')
 ```
 
 <a name="encoding-images"></a>
-## Encoding Images
+## Codificación de imágenes
 
-By default, processed images are encoded using their original format. However, you may convert the image to another supported format before retrieving or storing it:
+De forma predeterminada, las imágenes procesadas se codifican usando su formato original. Sin embargo, puedes convertir la imagen a otro formato admitido antes de recuperarla o almacenarla:
 
 ```php
 $image = $image->toWebp();
@@ -236,13 +236,13 @@ $image = $image->toAvif();
 $image = $image->toBmp();
 ```
 
-You may use the `quality` method to set the output quality. The quality will be clamped between `1` and `100`:
+Puedes usar el método `quality` para establecer la calidad de salida. La calidad se limitará entre `1` y `100`:
 
 ```php
 $image = $image->toWebp()->quality(80);
 ```
 
-The `optimize` method is a convenient shortcut for converting the image to a given format and setting its quality. By default, images are optimized as WebP images with a quality of `70`:
+El método `optimize` es un atajo práctico para convertir la imagen a un formato dado y establecer su calidad. De forma predeterminada, las imágenes se optimizan como imágenes WebP con una calidad de `70`:
 
 ```php
 $image = $image->optimize();
@@ -250,7 +250,7 @@ $image = $image->optimize();
 $image = $image->optimize(format: 'jpg', quality: 85);
 ```
 
-You may retrieve the processed image contents as a string of bytes, base64 encoded string, or data URI:
+Puedes recuperar el contenido de la imagen procesada como una cadena de bytes, una cadena codificada en base64 o un URI de datos:
 
 ```php
 $bytes = $image->toBytes();
@@ -258,16 +258,16 @@ $base64 = $image->toBase64();
 $dataUri = $image->toDataUri();
 ```
 
-An image instance may also be cast to a string to retrieve a data URI:
+Una instancia de imagen también puede convertirse a una cadena para recuperar un URI de datos:
 
 ```php
 $dataUri = (string) $image;
 ```
 
 <a name="storing-images"></a>
-## Storing Images
+## Almacenamiento de imágenes
 
-The `store` method stores the processed image on one of your application's filesystem disks. Like uploaded files, Laravel will generate a unique filename and return the stored path. The second argument may be used to specify the disk:
+El método `store` almacena la imagen procesada en uno de los discos del sistema de archivos de tu aplicación. Al igual que con los archivos subidos, Laravel generará un nombre de archivo único y devolverá la ruta almacenada. El segundo argumento puede usarse para especificar el disco:
 
 ```php
 $path = $request->image('avatar')
@@ -279,7 +279,7 @@ $path = $request->image('avatar')
     ->store(path: 'avatars', disk: 's3');
 ```
 
-You may use the `storeAs` method to specify the stored filename:
+Puedes usar el método `storeAs` para especificar el nombre del archivo almacenado:
 
 ```php
 $path = $request->image('avatar')
@@ -287,7 +287,7 @@ $path = $request->image('avatar')
     ->storeAs(path: 'avatars', name: 'avatar.jpg', disk: 'public');
 ```
 
-The `storePublicly` and `storePubliclyAs` methods store the image with `public` visibility:
+Los métodos `storePublicly` y `storePubliclyAs` almacenan la imagen con visibilidad `public`:
 
 ```php
 $path = $request->image('avatar')
@@ -299,12 +299,12 @@ $path = $request->image('avatar')
     ->storePubliclyAs(path: 'avatars', name: 'avatar.webp', disk: 'public');
 ```
 
-If the image could not be stored, the storage methods return `false`.
+Si la imagen no pudo almacenarse, los métodos de almacenamiento devuelven `false`.
 
 <a name="inspecting-images"></a>
-## Inspecting Images
+## Inspección de imágenes
 
-You may retrieve the image's MIME type, extension, dimensions, width, height, and dominant color using the following methods:
+Puedes recuperar el tipo MIME, la extensión, las dimensiones, el ancho, el alto y el color dominante de la imagen usando los siguientes métodos:
 
 ```php
 $mimeType = $image->mimeType();
@@ -317,17 +317,17 @@ $height = $image->height();
 $dominantColor = $image->dominantColor();
 ```
 
-These methods operate on the processed image. For example, calling `width` after `cover(400, 400)` will return `400`.
+Estos métodos operan sobre la imagen procesada. Por ejemplo, llamar a `width` después de `cover(400, 400)` devolverá `400`.
 
 <a name="image-drivers"></a>
-## Image Drivers
+## Drivers de imágenes
 
 <a name="custom-image-drivers"></a>
-### Custom Image Drivers
+### Drivers de imágenes personalizados
 
-Laravel's image manager extends Laravel's base `Illuminate\Support\Manager` class. This means you may register custom image drivers using the `extend` method available on the image manager and `Image` facade.
+El administrador de imágenes de Laravel extiende la clase base `Illuminate\Support\Manager` de Laravel. Esto significa que puedes registrar drivers de imágenes personalizados usando el método `extend` disponible en el administrador de imágenes y en la facade `Image`.
 
-Custom image drivers should implement the `Illuminate\Contracts\Image\Driver` interface. The `process` method receives the original image contents and the ordered `Illuminate\Image\ImagePipeline` that should be applied to the image, and should return the processed image bytes. The `dimensions` method should return the image's width and height, while the `dominantColor` method should return the image's average color as a hex string:
+Los drivers de imágenes personalizados deben implementar la interfaz `Illuminate\Contracts\Image\Driver`. El método `process` recibe el contenido original de la imagen y el `Illuminate\Image\ImagePipeline` ordenado que debe aplicarse a la imagen, y debe devolver los bytes de la imagen procesada. El método `dimensions` debe devolver el ancho y el alto de la imagen, mientras que el método `dominantColor` debe devolver el color promedio de la imagen como una cadena hexadecimal:
 
 ```php
 <?php
@@ -382,9 +382,9 @@ class VipsDriver implements Driver
 ```
 
 > [!NOTE]
-> To better understand how to implement a custom image driver, you may review the framework's built-in `Illuminate\Image\Drivers\InterventionDriver` class.
+> Para comprender mejor cómo implementar un driver de imágenes personalizado, puedes revisar la clase `Illuminate\Image\Drivers\InterventionDriver` integrada en el framework.
 
-Once you have implemented your custom driver, you may register it using the `Image` facade's `extend` method. Typically, this should be done in the `boot` method of a service provider:
+Una vez que hayas implementado tu driver personalizado, puedes registrarlo usando el método `extend` de la facade `Image`. Normalmente, esto debe hacerse en el método `boot` de un proveedor de servicios:
 
 ```php
 use App\Images\VipsDriver;
@@ -402,7 +402,7 @@ public function boot(): void
 }
 ```
 
-After registering the driver, you may use it for a specific image using the `using` method:
+Después de registrar el driver, puedes usarlo para una imagen específica usando el método `using`:
 
 ```php
 $image = $request->image('avatar')
@@ -410,16 +410,16 @@ $image = $request->image('avatar')
     ->cover(400, 400);
 ```
 
-You may also configure a custom driver as your application's default image driver using the `default` option in your application's `config/images.php` configuration file or the `IMAGE_DRIVER` environment variable:
+También puedes configurar un driver personalizado como driver de imágenes predeterminado de tu aplicación usando la opción `default` en el archivo de configuración `config/images.php` de tu aplicación o la variable de entorno `IMAGE_DRIVER`:
 
 ```ini
 IMAGE_DRIVER=vips
 ```
 
 <a name="custom-transformations"></a>
-### Custom Transformations
+### Transformaciones personalizadas
 
-Applications and packages may define custom transformations by creating a class that implements the `Illuminate\Contracts\Image\Transformation` contract. Custom transformations can then be added to an image pipeline using the `transform` method:
+Las aplicaciones y los paquetes pueden definir transformaciones personalizadas creando una clase que implemente el contrato `Illuminate\Contracts\Image\Transformation`. Las transformaciones personalizadas pueden agregarse luego a un canal de procesamiento de imágenes usando el método `transform`:
 
 ```php
 <?php
@@ -438,7 +438,7 @@ class Pixelate implements Transformation
 }
 ```
 
-Next, register a handler for the transformation and driver using the `Image` facade's `transformUsing` method. Typically, this should be done in the `boot` method of a service provider:
+A continuación, registra un manejador para la transformación y el driver usando el método `transformUsing` de la facade `Image`. Normalmente, esto debe hacerse en el método `boot` de un proveedor de servicios:
 
 ```php
 use App\Images\Transformations\Pixelate;
@@ -450,7 +450,7 @@ Image::transformUsing('gd', Pixelate::class, function (ImageInterface $image, Pi
 });
 ```
 
-Once the transformation handler has been registered, you may apply the transformation to an image:
+Una vez que el manejador de la transformación se haya registrado, puedes aplicar la transformación a una imagen:
 
 ```php
 use App\Images\Transformations\Pixelate;

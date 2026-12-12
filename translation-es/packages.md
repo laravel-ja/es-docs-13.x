@@ -1,53 +1,53 @@
-# Package Development
+# Desarrollo de paquetes
 
-- [Introduction](#introduction)
-    - [Creating a Package](#creating-a-package)
-    - [A Note on Facades](#a-note-on-facades)
-- [Package Discovery](#package-discovery)
-- [Service Providers](#service-providers)
-- [Resources](#resources)
-    - [Configuration](#configuration)
-    - [Routes](#routes)
-    - [Migrations](#migrations)
-    - [Language Files](#language-files)
-    - [Views](#views)
-    - [View Components](#view-components)
-    - ["About" Artisan Command](#about-artisan-command)
-- [Commands](#commands)
-    - [Optimize Commands](#optimize-commands)
-    - [Reload Commands](#reload-commands)
-- [Public Assets](#public-assets)
-- [Publishing File Groups](#publishing-file-groups)
+- [Introducción](#introduction)
+    - [Creación de un paquete](#creating-a-package)
+    - [Una nota sobre las fachadas](#a-note-on-facades)
+- [Descubrimiento de paquetes](#package-discovery)
+- [Proveedores de servicios](#service-providers)
+- [Recursos](#resources)
+    - [Configuración](#configuration)
+    - [Rutas](#routes)
+    - [Migraciones](#migrations)
+    - [Archivos de idioma](#language-files)
+    - [Vistas](#views)
+    - [Componentes de vista](#view-components)
+    - [Comando Artisan "About"](#about-artisan-command)
+- [Comandos](#commands)
+    - [Comandos de optimización](#optimize-commands)
+    - [Comandos de recarga](#reload-commands)
+- [Recursos públicos](#public-assets)
+- [Publicación de grupos de archivos](#publishing-file-groups)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Packages are the primary way of adding functionality to Laravel. Packages might be anything from a great way to work with dates like [Carbon](https://github.com/briannesbitt/Carbon) or a package that allows you to associate files with Eloquent models like Spatie's [Laravel Media Library](https://github.com/spatie/laravel-medialibrary).
+Los paquetes son la principal manera de agregar funcionalidad a Laravel. Los paquetes pueden ser cualquier cosa, desde una excelente manera de trabajar con fechas como [Carbon](https://github.com/briannesbitt/Carbon) o un paquete que permite asociar archivos con modelos de Eloquent como [Laravel Media Library](https://github.com/spatie/laravel-medialibrary) de Spatie.
 
-There are different types of packages. Some packages are stand-alone, meaning they work with any PHP framework. Carbon and Pest are examples of stand-alone packages. Any of these packages may be used with Laravel by requiring them in your `composer.json` file.
+Existen diferentes tipos de paquetes. Algunos paquetes son independientes, es decir, funcionan con cualquier framework de PHP. Carbon y Pest son ejemplos de paquetes independientes. Cualquiera de estos paquetes puede usarse con Laravel requiriéndolo en tu archivo `composer.json`.
 
-On the other hand, other packages are specifically intended for use with Laravel. These packages may have routes, controllers, views, and configuration specifically intended to enhance a Laravel application. This guide primarily covers the development of those packages that are Laravel specific.
+Por otro lado, otros paquetes están destinados específicamente para su uso con Laravel. Estos paquetes pueden tener rutas, controladores, vistas y configuración destinados específicamente a mejorar una aplicación de Laravel. Esta guía cubre principalmente el desarrollo de aquellos paquetes que son específicos de Laravel.
 
 <a name="creating-a-package"></a>
-### Creating a Package
+### Creación de un paquete
 
-The easiest way to start building a new Laravel package is the official [Laravel package skeleton](https://github.com/laravel/package-skeleton). The skeleton provides everything you need to build a Laravel package, including a service provider, testing via Pest, static analysis via Larastan, code formatting via Pint, and a workbench application for end-to-end package development. You can create a new package using the `package` command of the [Laravel installer CLI](/docs/{{version}}/installation#creating-a-laravel-project):
+La manera más sencilla de empezar a crear un nuevo paquete de Laravel es usar el [esqueleto oficial de paquetes de Laravel](https://github.com/laravel/package-skeleton). El esqueleto proporciona todo lo necesario para crear un paquete de Laravel, incluyendo un proveedor de servicios, pruebas mediante Pest, análisis estático mediante Larastan, formato de código mediante Pint y una aplicación de workbench para el desarrollo completo de extremo a extremo del paquete. Puedes crear un nuevo paquete usando el comando `package` de la [CLI del instalador de Laravel](/docs/{{version}}/installation#creating-a-laravel-project):
 
 ```shell
 laravel package my-package
 ```
 
-An interactive configuration script will personalize the skeleton for your package, setting up your namespace, service provider, and only the features you need, such as configuration files, routes, views, translations, migrations, assets, commands, and a facade.
+Un script interactivo de configuración personalizará el esqueleto para tu paquete, configurando tu espacio de nombres, proveedor de servicios y solo las funciones que necesitas, como archivos de configuración, rutas, vistas, traducciones, migraciones, recursos, comandos y una fachada.
 
 <a name="a-note-on-facades"></a>
-### A Note on Facades
+### Una nota sobre las fachadas
 
-When writing a Laravel application, it generally does not matter if you use contracts or facades since both provide essentially equal levels of testability. However, when writing packages, your package will not typically have access to all of Laravel's testing helpers. If you would like to be able to write your package tests as if the package were installed inside a typical Laravel application, you may use the [Orchestral Testbench](https://github.com/orchestral/testbench) package.
+Al escribir una aplicación de Laravel, generalmente no importa si usas contratos o fachadas, ya que ambos proporcionan niveles esencialmente iguales de facilidad de prueba. Sin embargo, al escribir paquetes, tu paquete normalmente no tendrá acceso a todos los auxiliares de prueba de Laravel. Si deseas poder escribir las pruebas de tu paquete como si el paquete estuviera instalado dentro de una aplicación típica de Laravel, puedes usar el paquete [Orchestral Testbench](https://github.com/orchestral/testbench).
 
 <a name="package-discovery"></a>
-## Package Discovery
+## Descubrimiento de paquetes
 
-A Laravel application's `bootstrap/providers.php` file contains the list of service providers that should be loaded by Laravel. However, instead of requiring users to manually add your service provider to the list, you may define the provider in the `extra` section of your package's `composer.json` file so that it is automatically loaded by Laravel. In addition to service providers, you may also list any [facades](/docs/{{version}}/facades) you would like to be registered:
+El archivo `bootstrap/providers.php` de una aplicación de Laravel contiene la lista de proveedores de servicios que Laravel debe cargar. Sin embargo, en lugar de exigir a los usuarios que agreguen manualmente tu proveedor de servicios a la lista, puedes definir el proveedor en la sección `extra` del archivo `composer.json` de tu paquete para que Laravel lo cargue automáticamente. Además de los proveedores de servicios, también puedes enumerar cualquier [fachada](/docs/{{version}}/facades) que desees que se registre:
 
 ```json
 "extra": {
@@ -62,12 +62,12 @@ A Laravel application's `bootstrap/providers.php` file contains the list of serv
 },
 ```
 
-Once your package has been configured for discovery, Laravel will automatically register its service providers and facades when it is installed, creating a convenient installation experience for your package's users.
+Una vez que tu paquete haya sido configurado para el descubrimiento, Laravel registrará automáticamente sus proveedores de servicios y fachadas cuando se instale, creando una experiencia de instalación cómoda para los usuarios de tu paquete.
 
 <a name="opting-out-of-package-discovery"></a>
-#### Opting Out of Package Discovery
+#### Cómo excluirse del descubrimiento de paquetes
 
-If you are the consumer of a package and would like to disable package discovery for a package, you may list the package name in the `extra` section of your application's `composer.json` file:
+Si eres el consumidor de un paquete y deseas desactivar el descubrimiento de paquetes para un paquete, puedes enumerar el nombre del paquete en la sección `extra` del archivo `composer.json` de tu aplicación:
 
 ```json
 "extra": {
@@ -79,7 +79,7 @@ If you are the consumer of a package and would like to disable package discovery
 },
 ```
 
-You may disable package discovery for all packages using the `*` character inside of your application's `dont-discover` directive:
+Puedes desactivar el descubrimiento de paquetes para todos los paquetes usando el carácter `*` dentro de la directiva `dont-discover` de tu aplicación:
 
 ```json
 "extra": {
@@ -92,19 +92,19 @@ You may disable package discovery for all packages using the `*` character insid
 ```
 
 <a name="service-providers"></a>
-## Service Providers
+## Proveedores de servicios
 
-[Service providers](/docs/{{version}}/providers) are the connection point between your package and Laravel. A service provider is responsible for binding things into Laravel's [service container](/docs/{{version}}/container) and informing Laravel where to load package resources such as views, configuration, and language files.
+[Los proveedores de servicios](/docs/{{version}}/providers) son el punto de conexión entre tu paquete y Laravel. Un proveedor de servicios es responsable de enlazar elementos en el [contenedor de servicios](/docs/{{version}}/container) de Laravel e informar a Laravel dónde cargar los recursos del paquete, como vistas, configuración y archivos de idioma.
 
-A service provider extends the `Illuminate\Support\ServiceProvider` class and contains two methods: `register` and `boot`. The base `ServiceProvider` class is located in the `illuminate/support` Composer package, which you should add to your own package's dependencies. To learn more about the structure and purpose of service providers, check out [their documentation](/docs/{{version}}/providers).
+Un proveedor de servicios extiende la clase `Illuminate\Support\ServiceProvider` y contiene dos métodos: `register` y `boot`. La clase base `ServiceProvider` se encuentra en el paquete Composer `illuminate/support`, que debes agregar a las dependencias de tu propio paquete. Para obtener más información sobre la estructura y el propósito de los proveedores de servicios, consulta [su documentación](/docs/{{version}}/providers).
 
 <a name="resources"></a>
-## Resources
+## Recursos
 
 <a name="configuration"></a>
-### Configuration
+### Configuración
 
-Typically, you will need to publish your package's configuration file to the application's `config` directory. This will allow users of your package to easily override your default configuration options. To allow your configuration files to be published, call the `publishes` method from the `boot` method of your service provider:
+Normalmente, deberás publicar el archivo de configuración de tu paquete en el directorio `config` de la aplicación. Esto permitirá a los usuarios de tu paquete sobrescribir fácilmente tus opciones de configuración predeterminadas. Para permitir que tus archivos de configuración se publiquen, llama al método `publishes` desde el método `boot` de tu proveedor de servicios:
 
 ```php
 /**
@@ -118,21 +118,21 @@ public function boot(): void
 }
 ```
 
-Now, when users of your package execute Laravel's `vendor:publish` command, your file will be copied to the specified publish location. Once your configuration has been published, its values may be accessed like any other configuration file:
+Ahora, cuando los usuarios de tu paquete ejecuten el comando `vendor:publish` de Laravel, tu archivo se copiará a la ubicación de publicación especificada. Una vez que tu configuración se haya publicado, sus valores se podrán obtener como cualquier otro archivo de configuración:
 
 ```php
 $value = config('courier.option');
 ```
 
 > [!WARNING]
-> You should not define closures in your configuration files. They cannot be serialized correctly when users execute the `config:cache` Artisan command.
+> No debes definir closures en tus archivos de configuración. No se pueden serializar correctamente cuando los usuarios ejecuten el comando Artisan `config:cache`.
 
 <a name="default-package-configuration"></a>
-#### Default Package Configuration
+#### Configuración predeterminada del paquete
 
-You may also merge your own package configuration file with the application's published copy. This will allow your users to define only the options they actually want to override in the published copy of the configuration file. To merge the configuration file values, use the `mergeConfigFrom` method within your service provider's `register` method.
+También puedes fusionar tu propio archivo de configuración del paquete con la copia publicada de la aplicación. Esto permitirá a tus usuarios definir solo las opciones que realmente desean sobrescribir en la copia publicada del archivo de configuración. Para fusionar los valores del archivo de configuración, usa el método `mergeConfigFrom` dentro del método `register` de tu proveedor de servicios.
 
-The `mergeConfigFrom` method accepts the path to your package's configuration file as its first argument and the name of the application's copy of the configuration file as its second argument:
+El método `mergeConfigFrom` acepta la ruta a tu archivo de configuración del paquete como su primer argumento y el nombre de la copia de la aplicación del archivo de configuración como su segundo argumento:
 
 ```php
 /**
@@ -147,12 +147,12 @@ public function register(): void
 ```
 
 > [!WARNING]
-> This method only merges the first level of the configuration array. If your users partially define a multi-dimensional configuration array, the missing options will not be merged.
+> Este método solo fusiona el primer nivel del arreglo de configuración. Si tus usuarios definen parcialmente un arreglo de configuración multidimensional, las opciones faltantes no se fusionarán.
 
 <a name="routes"></a>
-### Routes
+### Rutas
 
-If your package contains routes, you may load them using the `loadRoutesFrom` method. This method will automatically determine if the application's routes are cached and will not load your routes file if the routes have already been cached:
+Si tu paquete contiene rutas, puedes cargarlas usando el método `loadRoutesFrom`. Este método determinará automáticamente si las rutas de la aplicación están en caché y no cargará tu archivo de rutas si las rutas ya están en caché:
 
 ```php
 /**
@@ -165,9 +165,9 @@ public function boot(): void
 ```
 
 <a name="migrations"></a>
-### Migrations
+### Migraciones
 
-If your package contains [database migrations](/docs/{{version}}/migrations), you may use the `publishesMigrations` method to inform Laravel that the given directory or file contains migrations. When Laravel publishes the migrations, it will automatically update the timestamp within their filename to reflect the current date and time:
+Si tu paquete contiene [migraciones de base de datos](/docs/{{version}}/migrations), puedes usar el método `publishesMigrations` para informar a Laravel que el directorio o archivo dado contiene migraciones. Cuando Laravel publique las migraciones, actualizará automáticamente la marca de tiempo dentro de su nombre de archivo para reflejar la fecha y hora actuales:
 
 ```php
 /**
@@ -182,9 +182,9 @@ public function boot(): void
 ```
 
 <a name="language-files"></a>
-### Language Files
+### Archivos de idioma
 
-If your package contains [language files](/docs/{{version}}/localization), you may use the `loadTranslationsFrom` method to inform Laravel how to load them. For example, if your package is named `courier`, you should add the following to your service provider's `boot` method:
+Si tu paquete contiene [archivos de idioma](/docs/{{version}}/localization), puedes usar el método `loadTranslationsFrom` para informar a Laravel cómo cargarlos. Por ejemplo, si tu paquete se llama `courier`, debes agregar lo siguiente al método `boot` de tu proveedor de servicios:
 
 ```php
 /**
@@ -196,13 +196,13 @@ public function boot(): void
 }
 ```
 
-Package translation lines are referenced using the `package::file.line` syntax convention. So, you may load the `courier` package's `welcome` line from the `messages` file like so:
+Las líneas de traducción del paquete se referencian usando la convención de sintaxis `package::file.line`. Por lo tanto, puedes cargar la línea `welcome` del paquete `courier` desde el archivo `messages` de la siguiente manera:
 
 ```php
 echo trans('courier::messages.welcome');
 ```
 
-You can register JSON translation files for your package using the `loadJsonTranslationsFrom` method. This method accepts the path to the directory that contains your package's JSON translation files:
+Puedes registrar archivos de traducción JSON para tu paquete usando el método `loadJsonTranslationsFrom`. Este método acepta la ruta al directorio que contiene los archivos de traducción JSON de tu paquete:
 
 ```php
 /**
@@ -215,9 +215,9 @@ public function boot(): void
 ```
 
 <a name="publishing-language-files"></a>
-#### Publishing Language Files
+#### Publicación de archivos de idioma
 
-If you would like to publish your package's language files to the application's `lang/vendor` directory, you may use the service provider's `publishes` method. The `publishes` method accepts an array of package paths and their desired publish locations. For example, to publish the language files for the `courier` package, you may do the following:
+Si deseas publicar los archivos de idioma de tu paquete en el directorio `lang/vendor` de la aplicación, puedes usar el método `publishes` del proveedor de servicios. El método `publishes` acepta un arreglo de rutas del paquete y sus ubicaciones de publicación deseadas. Por ejemplo, para publicar los archivos de idioma del paquete `courier`, puedes hacer lo siguiente:
 
 ```php
 /**
@@ -233,12 +233,12 @@ public function boot(): void
 }
 ```
 
-Now, when users of your package execute Laravel's `vendor:publish` Artisan command, your package's language files will be published to the specified publish location.
+Ahora, cuando los usuarios de tu paquete ejecuten el comando Artisan `vendor:publish` de Laravel, los archivos de idioma de tu paquete se publicarán en la ubicación de publicación especificada.
 
 <a name="views"></a>
-### Views
+### Vistas
 
-To register your package's [views](/docs/{{version}}/views) with Laravel, you need to tell Laravel where the views are located. You may do this using the service provider's `loadViewsFrom` method. The `loadViewsFrom` method accepts two arguments: the path to your view templates and your package's name. For example, if your package's name is `courier`, you would add the following to your service provider's `boot` method:
+Para registrar las [vistas](/docs/{{version}}/views) de tu paquete en Laravel, debes decirle a Laravel dónde se encuentran las vistas. Puedes hacer esto usando el método `loadViewsFrom` del proveedor de servicios. El método `loadViewsFrom` acepta dos argumentos: la ruta a tus plantillas de vista y el nombre de tu paquete. Por ejemplo, si el nombre de tu paquete es `courier`, agregarías lo siguiente al método `boot` de tu proveedor de servicios:
 
 ```php
 /**
@@ -250,7 +250,7 @@ public function boot(): void
 }
 ```
 
-Package views are referenced using the `package::view` syntax convention. So, once your view path is registered in a service provider, you may load the `dashboard` view from the `courier` package like so:
+Las vistas del paquete se referencian usando la convención de sintaxis `package::view`. Por lo tanto, una vez que la ruta de tu vista esté registrada en un proveedor de servicios, puedes cargar la vista `dashboard` del paquete `courier` de la siguiente manera:
 
 ```php
 Route::get('/dashboard', function () {
@@ -259,14 +259,14 @@ Route::get('/dashboard', function () {
 ```
 
 <a name="overriding-package-views"></a>
-#### Overriding Package Views
+#### Sobrescritura de vistas del paquete
 
-When you use the `loadViewsFrom` method, Laravel actually registers two locations for your views: the application's `resources/views/vendor` directory and the directory you specify. So, using the `courier` package as an example, Laravel will first check if a custom version of the view has been placed in the `resources/views/vendor/courier` directory by the developer. Then, if the view has not been customized, Laravel will search the package view directory you specified in your call to `loadViewsFrom`. This makes it easy for package users to customize / override your package's views.
+Cuando usas el método `loadViewsFrom`, Laravel en realidad registra dos ubicaciones para tus vistas: el directorio `resources/views/vendor` de la aplicación y el directorio que tú especificas. Por lo tanto, usando el paquete `courier` como ejemplo, Laravel primero verificará si el desarrollador ha colocado una versión personalizada de la vista en el directorio `resources/views/vendor/courier`. Luego, si la vista no ha sido personalizada, Laravel buscará en el directorio de vistas del paquete que especificaste en tu llamada a `loadViewsFrom`. Esto facilita que los usuarios del paquete personalicen / sobrescriban las vistas de tu paquete.
 
 <a name="publishing-views"></a>
-#### Publishing Views
+#### Publicación de vistas
 
-If you would like to make your views available for publishing to the application's `resources/views/vendor` directory, you may use the service provider's `publishes` method. The `publishes` method accepts an array of package view paths and their desired publish locations:
+Si deseas que tus vistas estén disponibles para su publicación en el directorio `resources/views/vendor` de la aplicación, puedes usar el método `publishes` del proveedor de servicios. El método `publishes` acepta un arreglo de rutas de vistas del paquete y sus ubicaciones de publicación deseadas:
 
 ```php
 /**
@@ -282,12 +282,12 @@ public function boot(): void
 }
 ```
 
-Now, when users of your package execute Laravel's `vendor:publish` Artisan command, your package's views will be copied to the specified publish location.
+Ahora, cuando los usuarios de tu paquete ejecuten el comando Artisan `vendor:publish` de Laravel, tus vistas se copiarán a la ubicación de publicación especificada.
 
 <a name="view-components"></a>
-### View Components
+### Componentes de vista
 
-If you are building a package that utilizes Blade components or placing components in non-conventional directories, you will need to manually register your component class and its HTML tag alias so that Laravel knows where to find the component. You should typically register your components in the `boot` method of your package's service provider:
+Si estás creando un paquete que utiliza componentes de Blade o colocando componentes en directorios no convencionales, deberás registrar manualmente la clase de tu componente y su alias de etiqueta HTML para que Laravel sepa dónde encontrar el componente. Normalmente debes registrar tus componentes en el método `boot` del proveedor de servicios de tu paquete:
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -302,16 +302,16 @@ public function boot(): void
 }
 ```
 
-Once your component has been registered, it may be rendered using its tag alias:
+Una vez que tu componente haya sido registrado, se podrá renderizar usando su alias de etiqueta:
 
 ```blade
 <x-package-alert/>
 ```
 
 <a name="autoloading-package-components"></a>
-#### Autoloading Package Components
+#### Carga automática de componentes del paquete
 
-Alternatively, you may use the `componentNamespace` method to autoload component classes by convention. For example, a `Nightshade` package might have `Calendar` and `ColorPicker` components that reside within the `Nightshade\Views\Components` namespace:
+Como alternativa, puedes usar el método `componentNamespace` para cargar automáticamente las clases de componentes por convención. Por ejemplo, un paquete `Nightshade` podría tener componentes `Calendar` y `ColorPicker` que residen dentro del espacio de nombres `Nightshade\Views\Components`:
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -325,28 +325,28 @@ public function boot(): void
 }
 ```
 
-This will allow the usage of package components by their vendor namespace using the `package-name::` syntax:
+Esto permitirá el uso de componentes del paquete por su espacio de nombres del proveedor usando la sintaxis `package-name::`:
 
 ```blade
 <x-nightshade::calendar />
 <x-nightshade::color-picker />
 ```
 
-Blade will automatically detect the class that's linked to this component by pascal-casing the component name. Subdirectories are also supported using "dot" notation.
+Blade detectará automáticamente la clase vinculada a este componente convirtiendo el nombre del componente a PascalCase. Los subdirectorios también son compatibles usando la notación "dot".
 
 <a name="anonymous-components"></a>
-#### Anonymous Components
+#### Componentes anónimos
 
-If your package contains anonymous components, they must be placed within a `components` directory of your package's "views" directory (as specified by the [loadViewsFrom method](#views)). Then, you may render them by prefixing the component name with the package's view namespace:
+Si tu paquete contiene componentes anónimos, deben colocarse dentro de un directorio `components` del directorio "views" de tu paquete (como se especifica en el [método loadViewsFrom](#views)). Luego, puedes renderizarlos anteponiendo al nombre del componente el espacio de nombres de vista del paquete:
 
 ```blade
 <x-courier::alert />
 ```
 
 <a name="about-artisan-command"></a>
-### "About" Artisan Command
+### Comando Artisan "About"
 
-Laravel's built-in `about` Artisan command provides a synopsis of the application's environment and configuration. Packages may push additional information to this command's output via the `AboutCommand` class. Typically, this information may be added from your package service provider's `boot` method:
+El comando Artisan `about` integrado de Laravel proporciona una sinopsis del entorno y la configuración de la aplicación. Los paquetes pueden agregar información adicional a la salida de este comando a través de la clase `AboutCommand`. Normalmente, esta información se puede agregar desde el método `boot` del proveedor de servicios de tu paquete:
 
 ```php
 use Illuminate\Foundation\Console\AboutCommand;
@@ -361,9 +361,9 @@ public function boot(): void
 ```
 
 <a name="commands"></a>
-## Commands
+## Comandos
 
-To register your package's Artisan commands with Laravel, you may use the `commands` method. This method expects an array of command class names. Once the commands have been registered, you may execute them using the [Artisan CLI](/docs/{{version}}/artisan):
+Para registrar los comandos Artisan de tu paquete en Laravel, puedes usar el método `commands`. Este método espera un arreglo de nombres de clase de comandos. Una vez que los comandos se hayan registrado, puedes ejecutarlos usando la [CLI de Artisan](/docs/{{version}}/artisan):
 
 ```php
 use Courier\Console\Commands\InstallCommand;
@@ -384,9 +384,9 @@ public function boot(): void
 ```
 
 <a name="optimize-commands"></a>
-### Optimize Commands
+### Comandos de optimización
 
-Laravel's [optimize command](/docs/{{version}}/deployment#optimization) caches the application's configuration, events, routes, and views. Using the `optimizes` method, you may register your package's own Artisan commands that should be invoked when the `optimize` and `optimize:clear` commands are executed:
+El [comando optimize](/docs/{{version}}/deployment#optimization) de Laravel almacena en caché la configuración, los eventos, las rutas y las vistas de la aplicación. Usando el método `optimizes`, puedes registrar tus propios comandos Artisan del paquete que deben invocarse cuando se ejecuten los comandos `optimize` y `optimize:clear`:
 
 ```php
 /**
@@ -404,9 +404,9 @@ public function boot(): void
 ```
 
 <a name="reload-commands"></a>
-### Reload Commands
+### Comandos de recarga
 
-Laravel's [reload command](/docs/{{version}}/deployment#reloading-services) terminates any running services so they can be automatically restarted by a system process monitor. Using the `reloads` method, you may register your package's own Artisan commands that should be invoked when the `reload` command is executed:
+El [comando reload](/docs/{{version}}/deployment#reloading-services) de Laravel termina cualquier servicio en ejecución para que puedan ser reiniciados automáticamente por un monitor de procesos del sistema. Usando el método `reloads`, puedes registrar tus propios comandos Artisan del paquete que deben invocarse cuando se ejecute el comando `reload`:
 
 ```php
 /**
@@ -421,9 +421,9 @@ public function boot(): void
 ```
 
 <a name="public-assets"></a>
-## Public Assets
+## Recursos públicos
 
-Your package may have assets such as JavaScript, CSS, and images. To publish these assets to the application's `public` directory, use the service provider's `publishes` method. In this example, we will also add a `public` asset group tag, which may be used to easily publish groups of related assets:
+Tu paquete puede tener recursos como JavaScript, CSS e imágenes. Para publicar estos recursos en el directorio `public` de la aplicación, usa el método `publishes` del proveedor de servicios. En este ejemplo, también agregaremos una etiqueta de grupo de recursos `public`, que se puede usar para publicar fácilmente grupos de recursos relacionados:
 
 ```php
 /**
@@ -437,16 +437,16 @@ public function boot(): void
 }
 ```
 
-Now, when your package's users execute the `vendor:publish` command, your assets will be copied to the specified publish location. Since users will typically need to overwrite the assets every time the package is updated, they may use the `--force` flag:
+Ahora, cuando los usuarios de tu paquete ejecuten el comando `vendor:publish`, tus recursos se copiarán a la ubicación de publicación especificada. Dado que los usuarios normalmente necesitarán sobrescribir los recursos cada vez que se actualice el paquete, pueden usar la bandera `--force`:
 
 ```shell
 php artisan vendor:publish --tag=public --force
 ```
 
 <a name="publishing-file-groups"></a>
-## Publishing File Groups
+## Publicación de grupos de archivos
 
-You may want to publish groups of package assets and resources separately. For instance, you might want to allow your users to publish your package's configuration files without being forced to publish your package's assets. You may do this by "tagging" them when calling the `publishes` method from a package's service provider. For example, let's use tags to define two publish groups for the `courier` package (`courier-config` and `courier-migrations`) in the `boot` method of the package's service provider:
+Es posible que desees publicar grupos de recursos y recursos del paquete por separado. Por ejemplo, es posible que desees permitir a tus usuarios publicar los archivos de configuración de tu paquete sin verse obligados a publicar los recursos de tu paquete. Puedes hacer esto "etiquetándolos" cuando llames al método `publishes` desde un proveedor de servicios del paquete. Por ejemplo, usemos etiquetas para definir dos grupos de publicación para el paquete `courier` (`courier-config` y `courier-migrations`) en el método `boot` del proveedor de servicios del paquete:
 
 ```php
 /**
@@ -464,13 +464,13 @@ public function boot(): void
 }
 ```
 
-Now your users may publish these groups separately by referencing their tag when executing the `vendor:publish` command:
+Ahora tus usuarios pueden publicar estos grupos por separado haciendo referencia a su etiqueta cuando ejecuten el comando `vendor:publish`:
 
 ```shell
 php artisan vendor:publish --tag=courier-config
 ```
 
-Your users can also publish all publishable files defined by your package's service provider using the `--provider` flag:
+Tus usuarios también pueden publicar todos los archivos publicables definidos por el proveedor de servicios de tu paquete usando la bandera `--provider`:
 
 ```shell
 php artisan vendor:publish --provider="Your\Package\ServiceProvider"
