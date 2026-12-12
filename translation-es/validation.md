@@ -1,59 +1,59 @@
-# Validation
+# Validación
 
-- [Introduction](#introduction)
-- [Validation Quickstart](#validation-quickstart)
-    - [Defining the Routes](#quick-defining-the-routes)
-    - [Creating the Controller](#quick-creating-the-controller)
-    - [Writing the Validation Logic](#quick-writing-the-validation-logic)
-    - [Displaying the Validation Errors](#quick-displaying-the-validation-errors)
-    - [Repopulating Forms](#repopulating-forms)
-    - [A Note on Optional Fields](#a-note-on-optional-fields)
-    - [Validation Error Response Format](#validation-error-response-format)
-- [Form Request Validation](#form-request-validation)
-    - [Creating Form Requests](#creating-form-requests)
-    - [Authorizing Form Requests](#authorizing-form-requests)
-    - [Customizing the Error Messages](#customizing-the-error-messages)
-    - [Preparing Input for Validation](#preparing-input-for-validation)
-- [Manually Creating Validators](#manually-creating-validators)
-    - [Automatic Redirection](#automatic-redirection)
-    - [Named Error Bags](#named-error-bags)
-    - [Customizing the Error Messages](#manual-customizing-the-error-messages)
-    - [Performing Additional Validation](#performing-additional-validation)
-- [Working With Validated Input](#working-with-validated-input)
-- [Working With Error Messages](#working-with-error-messages)
-    - [Specifying Custom Messages in Language Files](#specifying-custom-messages-in-language-files)
-    - [Specifying Attributes in Language Files](#specifying-attribute-in-language-files)
-    - [Specifying Values in Language Files](#specifying-values-in-language-files)
-- [Available Validation Rules](#available-validation-rules)
-    - [Rule Builders](#rule-builders)
-- [Conditionally Adding Rules](#conditionally-adding-rules)
-- [Validating Arrays](#validating-arrays)
-    - [Validating Nested Array Input](#validating-nested-array-input)
-    - [Error Message Indexes and Positions](#error-message-indexes-and-positions)
-- [Validating Files](#validating-files)
-- [Validating Passwords](#validating-passwords)
-- [Deriving Rules From JSON Schemas](#deriving-rules-from-json-schemas)
-- [Custom Validation Rules](#custom-validation-rules)
-    - [Using Rule Objects](#using-rule-objects)
-    - [Using Closures](#using-closures)
-    - [Implicit Rules](#implicit-rules)
+- [Introducción](#introduction)
+- [Guía rápida de validación](#validation-quickstart)
+    - [Definición de las rutas](#quick-defining-the-routes)
+    - [Creación del controlador](#quick-creating-the-controller)
+    - [Escritura de la lógica de validación](#quick-writing-the-validation-logic)
+    - [Visualización de los errores de validación](#quick-displaying-the-validation-errors)
+    - [Volver a completar los formularios](#repopulating-forms)
+    - [Nota sobre los campos opcionales](#a-note-on-optional-fields)
+    - [Formato de la respuesta de error de validación](#validation-error-response-format)
+- [Validación mediante solicitudes de formulario](#form-request-validation)
+    - [Creación de solicitudes de formulario](#creating-form-requests)
+    - [Autorización de solicitudes de formulario](#authorizing-form-requests)
+    - [Personalización de los mensajes de error](#customizing-the-error-messages)
+    - [Preparación de la entrada para la validación](#preparing-input-for-validation)
+- [Creación manual de validadores](#manually-creating-validators)
+    - [Redirección automática](#automatic-redirection)
+    - [Bolsas de errores con nombre](#named-error-bags)
+    - [Personalización de los mensajes de error](#manual-customizing-the-error-messages)
+    - [Realización de una validación adicional](#performing-additional-validation)
+- [Trabajar con la entrada validada](#working-with-validated-input)
+- [Trabajar con los mensajes de error](#working-with-error-messages)
+    - [Especificación de mensajes personalizados en archivos de idioma](#specifying-custom-messages-in-language-files)
+    - [Especificación de atributos en archivos de idioma](#specifying-attribute-in-language-files)
+    - [Especificación de valores en archivos de idioma](#specifying-values-in-language-files)
+- [Reglas de validación disponibles](#available-validation-rules)
+    - [Constructores de reglas](#rule-builders)
+- [Adición condicional de reglas](#conditionally-adding-rules)
+- [Validación de arreglos](#validating-arrays)
+    - [Validación de la entrada de arreglos anidados](#validating-nested-array-input)
+    - [Índices y posiciones de los mensajes de error](#error-message-indexes-and-positions)
+- [Validación de archivos](#validating-files)
+- [Validación de contraseñas](#validating-passwords)
+- [Derivación de reglas a partir de esquemas JSON](#deriving-rules-from-json-schemas)
+- [Reglas de validación personalizadas](#custom-validation-rules)
+    - [Uso de objetos de regla](#using-rule-objects)
+    - [Uso de closures](#using-closures)
+    - [Reglas implícitas](#implicit-rules)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Laravel provides several different approaches to validate your application's incoming data. It is most common to use the `validate` method available on all incoming HTTP requests. However, we will discuss other approaches to validation as well.
+Laravel ofrece varios enfoques diferentes para validar los datos entrantes de su aplicación. Lo más común es utilizar el método `validate` disponible en todas las solicitudes HTTP entrantes. Sin embargo, también analizaremos otros enfoques de validación.
 
-Laravel includes a wide variety of convenient validation rules that you may apply to data, even providing the ability to validate if values are unique in a given database table. We'll cover each of these validation rules in detail so that you are familiar with all of Laravel's validation features.
+Laravel incluye una amplia variedad de reglas de validación útiles que puede aplicar a los datos, e incluso ofrece la posibilidad de validar si los valores son únicos en una tabla determinada de la base de datos. Trataremos cada una de estas reglas de validación en detalle para que conozca todas las funciones de validación de Laravel.
 
 <a name="validation-quickstart"></a>
-## Validation Quickstart
+## Guía rápida de validación
 
-To learn about Laravel's powerful validation features, let's look at a complete example of validating a form and displaying the error messages back to the user. By reading this high-level overview, you'll be able to gain a good general understanding of how to validate incoming request data using Laravel:
+Para conocer las potentes funciones de validación de Laravel, veamos un ejemplo completo de validación de un formulario y de mostrar los mensajes de error al usuario. Al leer esta descripción general de alto nivel, podrá hacerse una buena idea general de cómo validar los datos de las solicitudes entrantes con Laravel:
 
 <a name="quick-defining-the-routes"></a>
-### Defining the Routes
+### Definición de las rutas
 
-First, let's assume we have the following routes defined in our `routes/web.php` file:
+En primer lugar, supongamos que tenemos definidas las siguientes rutas en nuestro archivo `routes/web.php`:
 
 ```php
 use App\Http\Controllers\PostController;
@@ -62,12 +62,12 @@ Route::get('/post/create', [PostController::class, 'create']);
 Route::post('/post', [PostController::class, 'store']);
 ```
 
-The `GET` route will display a form for the user to create a new blog post, while the `POST` route will store the new blog post in the database.
+La ruta `GET` mostrará un formulario para que el usuario cree una nueva entrada de blog, mientras que la ruta `POST` almacenará la nueva entrada de blog en la base de datos.
 
 <a name="quick-creating-the-controller"></a>
-### Creating the Controller
+### Creación del controlador
 
-Next, let's take a look at a simple controller that handles incoming requests to these routes. We'll leave the `store` method empty for now:
+A continuación, veamos un controlador sencillo que gestiona las solicitudes entrantes a estas rutas. Por ahora dejaremos vacío el método `store`:
 
 ```php
 <?php
@@ -103,13 +103,13 @@ class PostController extends Controller
 ```
 
 <a name="quick-writing-the-validation-logic"></a>
-### Writing the Validation Logic
+### Escritura de la lógica de validación
 
-Now we are ready to fill in our `store` method with the logic to validate the new blog post. To do this, we will use the `validate` method provided by the `Illuminate\Http\Request` object. If the validation rules pass, your code will keep executing normally; however, if validation fails, an `Illuminate\Validation\ValidationException` exception will be thrown and the proper error response will automatically be sent back to the user.
+Ahora estamos listos para completar nuestro método `store` con la lógica para validar la nueva entrada de blog. Para ello, usaremos el método `validate` proporcionado por el objeto `Illuminate\Http\Request`. Si las reglas de validación se cumplen, su código seguirá ejecutándose con normalidad; sin embargo, si la validación falla, se lanzará una excepción `Illuminate\Validation\ValidationException` y la respuesta de error adecuada se enviará automáticamente al usuario.
 
-If validation fails during a traditional HTTP request, a redirect response to the previous URL will be generated. If the incoming request is an XHR request, a [JSON response containing the validation error messages](#validation-error-response-format) will be returned.
+Si la validación falla durante una solicitud HTTP tradicional, se generará una respuesta de redirección a la URL anterior. Si la solicitud entrante es una solicitud XHR, se devolverá una [respuesta JSON que contiene los mensajes de error de validación](#validation-error-response-format).
 
-To get a better understanding of the `validate` method, let's jump back into the `store` method:
+Para comprender mejor el método `validate`, volvamos al método `store`:
 
 ```php
 /**
@@ -128,9 +128,9 @@ public function store(Request $request): RedirectResponse
 }
 ```
 
-As you can see, the validation rules are passed into the `validate` method. Don't worry - all available validation rules are [documented](#available-validation-rules). Again, if the validation fails, the proper response will automatically be generated. If the validation passes, our controller will continue executing normally.
+Como puede ver, las reglas de validación se pasan al método `validate`. No se preocupe: todas las reglas de validación disponibles están [documentadas](#available-validation-rules). De nuevo, si la validación falla, la respuesta adecuada se generará automáticamente. Si la validación se cumple, nuestro controlador seguirá ejecutándose con normalidad.
 
-In addition, you may use the `validateWithBag` method to validate a request and store any error messages within a [named error bag](#named-error-bags):
+Además, puede utilizar el método `validateWithBag` para validar una solicitud y almacenar los mensajes de error en una [bolsa de errores con nombre](#named-error-bags):
 
 ```php
 $validated = $request->validateWithBag('post', [
@@ -140,9 +140,9 @@ $validated = $request->validateWithBag('post', [
 ```
 
 <a name="stopping-on-first-validation-failure"></a>
-#### Stopping on First Validation Failure
+#### Detener la validación tras el primer error
 
-Sometimes you may wish to stop running validation rules on an attribute after the first validation failure. To do so, assign the `bail` rule to the attribute:
+A veces puede desear detener la ejecución de las reglas de validación en un atributo tras el primer fallo de validación. Para ello, asigne la regla `bail` al atributo:
 
 ```php
 $request->validate([
@@ -151,12 +151,12 @@ $request->validate([
 ]);
 ```
 
-In this example, if the `unique` rule on the `title` attribute fails, the `max` rule will not be checked. Rules will be validated in the order they are assigned.
+En este ejemplo, si falla la regla `unique` del atributo `title`, la regla `max` no se comprobará. Las reglas se validarán en el orden en que se asignen.
 
 <a name="a-note-on-nested-attributes"></a>
-#### A Note on Nested Attributes
+#### Nota sobre los atributos anidados
 
-If the incoming HTTP request contains "nested" field data, you may specify these fields in your validation rules using "dot" syntax:
+Si la solicitud HTTP entrante contiene datos de campo "anidados", puede especificar estos campos en sus reglas de validación utilizando la sintaxis de "puntos":
 
 ```php
 $request->validate([
@@ -166,7 +166,7 @@ $request->validate([
 ]);
 ```
 
-On the other hand, if your field name contains a literal period, you can explicitly prevent this from being interpreted as "dot" syntax by escaping the period with a backslash:
+Por otro lado, si el nombre de su campo contiene un punto literal, puede evitar explícitamente que se interprete como sintaxis de "puntos" escapando el punto con una barra invertida:
 
 ```php
 $request->validate([
@@ -176,13 +176,13 @@ $request->validate([
 ```
 
 <a name="quick-displaying-the-validation-errors"></a>
-### Displaying the Validation Errors
+### Visualización de los errores de validación
 
-So, what if the incoming request fields do not pass the given validation rules? As mentioned previously, Laravel will automatically redirect the user back to their previous location. In addition, all of the validation errors and [request input](/docs/{{version}}/requests#retrieving-old-input) will automatically be [flashed to the session](/docs/{{version}}/session#flash-data).
+¿Qué ocurre entonces si los campos de la solicitud entrante no superan las reglas de validación indicadas? Como se mencionó anteriormente, Laravel redirigirá automáticamente al usuario a su ubicación anterior. Además, todos los errores de validación y la [entrada de la solicitud](/docs/{{version}}/requests#retrieving-old-input) se [almacenarán temporalmente en la sesión](/docs/{{version}}/session#flash-data).
 
-An `$errors` variable is shared with all of your application's views by the `Illuminate\View\Middleware\ShareErrorsFromSession` middleware, which is provided by the `web` middleware group. When this middleware is applied an `$errors` variable will always be available in your views, allowing you to conveniently assume the `$errors` variable is always defined and can be safely used. The `$errors` variable will be an instance of `Illuminate\Support\MessageBag`. For more information on working with this object, [check out its documentation](#working-with-error-messages).
+Una variable `$errors` es compartida con todas las vistas de su aplicación por el middleware `Illuminate\View\Middleware\ShareErrorsFromSession`, proporcionado por el grupo de middleware `web`. Cuando se aplica este middleware, una variable `$errors` estará siempre disponible en sus vistas, lo que le permite asumir cómodamente que la variable `$errors` está siempre definida y puede utilizarse de forma segura. La variable `$errors` será una instancia de `Illuminate\Support\MessageBag`. Para obtener más información sobre el trabajo con este objeto, [consulte su documentación](#working-with-error-messages).
 
-So, in our example, the user will be redirected to our controller's `create` method when validation fails, allowing us to display the error messages in the view:
+Así, en nuestro ejemplo, el usuario será redirigido al método `create` de nuestro controlador cuando falle la validación, lo que nos permitirá mostrar los mensajes de error en la vista:
 
 ```blade
 <!-- /resources/views/post/create.blade.php -->
@@ -203,26 +203,26 @@ So, in our example, the user will be redirected to our controller's `create` met
 ```
 
 <a name="quick-customizing-the-error-messages"></a>
-#### Customizing the Error Messages
+#### Personalización de los mensajes de error
 
-Laravel's built-in validation rules each have an error message that is located in your application's `lang/en/validation.php` file. If your application does not have a `lang` directory, you may instruct Laravel to create it using the `lang:publish` Artisan command.
+Cada regla de validación integrada de Laravel tiene un mensaje de error ubicado en el archivo `lang/en/validation.php` de su aplicación. Si su aplicación no tiene un directorio `lang`, puede indicar a Laravel que lo cree utilizando el comando de Artisan `lang:publish`.
 
-Within the `lang/en/validation.php` file, you will find a translation entry for each validation rule. You are free to change or modify these messages based on the needs of your application.
+Dentro del archivo `lang/en/validation.php`, encontrará una entrada de traducción para cada regla de validación. Puede cambiar o modificar estos mensajes según las necesidades de su aplicación.
 
-In addition, you may copy this file to another language directory to translate the messages for your application's language. To learn more about Laravel localization, check out the complete [localization documentation](/docs/{{version}}/localization).
+Además, puede copiar este archivo a otro directorio de idioma para traducir los mensajes al idioma de su aplicación. Para obtener más información sobre la localización de Laravel, consulte la [documentación completa de localización](/docs/{{version}}/localization).
 
 > [!NOTE]
-> By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files, you may publish them via the `lang:publish` Artisan command.
+> De forma predeterminada, el esqueleto de la aplicación Laravel no incluye el directorio `lang`. Si desea personalizar los archivos de idioma de Laravel, puede publicarlos mediante el comando de Artisan `lang:publish`.
 
 <a name="quick-xhr-requests-and-validation"></a>
-#### XHR Requests and Validation
+#### Solicitudes XHR y validación
 
-In this example, we used a traditional form to send data to the application. However, many applications receive XHR requests from a JavaScript powered frontend. When using the `validate` method during an XHR request, Laravel will not generate a redirect response. Instead, Laravel generates a [JSON response containing all of the validation errors](#validation-error-response-format). This JSON response will be sent with a 422 HTTP status code.
+En este ejemplo, utilizamos un formulario tradicional para enviar datos a la aplicación. Sin embargo, muchas aplicaciones reciben solicitudes XHR desde un frontend impulsado por JavaScript. Al utilizar el método `validate` durante una solicitud XHR, Laravel no generará una respuesta de redirección. En su lugar, Laravel genera una [respuesta JSON que contiene todos los errores de validación](#validation-error-response-format). Esta respuesta JSON se enviará con un código de estado HTTP 422.
 
 <a name="the-at-error-directive"></a>
-#### The `@error` Directive
+#### La directiva `@error`
 
-You may use the `@error` [Blade](/docs/{{version}}/blade) directive to quickly determine if validation error messages exist for a given attribute. Within an `@error` directive, you may echo the `$message` variable to display the error message:
+Puede utilizar la directiva `@error` de [Blade](/docs/{{version}}/blade) para determinar rápidamente si existen mensajes de error de validación para un atributo determinado. Dentro de una directiva `@error`, puede mostrar la variable `$message` para visualizar el mensaje de error:
 
 ```blade
 <!-- /resources/views/post/create.blade.php -->
@@ -241,33 +241,33 @@ You may use the `@error` [Blade](/docs/{{version}}/blade) directive to quickly d
 @enderror
 ```
 
-If you are using [named error bags](#named-error-bags), you may pass the name of the error bag as the second argument to the `@error` directive:
+Si utiliza [bolsas de errores con nombre](#named-error-bags), puede pasar el nombre de la bolsa de errores como segundo argumento a la directiva `@error`:
 
 ```blade
 <input ... class="@error('title', 'post') is-invalid @enderror">
 ```
 
 <a name="repopulating-forms"></a>
-### Repopulating Forms
+### Volver a completar los formularios
 
-When Laravel generates a redirect response due to a validation error, the framework will automatically [flash all of the request's input to the session](/docs/{{version}}/session#flash-data). This is done so that you may conveniently access the input during the next request and repopulate the form that the user attempted to submit.
+Cuando Laravel genera una respuesta de redirección debido a un error de validación, el framework almacenará automáticamente [toda la entrada de la solicitud en la sesión](/docs/{{version}}/session#flash-data). Esto se hace para que pueda acceder cómodamente a la entrada durante la siguiente solicitud y volver a completar el formulario que el usuario intentó enviar.
 
-To retrieve flashed input from the previous request, invoke the `old` method on an instance of `Illuminate\Http\Request`. The `old` method will pull the previously flashed input data from the [session](/docs/{{version}}/session):
+Para recuperar la entrada almacenada temporalmente de la solicitud anterior, invoque el método `old` en una instancia de `Illuminate\Http\Request`. El método `old` obtendrá los datos de entrada almacenados temporalmente anteriormente desde la [sesión](/docs/{{version}}/session):
 
 ```php
 $title = $request->old('title');
 ```
 
-Laravel also provides a global `old` helper. If you are displaying old input within a [Blade template](/docs/{{version}}/blade), it is more convenient to use the `old` helper to repopulate the form. If no old input exists for the given field, `null` will be returned:
+Laravel también proporciona un helper global `old`. Si está mostrando la entrada anterior dentro de una [plantilla Blade](/docs/{{version}}/blade), resulta más cómodo utilizar el helper `old` para volver a completar el formulario. Si no existe entrada anterior para el campo indicado, se devolverá `null`:
 
 ```blade
 <input type="text" name="title" value="{{ old('title') }}">
 ```
 
 <a name="a-note-on-optional-fields"></a>
-### A Note on Optional Fields
+### Nota sobre los campos opcionales
 
-By default, Laravel includes the `TrimStrings` and `ConvertEmptyStringsToNull` middleware in your application's global middleware stack. Because of this, you will often need to mark your "optional" request fields as `nullable` if you do not want the validator to consider `null` values as invalid. For example:
+De forma predeterminada, Laravel incluye los middleware `TrimStrings` y `ConvertEmptyStringsToNull` en la pila global de middleware de su aplicación. Debido a esto, a menudo deberá marcar sus campos de solicitud "opcionales" como `nullable` si no desea que el validador considere los valores `null` como no válidos. Por ejemplo:
 
 ```php
 $request->validate([
@@ -277,14 +277,14 @@ $request->validate([
 ]);
 ```
 
-In this example, we are specifying that the `publish_at` field may be either `null` or a valid date representation. If the `nullable` modifier is not added to the rule definition, the validator would consider `null` an invalid date.
+En este ejemplo, estamos especificando que el campo `publish_at` puede ser `null` o una representación de fecha válida. Si no se añade el modificador `nullable` a la definición de la regla, el validador consideraría `null` como una fecha no válida.
 
 <a name="validation-error-response-format"></a>
-### Validation Error Response Format
+### Formato de la respuesta de error de validación
 
-When your application throws a `Illuminate\Validation\ValidationException` exception and the incoming HTTP request is expecting a JSON response, Laravel will automatically format the error messages for you and return a `422 Unprocessable Entity` HTTP response.
+Cuando su aplicación lanza una excepción `Illuminate\Validation\ValidationException` y la solicitud HTTP entrante espera una respuesta JSON, Laravel formateará automáticamente los mensajes de error por usted y devolverá una respuesta HTTP `422 Unprocessable Entity`.
 
-Below, you can review an example of the JSON response format for validation errors. Note that nested error keys are flattened into "dot" notation format:
+A continuación, puede revisar un ejemplo del formato de la respuesta JSON para los errores de validación. Observe que las claves de error anidadas se aplanan al formato de notación de "puntos":
 
 ```json
 {
@@ -308,20 +308,20 @@ Below, you can review an example of the JSON response format for validation erro
 ```
 
 <a name="form-request-validation"></a>
-## Form Request Validation
+## Validación mediante solicitudes de formulario
 
 <a name="creating-form-requests"></a>
-### Creating Form Requests
+### Creación de solicitudes de formulario
 
-For more complex validation scenarios, you may wish to create a "form request". Form requests are custom request classes that encapsulate their own validation and authorization logic. To create a form request class, you may use the `make:request` Artisan CLI command:
+Para escenarios de validación más complejos, puede que desee crear una "solicitud de formulario". Las solicitudes de formulario son clases de solicitud personalizadas que encapsulan su propia lógica de validación y autorización. Para crear una clase de solicitud de formulario, puede utilizar el comando CLI de Artisan `make:request`:
 
 ```shell
 php artisan make:request StorePostRequest
 ```
 
-The generated form request class will be placed in the `app/Http/Requests` directory. If this directory does not exist, it will be created when you run the `make:request` command. Each form request generated by Laravel has two methods: `authorize` and `rules`.
+La clase de solicitud de formulario generada se colocará en el directorio `app/Http/Requests`. Si este directorio no existe, se creará cuando ejecute el comando `make:request`. Cada solicitud de formulario generada por Laravel tiene dos métodos: `authorize` y `rules`.
 
-As you might have guessed, the `authorize` method is responsible for determining if the currently authenticated user can perform the action represented by the request, while the `rules` method returns the validation rules that should apply to the request's data:
+Como probablemente habrá adivinado, el método `authorize` es responsable de determinar si el usuario autenticado actualmente puede realizar la acción representada por la solicitud, mientras que el método `rules` devuelve las reglas de validación que deben aplicarse a los datos de la solicitud:
 
 ```php
 /**
@@ -339,9 +339,9 @@ public function rules(): array
 ```
 
 > [!NOTE]
-> You may type-hint any dependencies you require within the `rules` method's signature. They will automatically be resolved via the Laravel [service container](/docs/{{version}}/container).
+> Puede indicar el tipo de cualquier dependencia que necesite dentro de la firma del método `rules`. Estas se resolverán automáticamente a través del [contenedor de servicios](/docs/{{version}}/container) de Laravel.
 
-So, how are the validation rules evaluated? All you need to do is type-hint the request on your controller method. The incoming form request is validated before the controller method is called, meaning you do not need to clutter your controller with any validation logic:
+Entonces, ¿cómo se evalúan las reglas de validación? Solo tiene que indicar el tipo de la solicitud en el método de su controlador. La solicitud de formulario entrante se valida antes de llamar al método del controlador, lo que significa que no necesita sobrecargar su controlador con ninguna lógica de validación:
 
 ```php
 /**
@@ -364,17 +364,17 @@ public function store(StorePostRequest $request): RedirectResponse
 }
 ```
 
-If validation fails, a redirect response will be generated to send the user back to their previous location. The errors will also be flashed to the session so they are available for display. If the request was an XHR request, an HTTP response with a 422 status code will be returned to the user including a [JSON representation of the validation errors](#validation-error-response-format).
+Si la validación falla, se generará una respuesta de redirección para enviar al usuario de vuelta a su ubicación anterior. Los errores también se almacenarán en la sesión para que estén disponibles para su visualización. Si la solicitud fue una solicitud XHR, se devolverá al usuario una respuesta HTTP con un código de estado 422 que incluirá una [representación JSON de los errores de validación](#validation-error-response-format).
 
 > [!NOTE]
-> Need to add real-time form request validation to your Inertia powered Laravel frontend? Check out [Laravel Precognition](/docs/{{version}}/precognition).
+> ¿Necesita añadir validación de solicitudes de formulario en tiempo real a su frontend de Laravel con tecnología Inertia? Consulte [Laravel Precognition](/docs/{{version}}/precognition).
 
 <a name="performing-additional-validation-on-form-requests"></a>
-#### Performing Additional Validation
+#### Realización de una validación adicional
 
-Sometimes you need to perform additional validation after your initial validation is complete. You can accomplish this using the form request's `after` method.
+A veces necesita realizar una validación adicional después de completar la validación inicial. Puede lograrlo utilizando el método `after` de la solicitud de formulario.
 
-The `after` method should return an array of callables or closures which will be invoked after validation is complete. The given callables will receive an `Illuminate\Validation\Validator` instance, allowing you to raise additional error messages if necessary:
+El método `after` debe devolver un arreglo de invocables o closures que se invocarán después de completar la validación. Los invocables indicados recibirán una instancia de `Illuminate\Validation\Validator`, lo que le permite generar mensajes de error adicionales si es necesario:
 
 ```php
 use Illuminate\Validation\Validator;
@@ -397,7 +397,7 @@ public function after(): array
 }
 ```
 
-As noted, the array returned by the `after` method may also contain invokable classes. The `__invoke` method of these classes will receive an `Illuminate\Validation\Validator` instance:
+Como se indicó, el arreglo devuelto por el método `after` también puede contener clases invocables. El método `__invoke` de estas clases recibirá una instancia de `Illuminate\Validation\Validator`:
 
 ```php
 use App\Validation\ValidateShippingTime;
@@ -420,9 +420,9 @@ public function after(): array
 ```
 
 <a name="request-stopping-on-first-validation-rule-failure"></a>
-#### Stopping on the First Validation Failure
+#### Detener la validación tras el primer fallo
 
-By adding the `StopOnFirstFailure` attribute to your request class, you may inform the validator that it should stop validating all attributes once a single validation failure has occurred:
+Al añadir el atributo `StopOnFirstFailure` a su clase de solicitud, puede indicar al validador que debe detener la validación de todos los atributos una vez que se produzca un único fallo de validación:
 
 ```php
 <?php
@@ -440,9 +440,9 @@ class StorePostRequest extends FormRequest
 ```
 
 <a name="request-failing-on-unknown-fields"></a>
-#### Failing on Unknown Fields
+#### Fallar ante campos desconocidos
 
-By adding the `FailOnUnknownFields` attribute to your request class, you may instruct Laravel to reject any incoming fields that are not defined by your request's validation rules:
+Al añadir el atributo `FailOnUnknownFields` a su clase de solicitud, puede indicar a Laravel que rechace cualquier campo entrante que no esté definido por las reglas de validación de su solicitud:
 
 ```php
 <?php
@@ -465,7 +465,7 @@ class StorePostRequest extends FormRequest
 }
 ```
 
-You may also enable this behavior globally for all form requests from your `AppServiceProvider`:
+También puede activar este comportamiento globalmente para todas las solicitudes de formulario desde su `AppServiceProvider`:
 
 ```php
 use Illuminate\Foundation\Http\FormRequest;
@@ -479,7 +479,7 @@ public function boot(): void
 }
 ```
 
-If needed, you may disable this behavior for a specific request by passing `false` to the attribute:
+Si es necesario, puede desactivar este comportamiento para una solicitud específica pasando `false` al atributo:
 
 ```php
 #[FailOnUnknownFields(false)]
@@ -489,12 +489,12 @@ class PublicWebhookRequest extends FormRequest
 }
 ```
 
-Rejecting unknown fields can provide additional protection against mass-assignment style issues by preventing unexpected input keys from flowing deeper into your application. However, you should still configure your model's `$fillable` / `$guarded` properties and only persist trusted, validated input.
+Rechazar los campos desconocidos puede ofrecer protección adicional contra problemas propios de la asignación masiva al evitar que claves de entrada inesperadas penetren más profundamente en su aplicación. Sin embargo, aún debe configurar las propiedades `$fillable` / `$guarded` de su modelo y persistir solo la entrada validada y confiable.
 
 <a name="customizing-the-redirect-location"></a>
-#### Customizing the Redirect Location
+#### Personalización de la ubicación de redirección
 
-When form request validation fails, a redirect response will be generated to send the user back to their previous location. However, you are free to customize this behavior. To do so, you may use the `RedirectTo` attribute on your form request:
+Cuando falla la validación de una solicitud de formulario, se generará una respuesta de redirección para enviar al usuario de vuelta a su ubicación anterior. Sin embargo, puede personalizar este comportamiento. Para ello, puede utilizar el atributo `RedirectTo` en su solicitud de formulario:
 
 ```php
 <?php
@@ -511,7 +511,7 @@ class StorePostRequest extends FormRequest
 }
 ```
 
-Or, if you would like to redirect users to a named route, you may use the `RedirectToRoute` attribute instead:
+O, si desea redirigir a los usuarios a una ruta con nombre, puede utilizar en su lugar el atributo `RedirectToRoute`:
 
 ```php
 <?php
@@ -529,9 +529,9 @@ class StorePostRequest extends FormRequest
 ```
 
 <a name="customizing-the-error-bag"></a>
-#### Customizing the Error Bag
+#### Personalización de la bolsa de errores
 
-When form request validation fails, the errors are flashed to the `default` error bag. If you need to store the errors in a different [named error bag](#named-error-bags), you may use the `ErrorBag` attribute on your form request:
+Cuando falla la validación de una solicitud de formulario, los errores se almacenan en la bolsa de errores `default`. Si necesita almacenar los errores en una [bolsa de errores con nombre](#named-error-bags) diferente, puede utilizar el atributo `ErrorBag` en su solicitud de formulario:
 
 ```php
 <?php
@@ -549,9 +549,9 @@ class LoginRequest extends FormRequest
 ```
 
 <a name="authorizing-form-requests"></a>
-### Authorizing Form Requests
+### Autorización de solicitudes de formulario
 
-The form request class also contains an `authorize` method. Within this method, you may determine if the authenticated user actually has the authority to update a given resource. For example, you may determine if a user actually owns a blog comment they are attempting to update. Most likely, you will interact with your [authorization gates and policies](/docs/{{version}}/authorization) within this method:
+La clase de solicitud de formulario también contiene un método `authorize`. Dentro de este método, puede determinar si el usuario autenticado tiene realmente la autoridad para actualizar un recurso determinado. Por ejemplo, puede determinar si un usuario es realmente el propietario de un comentario de blog que intenta actualizar. Lo más probable es que interactúe con sus [puertas de acceso y políticas de autorización](/docs/{{version}}/authorization) dentro de este método:
 
 ```php
 use App\Models\Comment;
@@ -567,21 +567,21 @@ public function authorize(): bool
 }
 ```
 
-Since all form requests extend the base Laravel request class, we may use the `user` method to access the currently authenticated user. Also, note the call to the `route` method in the example above. This method grants you access to the URI parameters defined on the route being called, such as the `{comment}` parameter in the example below:
+Puesto que todas las solicitudes de formulario extienden la clase base de solicitud de Laravel, podemos utilizar el método `user` para acceder al usuario autenticado actualmente. Asimismo, observe la llamada al método `route` en el ejemplo anterior. Este método le da acceso a los parámetros de URI definidos en la ruta llamada, como el parámetro `{comment}` en el ejemplo siguiente:
 
 ```php
 Route::post('/comment/{comment}');
 ```
 
-Therefore, if your application is taking advantage of [route model binding](/docs/{{version}}/routing#route-model-binding), your code may be made even more succinct by accessing the resolved model as a property of the request:
+Por lo tanto, si su aplicación aprovecha el [enlace de modelos por ruta](/docs/{{version}}/routing#route-model-binding), su código puede hacerse aún más conciso accediendo al modelo resuelto como una propiedad de la solicitud:
 
 ```php
 return $this->user()->can('update', $this->comment);
 ```
 
-If the `authorize` method returns `false`, an HTTP response with a 403 status code will automatically be returned and your controller method will not execute.
+Si el método `authorize` devuelve `false`, se devolverá automáticamente una respuesta HTTP con un código de estado 403 y su método de controlador no se ejecutará.
 
-If you plan to handle authorization logic for the request in another part of your application, you may remove the `authorize` method completely, or simply return `true`:
+Si planea gestionar la lógica de autorización de la solicitud en otra parte de su aplicación, puede eliminar por completo el método `authorize`, o simplemente devolver `true`:
 
 ```php
 /**
@@ -594,12 +594,12 @@ public function authorize(): bool
 ```
 
 > [!NOTE]
-> You may type-hint any dependencies you need within the `authorize` method's signature. They will automatically be resolved via the Laravel [service container](/docs/{{version}}/container).
+> Puede indicar el tipo de cualquier dependencia que necesite dentro de la firma del método `authorize`. Estas se resolverán automáticamente a través del [contenedor de servicios](/docs/{{version}}/container) de Laravel.
 
 <a name="customizing-the-error-messages"></a>
-### Customizing the Error Messages
+### Personalización de los mensajes de error
 
-You may customize the error messages used by the form request by overriding the `messages` method. This method should return an array of attribute / rule pairs and their corresponding error messages:
+Puede personalizar los mensajes de error que utiliza la solicitud de formulario sobrescribiendo el método `messages`. Este método debe devolver un arreglo de pares atributo / regla y sus mensajes de error correspondientes:
 
 ```php
 /**
@@ -617,9 +617,9 @@ public function messages(): array
 ```
 
 <a name="customizing-the-validation-attributes"></a>
-#### Customizing the Validation Attributes
+#### Personalización de los atributos de validación
 
-Many of Laravel's built-in validation rule error messages contain an `:attribute` placeholder. If you would like the `:attribute` placeholder of your validation message to be replaced with a custom attribute name, you may specify the custom names by overriding the `attributes` method. This method should return an array of attribute / name pairs:
+Muchos mensajes de error de las reglas de validación integradas de Laravel contienen un marcador de posición `:attribute`. Si desea que el marcador de posición `:attribute` de su mensaje de validación se reemplace por un nombre de atributo personalizado, puede especificar los nombres personalizados sobrescribiendo el método `attributes`. Este método debe devolver un arreglo de pares atributo / nombre:
 
 ```php
 /**
@@ -636,9 +636,9 @@ public function attributes(): array
 ```
 
 <a name="preparing-input-for-validation"></a>
-### Preparing Input for Validation
+### Preparación de la entrada para la validación
 
-If you need to prepare or sanitize any data from the request before you apply your validation rules, you may use the `prepareForValidation` method:
+Si necesita preparar o sanear cualquier dato de la solicitud antes de aplicar sus reglas de validación, puede utilizar el método `prepareForValidation`:
 
 ```php
 use Illuminate\Support\Str;
@@ -654,7 +654,7 @@ protected function prepareForValidation(): void
 }
 ```
 
-Likewise, if you need to normalize any request data after validation is complete, you may use the `passedValidation` method:
+Asimismo, si necesita normalizar cualquier dato de la solicitud después de completar la validación, puede utilizar el método `passedValidation`:
 
 ```php
 /**
@@ -667,9 +667,9 @@ protected function passedValidation(): void
 ```
 
 <a name="manually-creating-validators"></a>
-## Manually Creating Validators
+## Creación manual de validadores
 
-If you do not want to use the `validate` method on the request, you may create a validator instance manually using the `Validator` [facade](/docs/{{version}}/facades). The `make` method on the facade generates a new validator instance:
+Si no desea utilizar el método `validate` de la solicitud, puede crear manualmente una instancia de validador utilizando la [fachada](/docs/{{version}}/facades) `Validator`. El método `make` de la fachada genera una nueva instancia de validador:
 
 ```php
 <?php
@@ -712,13 +712,13 @@ class PostController extends Controller
 }
 ```
 
-The first argument passed to the `make` method is the data under validation. The second argument is an array of the validation rules that should be applied to the data.
+El primer argumento que se pasa al método `make` son los datos que se están validando. El segundo argumento es un arreglo de las reglas de validación que deben aplicarse a los datos.
 
-After determining whether the request validation failed, you may use the `withErrors` method to flash the error messages to the session. When using this method, the `$errors` variable will automatically be shared with your views after redirection, allowing you to easily display them back to the user. The `withErrors` method accepts a validator, a `MessageBag`, or a PHP `array`.
+Después de determinar si falló la validación de la solicitud, puede utilizar el método `withErrors` para almacenar los mensajes de error en la sesión. Al utilizar este método, la variable `$errors` se compartirá automáticamente con sus vistas tras la redirección, lo que le permite mostrarlos fácilmente al usuario. El método `withErrors` acepta un validador, un `MessageBag` o un `array` de PHP.
 
-#### Stopping on First Validation Failure
+#### Detener la validación tras el primer fallo
 
-The `stopOnFirstFailure` method will inform the validator that it should stop validating all attributes once a single validation failure has occurred:
+El método `stopOnFirstFailure` informará al validador de que debe detener la validación de todos los atributos una vez que se produzca un único fallo de validación:
 
 ```php
 if ($validator->stopOnFirstFailure()->fails()) {
@@ -727,9 +727,9 @@ if ($validator->stopOnFirstFailure()->fails()) {
 ```
 
 <a name="automatic-redirection"></a>
-### Automatic Redirection
+### Redirección automática
 
-If you would like to create a validator instance manually but still take advantage of the automatic redirection offered by the HTTP request's `validate` method, you may call the `validate` method on an existing validator instance. If validation fails, the user will automatically be redirected or, in the case of an XHR request, a [JSON response will be returned](#validation-error-response-format):
+Si desea crear manualmente una instancia de validador pero aun así aprovechar la redirección automática que ofrece el método `validate` de la solicitud HTTP, puede llamar al método `validate` en una instancia de validador existente. Si la validación falla, el usuario será redirigido automáticamente o, en el caso de una solicitud XHR, se [devolverá una respuesta JSON](#validation-error-response-format):
 
 ```php
 Validator::make($request->all(), [
@@ -738,7 +738,7 @@ Validator::make($request->all(), [
 ])->validate();
 ```
 
-You may use the `validateWithBag` method to store the error messages in a [named error bag](#named-error-bags) if validation fails:
+Puede utilizar el método `validateWithBag` para almacenar los mensajes de error en una [bolsa de errores con nombre](#named-error-bags) si falla la validación:
 
 ```php
 Validator::make($request->all(), [
@@ -748,24 +748,24 @@ Validator::make($request->all(), [
 ```
 
 <a name="named-error-bags"></a>
-### Named Error Bags
+### Bolsas de errores con nombre
 
-If you have multiple forms on a single page, you may wish to name the `MessageBag` containing the validation errors, allowing you to retrieve the error messages for a specific form. To achieve this, pass a name as the second argument to `withErrors`:
+Si tiene varios formularios en una sola página, puede que desee nombrar el `MessageBag` que contiene los errores de validación, lo que le permite recuperar los mensajes de error de un formulario específico. Para lograrlo, pase un nombre como segundo argumento a `withErrors`:
 
 ```php
 return redirect('/register')->withErrors($validator, 'login');
 ```
 
-You may then access the named `MessageBag` instance from the `$errors` variable:
+A continuación, puede acceder a la instancia `MessageBag` con nombre desde la variable `$errors`:
 
 ```blade
 {{ $errors->login->first('email') }}
 ```
 
 <a name="manual-customizing-the-error-messages"></a>
-### Customizing the Error Messages
+### Personalización de los mensajes de error
 
-If needed, you may provide custom error messages that a validator instance should use instead of the default error messages provided by Laravel. There are several ways to specify custom messages. First, you may pass the custom messages as the third argument to the `Validator::make` method:
+Si es necesario, puede proporcionar mensajes de error personalizados que una instancia de validador deba utilizar en lugar de los mensajes de error predeterminados proporcionados por Laravel. Hay varias formas de especificar mensajes personalizados. En primer lugar, puede pasar los mensajes personalizados como tercer argumento al método `Validator::make`:
 
 ```php
 $validator = Validator::make($input, $rules, $messages = [
@@ -773,7 +773,7 @@ $validator = Validator::make($input, $rules, $messages = [
 ]);
 ```
 
-In this example, the `:attribute` placeholder will be replaced by the actual name of the field under validation. You may also utilize other placeholders in validation messages. For example:
+En este ejemplo, el marcador de posición `:attribute` será reemplazado por el nombre real del campo que se está validando. También puede utilizar otros marcadores de posición en los mensajes de validación. Por ejemplo:
 
 ```php
 $messages = [
@@ -785,9 +785,9 @@ $messages = [
 ```
 
 <a name="specifying-a-custom-message-for-a-given-attribute"></a>
-#### Specifying a Custom Message for a Given Attribute
+#### Especificación de un mensaje personalizado para un atributo determinado
 
-Sometimes you may wish to specify a custom error message only for a specific attribute. You may do so using "dot" notation. Specify the attribute's name first, followed by the rule:
+A veces puede que desee especificar un mensaje de error personalizado solo para un atributo específico. Puede hacerlo utilizando la notación de "puntos". Especifique primero el nombre del atributo, seguido de la regla:
 
 ```php
 $messages = [
@@ -796,9 +796,9 @@ $messages = [
 ```
 
 <a name="specifying-custom-attribute-values"></a>
-#### Specifying Custom Attribute Values
+#### Especificación de valores de atributos personalizados
 
-Many of Laravel's built-in error messages include an `:attribute` placeholder that is replaced with the name of the field or attribute under validation. To customize the values used to replace these placeholders for specific fields, you may pass an array of custom attributes as the fourth argument to the `Validator::make` method:
+Muchos mensajes de error integrados de Laravel incluyen un marcador de posición `:attribute` que se reemplaza por el nombre del campo o atributo que se está validando. Para personalizar los valores utilizados para reemplazar estos marcadores de posición en campos específicos, puede pasar un arreglo de atributos personalizados como cuarto argumento al método `Validator::make`:
 
 ```php
 $validator = Validator::make($input, $rules, $messages, [
@@ -807,9 +807,9 @@ $validator = Validator::make($input, $rules, $messages, [
 ```
 
 <a name="performing-additional-validation"></a>
-### Performing Additional Validation
+### Realización de una validación adicional
 
-Sometimes you need to perform additional validation after your initial validation is complete. You can accomplish this using the validator's `after` method. The `after` method accepts a closure or an array of callables which will be invoked after validation is complete. The given callables will receive an `Illuminate\Validation\Validator` instance, allowing you to raise additional error messages if necessary:
+A veces necesita realizar una validación adicional después de completar la validación inicial. Puede lograrlo utilizando el método `after` del validador. El método `after` acepta una closure o un arreglo de invocables que se invocarán después de completar la validación. Los invocables indicados recibirán una instancia de `Illuminate\Validation\Validator`, lo que le permite generar mensajes de error adicionales si es necesario:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -829,7 +829,7 @@ if ($validator->fails()) {
 }
 ```
 
-As noted, the `after` method also accepts an array of callables, which is particularly convenient if your "after validation" logic is encapsulated in invokable classes, which will receive an `Illuminate\Validation\Validator` instance via their `__invoke` method:
+Como se indicó, el método `after` también acepta un arreglo de invocables, lo que resulta especialmente cómodo si su lógica "posterior a la validación" está encapsulada en clases invocables, que recibirán una instancia de `Illuminate\Validation\Validator` a través de su método `__invoke`:
 
 ```php
 use App\Validation\ValidateShippingTime;
@@ -845,9 +845,9 @@ $validator->after([
 ```
 
 <a name="working-with-validated-input"></a>
-## Working With Validated Input
+## Trabajar con la entrada validada
 
-After validating incoming request data using a form request or a manually created validator instance, you may wish to retrieve the incoming request data that actually underwent validation. This can be accomplished in several ways. First, you may call the `validated` method on a form request or validator instance. This method returns an array of the data that was validated:
+Después de validar los datos de la solicitud entrante utilizando una solicitud de formulario o una instancia de validador creada manualmente, puede que desee recuperar los datos de la solicitud entrante que realmente se sometieron a validación. Esto puede lograrse de varias maneras. En primer lugar, puede llamar al método `validated` en una solicitud de formulario o instancia de validador. Este método devuelve un arreglo de los datos que fueron validados:
 
 ```php
 $validated = $request->validated();
@@ -855,7 +855,7 @@ $validated = $request->validated();
 $validated = $validator->validated();
 ```
 
-Alternatively, you may call the `safe` method on a form request or validator instance. This method returns an instance of `Illuminate\Support\ValidatedInput`. This object exposes `only`, `except`, and `all` methods to retrieve a subset of the validated data or the entire array of validated data:
+Como alternativa, puede llamar al método `safe` en una solicitud de formulario o instancia de validador. Este método devuelve una instancia de `Illuminate\Support\ValidatedInput`. Este objeto expone los métodos `only`, `except` y `all` para recuperar un subconjunto de los datos validados o el arreglo completo de datos validados:
 
 ```php
 $validated = $request->safe()->only(['name', 'email']);
@@ -865,7 +865,7 @@ $validated = $request->safe()->except(['name', 'email']);
 $validated = $request->safe()->all();
 ```
 
-In addition, the `Illuminate\Support\ValidatedInput` instance may be iterated over and accessed like an array:
+Además, la instancia de `Illuminate\Support\ValidatedInput` puede recorrerse y accederse como un arreglo:
 
 ```php
 // Validated data may be iterated...
@@ -879,27 +879,27 @@ $validated = $request->safe();
 $email = $validated['email'];
 ```
 
-If you would like to add additional fields to the validated data, you may call the `merge` method:
+Si desea añadir campos adicionales a los datos validados, puede llamar al método `merge`:
 
 ```php
 $validated = $request->safe()->merge(['name' => 'Taylor Otwell']);
 ```
 
-If you would like to retrieve the validated data as a [collection](/docs/{{version}}/collections) instance, you may call the `collect` method:
+Si desea recuperar los datos validados como una instancia de [colección](/docs/{{version}}/collections), puede llamar al método `collect`:
 
 ```php
 $collection = $request->safe()->collect();
 ```
 
 <a name="working-with-error-messages"></a>
-## Working With Error Messages
+## Trabajar con los mensajes de error
 
-After calling the `errors` method on a `Validator` instance, you will receive an `Illuminate\Support\MessageBag` instance, which has a variety of convenient methods for working with error messages. The `$errors` variable that is automatically made available to all views is also an instance of the `MessageBag` class.
+Después de llamar al método `errors` en una instancia de `Validator`, recibirá una instancia de `Illuminate\Support\MessageBag`, que tiene una variedad de métodos útiles para trabajar con mensajes de error. La variable `$errors` que se pone automáticamente a disposición de todas las vistas también es una instancia de la clase `MessageBag`.
 
 <a name="retrieving-the-first-error-message-for-a-field"></a>
-#### Retrieving the First Error Message for a Field
+#### Recuperación del primer mensaje de error de un campo
 
-To retrieve the first error message for a given field, use the `first` method:
+Para recuperar el primer mensaje de error de un campo determinado, utilice el método `first`:
 
 ```php
 $errors = $validator->errors();
@@ -908,9 +908,9 @@ echo $errors->first('email');
 ```
 
 <a name="retrieving-all-error-messages-for-a-field"></a>
-#### Retrieving All Error Messages for a Field
+#### Recuperación de todos los mensajes de error de un campo
 
-If you need to retrieve an array of all the messages for a given field, use the `get` method:
+Si necesita recuperar un arreglo con todos los mensajes de un campo determinado, utilice el método `get`:
 
 ```php
 foreach ($errors->get('email') as $message) {
@@ -918,7 +918,7 @@ foreach ($errors->get('email') as $message) {
 }
 ```
 
-If you are validating an array form field, you may retrieve all of the messages for each of the array elements using the `*` character:
+Si está validando un campo de formulario con tipo de arreglo, puede recuperar todos los mensajes de cada uno de los elementos del arreglo utilizando el carácter `*`:
 
 ```php
 foreach ($errors->get('attachments.*') as $message) {
@@ -927,9 +927,9 @@ foreach ($errors->get('attachments.*') as $message) {
 ```
 
 <a name="retrieving-all-error-messages-for-all-fields"></a>
-#### Retrieving All Error Messages for All Fields
+#### Recuperación de todos los mensajes de error de todos los campos
 
-To retrieve an array of all messages for all fields, use the `all` method:
+Para recuperar un arreglo con todos los mensajes de todos los campos, utilice el método `all`:
 
 ```php
 foreach ($errors->all() as $message) {
@@ -938,9 +938,9 @@ foreach ($errors->all() as $message) {
 ```
 
 <a name="determining-if-messages-exist-for-a-field"></a>
-#### Determining if Messages Exist for a Field
+#### Determinación de si existen mensajes para un campo
 
-The `has` method may be used to determine if any error messages exist for a given field:
+El método `has` puede utilizarse para determinar si existen mensajes de error para un campo determinado:
 
 ```php
 if ($errors->has('email')) {
@@ -949,21 +949,21 @@ if ($errors->has('email')) {
 ```
 
 <a name="specifying-custom-messages-in-language-files"></a>
-### Specifying Custom Messages in Language Files
+### Especificación de mensajes personalizados en archivos de idioma
 
-Laravel's built-in validation rules each have an error message that is located in your application's `lang/en/validation.php` file. If your application does not have a `lang` directory, you may instruct Laravel to create it using the `lang:publish` Artisan command.
+Cada regla de validación integrada de Laravel tiene un mensaje de error ubicado en el archivo `lang/en/validation.php` de su aplicación. Si su aplicación no tiene un directorio `lang`, puede indicar a Laravel que lo cree utilizando el comando de Artisan `lang:publish`.
 
-Within the `lang/en/validation.php` file, you will find a translation entry for each validation rule. You are free to change or modify these messages based on the needs of your application.
+Dentro del archivo `lang/en/validation.php`, encontrará una entrada de traducción para cada regla de validación. Puede cambiar o modificar estos mensajes según las necesidades de su aplicación.
 
-In addition, you may copy this file to another language directory to translate the messages for your application's language. To learn more about Laravel localization, check out the complete [localization documentation](/docs/{{version}}/localization).
+Además, puede copiar este archivo a otro directorio de idioma para traducir los mensajes al idioma de su aplicación. Para obtener más información sobre la localización de Laravel, consulte la [documentación completa de localización](/docs/{{version}}/localization).
 
 > [!NOTE]
-> By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files, you may publish them via the `lang:publish` Artisan command.
+> De forma predeterminada, el esqueleto de la aplicación Laravel no incluye el directorio `lang`. Si desea personalizar los archivos de idioma de Laravel, puede publicarlos mediante el comando de Artisan `lang:publish`.
 
 <a name="custom-messages-for-specific-attributes"></a>
-#### Custom Messages for Specific Attributes
+#### Mensajes personalizados para atributos específicos
 
-You may customize the error messages used for specified attribute and rule combinations within your application's validation language files. To do so, add your message customizations to the `custom` array of your application's `lang/xx/validation.php` language file:
+Puede personalizar los mensajes de error utilizados para combinaciones especificadas de atributo y regla dentro de los archivos de idioma de validación de su aplicación. Para ello, añada sus personalizaciones de mensajes al arreglo `custom` del archivo de idioma `lang/xx/validation.php` de su aplicación:
 
 ```php
 'custom' => [
@@ -975,9 +975,9 @@ You may customize the error messages used for specified attribute and rule combi
 ```
 
 <a name="specifying-attribute-in-language-files"></a>
-### Specifying Attributes in Language Files
+### Especificación de atributos en archivos de idioma
 
-Many of Laravel's built-in error messages include an `:attribute` placeholder that is replaced with the name of the field or attribute under validation. If you would like the `:attribute` portion of your validation message to be replaced with a custom value, you may specify the custom attribute name in the `attributes` array of your `lang/xx/validation.php` language file:
+Muchos mensajes de error integrados de Laravel incluyen un marcador de posición `:attribute` que se reemplaza por el nombre del campo o atributo que se está validando. Si desea que la parte `:attribute` de su mensaje de validación se reemplace por un valor personalizado, puede especificar el nombre de atributo personalizado en el arreglo `attributes` de su archivo de idioma `lang/xx/validation.php`:
 
 ```php
 'attributes' => [
@@ -986,12 +986,12 @@ Many of Laravel's built-in error messages include an `:attribute` placeholder th
 ```
 
 > [!NOTE]
-> By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files, you may publish them via the `lang:publish` Artisan command.
+> De forma predeterminada, el esqueleto de la aplicación Laravel no incluye el directorio `lang`. Si desea personalizar los archivos de idioma de Laravel, puede publicarlos mediante el comando de Artisan `lang:publish`.
 
 <a name="specifying-values-in-language-files"></a>
-### Specifying Values in Language Files
+### Especificación de valores en archivos de idioma
 
-Some of Laravel's built-in validation rule error messages contain a `:value` placeholder that is replaced with the current value of the request attribute. However, you may occasionally need the `:value` portion of your validation message to be replaced with a custom representation of the value. For example, consider the following rule that specifies that a credit card number is required if the `payment_type` has a value of `cc`:
+Algunos mensajes de error de las reglas de validación integradas de Laravel contienen un marcador de posición `:value` que se reemplaza por el valor actual del atributo de la solicitud. Sin embargo, ocasionalmente puede necesitar que la parte `:value` de su mensaje de validación se reemplace por una representación personalizada del valor. Por ejemplo, considere la siguiente regla que especifica que se requiere un número de tarjeta de crédito si `payment_type` tiene un valor de `cc`:
 
 ```php
 Validator::make($request->all(), [
@@ -999,13 +999,13 @@ Validator::make($request->all(), [
 ]);
 ```
 
-If this validation rule fails, it will produce the following error message:
+Si esta regla de validación falla, producirá el siguiente mensaje de error:
 
 ```text
 The credit card number field is required when payment type is cc.
 ```
 
-Instead of displaying `cc` as the payment type value, you may specify a more user-friendly value representation in your `lang/xx/validation.php` language file by defining a `values` array:
+En lugar de mostrar `cc` como valor del tipo de pago, puede especificar una representación de valor más amigable para el usuario en su archivo de idioma `lang/xx/validation.php` definiendo un arreglo `values`:
 
 ```php
 'values' => [
@@ -1016,18 +1016,18 @@ Instead of displaying `cc` as the payment type value, you may specify a more use
 ```
 
 > [!NOTE]
-> By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files, you may publish them via the `lang:publish` Artisan command.
+> De forma predeterminada, el esqueleto de la aplicación Laravel no incluye el directorio `lang`. Si desea personalizar los archivos de idioma de Laravel, puede publicarlos mediante el comando de Artisan `lang:publish`.
 
-After defining this value, the validation rule will produce the following error message:
+Después de definir este valor, la regla de validación producirá el siguiente mensaje de error:
 
 ```text
 The credit card number field is required when payment type is credit card.
 ```
 
 <a name="available-validation-rules"></a>
-## Available Validation Rules
+## Reglas de validación disponibles
 
-Below is a list of all available validation rules and their function:
+A continuación se muestra una lista de todas las reglas de validación disponibles y su función:
 
 <style>
     .collection-method-list > p {
@@ -1042,191 +1042,191 @@ Below is a list of all available validation rules and their function:
     }
 </style>
 
-#### Booleans
+#### Booleanos
 
 <div class="collection-method-list" markdown="1">
 
-[Accepted](#rule-accepted)
-[Accepted If](#rule-accepted-if)
-[Boolean](#rule-boolean)
-[Declined](#rule-declined)
-[Declined If](#rule-declined-if)
+[Aceptado](#rule-accepted)
+[Aceptado si](#rule-accepted-if)
+[Booleano](#rule-boolean)
+[Rechazado](#rule-declined)
+[Rechazado si](#rule-declined-if)
 
 </div>
 
-#### Strings
+#### Cadenas
 
 <div class="collection-method-list" markdown="1">
 
-[Active URL](#rule-active-url)
-[Alpha](#rule-alpha)
-[Alpha Dash](#rule-alpha-dash)
-[Alpha Numeric](#rule-alpha-num)
+[URL activa](#rule-active-url)
+[Alfa](#rule-alpha)
+[Alfa con guion](#rule-alpha-dash)
+[Alfanumérico](#rule-alpha-num)
 [Ascii](#rule-ascii)
-[Confirmed](#rule-confirmed)
-[Current Password](#rule-current-password)
-[Different](#rule-different)
-[Doesnt Start With](#rule-doesnt-start-with)
-[Doesnt End With](#rule-doesnt-end-with)
-[Email](#rule-email)
-[Ends With](#rule-ends-with)
+[Confirmado](#rule-confirmed)
+[Contraseña actual](#rule-current-password)
+[Diferente](#rule-different)
+[No empieza con](#rule-doesnt-start-with)
+[No termina con](#rule-doesnt-end-with)
+[Correo electrónico](#rule-email)
+[Termina con](#rule-ends-with)
 [Enum](#rule-enum)
-[Hex Color](#rule-hex-color)
-[In](#rule-in)
-[IP Address](#rule-ip)
+[Color hexadecimal](#rule-hex-color)
+[En](#rule-in)
+[Dirección IP](#rule-ip)
 [JSON](#rule-json)
-[Lowercase](#rule-lowercase)
-[MAC Address](#rule-mac)
+[Minúsculas](#rule-lowercase)
+[Dirección MAC](#rule-mac)
 [Max](#rule-max)
 [Min](#rule-min)
-[Not In](#rule-not-in)
-[Regular Expression](#rule-regex)
-[Not Regular Expression](#rule-not-regex)
-[Same](#rule-same)
-[Size](#rule-size)
-[Starts With](#rule-starts-with)
-[String](#rule-string)
-[Uppercase](#rule-uppercase)
+[No en](#rule-not-in)
+[Expresión regular](#rule-regex)
+[No expresión regular](#rule-not-regex)
+[Igual](#rule-same)
+[Tamaño](#rule-size)
+[Empieza con](#rule-starts-with)
+[Cadena](#rule-string)
+[Mayúsculas](#rule-uppercase)
 [URL](#rule-url)
 [ULID](#rule-ulid)
 [UUID](#rule-uuid)
 
 </div>
 
-#### Numbers
+#### Números
 
 <div class="collection-method-list" markdown="1">
 
-[Between](#rule-between)
+[Entre](#rule-between)
 [Decimal](#rule-decimal)
-[Different](#rule-different)
-[Digits](#rule-digits)
-[Digits Between](#rule-digits-between)
-[Greater Than](#rule-gt)
-[Greater Than Or Equal](#rule-gte)
-[Integer](#rule-integer)
-[Less Than](#rule-lt)
-[Less Than Or Equal](#rule-lte)
+[Diferente](#rule-different)
+[Dígitos](#rule-digits)
+[Dígitos entre](#rule-digits-between)
+[Mayor que](#rule-gt)
+[Mayor o igual que](#rule-gte)
+[Entero](#rule-integer)
+[Menor que](#rule-lt)
+[Menor o igual que](#rule-lte)
 [Max](#rule-max)
-[Max Digits](#rule-max-digits)
+[Dígitos máximos](#rule-max-digits)
 [Min](#rule-min)
-[Min Digits](#rule-min-digits)
-[Multiple Of](#rule-multiple-of)
-[Numeric](#rule-numeric)
-[Same](#rule-same)
-[Size](#rule-size)
+[Dígitos mínimos](#rule-min-digits)
+[Múltiplo de](#rule-multiple-of)
+[Numérico](#rule-numeric)
+[Igual](#rule-same)
+[Tamaño](#rule-size)
 
 </div>
 
-#### Arrays
+#### Arreglos
 
 <div class="collection-method-list" markdown="1">
 
-[Array](#rule-array)
-[Array Keys](#rule-array-keys)
-[Between](#rule-between)
-[Contains](#rule-contains)
-[Doesnt Contain](#rule-doesnt-contain)
-[Distinct](#rule-distinct)
-[In Array](#rule-in-array)
-[In Array Keys](#rule-in-array-keys)
-[List](#rule-list)
-[Max](#rule-max)
-[Min](#rule-min)
-[Size](#rule-size)
-
-</div>
-
-#### Dates
-
-<div class="collection-method-list" markdown="1">
-
-[After](#rule-after)
-[After Or Equal](#rule-after-or-equal)
-[Before](#rule-before)
-[Before Or Equal](#rule-before-or-equal)
-[Date](#rule-date)
-[Date Equals](#rule-date-equals)
-[Date Format](#rule-date-format)
-[Different](#rule-different)
-[Timezone](#rule-timezone)
-
-</div>
-
-#### Files
-
-<div class="collection-method-list" markdown="1">
-
-[Between](#rule-between)
-[Dimensions](#rule-dimensions)
-[Encoding](#rule-encoding)
-[Extensions](#rule-extensions)
-[File](#rule-file)
-[Image](#rule-image)
+[Arreglo](#rule-array)
+[Claves de arreglo](#rule-array-keys)
+[Entre](#rule-between)
+[Contiene](#rule-contains)
+[No contiene](#rule-doesnt-contain)
+[Distinto](#rule-distinct)
+[En arreglo](#rule-in-array)
+[En claves de arreglo](#rule-in-array-keys)
+[Lista](#rule-list)
 [Max](#rule-max)
 [Min](#rule-min)
-[MIME Types](#rule-mimetypes)
-[MIME Type By File Extension](#rule-mimes)
-[Size](#rule-size)
+[Tamaño](#rule-size)
 
 </div>
 
-#### Database
+#### Fechas
 
 <div class="collection-method-list" markdown="1">
 
-[Exists](#rule-exists)
-[Unique](#rule-unique)
+[Después de](#rule-after)
+[Después de o igual a](#rule-after-or-equal)
+[Antes de](#rule-before)
+[Antes de o igual a](#rule-before-or-equal)
+[Fecha](#rule-date)
+[Fecha igual a](#rule-date-equals)
+[Formato de fecha](#rule-date-format)
+[Diferente](#rule-different)
+[Zona horaria](#rule-timezone)
 
 </div>
 
-#### Utilities
+#### Archivos
 
 <div class="collection-method-list" markdown="1">
 
-[Any Of](#rule-anyof)
+[Entre](#rule-between)
+[Dimensiones](#rule-dimensions)
+[Codificación](#rule-encoding)
+[Extensiones](#rule-extensions)
+[Archivo](#rule-file)
+[Imagen](#rule-image)
+[Max](#rule-max)
+[Min](#rule-min)
+[Tipos MIME](#rule-mimetypes)
+[Tipo MIME por extensión de archivo](#rule-mimes)
+[Tamaño](#rule-size)
+
+</div>
+
+#### Base de datos
+
+<div class="collection-method-list" markdown="1">
+
+[Existe](#rule-exists)
+[Único](#rule-unique)
+
+</div>
+
+#### Utilidades
+
+<div class="collection-method-list" markdown="1">
+
+[Alguno de](#rule-anyof)
 [Bail](#rule-bail)
-[Exclude](#rule-exclude)
-[Exclude If](#rule-exclude-if)
-[Exclude Unless](#rule-exclude-unless)
-[Exclude With](#rule-exclude-with)
-[Exclude Without](#rule-exclude-without)
-[Filled](#rule-filled)
-[Missing](#rule-missing)
-[Missing If](#rule-missing-if)
-[Missing Unless](#rule-missing-unless)
-[Missing With](#rule-missing-with)
-[Missing With All](#rule-missing-with-all)
-[Nullable](#rule-nullable)
-[Present](#rule-present)
-[Present If](#rule-present-if)
-[Present Unless](#rule-present-unless)
-[Present With](#rule-present-with)
-[Present With All](#rule-present-with-all)
-[Prohibited](#rule-prohibited)
-[Prohibited If](#rule-prohibited-if)
-[Prohibited If Accepted](#rule-prohibited-if-accepted)
-[Prohibited If Declined](#rule-prohibited-if-declined)
-[Prohibited Unless](#rule-prohibited-unless)
-[Prohibits](#rule-prohibits)
-[Required](#rule-required)
-[Required If](#rule-required-if)
-[Required If Accepted](#rule-required-if-accepted)
-[Required If Declined](#rule-required-if-declined)
-[Required Unless](#rule-required-unless)
-[Required With](#rule-required-with)
-[Required With All](#rule-required-with-all)
-[Required Without](#rule-required-without)
-[Required Without All](#rule-required-without-all)
-[Required Array Keys](#rule-required-array-keys)
-[Sometimes](#validating-when-present)
+[Excluir](#rule-exclude)
+[Excluir si](#rule-exclude-if)
+[Excluir a menos que](#rule-exclude-unless)
+[Excluir con](#rule-exclude-with)
+[Excluir sin](#rule-exclude-without)
+[Completo](#rule-filled)
+[Ausencia](#rule-missing)
+[Ausencia si](#rule-missing-if)
+[Ausencia a menos que](#rule-missing-unless)
+[Ausencia con](#rule-missing-with)
+[Ausencia con todos](#rule-missing-with-all)
+[Nulo permitido](#rule-nullable)
+[Presente](#rule-present)
+[Presente si](#rule-present-if)
+[Presente a menos que](#rule-present-unless)
+[Presente con](#rule-present-with)
+[Presente con todos](#rule-present-with-all)
+[Prohibido](#rule-prohibited)
+[Prohibido si](#rule-prohibited-if)
+[Prohibido si aceptado](#rule-prohibited-if-accepted)
+[Prohibido si rechazado](#rule-prohibited-if-declined)
+[Prohibido a menos que](#rule-prohibited-unless)
+[Prohíbe](#rule-prohibits)
+[Obligatorio](#rule-required)
+[Obligatorio si](#rule-required-if)
+[Obligatorio si aceptado](#rule-required-if-accepted)
+[Obligatorio si rechazado](#rule-required-if-declined)
+[Obligatorio a menos que](#rule-required-unless)
+[Obligatorio con](#rule-required-with)
+[Obligatorio con todos](#rule-required-with-all)
+[Obligatorio sin](#rule-required-without)
+[Obligatorio sin todos](#rule-required-without-all)
+[Claves de arreglo obligatorias](#rule-required-array-keys)
+[A veces](#validating-when-present)
 
 </div>
 
 <a name="rule-builders"></a>
-### Rule Builders
+### Constructores de reglas
 
-In addition to strings, many validation rules may be defined using methods on the `Illuminate\Validation\Rule` class. These methods offer IDE autocompletion and may be combined with string rules:
+Además de las cadenas, muchas reglas de validación pueden definirse utilizando métodos de la clase `Illuminate\Validation\Rule`. Estos métodos ofrecen autocompletado en el IDE y pueden combinarse con reglas de cadena:
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1237,7 +1237,7 @@ use Illuminate\Validation\Rule;
 'website' => [Rule::nullable(), Rule::activeUrl()],
 ```
 
-Method names use camel case, such as `Rule::hexColor()`, `Rule::macAddress()`, and `Rule::requiredArrayKeys(['name', 'email'])`. Rules that depend on other fields accept the field names or comparison values as arguments:
+Los nombres de método usan camel case, como `Rule::hexColor()`, `Rule::macAddress()` y `Rule::requiredArrayKeys(['name', 'email'])`. Las reglas que dependen de otros campos aceptan los nombres de campo o los valores de comparación como argumentos:
 
 ```php
 'terms' => [Rule::acceptedIf('account_type', ['personal', 'business'])],
@@ -1246,9 +1246,9 @@ Method names use camel case, such as `Rule::hexColor()`, `Rule::macAddress()`, a
 'settings' => [Rule::presentIf('account_type', 'business')],
 ```
 
-The `acceptedIf`, `declinedIf`, `missingIf`, `missingUnless`, `presentIf`, and `presentUnless` methods accept a comparison value or an array of comparison values. Methods such as `requiredWith`, `requiredWithAll`, `requiredWithout`, `requiredWithoutAll`, `missingWith`, `missingWithAll`, `presentWith`, `presentWithAll`, and `prohibits` accept an array of field names or multiple field name arguments.
+Los métodos `acceptedIf`, `declinedIf`, `missingIf`, `missingUnless`, `presentIf` y `presentUnless` aceptan un valor de comparación o un arreglo de valores de comparación. Métodos como `requiredWith`, `requiredWithAll`, `requiredWithout`, `requiredWithoutAll`, `missingWith`, `missingWithAll`, `presentWith`, `presentWithAll` y `prohibits` aceptan un arreglo de nombres de campo o varios argumentos de nombre de campo.
 
-Regular expressions may also be defined using the `regex` and `notRegex` methods:
+Las expresiones regulares también pueden definirse utilizando los métodos `regex` y `notRegex`:
 
 ```php
 'username' => [Rule::required(), Rule::regex('/^[a-z]+$/i')],
@@ -1258,19 +1258,19 @@ Regular expressions may also be defined using the `regex` and `notRegex` methods
 <a name="rule-accepted"></a>
 #### accepted
 
-The field under validation must be `"yes"`, `"on"`, `1`, `"1"`, `true`, or `"true"`. This is useful for validating "Terms of Service" acceptance or similar fields.
+El campo que se está validando debe ser `"yes"`, `"on"`, `1`, `"1"`, `true` o `"true"`. Esto resulta útil para validar la aceptación de los "Términos de servicio" o campos similares.
 
 <a name="rule-accepted-if"></a>
 #### accepted_if:anotherfield,value,...
 
-The field under validation must be `"yes"`, `"on"`, `1`, `"1"`, `true`, or `"true"` if another field under validation is equal to a specified value. This is useful for validating "Terms of Service" acceptance or similar fields.
+El campo que se está validando debe ser `"yes"`, `"on"`, `1`, `"1"`, `true` o `"true"` si otro campo que se está validando es igual a un valor especificado. Esto resulta útil para validar la aceptación de los "Términos de servicio" o campos similares.
 
 <a name="rule-active-url"></a>
 #### active_url
 
-The field under validation must have a valid A or AAAA record according to the `dns_get_record` PHP function. The hostname of the provided URL is extracted using the `parse_url` PHP function before being passed to `dns_get_record`.
+El campo que se está validando debe tener un registro A o AAAA válido según la función de PHP `dns_get_record`. El nombre de host de la URL proporcionada se extrae utilizando la función de PHP `parse_url` antes de pasarlo a `dns_get_record`.
 
-When testing validation rules that perform DNS lookups, such as `active_url` and `email:dns`, you may use the `Validator::fakeDnsLookups` method. This fakes DNS lookups while preserving the rules' other validation behavior:
+Al probar reglas de validación que realizan búsquedas DNS, como `active_url` y `email:dns`, puede utilizar el método `Validator::fakeDnsLookups`. Este método falsifica las búsquedas DNS conservando el resto del comportamiento de validación de las reglas:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1281,19 +1281,19 @@ Validator::fakeDnsLookups();
 <a name="rule-after"></a>
 #### after:_date_
 
-The field under validation must be a value after a given date. The dates will be passed into the `strtotime` PHP function in order to be converted to a valid `DateTime` instance:
+El campo que se está validando debe ser un valor posterior a una fecha determinada. Las fechas se pasarán a la función de PHP `strtotime` para convertirlas en una instancia válida de `DateTime`:
 
 ```php
 'start_date' => ['required', 'date', 'after:tomorrow']
 ```
 
-Instead of passing a date string to be evaluated by `strtotime`, you may specify another field to compare against the date:
+En lugar de pasar una cadena de fecha que será evaluada por `strtotime`, puede especificar otro campo con el que comparar la fecha:
 
 ```php
 'finish_date' => ['required', 'date', 'after:start_date']
 ```
 
-For convenience, date-based rules may be constructed using the fluent `date` rule builder:
+Para mayor comodidad, las reglas basadas en fechas pueden construirse utilizando el constructor fluido de la regla `date`:
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1304,7 +1304,7 @@ use Illuminate\Validation\Rule;
 ],
 ```
 
-The `afterToday` and `todayOrAfter` methods may be used to fluently express the date and must be after today, or today or after, respectively:
+Los métodos `afterToday` y `todayOrAfter` pueden utilizarse para expresar de forma fluida que la fecha debe ser posterior a hoy o hoy o posterior, respectivamente:
 
 ```php
 'start_date' => [
@@ -1316,9 +1316,9 @@ The `afterToday` and `todayOrAfter` methods may be used to fluently express the 
 <a name="rule-after-or-equal"></a>
 #### after\_or\_equal:_date_
 
-The field under validation must be a value after or equal to the given date. For more information, see the [after](#rule-after) rule.
+El campo que se está validando debe ser un valor posterior o igual a la fecha indicada. Para obtener más información, consulte la regla [after](#rule-after).
 
-For convenience, date-based rules may be constructed using the fluent `date` rule builder:
+Para mayor comodidad, las reglas basadas en fechas pueden construirse utilizando el constructor fluido de la regla `date`:
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1332,7 +1332,7 @@ use Illuminate\Validation\Rule;
 <a name="rule-anyof"></a>
 #### anyOf
 
-The `Rule::anyOf` validation rule allows you to specify that the field under validation must satisfy any of the given validation rulesets. For example, the following rule will validate that the `username` field is either an email address or an alpha-numeric string (including dashes) that is at least 6 characters long:
+La regla de validación `Rule::anyOf` le permite especificar que el campo que se está validando debe satisfacer cualquiera de los conjuntos de reglas de validación indicados. Por ejemplo, la siguiente regla validará que el campo `username` sea una dirección de correo electrónico o una cadena alfanumérica (incluidos guiones) de al menos 6 caracteres:
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1349,9 +1349,9 @@ use Illuminate\Validation\Rule;
 <a name="rule-alpha"></a>
 #### alpha
 
-The field under validation must be entirely Unicode alphabetic characters contained in [\p{L}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AL%3A%5D&g=&i=) and [\p{M}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AM%3A%5D&g=&i=).
+El campo que se está validando debe consistir enteramente en caracteres alfabéticos Unicode contenidos en [\p{L}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AL%3A%5D&g=&i=) y [\p{M}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AM%3A%5D&g=&i=).
 
-To restrict this validation rule to characters in the ASCII range (`a-z` and `A-Z`), you may provide the `ascii` option to the validation rule:
+Para restringir esta regla de validación a caracteres del rango ASCII (`a-z` y `A-Z`), puede proporcionar la opción `ascii` a la regla de validación:
 
 ```php
 'username' => ['alpha:ascii'],
@@ -1360,9 +1360,9 @@ To restrict this validation rule to characters in the ASCII range (`a-z` and `A-
 <a name="rule-alpha-dash"></a>
 #### alpha_dash
 
-The field under validation must be entirely Unicode alpha-numeric characters contained in [\p{L}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AL%3A%5D&g=&i=), [\p{M}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AM%3A%5D&g=&i=), [\p{N}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AN%3A%5D&g=&i=), as well as ASCII dashes (`-`) and ASCII underscores (`_`).
+El campo que se está validando debe consistir enteramente en caracteres alfanuméricos Unicode contenidos en [\p{L}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AL%3A%5D&g=&i=), [\p{M}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AM%3A%5D&g=&i=), [\p{N}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AN%3A%5D&g=&i=), así como guiones ASCII (`-`) y guiones bajos ASCII (`_`).
 
-To restrict this validation rule to characters in the ASCII range (`a-z`, `A-Z`, and `0-9`), you may provide the `ascii` option to the validation rule:
+Para restringir esta regla de validación a caracteres del rango ASCII (`a-z`, `A-Z` y `0-9`), puede proporcionar la opción `ascii` a la regla de validación:
 
 ```php
 'username' => ['alpha_dash:ascii'],
@@ -1371,9 +1371,9 @@ To restrict this validation rule to characters in the ASCII range (`a-z`, `A-Z`,
 <a name="rule-alpha-num"></a>
 #### alpha_num
 
-The field under validation must be entirely Unicode alpha-numeric characters contained in [\p{L}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AL%3A%5D&g=&i=), [\p{M}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AM%3A%5D&g=&i=), and [\p{N}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AN%3A%5D&g=&i=).
+El campo que se está validando debe consistir enteramente en caracteres alfanuméricos Unicode contenidos en [\p{L}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AL%3A%5D&g=&i=), [\p{M}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AM%3A%5D&g=&i=) y [\p{N}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AN%3A%5D&g=&i=).
 
-To restrict this validation rule to characters in the ASCII range (`a-z`, `A-Z`, and `0-9`), you may provide the `ascii` option to the validation rule:
+Para restringir esta regla de validación a caracteres del rango ASCII (`a-z`, `A-Z` y `0-9`), puede proporcionar la opción `ascii` a la regla de validación:
 
 ```php
 'username' => ['alpha_num:ascii'],
@@ -1382,9 +1382,9 @@ To restrict this validation rule to characters in the ASCII range (`a-z`, `A-Z`,
 <a name="rule-array"></a>
 #### array
 
-The field under validation must be a PHP `array`.
+El campo que se está validando debe ser un `array` de PHP.
 
-When additional values are provided to the `array` rule, each key in the input array must be present within the list of values provided to the rule. In the following example, the `admin` key in the input array is invalid since it is not contained in the list of values provided to the `array` rule:
+Cuando se proporcionan valores adicionales a la regla `array`, cada clave del arreglo de entrada debe estar presente dentro de la lista de valores proporcionada a la regla. En el siguiente ejemplo, la clave `admin` del arreglo de entrada no es válida porque no está contenida en la lista de valores proporcionada a la regla `array`:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1402,18 +1402,18 @@ Validator::make($input, [
 ]);
 ```
 
-In general, you should always specify the array keys that are allowed to be present within your array.
+En general, siempre debe especificar las claves de arreglo que tienen permitido estar presentes dentro de su arreglo.
 
 <a name="rule-array-keys"></a>
 #### array_keys:_foo_,_bar_,...
 
-The field under validation must be a PHP `array` whose keys are all included in the given list. At least one key must be provided:
+El campo que se está validando debe ser un `array` de PHP cuyas claves estén todas incluidas en la lista indicada. Debe proporcionarse al menos una clave:
 
 ```php
 'user' => ['array_keys:name,username'],
 ```
 
-For convenience, you may use the `Rule::arrayKeys` method:
+Para mayor comodidad, puede utilizar el método `Rule::arrayKeys`:
 
 ```php
 'user' => [Rule::arrayKeys('name', 'username')],
@@ -1422,14 +1422,14 @@ For convenience, you may use the `Rule::arrayKeys` method:
 <a name="rule-ascii"></a>
 #### ascii
 
-The field under validation must be entirely 7-bit ASCII characters.
+El campo que se está validando debe consistir enteramente en caracteres ASCII de 7 bits.
 
 <a name="rule-bail"></a>
 #### bail
 
-Stop running validation rules for the field after the first validation failure.
+Detener la ejecución de las reglas de validación para el campo tras el primer fallo de validación.
 
-While the `bail` rule will only stop validating a specific field when it encounters a validation failure, the `stopOnFirstFailure` method will inform the validator that it should stop validating all attributes once a single validation failure has occurred:
+Si bien la regla `bail` solo detendrá la validación de un campo específico cuando encuentre un fallo de validación, el método `stopOnFirstFailure` informará al validador de que debe detener la validación de todos los atributos una vez que se produzca un único fallo de validación:
 
 ```php
 if ($validator->stopOnFirstFailure()->fails()) {
@@ -1440,9 +1440,9 @@ if ($validator->stopOnFirstFailure()->fails()) {
 <a name="rule-before"></a>
 #### before:_date_
 
-The field under validation must be a value preceding the given date. The dates will be passed into the PHP `strtotime` function in order to be converted into a valid `DateTime` instance. In addition, like the [after](#rule-after) rule, the name of another field under validation may be supplied as the value of `date`.
+El campo que se está validando debe ser un valor anterior a la fecha indicada. Las fechas se pasarán a la función de PHP `strtotime` para convertirlas en una instancia válida de `DateTime`. Además, como en la regla [after](#rule-after), el nombre de otro campo que se está validando puede proporcionarse como valor de `date`.
 
-For convenience, date-based rules may also be constructed using the fluent `date` rule builder:
+Para mayor comodidad, las reglas basadas en fechas también pueden construirse utilizando el constructor fluido de la regla `date`:
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1453,7 +1453,7 @@ use Illuminate\Validation\Rule;
 ],
 ```
 
-The `beforeToday` and `todayOrBefore` methods may be used to fluently express the date and must be before today, or today or before, respectively:
+Los métodos `beforeToday` y `todayOrBefore` pueden utilizarse para expresar de forma fluida que la fecha debe ser anterior a hoy o hoy o anterior, respectivamente:
 
 ```php
 'start_date' => [
@@ -1465,9 +1465,9 @@ The `beforeToday` and `todayOrBefore` methods may be used to fluently express th
 <a name="rule-before-or-equal"></a>
 #### before\_or\_equal:_date_
 
-The field under validation must be a value preceding or equal to the given date. The dates will be passed into the PHP `strtotime` function in order to be converted into a valid `DateTime` instance. In addition, like the [after](#rule-after) rule, the name of another field under validation may be supplied as the value of `date`.
+El campo que se está validando debe ser un valor anterior o igual a la fecha indicada. Las fechas se pasarán a la función de PHP `strtotime` para convertirlas en una instancia válida de `DateTime`. Además, como en la regla [after](#rule-after), el nombre de otro campo que se está validando puede proporcionarse como valor de `date`.
 
-For convenience, date-based rules may also be constructed using the fluent `date` rule builder:
+Para mayor comodidad, las reglas basadas en fechas también pueden construirse utilizando el constructor fluido de la regla `date`:
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1481,20 +1481,20 @@ use Illuminate\Validation\Rule;
 <a name="rule-between"></a>
 #### between:_min_,_max_
 
-The field under validation must have a size between the given _min_ and _max_ (inclusive). Strings, numerics, arrays, and files are evaluated in the same fashion as the [size](#rule-size) rule.
+El campo que se está validando debe tener un tamaño entre el _min_ y el _max_ indicados (incluidos). Las cadenas, los valores numéricos, los arreglos y los archivos se evalúan del mismo modo que en la regla [size](#rule-size).
 
 <a name="rule-boolean"></a>
 #### boolean
 
-The field under validation must be able to be cast as a boolean. Accepted input are `true`, `false`, `1`, `0`, `"1"`, and `"0"`.
+El campo que se está validando debe poder convertirse a un booleano. Los valores de entrada aceptados son `true`, `false`, `1`, `0`, `"1"` y `"0"`.
 
-You may use the `strict` parameter to only consider the field valid if its value is `true` or `false`:
+Puede utilizar el parámetro `strict` para considerar el campo válido solo si su valor es `true` o `false`:
 
 ```php
 'foo' => ['boolean:strict']
 ```
 
-Alternatively, you may use the `Rule::boolean` method, passing `true` to enable strict validation:
+Como alternativa, puede utilizar el método `Rule::boolean`, pasando `true` para activar la validación estricta:
 
 ```php
 'foo' => [Rule::boolean(true)],
@@ -1503,11 +1503,11 @@ Alternatively, you may use the `Rule::boolean` method, passing `true` to enable 
 <a name="rule-confirmed"></a>
 #### confirmed
 
-The field under validation must have a matching field of `{field}_confirmation`. For example, if the field under validation is `password`, a matching `password_confirmation` field must be present in the input.
+El campo que se está validando debe tener un campo coincidente `{field}_confirmation`. Por ejemplo, si el campo que se está validando es `password`, debe estar presente en la entrada un campo coincidente `password_confirmation`.
 
-You may also pass a custom confirmation field name. For example, `confirmed:repeat_username` will expect the field `repeat_username` to match the field under validation.
+También puede pasar un nombre de campo de confirmación personalizado. Por ejemplo, `confirmed:repeat_username` esperará que el campo `repeat_username` coincida con el campo que se está validando.
 
-You may also use the `Rule::confirmed` method, specifying a custom confirmation field via the `customField` method:
+También puede utilizar el método `Rule::confirmed`, especificando un campo de confirmación personalizado mediante el método `customField`:
 
 ```php
 'username' => [Rule::confirmed()->customField('repeat_username')],
@@ -1516,7 +1516,7 @@ You may also use the `Rule::confirmed` method, specifying a custom confirmation 
 <a name="rule-contains"></a>
 #### contains:_foo_,_bar_,...
 
-The field under validation must be an array that contains all of the given parameter values. Since this rule often requires you to `implode` an array, the `Rule::contains` method may be used to fluently construct the rule:
+El campo que se está validando debe ser un arreglo que contenga todos los valores de parámetro indicados. Puesto que esta regla a menudo requiere que usted `implode` un arreglo, puede utilizar el método `Rule::contains` para construir la regla de forma fluida:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1534,7 +1534,7 @@ Validator::make($data, [
 <a name="rule-doesnt-contain"></a>
 #### doesnt_contain:_foo_,_bar_,...
 
-The field under validation must be an array that does not contain any of the given parameter values. Since this rule often requires you to `implode` an array, the `Rule::doesntContain` method may be used to fluently construct the rule:
+El campo que se está validando debe ser un arreglo que no contenga ninguno de los valores de parámetro indicados. Puesto que esta regla a menudo requiere que usted `implode` un arreglo, puede utilizar el método `Rule::doesntContain` para construir la regla de forma fluida:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1552,13 +1552,13 @@ Validator::make($data, [
 <a name="rule-current-password"></a>
 #### current_password
 
-The field under validation must match the authenticated user's password. You may specify an [authentication guard](/docs/{{version}}/authentication) using the rule's first parameter:
+El campo que se está validando debe coincidir con la contraseña del usuario autenticado. Puede especificar un [guardian de autenticación](/docs/{{version}}/authentication) utilizando el primer parámetro de la regla:
 
 ```php
 'password' => ['current_password:api']
 ```
 
-Alternatively, you may use the `Rule::currentPassword` method and specify the authentication guard via the `guard` method:
+Como alternativa, puede utilizar el método `Rule::currentPassword` y especificar el guardian de autenticación mediante el método `guard`:
 
 ```php
 'password' => [Rule::currentPassword()->guard('api')],
@@ -1567,14 +1567,14 @@ Alternatively, you may use the `Rule::currentPassword` method and specify the au
 <a name="rule-date"></a>
 #### date
 
-The field under validation must be a valid, non-relative date according to the `strtotime` PHP function.
+El campo que se está validando debe ser una fecha válida y no relativa según la función de PHP `strtotime`.
 
 <a name="rule-date-equals"></a>
 #### date_equals:_date_
 
-The field under validation must be equal to the given date. The dates will be passed into the PHP `strtotime` function in order to be converted into a valid `DateTime` instance.
+El campo que se está validando debe ser igual a la fecha indicada. Las fechas se pasarán a la función de PHP `strtotime` para convertirlas en una instancia válida de `DateTime`.
 
-For convenience, date-based rules may be constructed using the fluent `date` rule builder:
+Para mayor comodidad, las reglas basadas en fechas pueden construirse utilizando el constructor fluido de la regla `date`:
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1582,14 +1582,14 @@ use Illuminate\Validation\Rule;
 'start_date' => [Rule::date()->equals('2026-01-01')],
 ```
 
-The `equals` method accepts a date string, a `DateTimeInterface` instance, or the name of another field to compare against.
+El método `equals` acepta una cadena de fecha, una instancia de `DateTimeInterface` o el nombre de otro campo con el que comparar.
 
 <a name="rule-date-format"></a>
 #### date_format:_format_,...
 
-The field under validation must match one of the given _formats_. You should use **either** `date` or `date_format` when validating a field, not both. This validation rule supports all formats supported by PHP's [DateTime](https://www.php.net/manual/en/class.datetime.php) class.
+El campo que se está validando debe coincidir con uno de los _formatos_ indicados. Debe utilizar **ya sea** `date` o `date_format` al validar un campo, no ambos. Esta regla de validación admite todos los formatos admitidos por la clase [DateTime](https://www.php.net/manual/en/class.datetime.php) de PHP.
 
-For convenience, date-based rules may be constructed using the fluent `date` rule builder:
+Para mayor comodidad, las reglas basadas en fechas pueden construirse utilizando el constructor fluido de la regla `date`:
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1603,7 +1603,7 @@ use Illuminate\Validation\Rule;
 <a name="rule-decimal"></a>
 #### decimal:_min_,_max_
 
-The field under validation must be numeric and must contain the specified number of decimal places:
+El campo que se está validando debe ser numérico y debe contener el número de decimales especificado:
 
 ```php
 // Must have exactly two decimal places (9.99)...
@@ -1616,52 +1616,52 @@ The field under validation must be numeric and must contain the specified number
 <a name="rule-declined"></a>
 #### declined
 
-The field under validation must be `"no"`, `"off"`, `0`, `"0"`, `false`, or `"false"`.
+El campo que se está validando debe ser `"no"`, `"off"`, `0`, `"0"`, `false` o `"false"`.
 
 <a name="rule-declined-if"></a>
 #### declined_if:anotherfield,value,...
 
-The field under validation must be `"no"`, `"off"`, `0`, `"0"`, `false`, or `"false"` if another field under validation is equal to a specified value.
+El campo que se está validando debe ser `"no"`, `"off"`, `0`, `"0"`, `false` o `"false"` si otro campo que se está validando es igual a un valor especificado.
 
 <a name="rule-different"></a>
 #### different:_field_
 
-The field under validation must have a different value than _field_.
+El campo que se está validando debe tener un valor diferente de _field_.
 
 <a name="rule-digits"></a>
 #### digits:_value_
 
-The integer under validation must have an exact length of _value_.
+El entero que se está validando debe tener una longitud exacta de _value_.
 
 <a name="rule-digits-between"></a>
 #### digits_between:_min_,_max_
 
-The integer under validation must have a length between the given _min_ and _max_.
+El entero que se está validando debe tener una longitud entre el _min_ y el _max_ indicados.
 
 <a name="rule-dimensions"></a>
 #### dimensions
 
-The file under validation must be an image meeting the dimension constraints as specified by the rule's parameters:
+El archivo que se está validando debe ser una imagen que cumpla las restricciones de dimensiones especificadas por los parámetros de la regla:
 
 ```php
 'avatar' => ['dimensions:min_width=100,min_height=200']
 ```
 
-Available constraints are: _min\_width_, _max\_width_, _min\_height_, _max\_height_, _width_, _height_, _ratio_, _min\_ratio_, _max\_ratio_.
+Las restricciones disponibles son: _min\_width_, _max\_width_, _min\_height_, _max\_height_, _width_, _height_, _ratio_, _min\_ratio_, _max\_ratio_.
 
-A _ratio_ constraint should be represented as width divided by height. This can be specified either by a fraction like `3/2` or a float like `1.5`:
+Una restricción _ratio_ debe representarse como el ancho dividido por el alto. Esto puede especificarse mediante una fracción como `3/2` o un número de coma flotante como `1.5`:
 
 ```php
 'avatar' => ['dimensions:ratio=3/2']
 ```
 
-The _min\_ratio_ and _max\_ratio_ constraints may be used to define a range of acceptable aspect ratios:
+Las restricciones _min\_ratio_ y _max\_ratio_ pueden utilizarse para definir un rango de proporciones de aspecto aceptables:
 
 ```php
 'avatar' => ['dimensions:min_ratio=1/2,max_ratio=3/2']
 ```
 
-Since this rule requires several arguments, it is often more convenient to use the `Rule::dimensions` method to fluently construct the rule:
+Puesto que esta regla requiere varios argumentos, a menudo resulta más cómodo utilizar el método `Rule::dimensions` para construir la regla de forma fluida:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1678,7 +1678,7 @@ Validator::make($data, [
 ]);
 ```
 
-You may also use the `minRatio`, `maxRatio`, and `ratioBetween` methods to fluently define ratio constraints:
+También puede utilizar los métodos `minRatio`, `maxRatio` y `ratioBetween` para definir restricciones de proporción de forma fluida:
 
 ```php
 Rule::dimensions()->ratioBetween(min: 1 / 2, max: 3 / 2);
@@ -1687,25 +1687,25 @@ Rule::dimensions()->ratioBetween(min: 1 / 2, max: 3 / 2);
 <a name="rule-distinct"></a>
 #### distinct
 
-When validating arrays, the field under validation must not have any duplicate values:
+Al validar arreglos, el campo que se está validando no debe tener ningún valor duplicado:
 
 ```php
 'foo.*.id' => ['distinct']
 ```
 
-Distinct uses loose variable comparisons by default. To use strict comparisons, you may add the `strict` parameter to your validation rule definition:
+Distinct utiliza comparaciones laxas de variables de forma predeterminada. Para utilizar comparaciones estrictas, puede añadir el parámetro `strict` a la definición de su regla de validación:
 
 ```php
 'foo.*.id' => ['distinct:strict']
 ```
 
-You may add `ignore_case` to the validation rule's arguments to make the rule ignore capitalization differences:
+Puede añadir `ignore_case` a los argumentos de la regla de validación para que la regla ignore las diferencias de mayúsculas y minúsculas:
 
 ```php
 'foo.*.id' => ['distinct:ignore_case']
 ```
 
-Alternatively, you may use the `Rule::distinct` method, chaining the `strict` and `ignoreCase` methods as needed:
+Como alternativa, puede utilizar el método `Rule::distinct`, encadenando los métodos `strict` e `ignoreCase` según sea necesario:
 
 ```php
 'foo.*.id' => [Rule::distinct()->strict()->ignoreCase()],
@@ -1714,36 +1714,36 @@ Alternatively, you may use the `Rule::distinct` method, chaining the `strict` an
 <a name="rule-doesnt-start-with"></a>
 #### doesnt_start_with:_foo_,_bar_,...
 
-The field under validation must not start with one of the given values.
+El campo que se está validando no debe empezar con ninguno de los valores indicados.
 
 <a name="rule-doesnt-end-with"></a>
 #### doesnt_end_with:_foo_,_bar_,...
 
-The field under validation must not end with one of the given values.
+El campo que se está validando no debe terminar con ninguno de los valores indicados.
 
 <a name="rule-email"></a>
 #### email
 
-The field under validation must be formatted as an email address. This validation rule utilizes the [egulias/email-validator](https://github.com/egulias/EmailValidator) package for validating the email address. By default, the `RFCValidation` validator is applied, but you can apply other validation styles as well:
+El campo que se está validando debe tener el formato de una dirección de correo electrónico. Esta regla de validación utiliza el paquete [egulias/email-validator](https://github.com/egulias/EmailValidator) para validar la dirección de correo electrónico. De forma predeterminada se aplica el validador `RFCValidation`, pero también puede aplicar otros estilos de validación:
 
 ```php
 'email' => ['email:rfc,dns']
 ```
 
-The example above will apply the `RFCValidation` and `DNSCheckValidation` validations. Here's a full list of validation styles you can apply:
+El ejemplo anterior aplicará las validaciones `RFCValidation` y `DNSCheckValidation`. He aquí una lista completa de estilos de validación que puede aplicar:
 
 <div class="content-list" markdown="1">
 
-- `rfc`: `RFCValidation` - Validate the email address according to [supported RFCs](https://github.com/egulias/EmailValidator?tab=readme-ov-file#supported-rfcs).
-- `strict`: `NoRFCWarningsValidation` - Validate the email according to [supported RFCs](https://github.com/egulias/EmailValidator?tab=readme-ov-file#supported-rfcs), failing when warnings are found (e.g. trailing periods and multiple consecutive periods).
-- `dns`: `DNSCheckValidation` - Ensure the email address's domain has a valid MX record.
-- `spoof`: `SpoofCheckValidation` - Ensure the email address does not contain homograph or deceptive Unicode characters.
-- `filter`: `FilterEmailValidation` - Ensure the email address is valid according to PHP's `filter_var` function.
-- `filter_unicode`: `FilterEmailValidation::unicode()` - Ensure the email address is valid according to PHP's `filter_var` function, allowing some Unicode characters.
+- `rfc`: `RFCValidation` - Validar la dirección de correo electrónico según las [RFC compatibles](https://github.com/egulias/EmailValidator?tab=readme-ov-file#supported-rfcs).
+- `strict`: `NoRFCWarningsValidation` - Validar el correo electrónico según las [RFC compatibles](https://github.com/egulias/EmailValidator?tab=readme-ov-file#supported-rfcs), fallando cuando se encuentran advertencias (p. ej., puntos finales y múltiples puntos consecutivos).
+- `dns`: `DNSCheckValidation` - Asegurar que el dominio de la dirección de correo electrónico tenga un registro MX válido.
+- `spoof`: `SpoofCheckValidation` - Asegurar que la dirección de correo electrónico no contenga caracteres Unicode homógrafos o engañosos.
+- `filter`: `FilterEmailValidation` - Asegurar que la dirección de correo electrónico sea válida según la función `filter_var` de PHP.
+- `filter_unicode`: `FilterEmailValidation::unicode()` - Asegurar que la dirección de correo electrónico sea válida según la función `filter_var` de PHP, permitiendo algunos caracteres Unicode.
 
 </div>
 
-For convenience, email validation rules may be built using the fluent rule builder:
+Para mayor comodidad, las reglas de validación de correo electrónico pueden construirse utilizando el constructor fluido de reglas:
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1759,9 +1759,9 @@ $request->validate([
 ]);
 ```
 
-The `dns` validator performs a real DNS lookup to confirm the address's domain has a valid MX record. It does not determine whether an individual mailbox exists.
+El validador `dns` realiza una búsqueda DNS real para confirmar que el dominio de la dirección tenga un registro MX válido. No determina si existe un buzón individual.
 
-Since your tests should not rely on live DNS lookups, you may use the `Validator::fakeDnsLookups` method to [fake DNS lookups](#rule-active-url) while any other requested validations, such as `rfc`, continue to run:
+Puesto que sus pruebas no deberían depender de búsquedas DNS en vivo, puede utilizar el método `Validator::fakeDnsLookups` para [falsificar las búsquedas DNS](#rule-active-url) mientras las demás validaciones solicitadas, como `rfc`, siguen ejecutándose:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1769,19 +1769,19 @@ use Illuminate\Support\Facades\Validator;
 Validator::fakeDnsLookups();
 ```
 
-This allows your application to keep using its existing validation rules while testing:
+Esto permite que su aplicación siga utilizando sus reglas de validación existentes mientras realiza las pruebas:
 
 ```php
 'email' => ['required', 'email:rfc,dns'],
 ```
 
 > [!WARNING]
-> The `dns` and `spoof` validators require the PHP `intl` extension.
+> Los validadores `dns` y `spoof` requieren la extensión `intl` de PHP.
 
 <a name="rule-encoding"></a>
 #### encoding:*encoding_type*
 
-The field under validation must match the specified character encoding. This rule uses PHP's `mb_check_encoding` function to verify the encoding of the given file or string value. For convenience, the `encoding` rule may be constructed using Laravel's fluent file rule builder:
+El campo que se está validando debe coincidir con la codificación de caracteres especificada. Esta regla utiliza la función `mb_check_encoding` de PHP para verificar la codificación del archivo o valor de cadena indicado. Para mayor comodidad, la regla `encoding` puede construirse utilizando el constructor fluido de reglas de archivos de Laravel:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1799,12 +1799,12 @@ Validator::validate($input, [
 <a name="rule-ends-with"></a>
 #### ends_with:_foo_,_bar_,...
 
-The field under validation must end with one of the given values.
+El campo que se está validando debe terminar con uno de los valores indicados.
 
 <a name="rule-enum"></a>
 #### enum
 
-The `Enum` rule is a class-based rule that validates whether the field under validation contains a valid enum value. The `Enum` rule accepts the name of the enum as its only constructor argument. When validating primitive values, a backed Enum should be provided to the `Enum` rule:
+La regla `Enum` es una regla basada en clases que valida si el campo que se está validando contiene un valor de enumeración válido. La regla `Enum` acepta el nombre de la enumeración como su único argumento de constructor. Al validar valores primitivos, debe proporcionarse un Enum respaldado a la regla `Enum`:
 
 ```php
 use App\Enums\ServerStatus;
@@ -1815,7 +1815,7 @@ $request->validate([
 ]);
 ```
 
-The `Enum` rule's `only` and `except` methods may be used to limit which enum cases should be considered valid:
+La regla `Enum` tiene métodos `only` y `except` que pueden utilizarse para limitar qué casos de la enumeración deben considerarse válidos:
 
 ```php
 Rule::enum(ServerStatus::class)
@@ -1825,7 +1825,7 @@ Rule::enum(ServerStatus::class)
     ->except([ServerStatus::Pending, ServerStatus::Active]);
 ```
 
-The `when` method may be used to conditionally modify the `Enum` rule:
+El método `when` puede utilizarse para modificar condicionalmente la regla `Enum`:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -1842,14 +1842,14 @@ Rule::enum(ServerStatus::class)
 <a name="rule-exclude"></a>
 #### exclude
 
-The field under validation will be excluded from the request data returned by the `validate` and `validated` methods.
+El campo que se está validando se excluirá de los datos de la solicitud devueltos por los métodos `validate` y `validated`.
 
 <a name="rule-exclude-if"></a>
 #### exclude_if:_anotherfield_,_value_
 
-The field under validation will be excluded from the request data returned by the `validate` and `validated` methods if the _anotherfield_ field is equal to _value_.
+El campo que se está validando se excluirá de los datos de la solicitud devueltos por los métodos `validate` y `validated` si el campo _anotherfield_ es igual a _value_.
 
-If complex conditional exclusion logic is required, you may utilize the `Rule::excludeIf` method. This method accepts a boolean or a closure. When given a closure, the closure should return `true` or `false` to indicate if the field under validation should be excluded:
+Si se requiere una lógica de exclusión condicional compleja, puede utilizar el método `Rule::excludeIf`. Este método acepta un booleano o una closure. Cuando se le proporciona una closure, esta debe devolver `true` o `false` para indicar si el campo que se está validando debe excluirse:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1867,9 +1867,9 @@ Validator::make($request->all(), [
 <a name="rule-exclude-unless"></a>
 #### exclude_unless:_anotherfield_,_value_
 
-The field under validation will be excluded from the request data returned by the `validate` and `validated` methods unless _anotherfield_'s field is equal to _value_. If _value_ is `null` (`exclude_unless:name,null`), the field under validation will be excluded unless the comparison field is `null` or the comparison field is missing from the request data.
+El campo que se está validando se excluirá de los datos de la solicitud devueltos por los métodos `validate` y `validated` a menos que el campo de _anotherfield_ sea igual a _value_. Si _value_ es `null` (`exclude_unless:name,null`), el campo que se está validando se excluirá a menos que el campo de comparación sea `null` o el campo de comparación no esté presente en los datos de la solicitud.
 
-If complex conditional exclusion logic is required, you may utilize the `Rule::excludeUnless` method. This method accepts a boolean or a closure. When given a closure, the closure should return `true` or `false` to indicate if the field under validation should not be excluded:
+Si se requiere una lógica de exclusión condicional compleja, puede utilizar el método `Rule::excludeUnless`. Este método acepta un booleano o una closure. Cuando se le proporciona una closure, esta debe devolver `true` o `false` para indicar si el campo que se está validando no debe excluirse:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1887,49 +1887,49 @@ Validator::make($request->all(), [
 <a name="rule-exclude-with"></a>
 #### exclude_with:_anotherfield_
 
-The field under validation will be excluded from the request data returned by the `validate` and `validated` methods if the _anotherfield_ field is present.
+El campo que se está validando se excluirá de los datos de la solicitud devueltos por los métodos `validate` y `validated` si el campo _anotherfield_ está presente.
 
 <a name="rule-exclude-without"></a>
 #### exclude_without:_anotherfield_
 
-The field under validation will be excluded from the request data returned by the `validate` and `validated` methods if the _anotherfield_ field is not present.
+El campo que se está validando se excluirá de los datos de la solicitud devueltos por los métodos `validate` y `validated` si el campo _anotherfield_ no está presente.
 
 <a name="rule-exists"></a>
 #### exists:_table_,_column_
 
-The field under validation must exist in a given database table.
+El campo que se está validando debe existir en una tabla determinada de la base de datos.
 
 <a name="basic-usage-of-exists-rule"></a>
-#### Basic Usage of Exists Rule
+#### Uso básico de la regla exists
 
 ```php
 'state' => ['exists:states']
 ```
 
-If the `column` option is not specified, the field name will be used. So, in this case, the rule will validate that the `states` database table contains a record with a `state` column value matching the request's `state` attribute value.
+Si no se especifica la opción `column`, se utilizará el nombre del campo. Así, en este caso, la regla validará que la tabla `states` de la base de datos contenga un registro con un valor de la columna `state` que coincida con el valor del atributo `state` de la solicitud.
 
 <a name="specifying-a-custom-column-name"></a>
-#### Specifying a Custom Column Name
+#### Especificación de un nombre de columna personalizado
 
-You may explicitly specify the database column name that should be used by the validation rule by placing it after the database table name:
+Puede especificar explícitamente el nombre de la columna de la base de datos que debe utilizar la regla de validación colocándolo después del nombre de la tabla de la base de datos:
 
 ```php
 'state' => ['exists:states,abbreviation']
 ```
 
-Occasionally, you may need to specify a specific database connection to be used for the `exists` query. You can accomplish this by prepending the connection name to the table name:
+En ocasiones, puede necesitar especificar una conexión de base de datos específica que deba utilizarse para la consulta `exists`. Puede lograrlo anteponiendo el nombre de la conexión al nombre de la tabla:
 
 ```php
 'email' => ['exists:connection.staff,email']
 ```
 
-Instead of specifying the table name directly, you may specify the Eloquent model which should be used to determine the table name:
+En lugar de especificar directamente el nombre de la tabla, puede especificar el modelo Eloquent que debe utilizarse para determinar el nombre de la tabla:
 
 ```php
 'user_id' => ['exists:App\Models\User,id']
 ```
 
-If you would like to customize the query executed by the validation rule, you may use the `Rule` class to fluently define the rule.
+Si desea personalizar la consulta ejecutada por la regla de validación, puede utilizar la clase `Rule` para definir la regla de forma fluida.
 
 ```php
 use Illuminate\Database\Query\Builder;
@@ -1946,69 +1946,69 @@ Validator::make($data, [
 ]);
 ```
 
-You may explicitly specify the database column name that should be used by the `exists` rule generated by the `Rule::exists` method by providing the column name as the second argument to the `exists` method:
+Puede especificar explícitamente el nombre de la columna de la base de datos que debe utilizar la regla `exists` generada por el método `Rule::exists` proporcionando el nombre de la columna como segundo argumento al método `exists`:
 
 ```php
 'state' => [Rule::exists('states', 'abbreviation')],
 ```
 
-Sometimes, you may wish to validate whether an array of values exists in the database. You can do so by adding both the `exists` and [array](#rule-array) rules to the field being validated:
+A veces, puede desear validar si un arreglo de valores existe en la base de datos. Puede hacerlo añadiendo las reglas `exists` y [array](#rule-array) al campo que se está validando:
 
 ```php
 'states' => ['array', Rule::exists('states', 'abbreviation')],
 ```
 
-When both of these rules are assigned to a field, Laravel will automatically build a single query to determine if all of the given values exist in the specified table.
+Cuando ambas reglas se asignan a un campo, Laravel construirá automáticamente una sola consulta para determinar si todos los valores indicados existen en la tabla especificada.
 
 <a name="rule-extensions"></a>
 #### extensions:_foo_,_bar_,...
 
-The file under validation must have a user-assigned extension corresponding to one of the listed extensions:
+El archivo que se está validando debe tener una extensión asignada por el usuario que corresponda a una de las extensiones enumeradas:
 
 ```php
 'photo' => ['required', 'extensions:jpg,png'],
 ```
 
 > [!WARNING]
-> You should never rely on validating a file by its user-assigned extension alone. This rule should typically always be used in combination with the [mimes](#rule-mimes) or [mimetypes](#rule-mimetypes) rules.
+> Nunca debe confiar únicamente en validar un archivo según su extensión asignada por el usuario. Esta regla debe utilizarse, por lo general, siempre en combinación con las reglas [mimes](#rule-mimes) o [mimetypes](#rule-mimetypes).
 
 <a name="rule-file"></a>
 #### file
 
-The field under validation must be a successfully uploaded file.
+El campo que se está validando debe ser un archivo subido correctamente.
 
 <a name="rule-filled"></a>
 #### filled
 
-The field under validation must not be empty when it is present.
+El campo que se está validando no debe estar vacío cuando está presente.
 
 <a name="rule-gt"></a>
 #### gt:_field_
 
-The field under validation must be greater than the given _field_ or _value_. The two fields must be of the same type. Strings, numerics, arrays, and files are evaluated using the same conventions as the [size](#rule-size) rule.
+El campo que se está validando debe ser mayor que el _field_ o _value_ indicado. Ambos campos deben ser del mismo tipo. Las cadenas, los valores numéricos, los arreglos y los archivos se evalúan utilizando las mismas convenciones que en la regla [size](#rule-size).
 
 <a name="rule-gte"></a>
 #### gte:_field_
 
-The field under validation must be greater than or equal to the given _field_ or _value_. The two fields must be of the same type. Strings, numerics, arrays, and files are evaluated using the same conventions as the [size](#rule-size) rule.
+El campo que se está validando debe ser mayor o igual que el _field_ o _value_ indicado. Ambos campos deben ser del mismo tipo. Las cadenas, los valores numéricos, los arreglos y los archivos se evalúan utilizando las mismas convenciones que en la regla [size](#rule-size).
 
 <a name="rule-hex-color"></a>
 #### hex_color
 
-The field under validation must contain a valid color value in [hexadecimal](https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color) format.
+El campo que se está validando debe contener un valor de color válido en formato [hexadecimal](https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color).
 
 <a name="rule-image"></a>
 #### image
 
-The file under validation must be an image (jpg, jpeg, png, bmp, gif, webp, avif, heic, or heif).
+El archivo que se está validando debe ser una imagen (jpg, jpeg, png, bmp, gif, webp, avif, heic o heif).
 
 > [!WARNING]
-> By default, the image rule does not allow SVG files due to the possibility of XSS vulnerabilities. If you need to allow SVG files, you may provide the `allow_svg` directive to the `image` rule (`image:allow_svg`).
+> De forma predeterminada, la regla image no permite archivos SVG debido a la posibilidad de vulnerabilidades XSS. Si necesita permitir archivos SVG, puede proporcionar la directiva `allow_svg` a la regla `image` (`image:allow_svg`).
 
 <a name="rule-in"></a>
 #### in:_foo_,_bar_,...
 
-The field under validation must be included in the given list of values. Since this rule often requires you to `implode` an array, the `Rule::in` method may be used to fluently construct the rule:
+El campo que se está validando debe estar incluido en la lista de valores indicada. Puesto que esta regla a menudo requiere que usted `implode` un arreglo, puede utilizar el método `Rule::in` para construir la regla de forma fluida:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2022,7 +2022,7 @@ Validator::make($data, [
 ]);
 ```
 
-When the `in` rule is combined with the `array` rule, each value in the input array must be present within the list of values provided to the `in` rule. In the following example, the `LAS` airport code in the input array is invalid since it is not contained in the list of airports provided to the `in` rule:
+Cuando la regla `in` se combina con la regla `array`, cada valor del arreglo de entrada debe estar presente dentro de la lista de valores proporcionada a la regla `in`. En el siguiente ejemplo, el código de aeropuerto `LAS` del arreglo de entrada no es válido porque no está contenido en la lista de aeropuertos proporcionada a la regla `in`:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2044,12 +2044,12 @@ Validator::make($input, [
 <a name="rule-in-array"></a>
 #### in_array:_anotherfield_.*
 
-The field under validation must exist in _anotherfield_'s values.
+El campo que se está validando debe existir entre los valores de _anotherfield_.
 
 <a name="rule-in-array-keys"></a>
 #### in_array_keys:_value_.*
 
-The field under validation must be an array having at least one of the given _values_ as a key within the array:
+El campo que se está validando debe ser un arreglo que tenga al menos uno de los _valores_ indicados como clave dentro del arreglo:
 
 ```php
 'config' => ['array', 'in_array_keys:timezone']
@@ -2058,23 +2058,23 @@ The field under validation must be an array having at least one of the given _va
 <a name="rule-integer"></a>
 #### integer
 
-The field under validation must be an integer.
+El campo que se está validando debe ser un entero.
 
-You may use the `strict` parameter to only consider the field valid if its type is `integer`. Strings with integer values will be considered invalid:
+Puede utilizar el parámetro `strict` para considerar el campo válido solo si su tipo es `integer`. Las cadenas con valores enteros se considerarán no válidas:
 
 ```php
 'age' => ['integer:strict']
 ```
 
 > [!WARNING]
-> This validation rule does not verify that the input is of the "integer" variable type, only that the input is of a type accepted by PHP's `FILTER_VALIDATE_INT` rule. If you need to validate the input as being a number please use this rule in combination with [the `numeric` validation rule](#rule-numeric).
+> Esta regla de validación no verifica que la entrada sea del tipo de variable "integer", solo que la entrada es de un tipo aceptado por la regla `FILTER_VALIDATE_INT` de PHP. Si necesita validar que la entrada es un número, utilice esta regla en combinación con [la regla de validación `numeric`](#rule-numeric).
 
 <a name="rule-ip"></a>
 #### ip
 
-The field under validation must be an IP address.
+El campo que se está validando debe ser una dirección IP.
 
-You may also use the `Rule::ip` method, optionally restricting the IP version to `4` or `6`:
+También puede utilizar el método `Rule::ip`, restringiendo opcionalmente la versión de IP a `4` o `6`:
 
 ```php
 'ip_address' => [Rule::ip()],
@@ -2085,57 +2085,57 @@ You may also use the `Rule::ip` method, optionally restricting the IP version to
 <a name="ipv4"></a>
 #### ipv4
 
-The field under validation must be an IPv4 address.
+El campo que se está validando debe ser una dirección IPv4.
 
 <a name="ipv6"></a>
 #### ipv6
 
-The field under validation must be an IPv6 address.
+El campo que se está validando debe ser una dirección IPv6.
 
 <a name="rule-json"></a>
 #### json
 
-The field under validation must be a valid JSON string.
+El campo que se está validando debe ser una cadena JSON válida.
 
 <a name="rule-lt"></a>
 #### lt:_field_
 
-The field under validation must be less than the given _field_. The two fields must be of the same type. Strings, numerics, arrays, and files are evaluated using the same conventions as the [size](#rule-size) rule.
+El campo que se está validando debe ser menor que el _field_ indicado. Ambos campos deben ser del mismo tipo. Las cadenas, los valores numéricos, los arreglos y los archivos se evalúan utilizando las mismas convenciones que en la regla [size](#rule-size).
 
 <a name="rule-lte"></a>
 #### lte:_field_
 
-The field under validation must be less than or equal to the given _field_. The two fields must be of the same type. Strings, numerics, arrays, and files are evaluated using the same conventions as the [size](#rule-size) rule.
+El campo que se está validando debe ser menor o igual que el _field_ indicado. Ambos campos deben ser del mismo tipo. Las cadenas, los valores numéricos, los arreglos y los archivos se evalúan utilizando las mismas convenciones que en la regla [size](#rule-size).
 
 <a name="rule-lowercase"></a>
 #### lowercase
 
-The field under validation must be lowercase.
+El campo que se está validando debe estar en minúsculas.
 
 <a name="rule-list"></a>
 #### list
 
-The field under validation must be an array that is a list. An array is considered a list if its keys consist of consecutive numbers from 0 to `count($array) - 1`.
+El campo que se está validando debe ser un arreglo que sea una lista. Un arreglo se considera una lista si sus claves consisten en números consecutivos desde 0 hasta `count($array) - 1`.
 
 <a name="rule-mac"></a>
 #### mac_address
 
-The field under validation must be a MAC address.
+El campo que se está validando debe ser una dirección MAC.
 
 <a name="rule-max"></a>
 #### max:_value_
 
-The field under validation must be less than or equal to a maximum _value_. Strings, numerics, arrays, and files are evaluated in the same fashion as the [size](#rule-size) rule.
+El campo que se está validando debe ser menor o igual que un _valor_ máximo. Las cadenas, los valores numéricos, los arreglos y los archivos se evalúan del mismo modo que en la regla [size](#rule-size).
 
 <a name="rule-max-digits"></a>
 #### max_digits:_value_
 
-The integer under validation must have a maximum length of _value_.
+El entero que se está validando debe tener una longitud máxima de _value_.
 
 <a name="rule-mimetypes"></a>
 #### mimetypes:_text/plain_,...
 
-The file under validation must match one of the given MIME types:
+El archivo que se está validando debe coincidir con uno de los tipos MIME indicados:
 
 ```php
 'video' => ['mimetypes:video/avi,video/mpeg,video/quicktime'],
@@ -2143,73 +2143,73 @@ The file under validation must match one of the given MIME types:
 'media' => ['mimetypes:image/*,video/*'],
 ```
 
-To determine the MIME type of the uploaded file, the file's contents will be read and the framework will attempt to guess the MIME type, which may be different from the client's provided MIME type.
+Para determinar el tipo MIME del archivo subido, se leerá el contenido del archivo y el framework intentará adivinar el tipo MIME, que puede diferir del tipo MIME proporcionado por el cliente.
 
 <a name="rule-mimes"></a>
 #### mimes:_foo_,_bar_,...
 
-The file under validation must have a MIME type corresponding to one of the listed extensions:
+El archivo que se está validando debe tener un tipo MIME que corresponda a una de las extensiones enumeradas:
 
 ```php
 'photo' => ['mimes:jpg,bmp,png']
 ```
 
-Even though you only need to specify the extensions, this rule actually validates the MIME type of the file by reading the file's contents and guessing its MIME type. A full listing of MIME types and their corresponding extensions may be found at the following location:
+Aunque solo necesita especificar las extensiones, esta regla en realidad valida el tipo MIME del archivo leyendo el contenido del archivo y adivinando su tipo MIME. En la siguiente ubicación puede encontrarse una lista completa de tipos MIME y sus extensiones correspondientes:
 
 [https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/mime.types](https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/mime.types)
 
 <a name="mime-types-and-extensions"></a>
-#### MIME Types and Extensions
+#### Tipos MIME y extensiones
 
-This validation rule does not verify agreement between the MIME type and the extension the user assigned to the file. For example, the `mimes:png` validation rule would consider a file containing valid PNG content to be a valid PNG image, even if the file is named `photo.txt`. If you would like to validate the user-assigned extension of the file, you may use the [extensions](#rule-extensions) rule.
+Esta regla de validación no verifica la concordancia entre el tipo MIME y la extensión asignada por el usuario al archivo. Por ejemplo, la regla de validación `mimes:png` consideraría que un archivo que contiene contenido PNG válido es una imagen PNG válida, aunque el archivo se llame `photo.txt`. Si desea validar la extensión asignada por el usuario al archivo, puede utilizar la regla [extensions](#rule-extensions).
 
 > [!WARNING]
-> Passing image validation does not prevent a file from being executed as PHP if it is stored with a `.php` extension. A file that begins with GIF or JPEG magic bytes can pass `mimes:gif` or `mimes:jpg` validation while also containing a PHP payload. Always use a system-generated filename (e.g. `hashName()`) when storing uploaded files, and configure your web server to deny PHP execution inside storage directories.
+> Pasar la validación de imagen no impide que un archivo se ejecute como PHP si se almacena con una extensión `.php`. Un archivo que comienza con bytes mágicos GIF o JPEG puede pasar la validación `mimes:gif` o `mimes:jpg` y contener también una carga útil de PHP. Utilice siempre un nombre de archivo generado por el sistema (p. ej., `hashName()`) al almacenar archivos subidos y configure su servidor web para denegar la ejecución de PHP dentro de los directorios de almacenamiento.
 
 <a name="rule-min"></a>
 #### min:_value_
 
-The field under validation must have a minimum _value_. Strings, numerics, arrays, and files are evaluated in the same fashion as the [size](#rule-size) rule.
+El campo que se está validando debe tener un _valor_ mínimo. Las cadenas, los valores numéricos, los arreglos y los archivos se evalúan del mismo modo que en la regla [size](#rule-size).
 
 <a name="rule-min-digits"></a>
 #### min_digits:_value_
 
-The integer under validation must have a minimum length of _value_.
+El entero que se está validando debe tener una longitud mínima de _value_.
 
 <a name="rule-multiple-of"></a>
 #### multiple_of:_value_
 
-The field under validation must be a multiple of _value_.
+El campo que se está validando debe ser un múltiplo de _value_.
 
 <a name="rule-missing"></a>
 #### missing
 
-The field under validation must not be present in the input data.
+El campo que se está validando no debe estar presente en los datos de entrada.
 
 <a name="rule-missing-if"></a>
 #### missing_if:_anotherfield_,_value_,...
 
-The field under validation must not be present if the _anotherfield_ field is equal to any _value_.
+El campo que se está validando no debe estar presente si el campo _anotherfield_ es igual a cualquier _value_.
 
 <a name="rule-missing-unless"></a>
 #### missing_unless:_anotherfield_,_value_
 
-The field under validation must not be present unless the _anotherfield_ field is equal to any _value_.
+El campo que se está validando no debe estar presente a menos que el campo _anotherfield_ sea igual a cualquier _value_.
 
 <a name="rule-missing-with"></a>
 #### missing_with:_foo_,_bar_,...
 
-The field under validation must not be present _only if_ any of the other specified fields are present.
+El campo que se está validando no debe estar presente _solo si_ alguno de los demás campos especificados está presente.
 
 <a name="rule-missing-with-all"></a>
 #### missing_with_all:_foo_,_bar_,...
 
-The field under validation must not be present _only if_ all of the other specified fields are present.
+El campo que se está validando no debe estar presente _solo si_ todos los demás campos especificados están presentes.
 
 <a name="rule-not-in"></a>
 #### not_in:_foo_,_bar_,...
 
-The field under validation must not be included in the given list of values. The `Rule::notIn` method may be used to fluently construct the rule:
+El campo que se está validando no debe estar incluido en la lista de valores indicada. El método `Rule::notIn` puede utilizarse para construir la regla de forma fluida:
 
 ```php
 use Illuminate\Validation\Rule;
@@ -2225,21 +2225,21 @@ Validator::make($data, [
 <a name="rule-not-regex"></a>
 #### not_regex:_pattern_
 
-The field under validation must not match the given regular expression.
+El campo que se está validando no debe coincidir con la expresión regular indicada.
 
-Internally, this rule uses the PHP `preg_match` function. The pattern specified should obey the same formatting required by `preg_match` and thus also include valid delimiters. For example: `'email' => ['not_regex:/^.+$/i']`.
+Internamente, esta regla utiliza la función `preg_match` de PHP. El patrón especificado debe obedecer el mismo formato requerido por `preg_match` y, por tanto, incluir también delimitadores válidos. Por ejemplo: `'email' => ['not_regex:/^.+$/i']`.
 
 <a name="rule-nullable"></a>
 #### nullable
 
-The field under validation may be `null`.
+El campo que se está validando puede ser `null`.
 
 <a name="rule-numeric"></a>
 #### numeric
 
-The field under validation must be [numeric](https://www.php.net/manual/en/function.is-numeric.php).
+El campo que se está validando debe ser [numérico](https://www.php.net/manual/en/function.is-numeric.php).
 
-You may use the `strict` parameter to only consider the field valid if its value is an integer or float type. Numeric strings will be considered invalid:
+Puede utilizar el parámetro `strict` para considerar el campo válido solo si su valor es de tipo entero o de coma flotante. Las cadenas numéricas se considerarán no válidas:
 
 ```php
 'amount' => ['numeric:strict']
@@ -2248,57 +2248,57 @@ You may use the `strict` parameter to only consider the field valid if its value
 <a name="rule-present"></a>
 #### present
 
-The field under validation must exist in the input data.
+El campo que se está validando debe existir en los datos de entrada.
 
 <a name="rule-present-if"></a>
 #### present_if:_anotherfield_,_value_,...
 
-The field under validation must be present if the _anotherfield_ field is equal to any _value_.
+El campo que se está validando debe estar presente si el campo _anotherfield_ es igual a cualquier _value_.
 
 <a name="rule-present-unless"></a>
 #### present_unless:_anotherfield_,_value_
 
-The field under validation must be present unless the _anotherfield_ field is equal to any _value_.
+El campo que se está validando debe estar presente a menos que el campo _anotherfield_ sea igual a cualquier _value_.
 
 <a name="rule-present-with"></a>
 #### present_with:_foo_,_bar_,...
 
-The field under validation must be present _only if_ any of the other specified fields are present.
+El campo que se está validando debe estar presente _solo si_ alguno de los demás campos especificados está presente.
 
 <a name="rule-present-with-all"></a>
 #### present_with_all:_foo_,_bar_,...
 
-The field under validation must be present _only if_ all of the other specified fields are present.
+El campo que se está validando debe estar presente _solo si_ todos los demás campos especificados están presentes.
 
 <a name="rule-prohibited"></a>
 #### prohibited
 
-The field under validation must be missing or empty. A field is "empty" if it meets one of the following criteria:
+El campo que se está validando debe estar ausente o vacío. Un campo está "vacío" si cumple uno de los siguientes criterios:
 
 <div class="content-list" markdown="1">
 
-- The value is `null`.
-- The value is an empty string.
-- The value is an empty array or empty `Countable` object.
-- The value is an uploaded file with an empty path.
+- El valor es `null`.
+- El valor es una cadena vacía.
+- El valor es un arreglo vacío o un objeto `Countable` vacío.
+- El valor es un archivo subido con una ruta vacía.
 
 </div>
 
 <a name="rule-prohibited-if"></a>
 #### prohibited_if:_anotherfield_,_value_,...
 
-The field under validation must be missing or empty if the _anotherfield_ field is equal to any _value_. A field is "empty" if it meets one of the following criteria:
+El campo que se está validando debe estar ausente o vacío si el campo _anotherfield_ es igual a cualquier _value_. Un campo está "vacío" si cumple uno de los siguientes criterios:
 
 <div class="content-list" markdown="1">
 
-- The value is `null`.
-- The value is an empty string.
-- The value is an empty array or empty `Countable` object.
-- The value is an uploaded file with an empty path.
+- El valor es `null`.
+- El valor es una cadena vacía.
+- El valor es un arreglo vacío o un objeto `Countable` vacío.
+- El valor es un archivo subido con una ruta vacía.
 
 </div>
 
-If complex conditional prohibition logic is required, you may utilize the `Rule::prohibitedIf` method. This method accepts a boolean or a closure. When given a closure, the closure should return `true` or `false` to indicate if the field under validation should be prohibited:
+Si se requiere una lógica de prohibición condicional compleja, puede utilizar el método `Rule::prohibitedIf`. Este método acepta un booleano o una closure. Cuando se le proporciona una closure, esta debe devolver `true` o `false` para indicar si el campo que se está validando debe prohibirse:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2315,28 +2315,28 @@ Validator::make($request->all(), [
 <a name="rule-prohibited-if-accepted"></a>
 #### prohibited_if_accepted:_anotherfield_,...
 
-The field under validation must be missing or empty if the _anotherfield_ field is equal to `"yes"`, `"on"`, `1`, `"1"`, `true`, or `"true"`.
+El campo que se está validando debe estar ausente o vacío si el campo _anotherfield_ es igual a `"yes"`, `"on"`, `1`, `"1"`, `true` o `"true"`.
 
 <a name="rule-prohibited-if-declined"></a>
 #### prohibited_if_declined:_anotherfield_,...
 
-The field under validation must be missing or empty if the _anotherfield_ field is equal to `"no"`, `"off"`, `0`, `"0"`, `false`, or `"false"`.
+El campo que se está validando debe estar ausente o vacío si el campo _anotherfield_ es igual a `"no"`, `"off"`, `0`, `"0"`, `false` o `"false"`.
 
 <a name="rule-prohibited-unless"></a>
 #### prohibited_unless:_anotherfield_,_value_,...
 
-The field under validation must be missing or empty unless the _anotherfield_ field is equal to any _value_. A field is "empty" if it meets one of the following criteria:
+El campo que se está validando debe estar ausente o vacío a menos que el campo _anotherfield_ sea igual a cualquier _value_. Un campo está "vacío" si cumple uno de los siguientes criterios:
 
 <div class="content-list" markdown="1">
 
-- The value is `null`.
-- The value is an empty string.
-- The value is an empty array or empty `Countable` object.
-- The value is an uploaded file with an empty path.
+- El valor es `null`.
+- El valor es una cadena vacía.
+- El valor es un arreglo vacío o un objeto `Countable` vacío.
+- El valor es un archivo subido con una ruta vacía.
 
 </div>
 
-If complex conditional prohibition logic is required, you may utilize the `Rule::prohibitedUnless` method. This method accepts a boolean or a closure. When given a closure, the closure should return `true` or `false` to indicate if the field under validation should not be prohibited:
+Si se requiere una lógica de prohibición condicional compleja, puede utilizar el método `Rule::prohibitedUnless`. Este método acepta un booleano o una closure. Cuando se le proporciona una closure, esta debe devolver `true` o `false` para indicar si el campo que se está validando no debe prohibirse:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2354,44 +2354,44 @@ Validator::make($request->all(), [
 <a name="rule-prohibits"></a>
 #### prohibits:_anotherfield_,...
 
-If the field under validation is not missing or empty, all fields in _anotherfield_ must be missing or empty. A field is "empty" if it meets one of the following criteria:
+Si el campo que se está validando no está ausente ni vacío, todos los campos de _anotherfield_ deben estar ausentes o vacíos. Un campo está "vacío" si cumple uno de los siguientes criterios:
 
 <div class="content-list" markdown="1">
 
-- The value is `null`.
-- The value is an empty string.
-- The value is an empty array or empty `Countable` object.
-- The value is an uploaded file with an empty path.
+- El valor es `null`.
+- El valor es una cadena vacía.
+- El valor es un arreglo vacío o un objeto `Countable` vacío.
+- El valor es un archivo subido con una ruta vacía.
 
 </div>
 
 <a name="rule-regex"></a>
 #### regex:_pattern_
 
-The field under validation must match the given regular expression.
+El campo que se está validando debe coincidir con la expresión regular indicada.
 
-Internally, this rule uses the PHP `preg_match` function. The pattern specified should obey the same formatting required by `preg_match` and thus also include valid delimiters. For example: `'email' => ['regex:/^.+@.+$/i']`.
+Internamente, esta regla utiliza la función `preg_match` de PHP. El patrón especificado debe obedecer el mismo formato requerido por `preg_match` y, por tanto, incluir también delimitadores válidos. Por ejemplo: `'email' => ['regex:/^.+@.+$/i']`.
 
 <a name="rule-required"></a>
 #### required
 
-The field under validation must be present in the input data and not empty. A field is "empty" if it meets one of the following criteria:
+El campo que se está validando debe estar presente en los datos de entrada y no estar vacío. Un campo está "vacío" si cumple uno de los siguientes criterios:
 
 <div class="content-list" markdown="1">
 
-- The value is `null`.
-- The value is an empty string.
-- The value is an empty array or empty `Countable` object.
-- The value is an uploaded file with no path.
+- El valor es `null`.
+- El valor es una cadena vacía.
+- El valor es un arreglo vacío o un objeto `Countable` vacío.
+- El valor es un archivo subido sin ruta.
 
 </div>
 
 <a name="rule-required-if"></a>
 #### required_if:_anotherfield_,_value_,...
 
-The field under validation must be present and not empty if the _anotherfield_ field is equal to any _value_.
+El campo que se está validando debe estar presente y no vacío si el campo _anotherfield_ es igual a cualquier _value_.
 
-If you would like to construct a more complex condition for the `required_if` rule, you may use the `Rule::requiredIf` method. This method accepts a boolean or a closure. When passed a closure, the closure should return `true` or `false` to indicate if the field under validation is required:
+Si desea construir una condición más compleja para la regla `required_if`, puede utilizar el método `Rule::requiredIf`. Este método acepta un booleano o una closure. Cuando se le pasa una closure, esta debe devolver `true` o `false` para indicar si el campo que se está validando es obligatorio:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2409,19 +2409,19 @@ Validator::make($request->all(), [
 <a name="rule-required-if-accepted"></a>
 #### required_if_accepted:_anotherfield_,...
 
-The field under validation must be present and not empty if the _anotherfield_ field is equal to `"yes"`, `"on"`, `1`, `"1"`, `true`, or `"true"`.
+El campo que se está validando debe estar presente y no vacío si el campo _anotherfield_ es igual a `"yes"`, `"on"`, `1`, `"1"`, `true` o `"true"`.
 
 <a name="rule-required-if-declined"></a>
 #### required_if_declined:_anotherfield_,...
 
-The field under validation must be present and not empty if the _anotherfield_ field is equal to `"no"`, `"off"`, `0`, `"0"`, `false`, or `"false"`.
+El campo que se está validando debe estar presente y no vacío si el campo _anotherfield_ es igual a `"no"`, `"off"`, `0`, `"0"`, `false` o `"false"`.
 
 <a name="rule-required-unless"></a>
 #### required_unless:_anotherfield_,_value_,...
 
-The field under validation must be present and not empty unless the _anotherfield_ field is equal to any _value_. This also means _anotherfield_ must be present in the request data unless _value_ is `null`. If _value_ is `null` (`required_unless:name,null`), the field under validation will be required unless the comparison field is `null` or the comparison field is missing from the request data.
+El campo que se está validando debe estar presente y no vacío a menos que el campo _anotherfield_ sea igual a cualquier _value_. Esto también significa que _anotherfield_ debe estar presente en los datos de la solicitud a menos que _value_ sea `null`. Si _value_ es `null` (`required_unless:name,null`), el campo que se está validando será obligatorio a menos que el campo de comparación sea `null` o el campo de comparación no esté presente en los datos de la solicitud.
 
-If you would like to construct a more complex condition for the `required_unless` rule, you may use the `Rule::requiredUnless` method. This method accepts a boolean or a closure. When passed a closure, the closure should return `true` or `false` to indicate if the field under validation is not required:
+Si desea construir una condición más compleja para la regla `required_unless`, puede utilizar el método `Rule::requiredUnless`. Este método acepta un booleano o una closure. Cuando se le pasa una closure, esta debe devolver `true` o `false` para indicar si el campo que se está validando no es obligatorio:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2439,37 +2439,37 @@ Validator::make($request->all(), [
 <a name="rule-required-with"></a>
 #### required_with:_foo_,_bar_,...
 
-The field under validation must be present and not empty _only if_ any of the other specified fields are present and not empty.
+El campo que se está validando debe estar presente y no vacío _solo si_ alguno de los demás campos especificados está presente y no vacío.
 
 <a name="rule-required-with-all"></a>
 #### required_with_all:_foo_,_bar_,...
 
-The field under validation must be present and not empty _only if_ all of the other specified fields are present and not empty.
+El campo que se está validando debe estar presente y no vacío _solo si_ todos los demás campos especificados están presentes y no vacíos.
 
 <a name="rule-required-without"></a>
 #### required_without:_foo_,_bar_,...
 
-The field under validation must be present and not empty _only when_ any of the other specified fields are empty or not present.
+El campo que se está validando debe estar presente y no vacío _solo cuando_ alguno de los demás campos especificados está vacío o no está presente.
 
 <a name="rule-required-without-all"></a>
 #### required_without_all:_foo_,_bar_,...
 
-The field under validation must be present and not empty _only when_ all of the other specified fields are empty or not present.
+El campo que se está validando debe estar presente y no vacío _solo cuando_ todos los demás campos especificados están vacíos o no están presentes.
 
 <a name="rule-required-array-keys"></a>
 #### required_array_keys:_foo_,_bar_,...
 
-The field under validation must be an array and must contain at least the specified keys.
+El campo que se está validando debe ser un arreglo y debe contener al menos las claves especificadas.
 
 <a name="rule-same"></a>
 #### same:_field_
 
-The given _field_ must match the field under validation.
+El _field_ indicado debe coincidir con el campo que se está validando.
 
 <a name="rule-size"></a>
 #### size:_value_
 
-The field under validation must have a size matching the given _value_. For string data, _value_ corresponds to the number of characters. For numeric data, _value_ corresponds to a given integer value (the attribute must also have the `numeric` or `integer` rule). For an array, _size_ corresponds to the `count` of the array. For files, _size_ corresponds to the file size in kilobytes. Let's look at some examples:
+El campo que se está validando debe tener un tamaño que coincida con el _valor_ indicado. Para datos de cadena, _value_ corresponde al número de caracteres. Para datos numéricos, _value_ corresponde a un valor entero indicado (el atributo también debe tener la regla `numeric` o `integer`). Para un arreglo, _size_ corresponde al `count` del arreglo. Para archivos, _size_ corresponde al tamaño del archivo en kilobytes. Veamos algunos ejemplos:
 
 ```php
 // Validate that a string is exactly 12 characters long...
@@ -2488,14 +2488,14 @@ The field under validation must have a size matching the given _value_. For stri
 <a name="rule-starts-with"></a>
 #### starts_with:_foo_,_bar_,...
 
-The field under validation must start with one of the given values.
+El campo que se está validando debe empezar con uno de los valores indicados.
 
 <a name="rule-string"></a>
 #### string
 
-The field under validation must be a string. If you would like to allow the field to also be `null`, you should assign the `nullable` rule to the field.
+El campo que se está validando debe ser una cadena. Si desea permitir que el campo también sea `null`, debe asignar la regla `nullable` al campo.
 
-For convenience, string validation rules may also be constructed using the fluent `Rule::string()` rule builder:
+Para mayor comodidad, las reglas de validación de cadenas también pueden construirse utilizando el constructor fluido de reglas `Rule::string()`:
 
 ```php
 use Illuminate\Validation\Rule;
@@ -2509,14 +2509,14 @@ use Illuminate\Validation\Rule;
 ],
 ```
 
-The string rule builder provides methods for common string constraints, including `alpha`, `alphaDash`, `alphaNumeric`, `ascii`, `between`, `doesntEndWith`, `doesntStartWith`, `endsWith`, `exactly`, `lowercase`, `max`, `min`, `startsWith`, and `uppercase`. Since the rule builder is conditionable, you may also use the `when` and `unless` methods to conditionally apply constraints.
+El constructor fluido de la regla de cadena proporciona métodos para restricciones comunes de cadena, como `alpha`, `alphaDash`, `alphaNumeric`, `ascii`, `between`, `doesntEndWith`, `doesntStartWith`, `endsWith`, `exactly`, `lowercase`, `max`, `min`, `startsWith` y `uppercase`. Puesto que el constructor de reglas es condicionable, también puede utilizar los métodos `when` y `unless` para aplicar restricciones condicionalmente.
 
 <a name="rule-timezone"></a>
 #### timezone
 
-The field under validation must be a valid timezone identifier according to the `DateTimeZone::listIdentifiers` method.
+El campo que se está validando debe ser un identificador de zona horaria válido según el método `DateTimeZone::listIdentifiers`.
 
-The arguments [accepted by the `DateTimeZone::listIdentifiers` method](https://www.php.net/manual/en/datetimezone.listidentifiers.php) may also be provided to this validation rule:
+Los argumentos [aceptados por el método `DateTimeZone::listIdentifiers`](https://www.php.net/manual/en/datetimezone.listidentifiers.php) también pueden proporcionarse a esta regla de validación:
 
 ```php
 'timezone' => ['required', 'timezone:all'];
@@ -2526,7 +2526,7 @@ The arguments [accepted by the `DateTimeZone::listIdentifiers` method](https://w
 'timezone' => ['required', 'timezone:per_country,US'];
 ```
 
-Alternatively, you may use the `Rule::timezone` method, passing any `listIdentifiers` arguments as an array:
+Como alternativa, puede utilizar el método `Rule::timezone`, pasando cualquier argumento de `listIdentifiers` como un arreglo:
 
 ```php
 'timezone' => [Rule::timezone(['per_country', 'US'])],
@@ -2535,35 +2535,35 @@ Alternatively, you may use the `Rule::timezone` method, passing any `listIdentif
 <a name="rule-unique"></a>
 #### unique:_table_,_column_
 
-The field under validation must not exist within the given database table.
+El campo que se está validando no debe existir dentro de la tabla de la base de datos indicada.
 
-**Specifying a Custom Table / Column Name:**
+**Especificación de un nombre de tabla / columna personalizado:**
 
-Instead of specifying the table name directly, you may specify the Eloquent model which should be used to determine the table name:
+En lugar de especificar directamente el nombre de la tabla, puede especificar el modelo Eloquent que debe utilizarse para determinar el nombre de la tabla:
 
 ```php
 'email' => ['unique:App\Models\User,email_address']
 ```
 
-The `column` option may be used to specify the field's corresponding database column. If the `column` option is not specified, the name of the field under validation will be used.
+La opción `column` puede utilizarse para especificar la columna de la base de datos correspondiente al campo. Si no se especifica la opción `column`, se utilizará el nombre del campo que se está validando.
 
 ```php
 'email' => ['unique:users,email_address']
 ```
 
-**Specifying a Custom Database Connection**
+**Especificación de una conexión de base de datos personalizada**
 
-Occasionally, you may need to set a custom connection for database queries made by the Validator. To accomplish this, you may prepend the connection name to the table name:
+En ocasiones, puede necesitar establecer una conexión personalizada para las consultas a la base de datos realizadas por el Validator. Para lograrlo, puede anteponer el nombre de la conexión al nombre de la tabla:
 
 ```php
 'email' => ['unique:connection.users,email_address']
 ```
 
-**Forcing a Unique Rule to Ignore a Given ID:**
+**Forzar que una regla única ignore un ID determinado:**
 
-Sometimes, you may wish to ignore a given ID during unique validation. For example, consider an "update profile" screen that includes the user's name, email address, and location. You will probably want to verify that the email address is unique. However, if the user only changes the name field and not the email field, you do not want a validation error to be thrown because the user is already the owner of the email address in question.
+A veces, puede desear ignorar un ID determinado durante la validación de unicidad. Por ejemplo, considere una pantalla de "actualizar perfil" que incluye el nombre, la dirección de correo electrónico y la ubicación del usuario. Probablemente querrá verificar que la dirección de correo electrónico sea única. Sin embargo, si el usuario solo cambia el campo de nombre y no el campo de correo electrónico, no querrá que se lance un error de validación porque el usuario ya es el propietario de la dirección de correo electrónico en cuestión.
 
-To instruct the validator to ignore the user's ID, we'll use the `Rule` class to fluently define the rule.
+Para indicar al validador que ignore el ID del usuario, utilizaremos la clase `Rule` para definir la regla de forma fluida.
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2578,43 +2578,43 @@ Validator::make($data, [
 ```
 
 > [!WARNING]
-> You should never pass any user controlled request input into the `ignore` method. Instead, you should only pass a system generated unique ID such as an auto-incrementing ID or UUID from an Eloquent model instance. Otherwise, your application will be vulnerable to an SQL injection attack.
+> Nunca debe pasar ninguna entrada de solicitud controlada por el usuario al método `ignore`. En su lugar, solo debe pasar un ID único generado por el sistema, como un ID autoincremental o un UUID, procedente de una instancia de modelo Eloquent. De lo contrario, su aplicación será vulnerable a un ataque de inyección SQL.
 
-Instead of passing the model key's value to the `ignore` method, you may also pass the entire model instance. Laravel will automatically extract the key from the model:
+En lugar de pasar el valor de la clave del modelo al método `ignore`, también puede pasar la instancia completa del modelo. Laravel extraerá automáticamente la clave del modelo:
 
 ```php
 Rule::unique('users')->ignore($user);
 ```
 
-If your table uses a primary key column name other than `id`, you may specify the name of the column when calling the `ignore` method:
+Si su tabla utiliza un nombre de columna de clave primaria distinto de `id`, puede especificar el nombre de la columna al llamar al método `ignore`:
 
 ```php
 Rule::unique('users')->ignore($user->id, 'user_id');
 ```
 
-By default, the `unique` rule will check the uniqueness of the column matching the name of the attribute being validated. However, you may pass a different column name as the second argument to the `unique` method:
+De forma predeterminada, la regla `unique` comprobará la unicidad de la columna que coincide con el nombre del atributo que se está validando. Sin embargo, puede pasar un nombre de columna diferente como segundo argumento al método `unique`:
 
 ```php
 Rule::unique('users', 'email_address')->ignore($user->id);
 ```
 
-**Adding Additional Where Clauses:**
+**Adición de cláusulas Where adicionales:**
 
-You may specify additional query conditions by customizing the query using the `where` method. For example, let's add a query condition that scopes the query to only search records that have an `account_id` column value of `1`:
+Puede especificar condiciones de consulta adicionales personalizando la consulta utilizando el método `where`. Por ejemplo, añadamos una condición de consulta que acote la consulta para buscar solo registros que tengan un valor de la columna `account_id` de `1`:
 
 ```php
 'email' => Rule::unique('users')->where(fn (Builder $query) => $query->where('account_id', 1))
 ```
 
-**Ignoring Soft Deleted Records in Unique Checks:**
+**Ignoración de registros eliminados suavemente en las comprobaciones de unicidad:**
 
-By default, the unique rule includes soft deleted records when determining uniqueness. To exclude soft deleted records from the uniqueness check, you may invoke the `withoutTrashed` method:
+De forma predeterminada, la regla de unicidad incluye los registros eliminados suavemente al determinar la unicidad. Para excluir los registros eliminados suavemente de la comprobación de unicidad, puede invocar el método `withoutTrashed`:
 
 ```php
 Rule::unique('users')->withoutTrashed();
 ```
 
-If your model uses a column name other than `deleted_at` for soft deleted records, you may provide the column name when invoking the `withoutTrashed` method:
+Si su modelo utiliza un nombre de columna distinto de `deleted_at` para los registros eliminados suavemente, puede proporcionar el nombre de la columna al invocar el método `withoutTrashed`:
 
 ```php
 Rule::unique('users')->withoutTrashed('was_deleted_at');
@@ -2623,14 +2623,14 @@ Rule::unique('users')->withoutTrashed('was_deleted_at');
 <a name="rule-uppercase"></a>
 #### uppercase
 
-The field under validation must be uppercase.
+El campo que se está validando debe estar en mayúsculas.
 
 <a name="rule-url"></a>
 #### url
 
-The field under validation must be a valid URL.
+El campo que se está validando debe ser una URL válida.
 
-If you would like to specify the URL protocols that should be considered valid, you may pass the protocols as validation rule parameters:
+Si desea especificar los protocolos de URL que deben considerarse válidos, puede pasar los protocolos como parámetros de la regla de validación:
 
 ```php
 'url' => ['url:http,https'],
@@ -2638,7 +2638,7 @@ If you would like to specify the URL protocols that should be considered valid, 
 'game' => ['url:minecraft,steam'],
 ```
 
-Alternatively, you may use the `Rule::url` method, specifying the allowed protocols via the `protocols` method:
+Como alternativa, puede utilizar el método `Rule::url`, especificando los protocolos permitidos mediante el método `protocols`:
 
 ```php
 'url' => [Rule::url()->protocols(['http', 'https'])],
@@ -2647,32 +2647,32 @@ Alternatively, you may use the `Rule::url` method, specifying the allowed protoc
 <a name="rule-ulid"></a>
 #### ulid
 
-The field under validation must be a valid [Universally Unique Lexicographically Sortable Identifier](https://github.com/ulid/spec) (ULID).
+El campo que se está validando debe ser un [Universally Unique Lexicographically Sortable Identifier](https://github.com/ulid/spec) (ULID) válido.
 
 <a name="rule-uuid"></a>
 #### uuid
 
-The field under validation must be a valid RFC 9562 (version 1, 3, 4, 5, 6, 7, or 8) universally unique identifier (UUID).
+El campo que se está validando debe ser un identificador universalmente único (UUID) RFC 9562 válido (versión 1, 3, 4, 5, 6, 7 u 8).
 
-You may also validate that the given UUID matches a UUID specification by version:
+También puede validar que el UUID indicado coincida con una especificación de UUID por versión:
 
 ```php
 'uuid' => ['uuid:4']
 ```
 
-Alternatively, you may use the `Rule::uuid` method and specify the UUID version via the `version` method:
+Como alternativa, puede utilizar el método `Rule::uuid` y especificar la versión del UUID mediante el método `version`:
 
 ```php
 'uuid' => [Rule::uuid()->version(4)],
 ```
 
 <a name="conditionally-adding-rules"></a>
-## Conditionally Adding Rules
+## Adición condicional de reglas
 
 <a name="skipping-validation-when-fields-have-certain-values"></a>
-#### Skipping Validation When Fields Have Certain Values
+#### Omisión de la validación cuando los campos tienen ciertos valores
 
-You may occasionally wish to not validate a given field if another field has a given value. You may accomplish this using the `exclude_if` validation rule. In this example, the `appointment_date` and `doctor_name` fields will not be validated if the `has_appointment` field has a value of `false`:
+En ocasiones puede desear no validar un campo determinado si otro campo tiene un valor determinado. Puede lograrlo utilizando la regla de validación `exclude_if`. En este ejemplo, los campos `appointment_date` y `doctor_name` no se validarán si el campo `has_appointment` tiene un valor de `false`:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2684,7 +2684,7 @@ $validator = Validator::make($data, [
 ]);
 ```
 
-Alternatively, you may use the `exclude_unless` rule to not validate a given field unless another field has a given value:
+Como alternativa, puede utilizar la regla `exclude_unless` para no validar un campo determinado a menos que otro campo tenga un valor determinado:
 
 ```php
 $validator = Validator::make($data, [
@@ -2695,9 +2695,9 @@ $validator = Validator::make($data, [
 ```
 
 <a name="validating-when-present"></a>
-#### Validating When Present
+#### Validación cuando está presente
 
-In some situations, you may wish to run validation checks against a field **only** if that field is present in the data being validated. To quickly accomplish this, add the `sometimes` rule to your rule list:
+En algunas situaciones, puede desear ejecutar comprobaciones de validación en un campo **solo** si ese campo está presente en los datos que se están validando. Para lograrlo rápidamente, añada la regla `sometimes` a su lista de reglas:
 
 ```php
 $validator = Validator::make($data, [
@@ -2705,15 +2705,15 @@ $validator = Validator::make($data, [
 ]);
 ```
 
-In the example above, the `email` field will only be validated if it is present in the `$data` array.
+En el ejemplo anterior, el campo `email` solo se validará si está presente en el arreglo `$data`.
 
 > [!NOTE]
-> If you are attempting to validate a field that should always be present but may be empty, check out [this note on optional fields](#a-note-on-optional-fields).
+> Si intenta validar un campo que debe estar siempre presente pero puede estar vacío, consulte [esta nota sobre los campos opcionales](#a-note-on-optional-fields).
 
 <a name="complex-conditional-validation"></a>
-#### Complex Conditional Validation
+#### Validación condicional compleja
 
-Sometimes you may wish to add validation rules based on more complex conditional logic. For example, you may wish to require a given field only if another field has a greater value than 100. Or, you may need two fields to have a given value only when another field is present. Adding these validation rules doesn't have to be a pain. First, create a `Validator` instance with your _static rules_ that never change:
+A veces puede desear añadir reglas de validación basadas en una lógica condicional más compleja. Por ejemplo, puede desear exigir un campo determinado solo si otro campo tiene un valor mayor que 100. O puede necesitar que dos campos tengan un valor determinado solo cuando otro campo está presente. Añadir estas reglas de validación no tiene por qué ser un engorro. En primer lugar, cree una instancia de `Validator` con sus _reglas estáticas_ que nunca cambian:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2724,7 +2724,7 @@ $validator = Validator::make($request->all(), [
 ]);
 ```
 
-Let's assume our web application is for game collectors. If a game collector registers with our application and they own more than 100 games, we want them to explain why they own so many games. For example, perhaps they run a game resale shop, or maybe they just enjoy collecting games. To conditionally add this requirement, we can use the `sometimes` method on the `Validator` instance.
+Supongamos que nuestra aplicación web es para coleccionistas de juegos. Si un coleccionista de juegos se registra en nuestra aplicación y posee más de 100 juegos, queremos que explique por qué posee tantos juegos. Por ejemplo, quizás tenga una tienda de reventa de juegos, o simplemente le guste coleccionarlos. Para añadir condicionalmente este requisito, podemos utilizar el método `sometimes` de la instancia de `Validator`.
 
 ```php
 use Illuminate\Support\Fluent;
@@ -2734,7 +2734,7 @@ $validator->sometimes('reason', ['required', 'max:500'], function (Fluent $input
 });
 ```
 
-The first argument passed to the `sometimes` method is the name of the field we are conditionally validating. The second argument is a list of the rules we want to add. If the closure passed as the third argument returns `true`, the rules will be added. This method makes it a breeze to build complex conditional validations. You may even add conditional validations for several fields at once:
+El primer argumento que se pasa al método `sometimes` es el nombre del campo que estamos validando condicionalmente. El segundo argumento es una lista de las reglas que queremos añadir. Si la closure pasada como tercer argumento devuelve `true`, las reglas se añadirán. Este método hace que construir validaciones condicionales complejas sea muy fácil. Incluso puede añadir validaciones condicionales para varios campos a la vez:
 
 ```php
 $validator->sometimes(['reason', 'cost'], 'required', function (Fluent $input) {
@@ -2743,12 +2743,12 @@ $validator->sometimes(['reason', 'cost'], 'required', function (Fluent $input) {
 ```
 
 > [!NOTE]
-> The `$input` parameter passed to your closure will be an instance of `Illuminate\Support\Fluent` and may be used to access your input and files under validation.
+> El parámetro `$input` que se pasa a su closure será una instancia de `Illuminate\Support\Fluent` y podrá utilizarse para acceder a su entrada y a los archivos que se están validando.
 
 <a name="complex-conditional-array-validation"></a>
-#### Complex Conditional Array Validation
+#### Validación condicional compleja de arreglos
 
-Sometimes you may want to validate a field based on another field in the same nested array whose index you do not know. In these situations, you may allow your closure to receive a second argument which will be the current individual item in the array being validated:
+A veces puede desear validar un campo basándose en otro campo del mismo arreglo anidado cuyo índice desconoce. En estas situaciones, puede permitir que su closure reciba un segundo argumento, que será el elemento individual actual del arreglo que se está validando:
 
 ```php
 $input = [
@@ -2773,12 +2773,12 @@ $validator->sometimes('channels.*.address', 'url', function (Fluent $input, Flue
 });
 ```
 
-Like the `$input` parameter passed to the closure, the `$item` parameter is an instance of `Illuminate\Support\Fluent` when the attribute data is an array; otherwise, it is a string.
+Al igual que el parámetro `$input` pasado a la closure, el parámetro `$item` es una instancia de `Illuminate\Support\Fluent` cuando los datos del atributo son un arreglo; en caso contrario, es una cadena.
 
 <a name="validating-arrays"></a>
-## Validating Arrays
+## Validación de arreglos
 
-As discussed in the [array validation rule documentation](#rule-array), the `array` rule accepts a list of allowed array keys. If any additional keys are present within the array, validation will fail:
+Como se analizó en la [documentación de la regla de validación array](#rule-array), la regla `array` acepta una lista de claves de arreglo permitidas. Si hay claves adicionales presentes dentro del arreglo, la validación fallará:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2796,12 +2796,12 @@ Validator::make($input, [
 ]);
 ```
 
-In general, you should always specify the array keys that are allowed to be present within your array. Otherwise, the validator's `validate` and `validated` methods will return all of the validated data, including the array and all of its keys, even if those keys were not validated by other nested array validation rules.
+En general, siempre debe especificar las claves de arreglo que tienen permitido estar presentes dentro de su arreglo. De lo contrario, los métodos `validate` y `validated` del validador devolverán todos los datos validados, incluido el arreglo y todas sus claves, incluso si esas claves no fueron validadas por otras reglas de validación de arreglos anidados.
 
 <a name="validating-nested-array-input"></a>
-### Validating Nested Array Input
+### Validación de la entrada de arreglos anidados
 
-Validating nested array-based form input fields doesn't have to be a pain. You may use "dot notation" to validate attributes within an array. For example, if the incoming HTTP request contains a `photos[profile]` field, you may validate it like so:
+Validar campos de entrada de formulario basados en arreglos anidados no tiene por qué ser un engorro. Puede utilizar la "notación de puntos" para validar atributos dentro de un arreglo. Por ejemplo, si la solicitud HTTP entrante contiene un campo `photos[profile]`, puede validarlo de la siguiente manera:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2811,7 +2811,7 @@ $validator = Validator::make($request->all(), [
 ]);
 ```
 
-You may also validate each element of an array. For example, to validate that each email in a given array input field is unique, you may do the following:
+También puede validar cada elemento de un arreglo. Por ejemplo, para validar que cada correo electrónico de un campo de entrada de arreglo determinado sea único, puede hacer lo siguiente:
 
 ```php
 $validator = Validator::make($request->all(), [
@@ -2820,7 +2820,7 @@ $validator = Validator::make($request->all(), [
 ]);
 ```
 
-Likewise, you may use the `*` character when specifying [custom validation messages in your language files](#custom-messages-for-specific-attributes), making it a breeze to use a single validation message for array-based fields:
+Asimismo, puede utilizar el carácter `*` al especificar [mensajes de validación personalizados en sus archivos de idioma](#custom-messages-for-specific-attributes), lo que hace que sea muy fácil utilizar un solo mensaje de validación para campos basados en arreglos:
 
 ```php
 'custom' => [
@@ -2831,9 +2831,9 @@ Likewise, you may use the `*` character when specifying [custom validation messa
 ```
 
 <a name="accessing-nested-array-data"></a>
-#### Accessing Nested Array Data
+#### Acceso a los datos de arreglos anidados
 
-Sometimes you may need to access the value for a given nested array element when assigning validation rules to the attribute. You may accomplish this using the `Rule::forEach` method. The `forEach` method accepts a closure that will be invoked for each iteration of the array attribute under validation and will receive the attribute's value and explicit, fully-expanded attribute name. The closure should return an array of rules to assign to the array element:
+A veces puede necesitar acceder al valor de un elemento determinado de un arreglo anidado al asignar reglas de validación al atributo. Puede lograrlo utilizando el método `Rule::forEach`. El método `forEach` acepta una closure que se invocará en cada iteración del atributo de arreglo que se está validando y recibirá el valor del atributo y el nombre de atributo explícito y completamente expandido. La closure debe devolver un arreglo de reglas que asignar al elemento del arreglo:
 
 ```php
 use App\Rules\HasPermission;
@@ -2851,9 +2851,9 @@ $validator = Validator::make($request->all(), [
 ```
 
 <a name="error-message-indexes-and-positions"></a>
-### Error Message Indexes and Positions
+### Índices y posiciones de los mensajes de error
 
-When validating arrays, you may want to reference the index or position of a particular item that failed validation within the error message displayed by your application. To accomplish this, you may include the `:index` (starts from `0`), `:position` (starts from `1`), or `:ordinal-position` (starts from `1st`) placeholders within your [custom validation message](#manual-customizing-the-error-messages):
+Al validar arreglos, puede desear referenciar el índice o la posición de un elemento determinado que falló la validación dentro del mensaje de error mostrado por su aplicación. Para lograrlo, puede incluir los marcadores de posición `:index` (desde `0`), `:position` (desde `1`) o `:ordinal-position` (desde `1st`) dentro de su [mensaje de validación personalizado](#manual-customizing-the-error-messages):
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2878,18 +2878,18 @@ Validator::validate($input, [
 ]);
 ```
 
-Given the example above, validation will fail and the user will be presented with the following error of _"Please describe photo #2."_
+Dado el ejemplo anterior, la validación fallará y al usuario se le presentará el siguiente error: _"Please describe photo #2."_
 
-If necessary, you may reference more deeply nested indexes and positions via `second-index`, `second-position`, `third-index`, `third-position`, etc.
+Si es necesario, puede referenciar índices y posiciones más profundamente anidados mediante `second-index`, `second-position`, `third-index`, `third-position`, etc.
 
 ```php
 'photos.*.attributes.*.string' => 'Invalid attribute for photo #:second-position.',
 ```
 
 <a name="validating-files"></a>
-## Validating Files
+## Validación de archivos
 
-Laravel provides a variety of validation rules that may be used to validate uploaded files, such as `mimes`, `image`, `min`, and `max`. While you are free to specify these rules individually when validating files, Laravel also offers a fluent file validation rule builder that you may find convenient:
+Laravel proporciona una variedad de reglas de validación que pueden utilizarse para validar archivos subidos, como `mimes`, `image`, `min` y `max`. Aunque puede especificar estas reglas individualmente al validar archivos, Laravel también ofrece un constructor fluido de reglas de validación de archivos que puede resultarle conveniente:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2906,16 +2906,16 @@ Validator::validate($input, [
 ```
 
 <a name="validating-files-file-types"></a>
-#### Validating File Types
+#### Validación de tipos de archivo
 
-Even though you only need to specify the extensions when invoking the `types` method, this method actually validates the MIME type of the file by reading the file's contents and guessing its MIME type. A full listing of MIME types and their corresponding extensions may be found at the following location:
+Aunque solo necesita especificar las extensiones al invocar el método `types`, este método en realidad valida el tipo MIME del archivo leyendo el contenido del archivo y adivinando su tipo MIME. En la siguiente ubicación puede encontrarse una lista completa de tipos MIME y sus extensiones correspondientes:
 
 [https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/mime.types](https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/mime.types)
 
 <a name="validating-files-file-sizes"></a>
-#### Validating File Sizes
+#### Validación de tamaños de archivo
 
-For convenience, minimum and maximum file sizes may be specified as a string with a suffix indicating the file size units. The `kb`, `mb`, `gb`, and `tb` suffixes are supported:
+Para mayor comodidad, los tamaños mínimo y máximo de archivo pueden especificarse como una cadena con un sufijo que indica las unidades de tamaño del archivo. Se admiten los sufijos `kb`, `mb`, `gb` y `tb`:
 
 ```php
 File::types(['mp3', 'wav'])
@@ -2924,11 +2924,11 @@ File::types(['mp3', 'wav'])
 ```
 
 <a name="validating-files-image-files"></a>
-#### Validating Image Files
+#### Validación de archivos de imagen
 
-If your application accepts images uploaded by your users, you may use the `File` rule's `image` constructor method to ensure that the file under validation is an image (jpg, jpeg, png, bmp, gif, webp, avif, heic, or heif).
+Si su aplicación acepta imágenes subidas por sus usuarios, puede utilizar el método constructor de la regla `File`, `image`, para asegurar que el archivo que se está validando es una imagen (jpg, jpeg, png, bmp, gif, webp, avif, heic o heif).
 
-In addition, the `dimensions` rule may be used to limit the dimensions of the image:
+Además, la regla `dimensions` puede utilizarse para limitar las dimensiones de la imagen:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2947,15 +2947,15 @@ Validator::validate($input, [
 ```
 
 > [!NOTE]
-> More information regarding validating image dimensions may be found in the [dimension rule documentation](#rule-dimensions).
+> Puede encontrarse más información sobre la validación de dimensiones de imagen en la [documentación de la regla dimensions](#rule-dimensions).
 
 > [!WARNING]
-> By default, the `image` rule does not allow SVG files due to the possibility of XSS vulnerabilities. If you need to allow SVG files, you may pass `allowSvg: true` to the `image` rule: `File::image(allowSvg: true)`.
+> De forma predeterminada, la regla `image` no permite archivos SVG debido a la posibilidad de vulnerabilidades XSS. Si necesita permitir archivos SVG, puede pasar `allowSvg: true` a la regla `image`: `File::image(allowSvg: true)`.
 
 <a name="validating-files-image-dimensions"></a>
-#### Validating Image Dimensions
+#### Validación de dimensiones de imagen
 
-You may also validate the dimensions of an image. For example, to validate that an uploaded image is at least 1000 pixels wide and 500 pixels tall, you may use the `dimensions` rule:
+También puede validar las dimensiones de una imagen. Por ejemplo, para validar que una imagen subida tenga al menos 1000 píxeles de ancho y 500 píxeles de alto, puede utilizar la regla `dimensions`:
 
 ```php
 use Illuminate\Validation\Rule;
@@ -2969,12 +2969,12 @@ File::image()->dimensions(
 ```
 
 > [!NOTE]
-> More information regarding validating image dimensions may be found in the [dimension rule documentation](#rule-dimensions).
+> Puede encontrarse más información sobre la validación de dimensiones de imagen en la [documentación de la regla dimensions](#rule-dimensions).
 
 <a name="validating-passwords"></a>
-## Validating Passwords
+## Validación de contraseñas
 
-To ensure that passwords have an adequate level of complexity, you may use Laravel's `Password` rule object:
+Para asegurar que las contraseñas tengan un nivel adecuado de complejidad, puede utilizar el objeto de regla `Password` de Laravel:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2985,7 +2985,7 @@ $validator = Validator::make($request->all(), [
 ]);
 ```
 
-The `Password` rule object allows you to easily customize the password complexity requirements for your application, such as specifying that passwords require at least one letter, number, symbol, or characters with mixed casing:
+El objeto de regla `Password` le permite personalizar fácilmente los requisitos de complejidad de las contraseñas de su aplicación, como especificar que las contraseñas requieran al menos una letra, un número, un símbolo o caracteres con mayúsculas y minúsculas mezcladas:
 
 ```php
 // Require at least 8 characters...
@@ -3007,22 +3007,22 @@ Password::min(8)->numbers();
 Password::min(8)->symbols();
 ```
 
-In addition, you may ensure that a password has not been compromised in a public password data breach leak using the `uncompromised` method:
+Además, puede asegurar que una contraseña no haya sido comprometida en una filtración pública de datos de contraseñas utilizando el método `uncompromised`:
 
 ```php
 Password::min(8)->uncompromised();
 ```
 
-Internally, the `Password` rule object uses the [k-Anonymity](https://en.wikipedia.org/wiki/K-anonymity) model to determine if a password has been leaked via the [haveibeenpwned.com](https://haveibeenpwned.com) service without sacrificing the user's privacy or security.
+Internamente, el objeto de regla `Password` utiliza el modelo de [k-Anonymity](https://en.wikipedia.org/wiki/K-anonymity) para determinar si una contraseña se ha filtrado a través del servicio [haveibeenpwned.com](https://haveibeenpwned.com) sin sacrificar la privacidad ni la seguridad del usuario.
 
-By default, if a password appears at least once in a data leak, it will be considered compromised. You can customize this threshold using the first argument of the `uncompromised` method:
+De forma predeterminada, si una contraseña aparece al menos una vez en una filtración de datos, se considerará comprometida. Puede personalizar este umbral utilizando el primer argumento del método `uncompromised`:
 
 ```php
 // Ensure the password appears no more than 3 times in the same data leak...
 Password::min(8)->uncompromised(3);
 ```
 
-Of course, you may chain all the methods in the examples above:
+Por supuesto, puede encadenar todos los métodos de los ejemplos anteriores:
 
 ```php
 Password::min(8)
@@ -3034,7 +3034,7 @@ Password::min(8)
     ->uncompromised();
 ```
 
-You may convert a `Password` rule object to a string suitable for the HTML `passwordrules` attribute using the `toPasswordRulesString` method:
+Puede convertir un objeto de regla `Password` en una cadena adecuada para el atributo HTML `passwordrules` utilizando el método `toPasswordRulesString`:
 
 ```blade
 <input
@@ -3046,9 +3046,9 @@ You may convert a `Password` rule object to a string suitable for the HTML `pass
 ```
 
 <a name="defining-default-password-rules"></a>
-#### Defining Default Password Rules
+#### Definición de reglas predeterminadas para contraseñas
 
-You may find it convenient to specify the default validation rules for passwords in a single location of your application. You can easily accomplish this using the `Password::defaults` method, which accepts a closure. The closure given to the `defaults` method should return the default configuration of the Password rule. Typically, the `defaults` rule should be called within the `boot` method of one of your application's service providers:
+Puede resultarle conveniente especificar las reglas de validación predeterminadas para las contraseñas en una única ubicación de su aplicación. Puede lograrlo fácilmente utilizando el método `Password::defaults`, que acepta una closure. La closure dada al método `defaults` debe devolver la configuración predeterminada de la regla Password. Normalmente, la regla `defaults` debe llamarse dentro del método `boot` de uno de los proveedores de servicios de su aplicación:
 
 ```php
 use Illuminate\Validation\Rules\Password;
@@ -3068,13 +3068,13 @@ public function boot(): void
 }
 ```
 
-Then, when you would like to apply the default rules to a particular password undergoing validation, you may invoke the `defaults` method with no arguments:
+A continuación, cuando desee aplicar las reglas predeterminadas a una contraseña determinada que se está validando, puede invocar el método `defaults` sin argumentos:
 
 ```php
 'password' => ['required', Password::defaults()],
 ```
 
-Occasionally, you may want to attach additional validation rules to your default password validation rules. You may use the `rules` method to accomplish this:
+En ocasiones, puede desear adjuntar reglas de validación adicionales a sus reglas predeterminadas de validación de contraseñas. Puede utilizar el método `rules` para lograrlo:
 
 ```php
 use App\Rules\ZxcvbnRule;
@@ -3087,9 +3087,9 @@ Password::defaults(function () {
 ```
 
 <a name="deriving-rules-from-json-schemas"></a>
-## Deriving Rules From JSON Schemas
+## Derivación de reglas a partir de esquemas JSON
 
-If your application describes data schemas using Laravel's [JSON Schema](/docs/{{version}}/ai-sdk#tool-input-schemas) builder or raw JSON Schema definitions (such as tool inputs in [Laravel MCP](/docs/{{version}}/mcp#tool-input-schemas)), you may use the `JsonSchema::rules` method to automatically derive Laravel validation rules from an object schema:
+Si su aplicación describe esquemas de datos utilizando el constructor [JSON Schema](/docs/{{version}}/ai-sdk#tool-input-schemas) de Laravel o definiciones JSON Schema sin procesar (como las entradas de herramientas en [Laravel MCP](/docs/{{version}}/mcp#tool-input-schemas)), puede utilizar el método `JsonSchema::rules` para derivar automáticamente reglas de validación de Laravel a partir de un esquema de objeto:
 
 ```php
 use Illuminate\JsonSchema\JsonSchema;
@@ -3104,7 +3104,7 @@ $schema = JsonSchema::object(fn ($s) => [
 $validator = Validator::make($request->all(), JsonSchema::rules($schema));
 ```
 
-The `JsonSchema::rules` method also accepts a raw JSON Schema array:
+El método `JsonSchema::rules` también acepta un arreglo JSON Schema sin procesar:
 
 ```php
 use Illuminate\JsonSchema\JsonSchema;
@@ -3120,7 +3120,7 @@ $rules = JsonSchema::rules([
 // ['email' => ['required', 'string', 'email']]
 ```
 
-You may use the derived rules anywhere Laravel accepts validation rules, including within your [form request's](#creating-form-requests) `rules` method:
+Puede utilizar las reglas derivadas en cualquier lugar donde Laravel acepte reglas de validación, incluido dentro del método `rules` de su [solicitud de formulario](#creating-form-requests):
 
 ```php
 use Illuminate\Foundation\Http\FormRequest;
@@ -3144,18 +3144,18 @@ class StoreUserRequest extends FormRequest
 ```
 
 <a name="custom-validation-rules"></a>
-## Custom Validation Rules
+## Reglas de validación personalizadas
 
 <a name="using-rule-objects"></a>
-### Using Rule Objects
+### Uso de objetos de regla
 
-Laravel provides a variety of helpful validation rules; however, you may wish to specify some of your own. One method of registering custom validation rules is using rule objects. To generate a new rule object, you may use the `make:rule` Artisan command. Let's use this command to generate a rule that verifies a string is uppercase. Laravel will place the new rule in the `app/Rules` directory. If this directory does not exist, Laravel will create it when you execute the Artisan command to create your rule:
+Laravel proporciona una variedad de reglas de validación útiles; sin embargo, puede que desee especificar algunas propias. Un método para registrar reglas de validación personalizadas es utilizar objetos de regla. Para generar un nuevo objeto de regla, puede utilizar el comando de Artisan `make:rule`. Utilicemos este comando para generar una regla que verifica que una cadena está en mayúsculas. Laravel colocará la nueva regla en el directorio `app/Rules`. Si este directorio no existe, Laravel lo creará cuando ejecute el comando de Artisan para crear su regla:
 
 ```shell
 php artisan make:rule Uppercase
 ```
 
-Once the rule has been created, we are ready to define its behavior. A rule object contains a single method: `validate`. This method receives the attribute name, its value, and a callback that should be invoked on failure with the validation error message:
+Una vez creada la regla, estamos listos para definir su comportamiento. Un objeto de regla contiene un único método: `validate`. Este método recibe el nombre del atributo, su valor y un callback que debe invocarse en caso de fallo con el mensaje de error de validación:
 
 ```php
 <?php
@@ -3179,7 +3179,7 @@ class Uppercase implements ValidationRule
 }
 ```
 
-Once the rule has been defined, you may attach it to a validator by passing an instance of the rule object with your other validation rules:
+Una vez definida la regla, puede adjuntarla a un validador pasando una instancia del objeto de regla junto con sus demás reglas de validación:
 
 ```php
 use App\Rules\Uppercase;
@@ -3189,9 +3189,9 @@ $request->validate([
 ]);
 ```
 
-#### Translating Validation Messages
+#### Traducción de mensajes de validación
 
-Instead of providing a literal error message to the `$fail` closure, you may also provide a [translation string key](/docs/{{version}}/localization) and instruct Laravel to translate the error message:
+En lugar de proporcionar un mensaje de error literal a la closure `$fail`, también puede proporcionar una [clave de cadena de traducción](/docs/{{version}}/localization) e indicar a Laravel que traduzca el mensaje de error:
 
 ```php
 if (strtoupper($value) !== $value) {
@@ -3199,7 +3199,7 @@ if (strtoupper($value) !== $value) {
 }
 ```
 
-If necessary, you may provide placeholder replacements and the preferred language as the first and second arguments to the `translate` method:
+Si es necesario, puede proporcionar reemplazos de marcadores de posición y el idioma preferido como primer y segundo argumento al método `translate`:
 
 ```php
 $fail('validation.location')->translate([
@@ -3207,9 +3207,9 @@ $fail('validation.location')->translate([
 ], 'fr');
 ```
 
-#### Accessing Additional Data
+#### Acceso a datos adicionales
 
-If your custom validation rule class needs to access all of the other data undergoing validation, your rule class may implement the `Illuminate\Contracts\Validation\DataAwareRule` interface. This interface requires your class to define a `setData` method. This method will automatically be invoked by Laravel (before validation proceeds) with all of the data under validation:
+Si su clase de regla de validación personalizada necesita acceder a todos los demás datos que se están validando, su clase de regla puede implementar la interfaz `Illuminate\Contracts\Validation\DataAwareRule`. Esta interfaz requiere que su clase defina un método `setData`. Este método será invocado automáticamente por Laravel (antes de que proceda la validación) con todos los datos que se están validando:
 
 ```php
 <?php
@@ -3244,7 +3244,7 @@ class Uppercase implements DataAwareRule, ValidationRule
 }
 ```
 
-Or, if your validation rule requires access to the validator instance performing the validation, you may implement the `ValidatorAwareRule` interface:
+O, si su regla de validación requiere acceso a la instancia de validador que realiza la validación, puede implementar la interfaz `ValidatorAwareRule`:
 
 ```php
 <?php
@@ -3279,9 +3279,9 @@ class Uppercase implements ValidationRule, ValidatorAwareRule
 ```
 
 <a name="using-closures"></a>
-### Using Closures
+### Uso de closures
 
-If you only need the functionality of a custom rule once throughout your application, you may use a closure instead of a rule object. The closure receives the attribute's name, the attribute's value, and a `$fail` callback that should be called if validation fails:
+Si solo necesita la funcionalidad de una regla personalizada una vez en toda su aplicación, puede utilizar una closure en lugar de un objeto de regla. La closure recibe el nombre del atributo, el valor del atributo y un callback `$fail` que debe llamarse si falla la validación:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -3301,9 +3301,9 @@ $validator = Validator::make($request->all(), [
 ```
 
 <a name="implicit-rules"></a>
-### Implicit Rules
+### Reglas implícitas
 
-By default, when an attribute being validated is not present or contains an empty string, normal validation rules, including custom rules, are not run. For example, the [unique](#rule-unique) rule will not be run against an empty string:
+De forma predeterminada, cuando un atributo que se está validando no está presente o contiene una cadena vacía, las reglas de validación normales, incluidas las reglas personalizadas, no se ejecutan. Por ejemplo, la regla [unique](#rule-unique) no se ejecutará contra una cadena vacía:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -3315,11 +3315,11 @@ $input = ['name' => ''];
 Validator::make($input, $rules)->passes(); // true
 ```
 
-For a custom rule to run even when an attribute is empty, the rule must imply that the attribute is required. To quickly generate a new implicit rule object, you may use the `make:rule` Artisan command with the `--implicit` option:
+Para que una regla personalizada se ejecute incluso cuando un atributo está vacío, la regla debe implicar que el atributo es obligatorio. Para generar rápidamente un nuevo objeto de regla implícita, puede utilizar el comando de Artisan `make:rule` con la opción `--implicit`:
 
 ```shell
 php artisan make:rule Uppercase --implicit
 ```
 
 > [!WARNING]
-> An "implicit" rule only _implies_ that the attribute is required. Whether it actually invalidates a missing or empty attribute is up to you.
+> Una regla "implícita" solo _implica_ que el atributo es obligatorio. Si realmente invalida un atributo ausente o vacío depende de usted.

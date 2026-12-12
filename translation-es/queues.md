@@ -1,86 +1,86 @@
-# Queues
+# Colas
 
-- [Introduction](#introduction)
-    - [Connections vs. Queues](#connections-vs-queues)
-    - [Driver Notes and Prerequisites](#driver-prerequisites)
-- [Creating Jobs](#creating-jobs)
-    - [Generating Job Classes](#generating-job-classes)
-    - [Class Structure](#class-structure)
-    - [Unique Jobs](#unique-jobs)
-    - [Debounced Jobs](#debounced-jobs)
-    - [Encrypted Jobs](#encrypted-jobs)
-- [Job Middleware](#job-middleware)
-    - [Rate Limiting](#rate-limiting)
-    - [Preventing Job Overlaps](#preventing-job-overlaps)
-    - [Throttling Exceptions](#throttling-exceptions)
-    - [Releasing Jobs](#releasing-jobs)
-    - [Skipping Jobs](#skipping-jobs)
-- [Dispatching Jobs](#dispatching-jobs)
-    - [Delayed Dispatching](#delayed-dispatching)
-    - [Synchronous Dispatching](#synchronous-dispatching)
-    - [Bulk Dispatching](#bulk-dispatching)
-    - [Preparing Jobs Before Dispatch](#preparing-jobs-before-dispatch)
-    - [Jobs & Database Transactions](#jobs-and-database-transactions)
-    - [Job Chaining](#job-chaining)
-    - [Customizing The Queue and Connection](#customizing-the-queue-and-connection)
-    - [Specifying Max Job Attempts / Timeout Values](#max-job-attempts-and-timeout)
-    - [SQS FIFO and Fair Queues](#sqs-fifo-and-fair-queues)
-    - [Queue Failover](#queue-failover)
-    - [Error Handling](#error-handling)
-- [Job Batching](#job-batching)
-    - [Defining Batchable Jobs](#defining-batchable-jobs)
-    - [Dispatching Batches](#dispatching-batches)
-    - [Chains and Batches](#chains-and-batches)
-    - [Adding Jobs to Batches](#adding-jobs-to-batches)
-    - [Inspecting Batches](#inspecting-batches)
-    - [Cancelling Batches](#cancelling-batches)
-    - [Batch Failures](#batch-failures)
-    - [Pruning Batches](#pruning-batches)
-    - [Storing Batches in DynamoDB](#storing-batches-in-dynamodb)
-- [Queueing Closures](#queueing-closures)
-- [Running the Queue Worker](#running-the-queue-worker)
-    - [The `queue:work` Command](#the-queue-work-command)
-    - [Queue Priorities](#queue-priorities)
-    - [Queue Workers and Deployment](#queue-workers-and-deployment)
-    - [Reacting to Worker Signals](#reacting-to-worker-signals)
-    - [Job Expirations and Timeouts](#job-expirations-and-timeouts)
-    - [Pausing and Resuming Queue Workers](#pausing-and-resuming-queue-workers)
-- [Supervisor Configuration](#supervisor-configuration)
-- [Dealing With Failed Jobs](#dealing-with-failed-jobs)
-    - [Cleaning Up After Failed Jobs](#cleaning-up-after-failed-jobs)
-    - [Retrying Failed Jobs](#retrying-failed-jobs)
-    - [Ignoring Missing Models](#ignoring-missing-models)
-    - [Pruning Failed Jobs](#pruning-failed-jobs)
-    - [Storing Failed Jobs in DynamoDB](#storing-failed-jobs-in-dynamodb)
-    - [Disabling Failed Job Storage](#disabling-failed-job-storage)
-    - [Failed Job Events](#failed-job-events)
-- [Clearing Jobs From Queues](#clearing-jobs-from-queues)
-- [Monitoring Your Queues](#monitoring-your-queues)
-- [Testing](#testing)
-    - [Faking a Subset of Jobs](#faking-a-subset-of-jobs)
-    - [Testing Job Chains](#testing-job-chains)
-    - [Testing Job Batches](#testing-job-batches)
-    - [Testing Job / Queue Interactions](#testing-job-queue-interactions)
-- [Job Events](#job-events)
+- [Introducción](#introduction)
+    - [Conexiones versus colas](#connections-vs-queues)
+    - [Notas sobre los controladores y requisitos previos](#driver-prerequisites)
+- [Creación de trabajos](#creating-jobs)
+    - [Generando clases de trabajo](#generating-job-classes)
+    - [Estructura de clase](#class-structure)
+    - [Trabajos únicos](#unique-jobs)
+    - [Trabajos con debounce](#debounced-jobs)
+    - [Trabajos cifrados](#encrypted-jobs)
+- [Middleware de trabajo](#job-middleware)
+    - [Limitación de tasa](#rate-limiting)
+    - [Prevención de superposiciones de trabajos](#preventing-job-overlaps)
+    - [Excepciones de limitación](#throttling-exceptions)
+    - [Liberar trabajos](#releasing-jobs)
+    - [Saltarse trabajos](#skipping-jobs)
+- [Despacho de trabajos](#dispatching-jobs)
+    - [Envío retrasado](#delayed-dispatching)
+    - [Envío sincrónico](#synchronous-dispatching)
+    - [Envío masivo](#bulk-dispatching)
+    - [Preparación de trabajos antes del envío](#preparing-jobs-before-dispatch)
+    - [Trabajos y transacciones de bases de datos](#jobs-and-database-transactions)
+    - [Encadenamiento de trabajos](#job-chaining)
+    - [Personalizando la cola y la conexión](#customizing-the-queue-and-connection)
+    - [Especificación de valores máximos de intentos de trabajo/tiempo de espera](#max-job-attempts-and-timeout)
+    - [SQS FIFO y colas justas](#sqs-fifo-and-fair-queues)
+    - [Conmutación por error de cola](#queue-failover)
+    - [Manejo de errores](#error-handling)
+- [Procesamiento por lotes de trabajos](#job-batching)
+    - [Definición de trabajos aptos para lotes](#defining-batchable-jobs)
+    - [Envío de lotes](#dispatching-batches)
+    - [Cadenas y lotes](#chains-and-batches)
+    - [Agregar trabajos a lotes](#adding-jobs-to-batches)
+    - [Inspeccionar lotes](#inspecting-batches)
+    - [Cancelación de lotes](#cancelling-batches)
+    - [Fallos de lotes](#batch-failures)
+    - [Poda de lotes](#pruning-batches)
+    - [Almacenamiento de lotes en DynamoDB](#storing-batches-in-dynamodb)
+- [Cierre de colas (closures)](#queueing-closures)
+- [Ejecución del trabajador de cola](#running-the-queue-worker)
+    - [El comando `queue:work`](#the-queue-work-command)
+    - [Prioridades de cola](#queue-priorities)
+    - [Trabajadores de cola y despliegue](#queue-workers-and-deployment)
+    - [Reacción a las señales del trabajador](#reacting-to-worker-signals)
+    - [Vencimientos y tiempos de espera de trabajos](#job-expirations-and-timeouts)
+    - [Pausa y reanudación de trabajadores de cola](#pausing-and-resuming-queue-workers)
+- [Configuración del supervisor](#supervisor-configuration)
+- [Trabajos fallidos](#dealing-with-failed-jobs)
+    - [Limpieza después de trabajos fallidos](#cleaning-up-after-failed-jobs)
+    - [Reintentar trabajos fallidos](#retrying-failed-jobs)
+    - [Ignorar los modelos faltantes](#ignoring-missing-models)
+    - [Poda de trabajos fallidos](#pruning-failed-jobs)
+    - [Almacenamiento de trabajos fallidos en DynamoDB](#storing-failed-jobs-in-dynamodb)
+    - [Deshabilitar el almacenamiento de trabajos fallidos](#disabling-failed-job-storage)
+    - [Eventos de trabajo fallidos](#failed-job-events)
+- [Borrar trabajos de colas](#clearing-jobs-from-queues)
+- [Monitoreando sus colas](#monitoring-your-queues)
+- [Pruebas](#testing)
+    - [Fingir un subconjunto de trabajos](#faking-a-subset-of-jobs)
+    - [Prueba de cadenas de trabajo](#testing-job-chains)
+    - [Prueba de lotes de trabajo](#testing-job-batches)
+    - [Prueba de interacciones entre trabajos y colas](#testing-job-queue-interactions)
+- [Eventos de trabajo](#job-events)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-While building your web application, you may have some tasks, such as parsing and storing an uploaded CSV file, that take too long to perform during a typical web request. Thankfully, Laravel allows you to easily create queued jobs that may be processed in the background. By moving time intensive tasks to a queue, your application can respond to web requests with blazing speed and provide a better user experience to your customers.
+Mientras crea su aplicación web, es posible que tenga algunas tareas, como analizar y almacenar un archivo CSV cargado, que demoren demasiado en realizar durante una solicitud web típica. Afortunadamente, Laravel le permite crear fácilmente trabajos en cola que pueden procesarse en segundo plano. Al mover las tareas que requieren mucho tiempo a una cola, su aplicación puede responder a las solicitudes web con una velocidad increíble y brindar una mejor experiencia de usuario a sus clientes.
 
-Laravel queues provide a unified queueing API across a variety of different queue backends, such as [Amazon SQS](https://aws.amazon.com/sqs/), [Redis](https://redis.io), or even a relational database.
+Las colas de Laravel proporcionan una API de colas unificada en una variedad de backends de colas diferentes, como [Amazon SQS](https://aws.amazon.com/sqs/), [Redis](https://redis.io) o incluso una base de datos relacional.
 
-Laravel's queue configuration options are stored in your application's `config/queue.php` configuration file. In this file, you will find connection configurations for each of the queue drivers that are included with the framework, including the database, [Amazon SQS](https://aws.amazon.com/sqs/), [Redis](https://redis.io), and [Beanstalkd](https://beanstalkd.github.io/) drivers, as well as a synchronous driver that will execute jobs immediately (for use during development or testing). A `null` queue driver is also included which discards queued jobs.
+Las opciones de configuración de la cola de Laravel se almacenan en el archivo de configuración `config/queue.php` de su aplicación. En este archivo, encontrará configuraciones de conexión para cada uno de los controladores de cola que se incluyen con el framework, incluida la base de datos, los controladores [Amazon SQS](https://aws.amazon.com/sqs/), [Redis](https://redis.io) y [Beanstalkd](https://beanstalkd.github.io/), así como un controlador sincrónico que ejecutará trabajos inmediatamente (para usar durante el desarrollo o las pruebas). También se incluye un controlador de cola `null` que descarta los trabajos en cola.
 
 > [!NOTE]
-> Laravel Horizon is a beautiful dashboard and configuration system for your Redis powered queues. Check out the full [Horizon documentation](/docs/{{version}}/horizon) for more information.
+> Laravel Horizon es un hermoso panel y sistema de configuración para sus colas impulsadas por Redis. Consulte la [documentación de Horizon](/docs/{{version}}/horizon) completa para obtener más información.
 
 <a name="connections-vs-queues"></a>
-### Connections vs. Queues
+### Conexiones versus colas
 
-Before getting started with Laravel queues, it is important to understand the distinction between "connections" and "queues". In your `config/queue.php` configuration file, there is a `connections` configuration array. This option defines the connections to backend queue services such as Amazon SQS, Beanstalk, or Redis. However, any given queue connection may have multiple "queues" which may be thought of as different stacks or piles of queued jobs.
+Antes de comenzar con las colas de Laravel, es importante comprender la distinción entre "conexiones" y "colas". En su archivo de configuración `config/queue.php`, hay una matriz de configuración `connections`. Esta opción define las conexiones a servicios de cola backend como Amazon SQS, Beanstalk o Redis. Sin embargo, cualquier conexión de cola determinada puede tener múltiples "colas" que pueden considerarse como diferentes pilas o montones de trabajos en cola.
 
-Note that each connection configuration example in the `queue` configuration file contains a `queue` attribute. This is the default queue that jobs will be dispatched to when they are sent to a given connection. In other words, if you dispatch a job without explicitly defining which queue it should be dispatched to, the job will be placed on the queue that is defined in the `queue` attribute of the connection configuration:
+Tenga en cuenta que cada ejemplo de configuración de conexión en el archivo de configuración `queue` contiene un atributo `queue`. Esta es la cola predeterminada a la que se enviarán los trabajos cuando se envíen a una conexión determinada. En otras palabras, si envía un trabajo sin definir explícitamente a qué cola debe enviarse, el trabajo se colocará en la cola definida en el atributo `queue` de la configuración de la conexión:
 
 ```php
 use App\Jobs\ProcessPodcast;
@@ -92,19 +92,19 @@ ProcessPodcast::dispatch();
 ProcessPodcast::dispatch()->onQueue('emails');
 ```
 
-Some applications may not need to ever push jobs onto multiple queues, instead preferring to have one simple queue. However, pushing jobs to multiple queues can be especially useful for applications that wish to prioritize or segment how jobs are processed, since the Laravel queue worker allows you to specify which queues it should process by priority. For example, if you push jobs to a `high` queue, you may run a worker that gives them higher processing priority:
+Es posible que algunas aplicaciones no necesiten enviar trabajos a varias colas, sino que prefieran tener una cola simple. Sin embargo, enviar trabajos a múltiples colas puede ser especialmente útil para aplicaciones que desean priorizar o segmentar cómo se procesan los trabajos, ya que el trabajador de cola de Laravel le permite especificar qué colas debe procesar por prioridad. Por ejemplo, si envía trabajos a una cola `high`, puede ejecutar un trabajador que les dé mayor prioridad de procesamiento:
 
 ```shell
 php artisan queue:work --queue=high,default
 ```
 
 <a name="driver-prerequisites"></a>
-### Driver Notes and Prerequisites
+### Notas sobre los controladores y requisitos previos
 
 <a name="database"></a>
-#### Database
+#### Base de datos
 
-In order to use the `database` queue driver, you will need a database table to hold the jobs. Typically, this is included in Laravel's default `0001_01_01_000002_create_jobs_table.php` [database migration](/docs/{{version}}/migrations); however, if your application does not contain this migration, you may use the `make:queue-table` Artisan command to create it:
+Para utilizar el controlador de cola `database`, necesitará una tabla de base de datos para contener los trabajos. Normalmente, esto se incluye en el valor predeterminado `0001_01_01_000002_create_jobs_table.php` [migración de base de datos](/docs/{{version}}/migrations) de Laravel; sin embargo, si su aplicación no contiene esta migración, puede usar el comando Artisan `make:queue-table` para crearla:
 
 ```shell
 php artisan make:queue-table
@@ -115,17 +115,17 @@ php artisan migrate
 <a name="redis"></a>
 #### Redis
 
-In order to use the `redis` queue driver, you should configure a Redis database connection in your `config/database.php` configuration file.
+Para utilizar el controlador de cola `redis`, debe configurar una conexión de base de datos Redis en su archivo de configuración `config/database.php`.
 
-If multiple instances of your application share a Redis server, each instance should use its own [key prefix](/docs/{{version}}/redis#key-prefixes) or Redis database. Otherwise, the queue worker of one instance may process jobs dispatched by another instance.
+Si varias instancias de su aplicación comparten un servidor Redis, cada instancia debe usar su propia base de datos [prefijo clave](/docs/{{version}}/redis#key-prefixes) o Redis. De lo contrario, el trabajador de la cola de una instancia puede procesar trabajos enviados por otra instancia.
 
 > [!WARNING]
-> The `serializer` and `compression` Redis options are not supported by the `redis` queue driver.
+> Las opciones de Redis `serializer` y `compression` no son compatibles con el controlador de cola `redis`.
 
 <a name="redis-cluster"></a>
-##### Redis Cluster
+##### Clúster de Redis
 
-If your Redis queue connection uses a [Redis Cluster](https://redis.io/docs/latest/operate/rs/databases/durability-ha/clustering), your queue names must contain a [key hash tag](https://redis.io/docs/latest/develop/using-commands/keyspace/#hashtags). This is required in order to ensure all of the Redis keys for a given queue are placed into the same hash slot:
+Si su conexión de cola de Redis utiliza un [Clúster de Redis](https://redis.io/docs/latest/operate/rs/databases/durability-ha/clustering), los nombres de su cola deben contener un [etiqueta hash clave](https://redis.io/docs/latest/develop/using-commands/keyspace/#hashtags). Esto es necesario para garantizar que todas las claves de Redis para una cola determinada se coloquen en la misma ranura hash:
 
 ```php
 'redis' => [
@@ -139,11 +139,11 @@ If your Redis queue connection uses a [Redis Cluster](https://redis.io/docs/late
 ```
 
 <a name="blocking"></a>
-##### Blocking
+##### Bloqueo
 
-When using the Redis queue, you may use the `block_for` configuration option to specify how long the driver should wait for a job to become available before iterating through the worker loop and re-polling the Redis database.
+Cuando utilice la cola de Redis, puede utilizar la opción de configuración `block_for` para especificar cuánto tiempo debe esperar el controlador hasta que un trabajo esté disponible antes de recorrer el bucle de trabajo y volver a sondear la base de datos de Redis.
 
-Adjusting this value based on your queue load can be more efficient than continually polling the Redis database for new jobs. For instance, you may set the value to `5` to indicate that the driver should block for five seconds while waiting for a job to become available:
+Ajustar este valor en función de la carga de la cola puede ser más eficiente que sondear continuamente la base de datos de Redis en busca de nuevos trabajos. Por ejemplo, puede establecer el valor en `5` para indicar que el controlador debe bloquearse durante cinco segundos mientras espera que un trabajo esté disponible:
 
 ```php
 'redis' => [
@@ -157,12 +157,12 @@ Adjusting this value based on your queue load can be more efficient than continu
 ```
 
 > [!WARNING]
-> Setting `block_for` to `0` will cause queue workers to block indefinitely until a job is available. This will also prevent signals such as `SIGTERM` from being handled until the next job has been processed.
+> Configurar `block_for` en `0` hará que los trabajadores de la cola se bloqueen indefinidamente hasta que haya un trabajo disponible. Esto también evitará que señales como `SIGTERM` se manejen hasta que se haya procesado el siguiente trabajo.
 
 <a name="sqs-overflow-storage"></a>
-#### SQS Overflow Storage
+#### Almacenamiento de desbordamiento SQS
 
-Amazon SQS limits the maximum size of a queued message payload. If you need to dispatch jobs with payloads that may exceed this limit, you may configure Laravel to store oversized SQS payloads in a cache store and send a pointer through SQS instead. To enable this feature, add an `overflow` array to your SQS queue connection configuration:
+Amazon SQS limita el tamaño máximo de una carga útil de mensajes en cola. Si necesita enviar trabajos con cargas útiles que puedan exceder este límite, puede configurar Laravel para almacenar cargas útiles SQS de gran tamaño en un almacén de caché y, en su lugar, enviar un puntero a través de SQS. Para habilitar esta característica, agregue una matriz `overflow` a su configuración de conexión de cola SQS:
 
 ```php
 'sqs' => [
@@ -184,45 +184,45 @@ Amazon SQS limits the maximum size of a queued message payload. If you need to d
 ],
 ```
 
-When overflow storage is enabled, Laravel will store payloads that are at least 1 MB in the configured cache store. If the `always` option is `true`, every SQS payload will be stored in the cache store regardless of its size. Since queued jobs will need to retrieve their payloads from the cache store when they are processed, you should choose a store that can retain the payloads until your workers process them. By default, stored payloads are deleted after their jobs have been successfully processed and deleted from SQS.
+Cuando el almacenamiento desbordado está habilitado, Laravel almacenará cargas útiles de al menos 1 MB en el almacén de caché configurado. Si la opción `always` es `true`, cada carga útil de SQS se almacenará en el almacén de caché independientemente de su tamaño. Dado que los trabajos en cola deberán recuperar sus cargas útiles del almacén de caché cuando se procesen, debe elegir un almacén que pueda retener las cargas útiles hasta que sus trabajadores las procesen. De forma predeterminada, las cargas útiles almacenadas se eliminan después de que sus trabajos se hayan procesado y eliminado exitosamente de SQS.
 
-If the `flush_on_clear` option is `true`, the configured overflow cache store will be flushed when the `queue:clear` command clears the SQS queue. Since flushing a cache store may remove all items from that store, you should configure SQS overflow storage to use a dedicated cache store when enabling this option.
+Si la opción `flush_on_clear` es `true`, el almacén de caché de desbordamiento configurado se vaciará cuando el comando `queue:clear` borre la cola SQS. Dado que vaciar un almacén de caché puede eliminar todos los elementos de ese almacén, debe configurar el almacenamiento de desbordamiento de SQS para utilizar un almacén de caché dedicado al habilitar esta opción.
 
 <a name="other-driver-prerequisites"></a>
-#### Other Driver Prerequisites
+#### Otros requisitos previos de los controladores
 
-The following dependencies are needed for the listed queue drivers. These dependencies may be installed via the Composer package manager:
+Se necesitan las siguientes dependencias para los controladores de cola enumerados. Estas dependencias se pueden instalar a través del administrador de paquetes de Composer:
 
 <div class="content-list" markdown="1">
 
 - Amazon SQS: `aws/aws-sdk-php ~3.0`
 - Beanstalkd: `pda/pheanstalk ^7.0|^8.0`
-- Redis: `predis/predis ~3.0` or phpredis PHP extension
+- Redis: `predis/predis ~3.0` o extensión PHP phpredis
 - [MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/queues/): `mongodb/laravel-mongodb`
 
 </div>
 
 <a name="creating-jobs"></a>
-## Creating Jobs
+## Creación de trabajos
 
 <a name="generating-job-classes"></a>
-### Generating Job Classes
+### Generando clases de trabajo
 
-By default, all of the queueable jobs for your application are stored in the `app/Jobs` directory. If the `app/Jobs` directory doesn't exist, it will be created when you run the `make:job` Artisan command:
+De forma predeterminada, todos los trabajos en cola para su aplicación se almacenan en el directorio `app/Jobs`. Si el directorio `app/Jobs` no existe, se creará cuando ejecute el comando `make:job` Artisan:
 
 ```shell
 php artisan make:job ProcessPodcast
 ```
 
-The generated class will implement the `Illuminate\Contracts\Queue\ShouldQueue` interface, indicating to Laravel that the job should be pushed onto the queue to run asynchronously.
+La clase generada implementará la interfaz `Illuminate\Contracts\Queue\ShouldQueue`, indicando a Laravel que el trabajo debe colocarse en la cola para ejecutarse de forma asincrónica.
 
 > [!NOTE]
-> Job stubs may be customized using [stub publishing](/docs/{{version}}/artisan#stub-customization).
+> Los stubs de trabajos se pueden personalizar usando [publicación de stubs](/docs/{{version}}/artisan#stub-customization).
 
 <a name="class-structure"></a>
-### Class Structure
+### Estructura de clase
 
-Job classes are very simple, normally containing only a `handle` method that is invoked when the job is processed by the queue. To get started, let's take a look at an example job class. In this example, we'll pretend we manage a podcast publishing service and need to process the uploaded podcast files before they are published:
+Las clases de trabajo son muy simples y normalmente contienen solo un método `handle` que se invoca cuando la cola procesa el trabajo. Para comenzar, echemos un vistazo a una clase de trabajo de ejemplo. En este ejemplo, supondremos que administramos un servicio de publicación de podcasts y necesitamos procesar los archivos de podcast cargados antes de publicarlos:
 
 ```php
 <?php
@@ -255,16 +255,16 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-In this example, note that we were able to pass an [Eloquent model](/docs/{{version}}/eloquent) directly into the queued job's constructor. Because of the `Queueable` trait that the job is using, Eloquent models and their loaded relationships will be gracefully serialized and unserialized when the job is processing.
+En este ejemplo, tenga en cuenta que pudimos pasar un [modelo de Eloquent](/docs/{{version}}/eloquent) directamente al constructor del trabajo en cola. Debido al rasgo `Queueable` que utiliza el trabajo, los modelos de Eloquent y sus relaciones cargadas se serializarán y deserializarán correctamente cuando se procese el trabajo.
 
-If your queued job accepts an Eloquent model in its constructor, only the identifier for the model will be serialized onto the queue. When the job is actually handled, the queue system will automatically re-retrieve the full model instance and its loaded relationships from the database. This approach to model serialization allows for much smaller job payloads to be sent to your queue driver.
+Si su trabajo en cola acepta un modelo Eloquent en su constructor, solo se serializará en la cola el identificador del modelo. Cuando el trabajo realmente se maneja, el sistema de colas volverá a recuperar automáticamente la instancia del modelo completo y sus relaciones cargadas de la base de datos. Este enfoque de serialización de modelos permite enviar cargas útiles de trabajos mucho más pequeñas al controlador de cola.
 
 <a name="handle-method-dependency-injection"></a>
-#### `handle` Method Dependency Injection
+#### Inyección de dependencia del método `handle`
 
-The `handle` method is invoked when the job is processed by the queue. Note that we are able to type-hint dependencies on the `handle` method of the job. The Laravel [service container](/docs/{{version}}/container) automatically injects these dependencies.
+El método `handle` se invoca cuando la cola procesa el trabajo. Tenga en cuenta que podemos escribir sugerencias de dependencias en el método `handle` del trabajo. Laravel [contenedor de servicio](/docs/{{version}}/container) inyecta automáticamente estas dependencias.
 
-If you would like to take total control over how the container injects dependencies into the `handle` method, you may use the container's `bindMethod` method. The `bindMethod` method accepts a callback which receives the job and the container. Within the callback, you are free to invoke the `handle` method however you wish. Typically, you should call this method from the `boot` method of your `App\Providers\AppServiceProvider` [service provider](/docs/{{version}}/providers):
+Si desea tener control total sobre cómo el contenedor inyecta dependencias en el método `handle`, puede utilizar el método `bindMethod` del contenedor. El método `bindMethod` acepta una devolución de llamada que recibe el trabajo y el contenedor. Dentro de la devolución de llamada, puede invocar el método `handle` como desee. Normalmente, debe llamar a este método desde el método `boot` de su `App\Providers\AppServiceProvider` [proveedor de servicios](/docs/{{version}}/providers):
 
 ```php
 use App\Jobs\ProcessPodcast;
@@ -277,14 +277,14 @@ $this->app->bindMethod([ProcessPodcast::class, 'handle'], function (ProcessPodca
 ```
 
 > [!WARNING]
-> Binary data, such as raw image contents, should be passed through the `base64_encode` function before being passed to a queued job. Otherwise, the job may not properly serialize to JSON when being placed on the queue.
+> Los datos binarios, como el contenido de la imagen sin procesar, deben pasar a través de la función `base64_encode` antes de pasar a un trabajo en cola. De lo contrario, es posible que el trabajo no se serialice correctamente en JSON cuando se coloque en la cola.
 
 <a name="handling-relationships"></a>
-#### Queued Relationships
+#### Relaciones en cola
 
-Because all loaded Eloquent model relationships also get serialized when a job is queued, the serialized job string can sometimes become quite large. Furthermore, when a job is deserialized and model relationships are re-retrieved from the database, they will be retrieved in their entirety. Any previous relationship constraints that were applied before the model was serialized during the job queueing process will not be applied when the job is deserialized. Therefore, if you wish to work with a subset of a given relationship, you should re-constrain that relationship within your queued job.
+Debido a que todas las relaciones del modelo Eloquent cargadas también se serializan cuando un trabajo está en cola, la cadena del trabajo serializado a veces puede volverse bastante grande. Además, cuando se deserializa un trabajo y se vuelven a recuperar las relaciones del modelo de la base de datos, se recuperarán en su totalidad. Cualquier restricción de relación anterior que se haya aplicado antes de que se serializara el modelo durante el proceso de puesta en cola del trabajo no se aplicará cuando se deserialice el trabajo. Por lo tanto, si desea trabajar con un subconjunto de una relación determinada, debe volver a restringir esa relación dentro de su trabajo en cola.
 
-Or, to prevent relations from being serialized, you can call the `withoutRelations` method on the model when setting a property value. This method will return an instance of the model without its loaded relationships:
+O, para evitar que las relaciones se serialicen, puede llamar al método `withoutRelations` en el modelo al establecer un valor de propiedad. Este método devolverá una instancia del modelo sin sus relaciones cargadas:
 
 ```php
 /**
@@ -297,13 +297,13 @@ public function __construct(
 }
 ```
 
-If you only need to remove specific relations while keeping the rest, you may use the `withoutRelation` method:
+Si solo necesita eliminar relaciones específicas y conservar el resto, puede utilizar el método `withoutRelation`:
 
 ```php
 $this->podcast = $podcast->withoutRelation('comments');
 ```
 
-If you are using [PHP constructor property promotion](https://www.php.net/manual/en/language.oop5.decon.php#language.oop5.decon.constructor.promotion) and would like to indicate that an Eloquent model should not have its relations serialized, you may use the `WithoutRelations` attribute:
+Si está utilizando [Promoción de propiedad del constructor PHP](https://www.php.net/manual/en/language.oop5.decon.php#language.oop5.decon.constructor.promotion) y desea indicar que un modelo Eloquent no debe tener sus relaciones serializadas, puede utilizar el atributo `WithoutRelations`:
 
 ```php
 use Illuminate\Queue\Attributes\WithoutRelations;
@@ -317,7 +317,7 @@ public function __construct(
 ) {}
 ```
 
-For convenience, if you wish to serialize all models without relationships, you may apply the `WithoutRelations` attribute to the entire class instead of applying the attribute to each model:
+Para mayor comodidad, si desea serializar todos los modelos sin relaciones, puede aplicar el atributo `WithoutRelations` a toda la clase en lugar de aplicar el atributo a cada modelo:
 
 ```php
 <?php
@@ -345,18 +345,18 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-If a job receives a collection or array of Eloquent models instead of a single model, the models within that collection will not have their relationships restored when the job is deserialized and executed. This is to prevent excessive resource usage on jobs that deal with large numbers of models.
+Si un trabajo recibe una colección o matriz de modelos Eloquent en lugar de un solo modelo, las relaciones de los modelos dentro de esa colección no se restaurarán cuando el trabajo se deserialice y ejecute. Esto es para evitar el uso excesivo de recursos en trabajos que tratan con una gran cantidad de modelos.
 
 <a name="unique-jobs"></a>
-### Unique Jobs
+### Trabajos únicos
 
 > [!WARNING]
-> Unique jobs require a cache driver that supports [locks](/docs/{{version}}/cache#atomic-locks). Currently, the `memcached`, `redis`, `dynamodb`, `database`, `file`, and `array` cache drivers support atomic locks.
+> Los trabajos únicos requieren un controlador de caché que admita [bloqueos](/docs/{{version}}/cache#atomic-locks). Actualmente, los controladores de caché `memcached`, `redis`, `dynamodb`, `database`, `file` y `array` admiten bloqueos atómicos.
 
 > [!WARNING]
-> Unique job constraints do not apply to jobs within batches.
+> Las restricciones de trabajos únicos no se aplican a los trabajos dentro de lotes.
 
-Sometimes, you may want to ensure that only one instance of a specific job is on the queue at any point in time. You may do so by implementing the `ShouldBeUnique` interface on your job class. This interface does not require you to define any additional methods on your class:
+A veces, es posible que desee asegurarse de que solo haya una instancia de un trabajo específico en la cola en cualquier momento. Puede hacerlo implementando la interfaz `ShouldBeUnique` en su clase de trabajo. Esta interfaz no requiere que usted defina ningún método adicional en su clase:
 
 ```php
 <?php
@@ -370,9 +370,9 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
 }
 ```
 
-In the example above, the `UpdateSearchIndex` job is unique. So, the job will not be dispatched if another instance of the job is already on the queue and has not finished processing.
+En el ejemplo anterior, el trabajo `UpdateSearchIndex` es único. Por lo tanto, el trabajo no se enviará si ya hay otra instancia del trabajo en la cola y no ha terminado de procesarse.
 
-In certain cases, you may want to define a specific "key" that makes the job unique or you may want to specify a timeout beyond which the job no longer stays unique. To accomplish this, you may use the `UniqueFor` attribute and define a `uniqueId` method on your job class:
+En ciertos casos, es posible que desee definir una "clave" específica que haga que el trabajo sea único o puede que desee especificar un tiempo de espera más allá del cual el trabajo ya no seguirá siendo único. Para lograr esto, puede usar el atributo `UniqueFor` y definir un método `uniqueId` en su clase de trabajo:
 
 ```php
 <?php
@@ -402,15 +402,15 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
     }
 }
 ```
-In the example above, the `UpdateSearchIndex` job is unique by a product ID. So, any new dispatches of the job with the same product ID will be ignored until the existing job has completed processing. In addition, if the existing job is not processed within one hour, the unique lock will be released and another job with the same unique key can be dispatched to the queue.
+En el ejemplo anterior, el trabajo `UpdateSearchIndex` es único mediante un ID de producto. Por lo tanto, cualquier envío nuevo del trabajo con el mismo ID de producto se ignorará hasta que el trabajo existente haya completado su procesamiento. Además, si el trabajo existente no se procesa dentro de una hora, se liberará el bloqueo único y se podrá enviar a la cola otro trabajo con la misma clave única.
 
 > [!WARNING]
-> If your application dispatches jobs from multiple web servers or containers, you should ensure that all of your servers are communicating with the same central cache server so that Laravel can accurately determine if a job is unique.
+> Si su aplicación envía trabajos desde múltiples servidores web o contenedores, debe asegurarse de que todos sus servidores se comuniquen con el mismo servidor de caché central para que Laravel pueda determinar con precisión si un trabajo es único.
 
 <a name="keeping-jobs-unique-until-processing-begins"></a>
-#### Keeping Jobs Unique Until Processing Begins
+#### Mantener los trabajos únicos hasta que comience el procesamiento
 
-By default, unique jobs are "unlocked" after a job completes processing or fails all of its retry attempts. However, there may be situations where you would like your job to unlock immediately before it is processed. To accomplish this, your job should implement the `ShouldBeUniqueUntilProcessing` contract instead of the `ShouldBeUnique` contract:
+De forma predeterminada, los trabajos únicos se "desbloquean" después de que un trabajo completa su procesamiento o falla en todos sus reintentos. Sin embargo, puede haber situaciones en las que desee que su trabajo se desbloquee inmediatamente antes de procesarlo. Para lograr esto, su trabajo debe implementar el contrato `ShouldBeUniqueUntilProcessing` en lugar del contrato `ShouldBeUnique`:
 
 ```php
 <?php
@@ -425,9 +425,9 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUniqueUntilProcessing
 ```
 
 <a name="unique-job-locks"></a>
-#### Unique Job Locks
+#### Bloqueos de trabajo únicos
 
-Behind the scenes, when a `ShouldBeUnique` job is dispatched, Laravel attempts to acquire a [lock](/docs/{{version}}/cache#atomic-locks) with the `uniqueId` key. If the lock is already held, the job is not dispatched. This lock is released when the job completes processing or fails all of its retry attempts. By default, Laravel will use the default cache driver to obtain this lock. However, if you wish to use another driver for acquiring the lock, you may define a `uniqueVia` method that returns the cache driver that should be used:
+Detrás de escena, cuando se envía un trabajo `ShouldBeUnique`, Laravel intenta adquirir un [bloqueo](/docs/{{version}}/cache#atomic-locks) con la clave `uniqueId`. Si el bloqueo ya está retenido, el trabajo no se envía. Este bloqueo se libera cuando el trabajo completa el procesamiento o falla en todos sus reintentos. De forma predeterminada, Laravel utilizará el controlador de caché predeterminado para obtener este bloqueo. Sin embargo, si desea utilizar otro controlador para adquirir el bloqueo, puede definir un método `uniqueVia` que devuelva el controlador de caché que se debe utilizar:
 
 ```php
 use Illuminate\Contracts\Cache\Repository;
@@ -448,12 +448,12 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
 ```
 
 > [!NOTE]
-> If you only need to limit the concurrent processing of a job, use the [WithoutOverlapping](/docs/{{version}}/queues#preventing-job-overlaps) job middleware instead.
+> Si solo necesita limitar el procesamiento simultáneo de un trabajo, utilice el middleware de trabajo [Sin superposición](/docs/{{version}}/queues#preventing-job-overlaps).
 
 <a name="debounced-jobs"></a>
-### Debounced Jobs
+### Trabajos con debounce
 
-Sometimes, you may want to ensure that when the same job is dispatched many times in a short window, only the latest dispatch actually executes. You may do so by adding the `DebounceFor` attribute to your job:
+A veces, es posible que desee asegurarse de que cuando el mismo trabajo se envíe muchas veces en un período corto, solo se ejecute el último envío. Puede hacerlo agregando el atributo `DebounceFor` a su trabajo:
 
 ```php
 <?php
@@ -486,9 +486,9 @@ class UpdateSearchIndex implements ShouldQueue
 }
 ```
 
-In the example above, repeatedly dispatching `UpdateSearchIndex` for the same product within `30` seconds will debounce the job so that only the latest dispatch runs.
+En el ejemplo anterior, enviar repetidamente `UpdateSearchIndex` para el mismo producto dentro de `30` segundos eliminará el rebote del trabajo para que solo se ejecute el último envío.
 
-If you would like to cap how long a frequently re-dispatched job can be deferred, you may provide the `maxWait` argument to the `DebounceFor` attribute:
+Si desea limitar el tiempo que se puede aplazar un trabajo reenviado con frecuencia, puede proporcionar el argumento `maxWait` al atributo `DebounceFor`:
 
 ```php
 #[DebounceFor(30, maxWait: 120)]
@@ -500,7 +500,7 @@ class UpdateSearchIndex implements ShouldQueue
 }
 ```
 
-You may customize the cache store used for debounce tracking by defining a `debounceVia` method on your job:
+Puede personalizar el almacén de caché utilizado para el seguimiento antirrebote definiendo un método `debounceVia` en su trabajo:
 
 ```php
 use Illuminate\Contracts\Cache\Repository;
@@ -512,18 +512,18 @@ public function debounceVia(): Repository
 }
 ```
 
-If a debounced job is superseded by a newer dispatch, Laravel will dispatch the `Illuminate\Queue\Events\JobDebounced` event and remove the superseded job from the queue.
+Si un trabajo rechazado es reemplazado por un envío más nuevo, Laravel enviará el evento `Illuminate\Queue\Events\JobDebounced` y eliminará el trabajo reemplazado de la cola.
 
 > [!WARNING]
-> Debounced jobs and unique jobs are mutually exclusive. A job using the `DebounceFor` attribute should not implement `ShouldBeUnique`.
+> Los trabajos rechazados y los trabajos únicos se excluyen mutuamente. Un trabajo que utiliza el atributo `DebounceFor` no debería implementar `ShouldBeUnique`.
 
 > [!WARNING]
-> If your application dispatches debounced jobs from multiple web servers or containers, you should ensure that all of your servers are communicating with the same central cache server.
+> Si su aplicación envía trabajos antirrebote desde varios servidores web o contenedores, debe asegurarse de que todos sus servidores se comuniquen con el mismo servidor de caché central.
 
 <a name="encrypted-jobs"></a>
-### Encrypted Jobs
+### Trabajos cifrados
 
-Laravel allows you to ensure the privacy and integrity of a job's data via [encryption](/docs/{{version}}/encryption). To get started, simply add the `ShouldBeEncrypted` interface to the job class. Once this interface has been added to the class, Laravel will automatically encrypt your job before pushing it onto a queue:
+Laravel le permite garantizar la privacidad e integridad de los datos de un trabajo a través de [cifrado](/docs/{{version}}/encryption). Para comenzar, simplemente agregue la interfaz `ShouldBeEncrypted` a la clase de trabajo. Una vez que esta interfaz se haya agregado a la clase, Laravel cifrará automáticamente su trabajo antes de enviarlo a una cola:
 
 ```php
 <?php
@@ -538,9 +538,9 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeEncrypted
 ```
 
 <a name="job-middleware"></a>
-## Job Middleware
+## Middleware de trabajo
 
-Job middleware allow you to wrap custom logic around the execution of queued jobs, reducing boilerplate in the jobs themselves. For example, consider the following `handle` method which leverages Laravel's Redis rate limiting features to allow only one job to process every five seconds:
+El middleware de trabajos le permite ajustar una lógica personalizada a la ejecución de trabajos en cola, reduciendo el texto repetitivo en los trabajos mismos. Por ejemplo, considere el siguiente método `handle` que aprovecha las funciones de limitación de velocidad de Redis de Laravel para permitir que solo se procese un trabajo cada cinco segundos:
 
 ```php
 use Illuminate\Support\Facades\Redis;
@@ -562,7 +562,7 @@ public function handle(): void
 }
 ```
 
-While this code is valid, the implementation of the `handle` method becomes noisy since it is cluttered with Redis rate limiting logic. In addition, this rate limiting logic must be duplicated for any other jobs that we want to rate limit. Instead of rate limiting in the handle method, we could define a job middleware that handles rate limiting:
+Si bien este código es válido, la implementación del método `handle` se vuelve ruidosa ya que está abarrotada de lógica de limitación de velocidad de Redis. Además, esta lógica de limitación de velocidad se debe duplicar para cualquier otro trabajo al que queramos limitar la velocidad. En lugar de limitar la velocidad en el método de manejo, podríamos definir un middleware de trabajo que maneje la limitación de la velocidad:
 
 ```php
 <?php
@@ -596,9 +596,9 @@ class RateLimited
 }
 ```
 
-As you can see, like [route middleware](/docs/{{version}}/middleware), job middleware receive the job being processed and a callback that should be invoked to continue processing the job.
+Como puede ver, al igual que [middleware de ruta](/docs/{{version}}/middleware), el middleware del trabajo recibe el trabajo que se está procesando y una devolución de llamada que debe invocarse para continuar procesando el trabajo.
 
-You can generate a new job middleware class using the `make:job-middleware` Artisan command. After creating job middleware, they may be attached to a job by returning them from the job's `middleware` method. This method does not exist on jobs scaffolded by the `make:job` Artisan command, so you will need to manually add it to your job class:
+Puede generar una nueva clase de middleware de trabajo utilizando el comando `make:job-middleware` Artisan. Después de crear el middleware del trabajo, se pueden adjuntar a un trabajo devolviéndolos desde el método `middleware` del trabajo. Este método no existe en trabajos estructurados por el comando `make:job` Artisan, por lo que deberá agregarlo manualmente a su clase de trabajo:
 
 ```php
 use App\Jobs\Middleware\RateLimited;
@@ -615,14 +615,14 @@ public function middleware(): array
 ```
 
 > [!NOTE]
-> Job middleware can also be assigned to [queueable event listeners](/docs/{{version}}/events#queued-event-listeners), [mailables](/docs/{{version}}/mail#queueing-mail), and [notifications](/docs/{{version}}/notifications#queueing-notifications).
+> El middleware de trabajo también se puede asignar a [oyentes de eventos en cola](/docs/{{version}}/events#queued-event-listeners), [correos electrónicos](/docs/{{version}}/mail#queueing-mail) y [notificaciones](/docs/{{version}}/notifications#queueing-notifications).
 
 <a name="rate-limiting"></a>
-### Rate Limiting
+### Limitación de tasa
 
-Although we just demonstrated how to write your own rate limiting job middleware, Laravel actually includes a rate limiting middleware that you may utilize to rate limit jobs. Like [route rate limiters](/docs/{{version}}/routing#defining-rate-limiters), job rate limiters are defined using the `RateLimiter` facade's `for` method.
+Aunque acabamos de demostrar cómo escribir su propio middleware de limitación de velocidad de trabajo, Laravel en realidad incluye un middleware de limitación de velocidad que puede utilizar para limitar la velocidad de trabajos. Al igual que [limitadores de velocidad de ruta](/docs/{{version}}/routing#defining-rate-limiters), los limitadores de tasa de trabajo se definen utilizando el método `for` de la fachada `RateLimiter`.
 
-For example, you may wish to allow users to backup their data once per hour while imposing no such limit on premium customers. To accomplish this, you may define a `RateLimiter` in the `boot` method of your `AppServiceProvider`:
+Por ejemplo, es posible que desee permitir a los usuarios hacer una copia de seguridad de sus datos una vez por hora sin imponer dicho límite a los clientes premium. Para lograr esto, puede definir un `RateLimiter` en el método `boot` de su `AppServiceProvider`:
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;
@@ -641,13 +641,13 @@ public function boot(): void
 }
 ```
 
-In the example above, we defined an hourly rate limit; however, you may easily define a rate limit based on minutes using the `perMinute` method. In addition, you may pass any value you wish to the `by` method of the rate limit; however, this value is most often used to segment rate limits by customer:
+En el ejemplo anterior, definimos un límite de tarifa por hora; sin embargo, puede definir fácilmente un límite de tarifa basado en minutos utilizando el método `perMinute`. Además, puede pasar cualquier valor que desee al método `by` del límite de tasa; sin embargo, este valor se utiliza con mayor frecuencia para segmentar los límites de tarifas por cliente:
 
 ```php
 return Limit::perMinute(50)->by($job->user->id);
 ```
 
-Once you have defined your rate limit, you may attach the rate limiter to your job using the `Illuminate\Queue\Middleware\RateLimited` middleware. Each time the job exceeds the rate limit, this middleware will release the job back to the queue with an appropriate delay based on the rate limit duration:
+Una vez que haya definido su límite de tasa, puede adjuntar el limitador de tasa a su trabajo utilizando el middleware `Illuminate\Queue\Middleware\RateLimited`. Cada vez que el trabajo excede el límite de velocidad, este middleware devolverá el trabajo a la cola con un retraso adecuado según la duración del límite de velocidad:
 
 ```php
 use Illuminate\Queue\Middleware\RateLimited;
@@ -663,9 +663,9 @@ public function middleware(): array
 }
 ```
 
-Releasing a rate limited job back onto the queue will still increment the job's total number of `attempts`. You may wish to tune your `Tries` and `MaxExceptions` attributes on your job class accordingly. Or, you may wish to use the [retryUntil method](#time-based-attempts) to define the amount of time until the job should no longer be attempted.
+Liberar un trabajo de velocidad limitada nuevamente a la cola seguirá incrementando el número total de `attempts` del trabajo. Es posible que desee ajustar sus atributos `Tries` y `MaxExceptions` en su clase de trabajo en consecuencia. O tal vez desee utilizar [reintentar hasta el método](#time-based-attempts) para definir la cantidad de tiempo hasta que ya no se deba intentar el trabajo.
 
-Using the `releaseAfter` method, you may also specify the number of seconds that must elapse before the released job will be attempted again:
+Usando el método `releaseAfter`, también puede especificar la cantidad de segundos que deben transcurrir antes de que se intente nuevamente el trabajo liberado:
 
 ```php
 /**
@@ -679,7 +679,7 @@ public function middleware(): array
 }
 ```
 
-If you do not want a job to be retried when it is rate limited, you may use the `dontRelease` method:
+Si no desea que se vuelva a intentar un trabajo cuando tiene velocidad limitada, puede utilizar el método `dontRelease`:
 
 ```php
 /**
@@ -694,9 +694,9 @@ public function middleware(): array
 ```
 
 <a name="rate-limiting-with-redis"></a>
-#### Rate Limiting With Redis
+#### Limitación de velocidad con Redis
 
-If you are using Redis, you may use the `Illuminate\Queue\Middleware\RateLimitedWithRedis` middleware, which is fine-tuned for Redis and more efficient than the basic rate limiting middleware:
+Si está utilizando Redis, puede utilizar el middleware `Illuminate\Queue\Middleware\RateLimitedWithRedis`, que está optimizado para Redis y es más eficiente que el middleware básico que limita la velocidad:
 
 ```php
 use Illuminate\Queue\Middleware\RateLimitedWithRedis;
@@ -707,18 +707,18 @@ public function middleware(): array
 }
 ```
 
-The `connection` method may be used to specify which Redis connection the middleware should use:
+El método `connection` se puede utilizar para especificar qué conexión de Redis debe utilizar el middleware:
 
 ```php
 return [(new RateLimitedWithRedis('backups'))->connection('limiter')];
 ```
 
 <a name="preventing-job-overlaps"></a>
-### Preventing Job Overlaps
+### Prevención de superposiciones de trabajos
 
-Laravel includes an `Illuminate\Queue\Middleware\WithoutOverlapping` middleware that allows you to prevent job overlaps based on an arbitrary key. This can be helpful when a queued job is modifying a resource that should only be modified by one job at a time.
+Laravel incluye un middleware `Illuminate\Queue\Middleware\WithoutOverlapping` que le permite evitar superposiciones de trabajos en función de una clave arbitraria. Esto puede resultar útil cuando un trabajo en cola modifica un recurso que solo debe ser modificado por un trabajo a la vez.
 
-For example, let's imagine you have a queued job that updates a user's credit score and you want to prevent credit score update job overlaps for the same user ID. To accomplish this, you can return the `WithoutOverlapping` middleware from your job's `middleware` method:
+Por ejemplo, imaginemos que tiene un trabajo en cola que actualiza el puntaje crediticio de un usuario y desea evitar que el trabajo de actualización del puntaje crediticio se superponga para el mismo ID de usuario. Para lograr esto, puede devolver el middleware `WithoutOverlapping` del método `middleware` de su trabajo:
 
 ```php
 use Illuminate\Queue\Middleware\WithoutOverlapping;
@@ -734,9 +734,9 @@ public function middleware(): array
 }
 ```
 
-Releasing an overlapping job back onto the queue will still increment the job's total number of attempts. You may wish to tune your `Tries` and `MaxExceptions` attributes on your job class accordingly. For example, leaving `Tries` to 1 as it is by default would prevent any overlapping job from being retried later.
+Liberar un trabajo superpuesto nuevamente a la cola seguirá incrementando el número total de intentos del trabajo. Es posible que desee ajustar sus atributos `Tries` y `MaxExceptions` en su clase de trabajo en consecuencia. Por ejemplo, dejar `Tries` en 1 como está de forma predeterminada evitaría que se vuelva a intentar cualquier trabajo superpuesto más adelante.
 
-Any overlapping jobs of the same type will be released back to the queue. You may also specify the number of seconds that must elapse before the released job will be attempted again:
+Cualquier trabajo superpuesto del mismo tipo se devolverá a la cola. También puede especificar la cantidad de segundos que deben transcurrir antes de que se intente nuevamente el trabajo liberado:
 
 ```php
 /**
@@ -750,7 +750,7 @@ public function middleware(): array
 }
 ```
 
-If you wish to immediately delete any overlapping jobs so that they will not be retried, you may use the `dontRelease` method:
+Si desea eliminar inmediatamente cualquier trabajo superpuesto para que no se vuelva a intentar, puede utilizar el método `dontRelease`:
 
 ```php
 /**
@@ -764,7 +764,7 @@ public function middleware(): array
 }
 ```
 
-The `WithoutOverlapping` middleware is powered by Laravel's atomic lock feature. Sometimes, your job may unexpectedly fail or timeout in such a way that the lock is not released. Therefore, you may explicitly define a lock expiration time using the `expireAfter` method. For example, the example below will instruct Laravel to release the `WithoutOverlapping` lock three minutes after the job has started processing:
+El middleware `WithoutOverlapping` funciona con la función de bloqueo atómico de Laravel. A veces, su trabajo puede fallar inesperadamente o expirar de tal manera que el bloqueo no se libera. Por lo tanto, puede definir explícitamente un tiempo de vencimiento de bloqueo utilizando el método `expireAfter`. Por ejemplo, el siguiente ejemplo le indicará a Laravel que libere el bloqueo `WithoutOverlapping` tres minutos después de que el trabajo haya comenzado a procesarse:
 
 ```php
 /**
@@ -779,12 +779,12 @@ public function middleware(): array
 ```
 
 > [!WARNING]
-> The `WithoutOverlapping` middleware requires a cache driver that supports [locks](/docs/{{version}}/cache#atomic-locks). Currently, the `memcached`, `redis`, `dynamodb`, `database`, `file`, and `array` cache drivers support atomic locks.
+> El middleware `WithoutOverlapping` requiere un controlador de caché que admita [bloqueos](/docs/{{version}}/cache#atomic-locks). Actualmente, los controladores de caché `memcached`, `redis`, `dynamodb`, `database`, `file` y `array` admiten bloqueos atómicos.
 
 <a name="sharing-lock-keys"></a>
-#### Sharing Lock Keys Across Job Classes
+#### Compartir claves de bloqueo entre clases de trabajo
 
-By default, the `WithoutOverlapping` middleware will only prevent overlapping jobs of the same class. So, although two different job classes may use the same lock key, they will not be prevented from overlapping. However, you can instruct Laravel to apply the key across job classes using the `shared` method:
+De forma predeterminada, el middleware `WithoutOverlapping` solo evitará la superposición de trabajos de la misma clase. Por lo tanto, aunque dos clases de trabajo diferentes pueden usar la misma llave de bloqueo, no se evitará que se superpongan. Sin embargo, puede indicarle a Laravel que aplique la clave en todas las clases de trabajo usando el método `shared`:
 
 ```php
 use Illuminate\Queue\Middleware\WithoutOverlapping;
@@ -815,11 +815,11 @@ class ProviderIsUp
 ```
 
 <a name="throttling-exceptions"></a>
-### Throttling Exceptions
+### Excepciones de limitación
 
-Laravel includes a `Illuminate\Queue\Middleware\ThrottlesExceptions` middleware that allows you to throttle exceptions. Once the job throws a given number of exceptions, all further attempts to execute the job are delayed until a specified time interval lapses. This middleware is particularly useful for jobs that interact with third-party services that are unstable.
+Laravel incluye un middleware `Illuminate\Queue\Middleware\ThrottlesExceptions` que le permite limitar las excepciones. Una vez que el trabajo genera un número determinado de excepciones, todos los intentos posteriores de ejecutar el trabajo se retrasan hasta que transcurra un intervalo de tiempo específico. Este middleware es particularmente útil para trabajos que interactúan con servicios de terceros que son inestables.
 
-For example, let's imagine a queued job that interacts with a third-party API that begins throwing exceptions. To throttle exceptions, you can return the `ThrottlesExceptions` middleware from your job's `middleware` method. Typically, this middleware should be paired with a job that implements [time based attempts](#time-based-attempts):
+Por ejemplo, imaginemos un trabajo en cola que interactúa con una API de terceros que comienza a generar excepciones. Para limitar las excepciones, puede devolver el middleware `ThrottlesExceptions` del método `middleware` de su trabajo. Normalmente, este middleware debe combinarse con un trabajo que implemente [intentos basados en el tiempo](#time-based-attempts):
 
 ```php
 use DateTime;
@@ -844,9 +844,9 @@ public function retryUntil(): DateTime
 }
 ```
 
-The first constructor argument accepted by the middleware is the number of exceptions the job can throw before being throttled, while the second constructor argument is the number of seconds that should elapse before the job is attempted again once it has been throttled. In the code example above, if the job throws 10 consecutive exceptions, we will wait 5 minutes before attempting the job again, constrained by the 30-minute time limit.
+El primer argumento del constructor aceptado por el middleware es el número de excepciones que el trabajo puede generar antes de ser limitado, mientras que el segundo argumento del constructor es el número de segundos que deben transcurrir antes de que el trabajo se intente nuevamente una vez que se ha limitado. En el ejemplo de código anterior, si el trabajo genera 10 excepciones consecutivas, esperaremos 5 minutos antes de intentar realizar el trabajo nuevamente, limitado por el límite de tiempo de 30 minutos.
 
-When a job throws an exception but the exception threshold has not yet been reached, the job will typically be retried immediately. However, you may specify the number of minutes such a job should be delayed by calling the `backoff` method when attaching the middleware to the job:
+Cuando un trabajo genera una excepción pero aún no se ha alcanzado el umbral de excepción, normalmente el trabajo se reintentará inmediatamente. Sin embargo, puede especificar la cantidad de minutos que dicho trabajo debe retrasarse llamando al método `backoff` al adjuntar el middleware al trabajo:
 
 ```php
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
@@ -862,7 +862,7 @@ public function middleware(): array
 }
 ```
 
-The `backoff` method also accepts a closure that receives the thrown exception, allowing the delay to be determined dynamically:
+El método `backoff` también acepta un cierre que recibe la excepción lanzada, lo que permite determinar dinámicamente el retraso:
 
 ```php
 use App\Exceptions\RateLimitedException;
@@ -884,7 +884,7 @@ public function middleware(): array
 }
 ```
 
-Internally, this middleware uses Laravel's cache system to implement rate limiting, and the job's class name is utilized as the cache "key". You may override this key by calling the `by` method when attaching the middleware to your job. This may be useful if you have multiple jobs interacting with the same third-party service and you would like them to share a common throttling "bucket" ensuring they respect a single shared limit:
+Internamente, este middleware utiliza el sistema de caché de Laravel para implementar la limitación de velocidad, y el nombre de clase del trabajo se utiliza como "clave" de caché. Puede anular esta clave llamando al método `by` al adjuntar el middleware a su trabajo. Esto puede resultar útil si tiene varios trabajos que interactúan con el mismo servicio de terceros y desea que compartan un "depósito" de limitación común para garantizar que respeten un único límite compartido:
 
 ```php
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
@@ -900,7 +900,7 @@ public function middleware(): array
 }
 ```
 
-By default, this middleware will throttle every exception. You can modify this behavior by invoking the `when` method when attaching the middleware to your job. The exception will then only be throttled if the closure provided to the `when` method returns `true`:
+De forma predeterminada, este middleware limitará todas las excepciones. Puede modificar este comportamiento invocando el método `when` al adjuntar el middleware a su trabajo. La excepción solo se limitará si el cierre proporcionado al método `when` devuelve `true`:
 
 ```php
 use Illuminate\Http\Client\HttpClientException;
@@ -919,7 +919,7 @@ public function middleware(): array
 }
 ```
 
-Unlike the `when` method, which releases the job back onto the queue or throws an exception, the `deleteWhen` method allows you to delete the job entirely when a given exception occurs:
+A diferencia del método `when`, que libera el trabajo nuevamente en la cola o genera una excepción, el método `deleteWhen` le permite eliminar el trabajo por completo cuando ocurre una excepción determinada:
 
 ```php
 use App\Exceptions\CustomerDeletedException;
@@ -936,7 +936,7 @@ public function middleware(): array
 }
 ```
 
-If you would like to have the throttled exceptions reported to your application's exception handler, you can do so by invoking the `report` method when attaching the middleware to your job. Optionally, you may provide a closure to the `report` method and the exception will only be reported if the given closure returns `true`:
+Si desea que las excepciones limitadas se informen al controlador de excepciones de su aplicación, puede hacerlo invocando el método `report` al adjuntar el middleware a su trabajo. Opcionalmente, puede proporcionar un cierre al método `report` y la excepción solo se informará si el cierre dado devuelve `true`:
 
 ```php
 use Illuminate\Http\Client\HttpClientException;
@@ -956,9 +956,9 @@ public function middleware(): array
 ```
 
 <a name="throttling-exceptions-with-redis"></a>
-#### Throttling Exceptions With Redis
+#### Limitación de excepciones con Redis
 
-If you are using Redis, you may use the `Illuminate\Queue\Middleware\ThrottlesExceptionsWithRedis` middleware, which is fine-tuned for Redis and more efficient than the basic exception throttling middleware:
+Si está utilizando Redis, puede utilizar el middleware `Illuminate\Queue\Middleware\ThrottlesExceptionsWithRedis`, que está optimizado para Redis y es más eficiente que el middleware básico de limitación de excepciones:
 
 ```php
 use Illuminate\Queue\Middleware\ThrottlesExceptionsWithRedis;
@@ -969,16 +969,16 @@ public function middleware(): array
 }
 ```
 
-The `connection` method may be used to specify which Redis connection the middleware should use:
+El método `connection` se puede utilizar para especificar qué conexión de Redis debe utilizar el middleware:
 
 ```php
 return [(new ThrottlesExceptionsWithRedis(10, 10 * 60))->connection('limiter')];
 ```
 
 <a name="releasing-jobs"></a>
-### Releasing Jobs
+### Liberar trabajos
 
-The `Release` middleware allows you to release a job back onto the queue without executing it. The `Release::when` method will release the job if the given condition evaluates to `true`, while the `Release::unless` method will release the job if the condition evaluates to `false`:
+El middleware `Release` le permite devolver un trabajo a la cola sin ejecutarlo. El método `Release::when` liberará el trabajo si la condición dada se evalúa como `true`, mientras que el método `Release::unless` liberará el trabajo si la condición se evalúa como `false`:
 
 ```php
 use Illuminate\Queue\Middleware\Release;
@@ -994,9 +994,9 @@ public function middleware(): array
 }
 ```
 
-Releasing a job back onto the queue will still increment the job's total number of attempts. You may wish to tune your `Tries` and `MaxExceptions` attributes on your job class accordingly.
+Liberar un trabajo nuevamente a la cola seguirá incrementando el número total de intentos del trabajo. Es posible que desee ajustar sus atributos `Tries` y `MaxExceptions` en su clase de trabajo en consecuencia.
 
-You can also pass a `Closure` to the `when` and `unless` methods for more complex conditional evaluation:
+También puede pasar un `Closure` a los métodos `when` y `unless` para una evaluación condicional más compleja:
 
 ```php
 use Illuminate\Queue\Middleware\Release;
@@ -1015,9 +1015,9 @@ public function middleware(): array
 ```
 
 <a name="skipping-jobs"></a>
-### Skipping Jobs
+### Saltarse trabajos
 
-The `Skip` middleware allows you to specify that a job should be skipped / deleted without needing to modify the job's logic. The `Skip::when` method will delete the job if the given condition evaluates to `true`, while the `Skip::unless` method will delete the job if the condition evaluates to `false`:
+El middleware `Skip` le permite especificar que un trabajo debe omitirse o eliminarse sin necesidad de modificar la lógica del trabajo. El método `Skip::when` eliminará el trabajo si la condición dada se evalúa como `true`, mientras que el método `Skip::unless` eliminará el trabajo si la condición se evalúa como `false`:
 
 ```php
 use Illuminate\Queue\Middleware\Skip;
@@ -1033,7 +1033,7 @@ public function middleware(): array
 }
 ```
 
-You can also pass a `Closure` to the `when` and `unless` methods for more complex conditional evaluation:
+También puede pasar un `Closure` a los métodos `when` y `unless` para una evaluación condicional más compleja:
 
 ```php
 use Illuminate\Queue\Middleware\Skip;
@@ -1052,9 +1052,9 @@ public function middleware(): array
 ```
 
 <a name="dispatching-jobs"></a>
-## Dispatching Jobs
+## Envío de trabajos
 
-Once you have written your job class, you may dispatch it using the `dispatch` method on the job itself. The arguments passed to the `dispatch` method will be given to the job's constructor:
+Una vez que haya escrito su clase de trabajo, puede enviarla utilizando el método `dispatch` en el trabajo mismo. Los argumentos pasados al método `dispatch` se entregarán al constructor del trabajo:
 
 ```php
 <?php
@@ -1084,7 +1084,7 @@ class PodcastController extends Controller
 }
 ```
 
-If you would like to conditionally dispatch a job, you may use the `dispatchIf` and `dispatchUnless` methods:
+Si desea enviar un trabajo de forma condicional, puede utilizar los métodos `dispatchIf` y `dispatchUnless`:
 
 ```php
 ProcessPodcast::dispatchIf($accountActive, $podcast);
@@ -1092,12 +1092,12 @@ ProcessPodcast::dispatchIf($accountActive, $podcast);
 ProcessPodcast::dispatchUnless($accountSuspended, $podcast);
 ```
 
-In new Laravel applications, the `database` connection is defined as the default queue. You may specify a different default queue connection by changing the `QUEUE_CONNECTION` environment variable in your application's `.env` file.
+En las nuevas aplicaciones de Laravel, la conexión `database` se define como la cola predeterminada. Puede especificar una conexión de cola predeterminada diferente cambiando la variable de entorno `QUEUE_CONNECTION` en el archivo `.env` de su aplicación.
 
 <a name="delayed-dispatching"></a>
-### Delayed Dispatching
+### Envío con retraso
 
-If you would like to specify that a job should not be immediately available for processing by a queue worker, you may use the `delay` method when dispatching the job. For example, let's specify that a job should not be available for processing until 10 minutes after it has been dispatched:
+Si desea especificar que un trabajo no debe estar disponible inmediatamente para que un trabajador de la cola lo procese, puede utilizar el método `delay` al enviar el trabajo. Por ejemplo, especifiquemos que un trabajo no debería estar disponible para su procesamiento hasta 10 minutos después de haber sido enviado:
 
 ```php
 <?php
@@ -1128,19 +1128,19 @@ class PodcastController extends Controller
 }
 ```
 
-In some cases, jobs may have a default delay configured. If you need to bypass this delay and dispatch a job for immediate processing, you may use the `withoutDelay` method:
+En algunos casos, los trabajos pueden tener configurado un retraso predeterminado. Si necesita evitar este retraso y enviar un trabajo para su procesamiento inmediato, puede utilizar el método `withoutDelay`:
 
 ```php
 ProcessPodcast::dispatch($podcast)->withoutDelay();
 ```
 
 > [!WARNING]
-> The Amazon SQS queue service has a maximum delay time of 15 minutes.
+> El servicio de cola de Amazon SQS tiene un tiempo de demora máximo de 15 minutos.
 
 <a name="synchronous-dispatching"></a>
-### Synchronous Dispatching
+### Envío sincrónico
 
-If you would like to dispatch a job immediately (synchronously), you may use the `dispatchSync` method. When using this method, the job will not be queued and will be executed immediately within the current process:
+Si desea enviar un trabajo inmediatamente (sincrónicamente), puede utilizar el método `dispatchSync`. Al utilizar este método, el trabajo no se pondrá en cola y se ejecutará inmediatamente dentro del proceso actual:
 
 ```php
 <?php
@@ -1171,26 +1171,26 @@ class PodcastController extends Controller
 ```
 
 <a name="deferred-dispatching"></a>
-#### Deferred Dispatching
+#### Envío diferido
 
-Using deferred synchronous dispatching, you can dispatch a job to be processed during the current process, but after the HTTP response has been sent to the user. This allows you to process "queued" jobs synchronously without slowing down your user's application experience. To defer the execution of a synchronous job, dispatch the job to the `deferred` connection:
+Al utilizar el envío síncrono diferido, puede enviar un trabajo para que se procese durante el proceso actual, pero después de que se haya enviado la respuesta HTTP al usuario. Esto le permite procesar trabajos "en cola" de forma sincrónica sin ralentizar la experiencia de la aplicación del usuario. Para aplazar la ejecución de un trabajo sincrónico, envíe el trabajo a la conexión `deferred`:
 
 ```php
 RecordDelivery::dispatch($order)->onConnection('deferred');
 ```
 
-The `deferred` connection also serves as the default [failover queue](#queue-failover).
+La conexión `deferred` también sirve como [cola de conmutación por error](#queue-failover) predeterminada.
 
-Similarly, the `background` connection processes jobs after the HTTP response has been sent to the user; however, the job is processed in a separately spawned PHP process, allowing the PHP-FPM / application worker to be available to handle another incoming HTTP request:
+De manera similar, la conexión `background` procesa trabajos después de que se haya enviado la respuesta HTTP al usuario; sin embargo, el trabajo se procesa en un proceso PHP generado por separado, lo que permite que el trabajador de aplicación/PHP-FPM esté disponible para manejar otra solicitud HTTP entrante:
 
 ```php
 RecordDelivery::dispatch($order)->onConnection('background');
 ```
 
 <a name="bulk-dispatching"></a>
-### Bulk Dispatching
+### Envío en lote
 
-If you need to dispatch many independent jobs at once and do not need [batch](#job-batching) tracking or callbacks, you may use the `bulk` method of the `Bus` facade. Laravel will group the jobs by their configured queue connection and queue name and push each group to the appropriate queue in bulk:
+Si necesita enviar muchos trabajos independientes a la vez y no necesita seguimiento ni devoluciones de llamada [lote](#job-batching), puede utilizar el método `bulk` de la fachada `Bus`. Laravel agrupará los trabajos por su conexión de cola configurada y nombre de cola y enviará cada grupo a la cola apropiada de forma masiva:
 
 ```php
 use App\Jobs\ProcessUser;
@@ -1202,9 +1202,9 @@ Bus::bulk(
 ```
 
 <a name="preparing-jobs-before-dispatch"></a>
-### Preparing Jobs Before Dispatch
+### Preparación de trabajos antes del envío
 
-If a job needs to prepare or inspect its state before it is pushed onto the queue, the job may implement the `Illuminate\Contracts\Queue\PreparesForDispatch` interface. Laravel will invoke the job's `prepareForDispatch` method before dispatching the job. If this method returns `false`, the job will not be dispatched:
+Si un trabajo necesita preparar o inspeccionar su estado antes de enviarlo a la cola, el trabajo puede implementar la interfaz `Illuminate\Contracts\Queue\PreparesForDispatch`. Laravel invocará el método `prepareForDispatch` del trabajo antes de enviarlo. Si este método devuelve `false`, el trabajo no se enviará:
 
 ```php
 <?php
@@ -1240,11 +1240,11 @@ class SyncPodcasts implements PreparesForDispatch, ShouldQueue
 ```
 
 <a name="jobs-and-database-transactions"></a>
-### Jobs & Database Transactions
+### Trabajos y transacciones de bases de datos
 
-While it is perfectly fine to dispatch jobs within database transactions, you should take special care to ensure that your job will actually be able to execute successfully. When dispatching a job within a transaction, it is possible that the job will be processed by a worker before the parent transaction has committed. When this happens, any updates you have made to models or database records during the database transaction(s) may not yet be reflected in the database. In addition, any models or database records created within the transaction(s) may not exist in the database.
+Si bien está perfectamente bien distribuir trabajos dentro de transacciones de bases de datos, debe tener especial cuidado para asegurarse de que su trabajo realmente pueda ejecutarse correctamente. Al enviar un trabajo dentro de una transacción, es posible que un trabajador procese el trabajo antes de que se haya confirmado la transacción principal. Cuando esto sucede, es posible que las actualizaciones que haya realizado en los modelos o registros de la base de datos durante las transacciones de la base de datos aún no se reflejen en la base de datos. Además, es posible que cualquier modelo o registro de base de datos creado dentro de la(s) transacción(es) no exista en la base de datos.
 
-Thankfully, Laravel provides several methods of working around this problem. First, you may set the `after_commit` connection option in your queue connection's configuration array:
+Afortunadamente, Laravel proporciona varios métodos para solucionar este problema. Primero, puede configurar la opción de conexión `after_commit` en la matriz de configuración de su conexión de cola:
 
 ```php
 'redis' => [
@@ -1254,17 +1254,17 @@ Thankfully, Laravel provides several methods of working around this problem. Fir
 ],
 ```
 
-When the `after_commit` option is `true`, you may dispatch jobs within database transactions; however, Laravel will wait until the open parent database transactions have been committed before actually dispatching the job. Of course, if no database transactions are currently open, the job will be dispatched immediately.
+Cuando la opción `after_commit` es `true`, puede enviar trabajos dentro de transacciones de base de datos; sin embargo, Laravel esperará hasta que se hayan confirmado las transacciones abiertas de la base de datos principal antes de enviar el trabajo. Por supuesto, si no hay ninguna transacción de base de datos abierta actualmente, el trabajo se enviará inmediatamente.
 
-If a transaction is rolled back due to an exception that occurs during the transaction, the jobs that were dispatched during that transaction will be discarded.
+Si una transacción se revierte debido a una excepción que ocurre durante la transacción, los trabajos que se enviaron durante esa transacción se descartarán.
 
 > [!NOTE]
-> Setting the `after_commit` configuration option to `true` will also cause any queued event listeners, mailables, notifications, and broadcast events to be dispatched after all open database transactions have been committed.
+> Establecer la opción de configuración `after_commit` en `true` también hará que los detectores de eventos, mensajes de correo, notificaciones y eventos de transmisión en cola se envíen después de que se hayan confirmado todas las transacciones de la base de datos abierta.
 
 <a name="specifying-commit-dispatch-behavior-inline"></a>
-#### Specifying Commit Dispatch Behavior Inline
+#### Especificación del comportamiento de envío de confirmación en línea
 
-If you do not set the `after_commit` queue connection configuration option to `true`, you may still indicate that a specific job should be dispatched after all open database transactions have been committed. To accomplish this, you may chain the `afterCommit` method onto your dispatch operation:
+Si no establece la opción de configuración de conexión de cola `after_commit` en `true`, aún puede indicar que se debe enviar un trabajo específico después de que se hayan confirmado todas las transacciones de la base de datos abierta. Para lograr esto, puede encadenar el método `afterCommit` en su operación de envío:
 
 ```php
 use App\Jobs\ProcessPodcast;
@@ -1272,16 +1272,16 @@ use App\Jobs\ProcessPodcast;
 ProcessPodcast::dispatch($podcast)->afterCommit();
 ```
 
-Likewise, if the `after_commit` configuration option is set to `true`, you may indicate that a specific job should be dispatched immediately without waiting for any open database transactions to commit:
+Del mismo modo, si la opción de configuración `after_commit` está establecida en `true`, puede indicar que un trabajo específico debe enviarse inmediatamente sin esperar a que se confirme ninguna transacción de base de datos abierta:
 
 ```php
 ProcessPodcast::dispatch($podcast)->beforeCommit();
 ```
 
 <a name="job-chaining"></a>
-### Job Chaining
+### Encadenamiento de trabajos
 
-Job chaining allows you to specify a list of queued jobs that should be run in sequence after the primary job has executed successfully. If one job in the sequence fails, the rest of the jobs will not be run. To execute a queued job chain, you may use the `chain` method provided by the `Bus` facade. Laravel's command bus is a lower-level component that queued job dispatching is built on top of:
+El encadenamiento de trabajos le permite especificar una lista de trabajos en cola que deben ejecutarse en secuencia después de que el trabajo principal se haya ejecutado correctamente. Si un trabajo de la secuencia falla, el resto de los trabajos no se ejecutarán. Para ejecutar una cadena de trabajos en cola, puede utilizar el método `chain` proporcionado por la fachada `Bus`. El bus de comandos de Laravel es un componente de nivel inferior sobre el que se construye el despacho de trabajos en cola:
 
 ```php
 use App\Jobs\OptimizePodcast;
@@ -1296,7 +1296,7 @@ Bus::chain([
 ])->dispatch();
 ```
 
-In addition to chaining job class instances, you may also chain closures:
+Además de encadenar instancias de clases de trabajo, también puede encadenar cierres:
 
 ```php
 Bus::chain([
@@ -1309,12 +1309,12 @@ Bus::chain([
 ```
 
 > [!WARNING]
-> Deleting jobs using the `$this->delete()` method within the job will not prevent chained jobs from being processed. The chain will only stop executing if a job in the chain fails.
+> La eliminación de trabajos utilizando el método `$this->delete()` dentro del trabajo no impedirá que se procesen los trabajos encadenados. La cadena solo dejará de ejecutarse si falla un trabajo de la cadena.
 
 <a name="chain-connection-queue"></a>
-#### Chain Connection and Queue
+#### Conexión en cadena y cola
 
-If you would like to specify the connection and queue that should be used for the chained jobs, you may use the `onConnection` and `onQueue` methods. These methods specify the queue connection and queue name that should be used unless the queued job is explicitly assigned a different connection / queue:
+Si desea especificar la conexión y la cola que se deben usar para los trabajos encadenados, puede usar los métodos `onConnection` y `onQueue`. Estos métodos especifican la conexión de la cola y el nombre de la cola que se deben usar a menos que al trabajo en cola se le asigne explícitamente una conexión/cola diferente:
 
 ```php
 Bus::chain([
@@ -1325,9 +1325,9 @@ Bus::chain([
 ```
 
 <a name="adding-jobs-to-the-chain"></a>
-#### Adding Jobs to the Chain
+#### Agregar trabajos a la cadena
 
-Occasionally, you may need to prepend or append a job to an existing job chain from within another job in that chain. You may accomplish this using the `prependToChain` and `appendToChain` methods:
+En ocasiones, es posible que necesite anteponer o agregar un trabajo a una cadena de trabajos existente desde otro trabajo de esa cadena. Puede lograr esto utilizando los métodos `prependToChain` y `appendToChain`:
 
 ```php
 /**
@@ -1346,9 +1346,9 @@ public function handle(): void
 ```
 
 <a name="chain-failures"></a>
-#### Chain Failures
+#### Fallos de cadena
 
-When chaining jobs, you may use the `catch` method to specify a closure that should be invoked if a job within the chain fails. The given callback will receive the `Throwable` instance that caused the job failure:
+Al encadenar trabajos, puede utilizar el método `catch` para especificar un cierre que debe invocarse si falla un trabajo dentro de la cadena. La devolución de llamada proporcionada recibirá la instancia `Throwable` que provocó el error del trabajo:
 
 ```php
 use Illuminate\Support\Facades\Bus;
@@ -1364,15 +1364,15 @@ Bus::chain([
 ```
 
 > [!WARNING]
-> Since chain callbacks are serialized and executed at a later time by the Laravel queue, you should not use the `$this` variable within chain callbacks.
+> Dado que las devoluciones de llamada en cadena son serializadas y ejecutadas posteriormente por la cola de Laravel, no debe usar la variable `$this` dentro de las devoluciones de llamada en cadena.
 
 <a name="customizing-the-queue-and-connection"></a>
-### Customizing the Queue and Connection
+### Personalización de la cola y la conexión
 
 <a name="dispatching-to-a-particular-queue"></a>
-#### Dispatching to a Particular Queue
+#### Envío a una cola determinada
 
-By pushing jobs to different queues, you may "categorize" your queued jobs and even prioritize how many workers you assign to various queues. Keep in mind, this does not push jobs to different queue "connections" as defined by your queue configuration file, but only to specific queues within a single connection. To specify the queue, use the `onQueue` method when dispatching the job:
+Al enviar trabajos a diferentes colas, puede "categorizar" sus trabajos en cola e incluso priorizar cuántos trabajadores asigna a varias colas. Tenga en cuenta que esto no envía trabajos a diferentes "conexiones" de cola según lo definido en su archivo de configuración de cola, sino solo a colas específicas dentro de una única conexión. Para especificar la cola, utilice el método `onQueue` al enviar el trabajo:
 
 ```php
 <?php
@@ -1402,7 +1402,7 @@ class PodcastController extends Controller
 }
 ```
 
-Alternatively, you may specify the job's queue by calling the `onQueue` method within the job's constructor:
+Alternativamente, puede especificar la cola del trabajo llamando al método `onQueue` dentro del constructor del trabajo:
 
 ```php
 <?php
@@ -1427,9 +1427,9 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 <a name="dispatching-to-a-particular-connection"></a>
-#### Dispatching to a Particular Connection
+#### Envío a una conexión determinada
 
-If your application interacts with multiple queue connections, you may specify which connection to push a job to using the `onConnection` method:
+Si su aplicación interactúa con varias conexiones de cola, puede especificar a qué conexión enviar un trabajo utilizando el método `onConnection`:
 
 ```php
 <?php
@@ -1459,7 +1459,7 @@ class PodcastController extends Controller
 }
 ```
 
-You may chain the `onConnection` and `onQueue` methods together to specify the connection and the queue for a job:
+Puede encadenar los métodos `onConnection` y `onQueue` para especificar la conexión y la cola para un trabajo:
 
 ```php
 ProcessPodcast::dispatch($podcast)
@@ -1467,7 +1467,7 @@ ProcessPodcast::dispatch($podcast)
     ->onQueue('processing');
 ```
 
-Alternatively, you may specify the job's connection by calling the `onConnection` method within the job's constructor:
+Alternativamente, puede especificar la conexión del trabajo llamando al método `onConnection` dentro del constructor del trabajo:
 
 ```php
 <?php
@@ -1492,13 +1492,13 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 <a name="queue-routing"></a>
-#### Queue Routing
+#### Enrutamiento de cola
 
-You may use the `Queue` facade's `route` method to define a default connection and queue for specific job classes. This is useful when you want to ensure certain jobs always use specific queues without needing to specify the connection or queue on the job.
+Puede utilizar el método `route` de la fachada `Queue` para definir una conexión y una cola predeterminadas para clases de trabajo específicas. Esto es útil cuando desea garantizar que ciertos trabajos siempre utilicen colas específicas sin necesidad de especificar la conexión o cola en el trabajo.
 
-In addition to routing specific job classes, you may also pass an interface, trait, or parent class to the `route` method. When you do this, any job that implements the interface, uses the trait, or extends the parent class will automatically use the configured connection and queue.
+Además de enrutar clases de trabajo específicas, también puede pasar una interfaz, un rasgo o una clase principal al método `route`. Cuando haga esto, cualquier trabajo que implemente la interfaz, use el rasgo o extienda la clase principal usará automáticamente la conexión y la cola configuradas.
 
-Typically, you should call the `route` method from the `boot` method of a service provider:
+Normalmente, deberías llamar al método `route` desde el método `boot` de un proveedor de servicios:
 
 ```php
 use App\Concerns\RequiresVideo;
@@ -1518,13 +1518,13 @@ public function boot(): void
 }
 ```
 
-When a connection is specified without a queue, the job will be sent to the default queue:
+Cuando se especifica una conexión sin cola, el trabajo se enviará a la cola predeterminada:
 
 ```php
 Queue::route(ProcessPodcast::class, connection: 'redis');
 ```
 
-You may also route multiple job classes at once by passing an array to the `route` method:
+También puede enrutar varias clases de trabajo a la vez pasando una matriz al método `route`:
 
 ```php
 Queue::route([
@@ -1534,9 +1534,9 @@ Queue::route([
 ```
 
 > [!NOTE]
-> Queue routing can still be overridden by the job on a per-job basis.
+> El trabajo aún puede anular el enrutamiento de cola por trabajo.
 
-You may use the `forward` method to forward jobs from one queue to another queue and / or connection. This is useful when you need to change queue infrastructure without modifying individual jobs or dispatch locations:
+Puede utilizar el método `forward` para reenviar trabajos de una cola a otra cola y/o conexión. Esto resulta útil cuando necesita cambiar la infraestructura de la cola sin modificar trabajos individuales o ubicaciones de envío:
 
 ```php
 Queue::forward('reports', 'reports.fifo', 'sqs');
@@ -1544,7 +1544,7 @@ Queue::forward('payments', connection: 'sqs');
 Queue::forward('updates', 'notifications');
 ```
 
-You may also forward multiple queues at once by passing an array:
+También puede reenviar varias colas a la vez pasando una matriz:
 
 ```php
 Queue::forward([
@@ -1553,44 +1553,44 @@ Queue::forward([
 ], connection: 'sqs');
 ```
 
-An explicit connection configured on a job takes precedence over a forwarded connection.
+Una conexión explícita configurada en un trabajo tiene prioridad sobre una conexión reenviada.
 
 <a name="max-job-attempts-and-timeout"></a>
-### Specifying Max Job Attempts / Timeout Values
+### Especificación de valores máximos de intentos de trabajo/tiempo de espera
 
 <a name="max-attempts"></a>
-#### Max Attempts
+#### Intentos máximos
 
-Job attempts are a core concept of Laravel's queue system and power many advanced features. While they may seem confusing at first, it's important to understand how they work before modifying the default configuration.
+Los intentos de trabajo son un concepto central del sistema de colas de Laravel y potencian muchas funciones avanzadas. Si bien pueden parecer confusos al principio, es importante comprender cómo funcionan antes de modificar la configuración predeterminada.
 
-When a job is dispatched, it is pushed onto the queue. A worker then picks it up and attempts to execute it. This is a job attempt.
+Cuando se envía un trabajo, se coloca en la cola. Luego, un trabajador lo recoge e intenta ejecutarlo. Este es un intento de trabajo.
 
-However, an attempt does not necessarily mean the job's `handle` method was executed. Attempts can also be "consumed" in several ways:
+Sin embargo, un intento no significa necesariamente que se haya ejecutado el método `handle` del trabajo. Los intentos también se pueden "consumir" de varias formas:
 
 <div class="content-list" markdown="1">
 
-- The job encounters an unhandled exception during execution.
-- The job is manually released back to the queue using `$this->release()`.
-- Middleware such as `WithoutOverlapping` or `RateLimited` fails to acquire a lock and releases the job.
-- The job timed out.
-- The job's `handle` method runs and completes without throwing an exception.
+- El trabajo encuentra una excepción no controlada durante la ejecución.
+- El trabajo se devuelve manualmente a la cola mediante `$this->release()`.
+- El middleware como `WithoutOverlapping` o `RateLimited` no logra adquirir un bloqueo y libera el trabajo.
+- El trabajo expiró.
+- El método `handle` del trabajo se ejecuta y completa sin generar una excepción.
 
 </div>
 
-You likely do not want to keep attempting a job indefinitely. Therefore, Laravel provides various ways to specify how many times or for how long a job may be attempted.
+Probablemente no quieras seguir intentando conseguir un trabajo indefinidamente. Por lo tanto, Laravel proporciona varias formas de especificar cuántas veces o durante cuánto tiempo se puede intentar un trabajo.
 
 > [!NOTE]
-> By default, Laravel will only attempt a job once. If your job uses middleware like `WithoutOverlapping` or `RateLimited`, or if you're manually releasing jobs, you will likely need to increase the number of allowed attempts via the `tries` option.
+> De forma predeterminada, Laravel sólo intentará realizar un trabajo una vez. Si su trabajo utiliza middleware como `WithoutOverlapping` o `RateLimited`, o si está liberando trabajos manualmente, probablemente necesitará aumentar la cantidad de intentos permitidos a través de la opción `tries`.
 
-One approach to specifying the maximum number of times a job may be attempted is via the `--tries` switch on the Artisan command line. This will apply to all jobs processed by the worker unless the job being processed specifies the number of times it may be attempted:
+Una forma de especificar el número máximo de veces que se puede intentar un trabajo es mediante la opción `--tries` en la línea de comando de Artisan. Esto se aplicará a todos los trabajos procesados por el trabajador a menos que el trabajo que se procesa especifique la cantidad de veces que se puede intentar:
 
 ```shell
 php artisan queue:work --tries=3
 ```
 
-If a job exceeds its maximum number of attempts, it will be considered a "failed" job. For more information on handling failed jobs, consult the [failed job documentation](#dealing-with-failed-jobs). If `--tries=0` is provided to the `queue:work` command, the job will be retried indefinitely.
+Si un trabajo excede su número máximo de intentos, se considerará un trabajo "fallido". Para obtener más información sobre cómo manejar trabajos fallidos, consulte [documentación de trabajo fallida](#dealing-with-failed-jobs). Si se proporciona `--tries=0` al comando `queue:work`, el trabajo se reintentará indefinidamente.
 
-You may take a more granular approach by defining the maximum number of times a job may be attempted on the job class itself using the `Tries` attribute. If the maximum number of attempts is specified on the job, it will take precedence over the `--tries` value provided on the command line:
+Puede adoptar un enfoque más granular definiendo el número máximo de veces que se puede intentar un trabajo en la propia clase de trabajo utilizando el atributo `Tries`. Si se especifica el número máximo de intentos en el trabajo, tendrá prioridad sobre el valor `--tries` proporcionado en la línea de comando:
 
 ```php
 <?php
@@ -1606,7 +1606,7 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-If you need dynamic control over a particular job's maximum attempts, you may define a `tries` method on the job:
+Si necesita control dinámico sobre los intentos máximos de un trabajo en particular, puede definir un método `tries` en el trabajo:
 
 ```php
 /**
@@ -1619,9 +1619,9 @@ public function tries(): int
 ```
 
 <a name="time-based-attempts"></a>
-#### Time Based Attempts
+#### Intentos basados en el tiempo
 
-As an alternative to defining how many times a job may be attempted before it fails, you may define a time at which the job should no longer be attempted. This allows a job to be attempted any number of times within a given time frame. To define the time at which a job should no longer be attempted, add a `retryUntil` method to your job class. This method should return a `DateTime` instance:
+Como alternativa a definir cuántas veces se puede intentar un trabajo antes de que falle, puede definir un momento en el que ya no se debe intentar el trabajo. Esto permite intentar un trabajo cualquier número de veces dentro de un período de tiempo determinado. Para definir la hora a la que ya no se debe intentar un trabajo, agregue un método `retryUntil` a su clase de trabajo. Este método debería devolver una instancia `DateTime`:
 
 ```php
 use DateTime;
@@ -1635,9 +1635,9 @@ public function retryUntil(): DateTime
 }
 ```
 
-If both `retryUntil` and `tries` are defined, Laravel gives precedence to the `retryUntil` method.
+Si se definen tanto `retryUntil` como `tries`, Laravel da prioridad al método `retryUntil`.
 
-Alternatively, you may define a relative retry window using the `RetryFor` attribute on your job class:
+Alternativamente, puede definir una ventana de reintento relativa usando el atributo `RetryFor` en su clase de trabajo:
 
 ```php
 <?php
@@ -1655,7 +1655,7 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-The first argument specifies the duration in seconds, or you may pass named `minutes` and `hours` arguments:
+El primer argumento especifica la duración en segundos, o puede pasar los argumentos denominados `minutes` y `hours`:
 
 ```php
 #[RetryFor(90)]
@@ -1664,15 +1664,15 @@ The first argument specifies the duration in seconds, or you may pass named `min
 #[RetryFor(hours: 1, minutes: 30)]
 ```
 
-If a `retryUntil` method or property is defined on the job class, it takes precedence over the `RetryFor` attribute.
+Si se define un método o propiedad `retryUntil` en la clase de trabajo, tiene prioridad sobre el atributo `RetryFor`.
 
 > [!NOTE]
-> You may also define a `Tries` or `RetryFor` attribute or `retryUntil` method on your [queued event listeners](/docs/{{version}}/events#queued-event-listeners) and [queued notifications](/docs/{{version}}/notifications#queueing-notifications).
+> También puede definir un atributo `Tries` o `RetryFor` o un método `retryUntil` en su [oyentes de eventos en cola](/docs/{{version}}/events#queued-event-listeners) y [notificaciones en cola](/docs/{{version}}/notifications#queueing-notifications).
 
 <a name="max-exceptions"></a>
-#### Max Exceptions
+#### Excepciones máximas
 
-Sometimes you may wish to specify that a job may be attempted many times, but should fail if the retries are triggered by a given number of unhandled exceptions (as opposed to being released by the `release` method directly). To accomplish this, you may use the `Tries` and `MaxExceptions` attributes on your job class:
+A veces es posible que desee especificar que un trabajo se puede intentar muchas veces, pero debería fallar si los reintentos se activan por un número determinado de excepciones no controladas (en lugar de ser liberados directamente por el método `release`). Para lograr esto, puede utilizar los atributos `Tries` y `MaxExceptions` en su clase de trabajo:
 
 ```php
 <?php
@@ -1706,9 +1706,9 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-In this example, the job is released for ten seconds if the application is unable to obtain a Redis lock and will continue to be retried up to 25 times. However, the job will fail if three unhandled exceptions are thrown by the job.
+En este ejemplo, el trabajo se libera durante diez segundos si la aplicación no puede obtener un bloqueo de Redis y se continuará reintentando hasta 25 veces. Sin embargo, el trabajo fallará si el trabajo genera tres excepciones no controladas.
 
-By default, an attempt that ends because the worker process crashed or was killed, such as when it runs out of memory, does not count towards the job's maximum number of exceptions. If you would like these attempts to count as an exception, you may add the `CountCrashesAsExceptions` attribute to your job class:
+De forma predeterminada, un intento que finaliza porque el proceso de trabajo falló o fue cancelado, como cuando se queda sin memoria, no cuenta para el número máximo de excepciones del trabajo. Si desea que estos intentos cuenten como una excepción, puede agregar el atributo `CountCrashesAsExceptions` a su clase de trabajo:
 
 ```php
 use Illuminate\Queue\Attributes\CountCrashesAsExceptions;
@@ -1724,12 +1724,12 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-When this attribute is present, the worker stores a marker in your application's cache while the job is processing. If the marker still exists when the job is next attempted, the previous attempt is counted as an exception.
+Cuando este atributo está presente, el trabajador almacena un marcador en la memoria caché de su aplicación mientras se procesa el trabajo. Si el marcador aún existe la siguiente vez que se intenta realizar el trabajo, el intento anterior se cuenta como una excepción.
 
 <a name="stopping-retries-by-exception"></a>
-#### Stopping Retries by Exception
+#### Detener reintentos por excepción
 
-Sometimes an exception indicates that a queued job should fail immediately instead of being released for another attempt. You may configure exception types that should stop job retries using the `dontRetry` exception method in your application's `bootstrap/app.php` file:
+A veces, una excepción indica que un trabajo en cola debería fallar inmediatamente en lugar de liberarse para otro intento. Puede configurar tipos de excepción que deberían detener los reintentos de trabajo utilizando el método de excepción `dontRetry` en el archivo `bootstrap/app.php` de su aplicación:
 
 ```php
 use App\Exceptions\InvalidPodcastSourceException;
@@ -1742,7 +1742,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 })
 ```
 
-If you need more control over when retries should stop, you may provide a closure to the `dontRetryWhen` method. When the closure returns `true`, the job will be marked as failed and will not be retried:
+Si necesita más control sobre cuándo deben detenerse los reintentos, puede proporcionar un cierre al método `dontRetryWhen`. Cuando el cierre devuelva `true`, el trabajo se marcará como fallido y no se volverá a intentar:
 
 ```php
 use App\Exceptions\PodcastProcessingException;
@@ -1756,19 +1756,19 @@ use Illuminate\Foundation\Configuration\Exceptions;
 ```
 
 <a name="timeout"></a>
-#### Timeout
+#### Tiempo de espera
 
-Often, you know roughly how long you expect your queued jobs to take. For this reason, Laravel allows you to specify a "timeout" value. By default, the timeout value is 60 seconds. If a job is processing for longer than the number of seconds specified by the timeout value, the worker processing the job will exit with an error. Typically, the worker will be restarted automatically by a [process manager configured on your server](#supervisor-configuration).
+A menudo, usted sabe aproximadamente cuánto tiempo espera que demoren los trabajos en cola. Por este motivo, Laravel le permite especificar un valor de "tiempo de espera". De forma predeterminada, el valor del tiempo de espera es de 60 segundos. Si un trabajo se procesa durante más tiempo que el número de segundos especificado por el valor de tiempo de espera, el trabajador que procesa el trabajo saldrá con un error. Normalmente, un [administrador de procesos configurado en su servidor](#supervisor-configuration) reiniciará automáticamente al trabajador.
 
-The maximum number of seconds that jobs can run may be specified using the `--timeout` switch on the Artisan command line:
+La cantidad máxima de segundos que se pueden ejecutar los trabajos se puede especificar usando la opción `--timeout` en la línea de comando de Artisan:
 
 ```shell
 php artisan queue:work --timeout=30
 ```
 
-If the job exceeds its maximum attempts by continually timing out, it will be marked as failed.
+Si el trabajo excede su máximo de intentos debido al tiempo de espera continuo, se marcará como fallido.
 
-You may also define the maximum number of seconds a job should be allowed to run using the `Timeout` attribute on the job class. If the timeout is specified on the job, it will take precedence over any timeout specified on the command line:
+También puede definir la cantidad máxima de segundos que se debe permitir que se ejecute un trabajo usando el atributo `Timeout` en la clase de trabajo. Si se especifica el tiempo de espera en el trabajo, tendrá prioridad sobre cualquier tiempo de espera especificado en la línea de comando:
 
 ```php
 <?php
@@ -1784,15 +1784,15 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-Sometimes, IO blocking processes such as sockets or outgoing HTTP connections may not respect your specified timeout. Therefore, when using these features, you should always attempt to specify a timeout using their APIs as well. For example, when using [Guzzle](https://docs.guzzlephp.org), you should always specify a connection and request timeout value.
+A veces, es posible que los procesos de bloqueo de E/S, como sockets o conexiones HTTP salientes, no respeten el tiempo de espera especificado. Por lo tanto, cuando utilice estas funciones, siempre debe intentar especificar un tiempo de espera utilizando también sus API. Por ejemplo, cuando utilice [Engullir](https://docs.guzzlephp.org), siempre debe especificar una conexión y solicitar un valor de tiempo de espera.
 
 > [!WARNING]
-> The [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP extension must be installed in order to specify job timeouts. In addition, a job's "timeout" value should always be less than its ["retry after"](#job-expiration) value. Otherwise, the job may be re-attempted before it has actually finished executing or timed out. The `--timeout` option has no effect when the `queue:work` command is invoked with the `--once` option.
+> Se debe instalar la extensión PHP [PCNTL](https://www.php.net/manual/en/book.pcntl.php) para poder especificar los tiempos de espera de los trabajos. Además, el valor de "tiempo de espera" de un trabajo siempre debe ser menor que su valor ["reintentar después"](#job-expiration). De lo contrario, es posible que se vuelva a intentar el trabajo antes de que haya terminado de ejecutarse o antes de que se agote el tiempo de espera. La opción `--timeout` no tiene ningún efecto cuando se invoca el comando `queue:work` con la opción `--once`.
 
 <a name="failing-on-timeout"></a>
-#### Failing on Timeout
+#### Fallar en el tiempo de espera
 
-If you would like to indicate that a job should be marked as [failed](#dealing-with-failed-jobs) on timeout, you may use the `FailOnTimeout` attribute on the job class:
+Si desea indicar que un trabajo debe marcarse como [fallido](#dealing-with-failed-jobs) en el tiempo de espera, puede usar el atributo `FailOnTimeout` en la clase de trabajo:
 
 ```php
 <?php
@@ -1809,25 +1809,25 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 > [!NOTE]
-> By default, when a job times out, it consumes one attempt and is released back to the queue (if retries are allowed). However, if you configure the job to fail on timeout, it will not be retried, regardless of the value set for tries.
+> De forma predeterminada, cuando se agota el tiempo de espera de un trabajo, consume un intento y se devuelve a la cola (si se permiten reintentos). Sin embargo, si configura el trabajo para que falle en el tiempo de espera, no se volverá a intentar, independientemente del valor establecido para los intentos.
 
 <a name="sqs-fifo-and-fair-queues"></a>
-### SQS FIFO and Fair Queues
+### SQS FIFO y colas justas
 
-Laravel supports [Amazon SQS FIFO (First-In-First-Out)](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html) and [fair](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html) queues. FIFO queues allow you to process jobs in the exact order they were sent while ensuring exactly-once processing through message deduplication.
+Laravel admite colas [Amazon SQS FIFO (primero en entrar, primero en salir)](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html) y [justo](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html). Las colas FIFO le permiten procesar trabajos en el orden exacto en que se enviaron y, al mismo tiempo, garantizan un procesamiento exactamente una vez mediante la deduplicación de mensajes.
 
-FIFO queues require a message group ID to determine which jobs can be processed in parallel. Jobs with the same group ID are processed sequentially, while messages with different group IDs can be processed concurrently.
+Las colas FIFO requieren un ID de grupo de mensajes para determinar qué trabajos se pueden procesar en paralelo. Los trabajos con el mismo ID de grupo se procesan secuencialmente, mientras que los mensajes con diferentes ID de grupo se pueden procesar simultáneamente.
 
-Laravel provides a fluent `onGroup` method to specify the message group ID when dispatching jobs:
+Laravel proporciona un método fluido `onGroup` para especificar el ID del grupo de mensajes al enviar trabajos:
 
 ```php
 ProcessOrder::dispatch($order)
     ->onGroup("customer-{$order->customer_id}");
 ```
 
-If you dispatch a job to an SQS FIFO queue without specifying a message group, Laravel will use the queue name as the message group ID.
+Si envía un trabajo a una cola SQS FIFO sin especificar un grupo de mensajes, Laravel usará el nombre de la cola como ID del grupo de mensajes.
 
-SQS FIFO queues support message deduplication to ensure exactly-once processing. Implement a `deduplicationId` method in your job class to provide a custom deduplication ID:
+Las colas SQS FIFO admiten la deduplicación de mensajes para garantizar un procesamiento exactamente una vez. Implemente un método `deduplicationId` en su clase de trabajo para proporcionar un ID de deduplicación personalizado:
 
 ```php
 <?php
@@ -1854,11 +1854,11 @@ class ProcessSubscriptionRenewal implements ShouldQueue
 ```
 
 <a name="fair-queues"></a>
-#### Fair Queues
+#### Colas justas
 
-If you are using an SQS standard queue, setting a message group enables fair queueing. In other words, once you assign groups, SQS will use them to maintain fair delivery across tenants / workloads. No additional Laravel configuration is required.
+Si está utilizando una cola estándar SQS, configurar un grupo de mensajes permite una cola justa. En otras palabras, una vez que asigne grupos, SQS los utilizará para mantener una entrega justa entre inquilinos/cargas de trabajo. No se requiere ninguna configuración adicional de Laravel.
 
-Instead of calling `onGroup` at dispatch time, you may also define a `messageGroup` method directly on the job:
+En lugar de llamar a `onGroup` en el momento del envío, también puede definir un método `messageGroup` directamente en el trabajo:
 
 ```php
 <?php
@@ -1885,11 +1885,11 @@ class ProcessOrder implements ShouldQueue
 ```
 
 <a name="fifo-listeners-mail-and-notifications"></a>
-#### FIFO Listeners, Mail, and Notifications
+#### Listeners, correo y notificaciones FIFO
 
-When utilizing FIFO queues, you will also need to define message groups on listeners, mail, and notifications. Alternatively, you can dispatch queued instances of these objects to a non-FIFO queue.
+Al utilizar colas FIFO, también deberá definir grupos de mensajes en oyentes, correo y notificaciones. Como alternativa, puede enviar instancias en cola de estos objetos a una cola que no sea FIFO.
 
-To define the message group for a [queued event listener](/docs/{{version}}/events#queued-event-listeners), define a `messageGroup` method on the listener. You may also optionally define a `deduplicator` method, which receives the event and should return a closure that generates the deduplication ID:
+Para definir el grupo de mensajes para [listener de eventos en cola](/docs/{{version}}/events#queued-event-listeners), defina un método `messageGroup` en el listener. Opcionalmente, también puede definir un método `deduplicator`, que recibe el evento y debe devolver un cierre que genere el ID de deduplicación:
 
 ```php
 <?php
@@ -1921,7 +1921,7 @@ class SendShipmentNotification
 }
 ```
 
-When sending a [mail message](/docs/{{version}}/mail) that is going to be queued on a FIFO queue, you should invoke the `onGroup` method and optionally the `withDeduplicator` method when sending the notification:
+Al enviar un [mensaje de correo](/docs/{{version}}/mail) que se pondrá en cola en una cola FIFO, debe invocar el método `onGroup` y opcionalmente el método `withDeduplicator` al enviar la notificación:
 
 ```php
 use App\Mail\InvoicePaid;
@@ -1934,7 +1934,7 @@ $invoicePaid = (new InvoicePaid($invoice))
 Mail::to($request->user())->send($invoicePaid);
 ```
 
-When sending a [notification](/docs/{{version}}/notifications) that is going to be queued on a FIFO queue, you should invoke the `onGroup` method and optionally the `withDeduplicator` method when sending the notification:
+Al enviar un [notificación](/docs/{{version}}/notifications) que se pondrá en cola en una cola FIFO, debe invocar el método `onGroup` y opcionalmente el método `withDeduplicator` al enviar la notificación:
 
 ```php
 use App\Notifications\InvoicePaid;
@@ -1947,11 +1947,11 @@ $user->notify($invoicePaid);
 ```
 
 <a name="queue-failover"></a>
-### Queue Failover
+### Conmutación por error de cola
 
-The `failover` queue driver provides automatic failover functionality when pushing jobs to the queue. If the primary queue connection of the `failover` configuration fails for any reason, Laravel will automatically attempt to push the job to the next configured connection in the list. This is particularly useful for ensuring high availability in production environments where queue reliability is critical.
+El controlador de cola `failover` proporciona una funcionalidad de conmutación por error automática al enviar trabajos a la cola. Si la conexión de la cola principal de la configuración `failover` falla por algún motivo, Laravel intentará automáticamente enviar el trabajo a la siguiente conexión configurada en la lista. Esto es particularmente útil para garantizar una alta disponibilidad en entornos de producción donde la confiabilidad de la cola es crítica.
 
-To configure a failover queue connection, specify the `failover` driver and provide an array of connection names to attempt in order. By default, Laravel includes an example failover configuration in your application's `config/queue.php` configuration file:
+Para configurar una conexión de cola de conmutación por error, especifique el controlador `failover` y proporcione una serie de nombres de conexión para intentar en orden. De forma predeterminada, Laravel incluye un ejemplo de configuración de conmutación por error en el archivo de configuración `config/queue.php` de su aplicación:
 
 ```php
 'failover' => [
@@ -1964,13 +1964,13 @@ To configure a failover queue connection, specify the `failover` driver and prov
 ],
 ```
 
-Once you have configured a connection that uses the `failover` driver, you will need to set the failover connection as your default queue connection in your application's `.env` file to make use of the failover functionality:
+Una vez que haya configurado una conexión que utiliza el controlador `failover`, deberá configurar la conexión de conmutación por error como su conexión de cola predeterminada en el archivo `.env` de su aplicación para utilizar la funcionalidad de conmutación por error:
 
 ```ini
 QUEUE_CONNECTION=failover
 ```
 
-Next, start at least one worker for each connection in your failover connection list:
+A continuación, inicie al menos un trabajador para cada conexión en su lista de conexiones de conmutación por error:
 
 ```shell
 php artisan queue:work redis
@@ -1978,22 +1978,22 @@ php artisan queue:work database
 ```
 
 > [!NOTE]
-> You do not need to run a worker for connections using the `sync`, `background`, or `deferred` queue drivers since those drivers process jobs within the current PHP process.
+> No es necesario ejecutar un trabajador para las conexiones que utilizan los controladores de cola `sync`, `background` o `deferred`, ya que esos controladores procesan trabajos dentro del proceso PHP actual.
 
-When a queue connection operation fails and failover is activated, Laravel will dispatch the `Illuminate\Queue\Events\QueueFailedOver` event, allowing you to report or log that a queue connection has failed.
+Cuando falla una operación de conexión de cola y se activa la conmutación por error, Laravel enviará el evento `Illuminate\Queue\Events\QueueFailedOver`, lo que le permitirá informar o registrar que una conexión de cola ha fallado.
 
 > [!NOTE]
-> If you use Laravel Horizon, remember that Horizon manages Redis queues only. If your failover list includes `database`, you should run a regular `php artisan queue:work database` process alongside Horizon.
+> Si usa Laravel Horizon, recuerde que Horizon solo administra colas de Redis. Si su lista de conmutación por error incluye `database`, debe ejecutar un proceso `php artisan queue:work database` normal junto con Horizon.
 
 <a name="error-handling"></a>
-### Error Handling
+### Manejo de errores
 
-If an exception is thrown while the job is being processed, the job will automatically be released back onto the queue so it may be attempted again. The job will continue to be released until it has been attempted the maximum number of times allowed by your application. The maximum number of attempts is defined by the `--tries` switch used on the `queue:work` Artisan command. Alternatively, the maximum number of attempts may be defined on the job class itself. More information on running the queue worker [can be found below](#running-the-queue-worker).
+Si se produce una excepción mientras se procesa el trabajo, el trabajo se devolverá automáticamente a la cola para que se pueda intentar nuevamente. El trabajo se seguirá liberando hasta que se haya intentado el número máximo de veces permitido por su aplicación. El número máximo de intentos está definido por la opción `--tries` utilizado en el comando `queue:work` Artisan. Alternativamente, el número máximo de intentos se puede definir en la propia clase de trabajo. Más información sobre cómo ejecutar el trabajador de cola [se puede encontrar a continuación](#running-the-queue-worker).
 
 <a name="manually-releasing-a-job"></a>
-#### Manually Releasing a Job
+#### Liberación manual de un trabajo
 
-Sometimes you may wish to manually release a job back onto the queue so that it can be attempted again at a later time. You may accomplish this by calling the `release` method:
+A veces es posible que desee volver a liberar manualmente un trabajo en la cola para poder intentarlo nuevamente más adelante. Puede lograr esto llamando al método `release`:
 
 ```php
 /**
@@ -2007,7 +2007,7 @@ public function handle(): void
 }
 ```
 
-By default, the `release` method will release the job back onto the queue for immediate processing. However, you may instruct the queue to not make the job available for processing until a given number of seconds has elapsed by passing an integer or date instance to the `release` method:
+De forma predeterminada, el método `release` devolverá el trabajo a la cola para su procesamiento inmediato. Sin embargo, puede indicarle a la cola que no haga que el trabajo esté disponible para su procesamiento hasta que haya transcurrido un número determinado de segundos pasando un número entero o una instancia de fecha al método `release`:
 
 ```php
 $this->release(10);
@@ -2015,7 +2015,7 @@ $this->release(10);
 $this->release(now()->plus(seconds: 10));
 ```
 
-If your job defines a [backoff](#dealing-with-failed-jobs), you may use the `releaseUsingBackoff` method to release the job using the delay that its backoff specifies for the current attempt. When the backoff is an array and the job has been attempted more times than the array has values, the last value is used. If the job does not define a backoff, it is released for immediate processing:
+Si su trabajo define un [retroceder](#dealing-with-failed-jobs), puede usar el método `releaseUsingBackoff` para liberar el trabajo usando el retraso que su retroceso especifica para el intento actual. Cuando el retroceso es una matriz y el trabajo se ha intentado más veces que los valores que tiene la matriz, se utiliza el último valor. Si el trabajo no define una pausa, se libera para su procesamiento inmediato:
 
 ```php
 use Illuminate\Queue\Attributes\Backoff;
@@ -2040,9 +2040,9 @@ class CheckPaymentStatus implements ShouldQueue
 ```
 
 <a name="manually-failing-a-job"></a>
-#### Manually Failing a Job
+#### Fallar manualmente un trabajo
 
-Occasionally you may need to manually mark a job as "failed". To do so, you may call the `fail` method:
+En ocasiones, es posible que necesite marcar manualmente un trabajo como "fallido". Para hacerlo, puede llamar al método `fail`:
 
 ```php
 /**
@@ -2056,7 +2056,7 @@ public function handle(): void
 }
 ```
 
-If you would like to mark your job as failed because of an exception that you have caught, you may pass the exception to the `fail` method. Or, for convenience, you may pass a string error message which will be converted to an exception for you:
+Si desea marcar su trabajo como fallido debido a una excepción que detectó, puede pasar la excepción al método `fail`. O, para mayor comodidad, puede pasar un mensaje de error de cadena que se convertirá en una excepción para usted:
 
 ```php
 $this->fail($exception);
@@ -2065,12 +2065,12 @@ $this->fail('Something went wrong.');
 ```
 
 > [!NOTE]
-> For more information on failed jobs, check out the [documentation on dealing with job failures](#dealing-with-failed-jobs).
+> Para obtener más información sobre trabajos fallidos, consulte [documentación sobre cómo afrontar los fracasos laborales](#dealing-with-failed-jobs).
 
 <a name="fail-jobs-on-exceptions"></a>
-#### Failing Jobs on Specific Exceptions
+#### Trabajos fallidos en excepciones específicas
 
-The `FailOnException` [job middleware](#job-middleware) allows you to short-circuit retries when specific exceptions are thrown. This allows retrying on transient exceptions such as external API errors, but failing the job permanently on persistent exceptions, such as a user's permissions being revoked:
+El `FailOnException` [middleware de trabajo](#job-middleware) le permite cortocircuitar los reintentos cuando se lanzan excepciones específicas. Esto permite volver a intentarlo en excepciones transitorias, como errores de API externos, pero fallar permanentemente en el trabajo en excepciones persistentes, como la revocación de permisos de un usuario:
 
 ```php
 <?php
@@ -2124,11 +2124,11 @@ class SyncChatHistory implements ShouldQueue
 ```
 
 <a name="job-batching"></a>
-## Job Batching
+## Procesamiento por lotes de trabajos
 
-Laravel's job batching feature allows you to easily execute a group of jobs in parallel and then perform some action when the batch of jobs has completed executing.
+La función de procesamiento por lotes de trabajos de Laravel le permite ejecutar fácilmente un grupo de trabajos en paralelo y luego realizar alguna acción cuando el lote de trabajos haya completado su ejecución.
 
-Before getting started, you should create a database migration to build a table which will contain meta information about your job batches, such as their completion percentage. This migration may be generated using the `make:queue-batches-table` Artisan command:
+Antes de comenzar, debe crear una migración de base de datos para crear una tabla que contendrá metainformación sobre sus lotes de trabajo, como su porcentaje de finalización. Esta migración se puede generar usando el comando `make:queue-batches-table` Artisan:
 
 ```shell
 php artisan make:queue-batches-table
@@ -2137,9 +2137,9 @@ php artisan migrate
 ```
 
 <a name="defining-batchable-jobs"></a>
-### Defining Batchable Jobs
+### Definición de trabajos aptos para lotes
 
-To define a batchable job, you should [create a queueable job](#creating-jobs) as normal; however, you should add the `Illuminate\Bus\Batchable` trait to the job class. This trait provides access to a `batch` method which may be used to retrieve the current batch that the job is executing within:
+Para definir un trabajo por lotes, debe [crear un trabajo en cola](#creating-jobs) como de costumbre; sin embargo, debe agregar el rasgo `Illuminate\Bus\Batchable` a la clase de trabajo. Este rasgo proporciona acceso a un método `batch` que se puede utilizar para recuperar el lote actual en el que se está ejecutando el trabajo:
 
 ```php
 <?php
@@ -2171,13 +2171,13 @@ class ImportCsv implements ShouldQueue
 ```
 
 <a name="dispatching-batches"></a>
-### Dispatching Batches
+### Envío de lotes
 
-To dispatch a batch of jobs, you should use the `batch` method of the `Bus` facade. Of course, batching is primarily useful when combined with completion callbacks. So, you may use the `then`, `catch`, and `finally` methods to define completion callbacks for the batch. Each of these callbacks will receive an `Illuminate\Bus\Batch` instance when they are invoked.
+Para enviar un lote de trabajos, debe utilizar el método `batch` de la fachada `Bus`. Por supuesto, el procesamiento por lotes es principalmente útil cuando se combina con devoluciones de llamada de finalización. Por lo tanto, puede utilizar los métodos `then`, `catch` y `finally` para definir devoluciones de llamada de finalización para el lote. Cada una de estas devoluciones de llamada recibirá una instancia `Illuminate\Bus\Batch` cuando se invoquen.
 
-When running multiple queue workers, the jobs in the batch will be processed in parallel. Therefore, the order in which the jobs complete may not be the same as the order in which they were added to the batch. Consult our documentation on [job chains and batches](#chains-and-batches) for information on how to run a series of jobs in sequence.
+Cuando se ejecutan varios trabajadores en cola, los trabajos del lote se procesarán en paralelo. Por lo tanto, el orden en que se completan los trabajos puede no ser el mismo que el orden en que se agregaron al lote. Consulte nuestra documentación sobre [cadenas de trabajo y lotes](#chains-and-batches) para obtener información sobre cómo ejecutar una serie de trabajos en secuencia.
 
-In this example, we will imagine we are queueing a batch of jobs that each process a given number of rows from a CSV file:
+En este ejemplo, imaginaremos que estamos poniendo en cola un lote de trabajos y cada uno de ellos procesa un número determinado de filas de un archivo CSV:
 
 ```php
 use App\Jobs\ImportCsv;
@@ -2206,15 +2206,15 @@ $batch = Bus::batch([
 return $batch->id;
 ```
 
-The batch's ID, which may be accessed via the `$batch->id` property, may be used to [query the Laravel command bus](#inspecting-batches) for information about the batch after it has been dispatched.
+El ID del lote, al que se puede acceder a través de la propiedad `$batch->id`, se puede utilizar para [consultar el bus de comandos de Laravel](#inspecting-batches) para obtener información sobre el lote una vez enviado.
 
 > [!WARNING]
-> Since batch callbacks are serialized and executed at a later time by the Laravel queue, you should not use the `$this` variable within the callbacks. In addition, since batched jobs are wrapped within database transactions, database statements that trigger implicit commits should not be executed within the jobs.
+> Dado que las devoluciones de llamada por lotes se serializan y ejecutan más adelante mediante la cola de Laravel, no debe utilizar la variable `$this` dentro de las devoluciones de llamada. Además, dado que los trabajos por lotes están incluidos en transacciones de bases de datos, las declaraciones de bases de datos que desencadenan confirmaciones implícitas no deben ejecutarse dentro de los trabajos.
 
 <a name="naming-batches"></a>
-#### Naming Batches
+#### Nombrar lotes
 
-Some tools such as [Laravel Horizon](/docs/{{version}}/horizon) and [Laravel Telescope](/docs/{{version}}/telescope) may provide more user-friendly debug information for batches if batches are named. To assign an arbitrary name to a batch, you may call the `name` method while defining the batch:
+Algunas herramientas como [Laravel Horizon](/docs/{{version}}/horizon) y [Laravel Telescope](/docs/{{version}}/telescope) pueden proporcionar información de depuración más fácil de usar para lotes si se nombran los lotes. Para asignar un nombre arbitrario a un lote, puede llamar al método `name` mientras define el lote:
 
 ```php
 $batch = Bus::batch([
@@ -2225,9 +2225,9 @@ $batch = Bus::batch([
 ```
 
 <a name="batch-connection-queue"></a>
-#### Batch Connection and Queue
+#### Conexión por lotes y cola
 
-If you would like to specify the connection and queue that should be used for the batched jobs, you may use the `onConnection` and `onQueue` methods. All batched jobs must execute within the same connection and queue:
+Si desea especificar la conexión y la cola que se deben usar para los trabajos por lotes, puede usar los métodos `onConnection` y `onQueue`. Todos los trabajos por lotes deben ejecutarse dentro de la misma conexión y cola:
 
 ```php
 $batch = Bus::batch([
@@ -2238,9 +2238,9 @@ $batch = Bus::batch([
 ```
 
 <a name="chains-and-batches"></a>
-### Chains and Batches
+### Cadenas y lotes
 
-You may define a set of [chained jobs](#job-chaining) within a batch by placing the chained jobs within an array. For example, we may execute two job chains in parallel and execute a callback when both job chains have finished processing:
+Puede definir un conjunto de [trabajos encadenados](#job-chaining) dentro de un lote colocando los trabajos encadenados dentro de una matriz. Por ejemplo, podemos ejecutar dos cadenas de trabajos en paralelo y ejecutar una devolución de llamada cuando ambas cadenas de trabajos hayan terminado de procesarse:
 
 ```php
 use App\Jobs\ReleasePodcast;
@@ -2262,7 +2262,7 @@ Bus::batch([
 })->dispatch();
 ```
 
-Conversely, you may run batches of jobs within a [chain](#job-chaining) by defining batches within the chain. For example, you could first run a batch of jobs to release multiple podcasts then a batch of jobs to send the release notifications:
+Por el contrario, puede ejecutar lotes de trabajos dentro de un [cadena](#job-chaining) definiendo lotes dentro de la cadena. Por ejemplo, primero podría ejecutar un lote de trabajos para publicar varios podcasts y luego un lote de trabajos para enviar las notificaciones de lanzamiento:
 
 ```php
 use App\Jobs\FlushPodcastCache;
@@ -2284,9 +2284,9 @@ Bus::chain([
 ```
 
 <a name="adding-jobs-to-batches"></a>
-### Adding Jobs to Batches
+### Agregar trabajos a lotes
 
-Sometimes it may be useful to add additional jobs to a batch from within a batched job. This pattern can be useful when you need to batch thousands of jobs which may take too long to dispatch during a web request. So, instead, you may wish to dispatch an initial batch of "loader" jobs that hydrate the batch with even more jobs:
+A veces puede resultar útil agregar trabajos adicionales a un lote desde dentro de un trabajo por lotes. Este patrón puede resultar útil cuando necesita agrupar miles de trabajos que pueden tardar demasiado en enviarse durante una solicitud web. Por lo tanto, es posible que desee enviar un lote inicial de trabajos de "cargador" que hidraten el lote con aún más trabajos:
 
 ```php
 $batch = Bus::batch([
@@ -2298,7 +2298,7 @@ $batch = Bus::batch([
 })->name('Import Contacts')->dispatch();
 ```
 
-In this example, we will use the `LoadImportBatch` job to hydrate the batch with additional jobs. To accomplish this, we may use the `add` method on the batch instance that may be accessed via the job's `batch` method:
+En este ejemplo, usaremos el trabajo `LoadImportBatch` para hidratar el lote con trabajos adicionales. Para lograr esto, podemos usar el método `add` en la instancia por lotes a la que se puede acceder a través del método `batch` del trabajo:
 
 ```php
 use App\Jobs\ImportContacts;
@@ -2320,12 +2320,12 @@ public function handle(): void
 ```
 
 > [!WARNING]
-> You may only add jobs to a batch from within a job that belongs to the same batch.
+> Sólo puede agregar trabajos a un lote desde un trabajo que pertenezca al mismo lote.
 
 <a name="inspecting-batches"></a>
-### Inspecting Batches
+### Inspeccionar lotes
 
-The `Illuminate\Bus\Batch` instance that is provided to batch completion callbacks has a variety of properties and methods to assist you in interacting with and inspecting a given batch of jobs:
+La instancia `Illuminate\Bus\Batch` que se proporciona para las devoluciones de llamadas de finalización por lotes tiene una variedad de propiedades y métodos para ayudarlo a interactuar e inspeccionar un lote determinado de trabajos:
 
 ```php
 // The UUID of the batch...
@@ -2360,11 +2360,11 @@ $batch->cancelled();
 ```
 
 <a name="returning-batches-from-routes"></a>
-#### Returning Batches From Routes
+#### Devolución de lotes de rutas
 
-All `Illuminate\Bus\Batch` instances are JSON serializable, meaning you can return them directly from one of your application's routes to retrieve a JSON payload containing information about the batch, including its completion progress. This makes it convenient to display information about the batch's completion progress in your application's UI.
+Todas las instancias `Illuminate\Bus\Batch` son serializables en JSON, lo que significa que puede devolverlas directamente desde una de las rutas de su aplicación para recuperar una carga útil JSON que contiene información sobre el lote, incluido su progreso de finalización. Esto hace que sea conveniente mostrar información sobre el progreso de finalización del lote en la interfaz de usuario de su aplicación.
 
-To retrieve a batch by its ID, you may use the `Bus` facade's `findBatch` method:
+Para recuperar un lote por su ID, puede utilizar el método `findBatch` de la fachada `Bus`:
 
 ```php
 use Illuminate\Support\Facades\Bus;
@@ -2376,9 +2376,9 @@ Route::get('/batch/{batchId}', function (string $batchId) {
 ```
 
 <a name="cancelling-batches"></a>
-### Cancelling Batches
+### Cancelación de lotes
 
-Sometimes you may need to cancel a given batch's execution. This can be accomplished by calling the `cancel` method on the `Illuminate\Bus\Batch` instance:
+A veces es posible que necesite cancelar la ejecución de un lote determinado. Esto se puede lograr llamando al método `cancel` en la instancia `Illuminate\Bus\Batch`:
 
 ```php
 /**
@@ -2398,7 +2398,7 @@ public function handle(): void
 }
 ```
 
-As you may have noticed in the previous examples, batched jobs should typically determine if their corresponding batch has been cancelled before continuing execution. However, for convenience, you may assign the `SkipIfBatchCancelled` [middleware](#job-middleware) to the job instead. As its name indicates, this middleware will instruct Laravel to not process the job if its corresponding batch has been cancelled:
+Como habrá notado en los ejemplos anteriores, los trabajos por lotes normalmente deben determinar si su lote correspondiente se canceló antes de continuar con la ejecución. Sin embargo, para mayor comodidad, puede asignar `SkipIfBatchCancelled` [middleware](#job-middleware) al trabajo. Como su nombre indica, este middleware le indicará a Laravel que no procese el trabajo si su lote correspondiente ha sido cancelado:
 
 ```php
 use Illuminate\Queue\Middleware\SkipIfBatchCancelled;
@@ -2413,14 +2413,14 @@ public function middleware(): array
 ```
 
 <a name="batch-failures"></a>
-### Batch Failures
+### Fallos de lotes
 
-When a batched job fails, the `catch` callback (if assigned) will be invoked. This callback is only invoked for the first job that fails within the batch.
+Cuando falla un trabajo por lotes, se invocará la devolución de llamada `catch` (si está asignada). Esta devolución de llamada solo se invoca para el primer trabajo que falla dentro del lote.
 
 <a name="allowing-failures"></a>
-#### Allowing Failures
+#### Permitir fallas
 
-When a job within a batch fails, Laravel will automatically mark the batch as "cancelled". If you wish, you may disable this behavior so that a job failure does not automatically mark the batch as cancelled. This may be accomplished by calling the `allowFailures` method while dispatching the batch:
+Cuando falla un trabajo dentro de un lote, Laravel marcará automáticamente el lote como "cancelado". Si lo desea, puede desactivar este comportamiento para que un error en el trabajo no marque automáticamente el lote como cancelado. Esto se puede lograr llamando al método `allowFailures` mientras se envía el lote:
 
 ```php
 $batch = Bus::batch([
@@ -2430,7 +2430,7 @@ $batch = Bus::batch([
 })->allowFailures()->dispatch();
 ```
 
-You may optionally provide a closure to the `allowFailures` method, which will be executed on each job failure:
+Opcionalmente, puede proporcionar un cierre al método `allowFailures`, que se ejecutará en cada falla del trabajo:
 
 ```php
 $batch = Bus::batch([
@@ -2441,18 +2441,18 @@ $batch = Bus::batch([
 ```
 
 <a name="retrying-failed-batch-jobs"></a>
-#### Retrying Failed Batch Jobs
+#### Reintentar trabajos por lotes fallidos
 
-For convenience, Laravel provides a `queue:retry-batch` Artisan command that allows you to easily retry all of the failed jobs for a given batch. This command accepts the UUID of the batch whose failed jobs should be retried:
+Para mayor comodidad, Laravel proporciona un comando Artisan `queue:retry-batch` que le permite reintentar fácilmente todos los trabajos fallidos para un lote determinado. Este comando acepta el UUID del lote cuyos trabajos fallidos se deben reintentar:
 
 ```shell
 php artisan queue:retry-batch 32dbc76c-4f82-4749-b610-a639fe0099b5
 ```
 
 <a name="pruning-batches"></a>
-### Pruning Batches
+### Poda de lotes
 
-Without pruning, the `job_batches` table can accumulate records very quickly. To mitigate this, you should [schedule](/docs/{{version}}/scheduling) the `queue:prune-batches` Artisan command to run daily:
+Sin poda, la tabla `job_batches` puede acumular registros muy rápidamente. Para mitigar esto, debe ejecutar [cronograma](/docs/{{version}}/scheduling) el comando Artisan `queue:prune-batches` diariamente:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -2460,7 +2460,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('queue:prune-batches')->daily();
 ```
 
-By default, all finished batches that are more than 24 hours old will be pruned. You may use the `hours` option when calling the command to determine how long to retain batch data. For example, the following command will delete all batches that finished over 48 hours ago:
+De forma predeterminada, se eliminarán todos los lotes terminados que tengan más de 24 horas. Puede utilizar la opción `hours` al llamar al comando para determinar durante cuánto tiempo se conservarán los datos del lote. Por ejemplo, el siguiente comando eliminará todos los lotes que finalizaron hace más de 48 horas:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -2468,7 +2468,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('queue:prune-batches --hours=48')->daily();
 ```
 
-Sometimes, your `job_batches` table may accumulate batch records for batches that never completed successfully, such as batches where a job failed and that job was never retried successfully. You may instruct the `queue:prune-batches` command to prune these unfinished batch records using the `unfinished` option:
+A veces, su tabla `job_batches` puede acumular registros de lotes para lotes que nunca se completaron exitosamente, como lotes en los que un trabajo falló y ese trabajo nunca se volvió a intentar exitosamente. Puede indicarle al comando `queue:prune-batches` que elimine estos registros de lotes sin terminar usando la opción `unfinished`:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -2476,7 +2476,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('queue:prune-batches --hours=48 --unfinished=72')->daily();
 ```
 
-Likewise, your `job_batches` table may also accumulate batch records for cancelled batches. You may instruct the `queue:prune-batches` command to prune these cancelled batch records using the `cancelled` option:
+Asimismo, su tabla `job_batches` también puede acumular registros de lotes para lotes cancelados. Puede indicarle al comando `queue:prune-batches` que elimine estos registros de lote cancelados usando la opción `cancelled`:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -2485,29 +2485,29 @@ Schedule::command('queue:prune-batches --hours=48 --cancelled=72')->daily();
 ```
 
 <a name="storing-batches-in-dynamodb"></a>
-### Storing Batches in DynamoDB
+### Almacenamiento de lotes en DynamoDB
 
-Laravel also provides support for storing batch meta information in [DynamoDB](https://aws.amazon.com/dynamodb) instead of a relational database. However, you will need to manually create a DynamoDB table to store all of the batch records.
+Laravel también brinda soporte para almacenar metainformación por lotes en [DinamoDB](https://aws.amazon.com/dynamodb) en lugar de una base de datos relacional. Sin embargo, deberá crear manualmente una tabla de DynamoDB para almacenar todos los registros del lote.
 
-Typically, this table should be named `job_batches`, but you should name the table based on the value of the `queue.batching.table` configuration value within your application's `queue` configuration file.
+Normalmente, esta tabla debe denominarse `job_batches`, pero debe nombrar la tabla según el valor de configuración `queue.batching.table` dentro del archivo de configuración `queue` de su aplicación.
 
 <a name="dynamodb-batch-table-configuration"></a>
-#### DynamoDB Batch Table Configuration
+#### Configuración de la tabla por lotes de DynamoDB
 
-The `job_batches` table should have a string primary partition key named `application` and a string primary sort key named `id`. The `application` portion of the key will contain your application's name as defined by the `name` configuration value within your application's `app` configuration file. Since the application name is part of the DynamoDB table's key, you can use the same table to store job batches for multiple Laravel applications.
+La tabla `job_batches` debe tener una clave de partición primaria de cadena denominada `application` y una clave de clasificación primaria de cadena denominada `id`. La parte `application` de la clave contendrá el nombre de su aplicación según lo definido por el valor de configuración `name` dentro del archivo de configuración `app` de su aplicación. Dado que el nombre de la aplicación es parte de la clave de la tabla de DynamoDB, puede usar la misma tabla para almacenar lotes de trabajos para múltiples aplicaciones de Laravel.
 
-In addition, you may define `ttl` attribute for your table if you would like to take advantage of [automatic batch pruning](#pruning-batches-in-dynamodb).
+Además, puede definir el atributo `ttl` para su tabla si desea aprovechar [poda automática por lotes](#pruning-batches-in-dynamodb).
 
 <a name="dynamodb-configuration"></a>
-#### DynamoDB Configuration
+#### Configuración de DynamoDB
 
-Next, install the AWS SDK so that your Laravel application can communicate with Amazon DynamoDB:
+A continuación, instale el SDK de AWS para que su aplicación Laravel pueda comunicarse con Amazon DynamoDB:
 
 ```shell
 composer require aws/aws-sdk-php
 ```
 
-Then, set the `queue.batching.driver` configuration option's value to `dynamodb`. In addition, you should define `key`, `secret`, and `region` configuration options within the `batching` configuration array. These options will be used to authenticate with AWS. When using the `dynamodb` driver, the `queue.batching.database` configuration option is unnecessary:
+Luego, establezca el valor de la opción de configuración `queue.batching.driver` en `dynamodb`. Además, debe definir las opciones de configuración `key`, `secret` y `region` dentro de la matriz de configuración `batching`. Estas opciones se utilizarán para autenticarse con AWS. Cuando se utiliza el controlador `dynamodb`, la opción de configuración `queue.batching.database` no es necesaria:
 
 ```php
 'batching' => [
@@ -2520,11 +2520,11 @@ Then, set the `queue.batching.driver` configuration option's value to `dynamodb`
 ```
 
 <a name="pruning-batches-in-dynamodb"></a>
-#### Pruning Batches in DynamoDB
+#### Poda de lotes en DynamoDB
 
-When utilizing [DynamoDB](https://aws.amazon.com/dynamodb) to store job batch information, the typical pruning commands used to prune batches stored in a relational database will not work. Instead, you may utilize [DynamoDB's native TTL functionality](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html) to automatically remove records for old batches.
+Cuando se utiliza [DinamoDB](https://aws.amazon.com/dynamodb) para almacenar información de lotes de trabajos, los comandos de poda típicos utilizados para podar lotes almacenados en una base de datos relacional no funcionarán. En su lugar, puede utilizar [Funcionalidad TTL nativa de DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html) para eliminar automáticamente registros de lotes antiguos.
 
-If you defined your DynamoDB table with a `ttl` attribute, you may define configuration parameters to instruct Laravel how to prune batch records. The `queue.batching.ttl_attribute` configuration value defines the name of the attribute holding the TTL, while the `queue.batching.ttl` configuration value defines the number of seconds after which a batch record can be removed from the DynamoDB table, relative to the last time the record was updated:
+Si definió su tabla de DynamoDB con un atributo `ttl`, puede definir parámetros de configuración para indicarle a Laravel cómo podar registros por lotes. El valor de configuración `queue.batching.ttl_attribute` define el nombre del atributo que contiene el TTL, mientras que el valor de configuración `queue.batching.ttl` define la cantidad de segundos después de los cuales se puede eliminar un registro por lotes de la tabla de DynamoDB, en relación con la última vez que se actualizó el registro:
 
 ```php
 'batching' => [
@@ -2539,9 +2539,9 @@ If you defined your DynamoDB table with a `ttl` attribute, you may define config
 ```
 
 <a name="queueing-closures"></a>
-## Queueing Closures
+## Cierre de colas (closures)
 
-Instead of dispatching a job class to the queue, you may also dispatch a closure. This is great for quick, simple tasks that need to be executed outside of the current request cycle. When dispatching closures to the queue, the closure's code content is cryptographically signed so that it cannot be modified in transit:
+En lugar de enviar una clase de trabajo a la cola, también puede enviar un cierre. Esto es excelente para tareas rápidas y simples que deben ejecutarse fuera del ciclo de solicitud actual. Al enviar cierres a la cola, el contenido del código del cierre está firmado criptográficamente para que no se pueda modificar en tránsito:
 
 ```php
 use App\Models\Podcast;
@@ -2553,7 +2553,7 @@ dispatch(function () use ($podcast) {
 });
 ```
 
-To assign a name to the queued closure which may be used by queue reporting dashboards, as well as be displayed by the `queue:work` command, you may use the `name` method:
+Para asignar un nombre al cierre de la cola que pueda ser utilizado por los paneles de informes de la cola, además de ser mostrado por el comando `queue:work`, puede usar el método `name`:
 
 ```php
 dispatch(function () {
@@ -2561,7 +2561,7 @@ dispatch(function () {
 })->name('Publish Podcast');
 ```
 
-Using the `catch` method, you may provide a closure that should be executed if the queued closure fails to complete successfully after exhausting all of your queue's [configured retry attempts](#max-job-attempts-and-timeout):
+Usando el método `catch`, puede proporcionar un cierre que debe ejecutarse si el cierre de la cola no se completa exitosamente después de agotar todos los [intentos de reintento configurados](#max-job-attempts-and-timeout) de su cola:
 
 ```php
 use Throwable;
@@ -2574,85 +2574,85 @@ dispatch(function () use ($podcast) {
 ```
 
 > [!WARNING]
-> Since `catch` callbacks are serialized and executed at a later time by the Laravel queue, you should not use the `$this` variable within `catch` callbacks.
+> Dado que las devoluciones de llamada `catch` son serializadas y ejecutadas posteriormente por la cola de Laravel, no debe usar la variable `$this` dentro de las devoluciones de llamada `catch`.
 
 <a name="running-the-queue-worker"></a>
-## Running the Queue Worker
+## Ejecución del trabajador de cola
 
 <a name="the-queue-work-command"></a>
-### The `queue:work` Command
+### El comando `queue:work`
 
-Laravel includes an Artisan command that will start a queue worker and process new jobs as they are pushed onto the queue. You may run the worker using the `queue:work` Artisan command. Note that once the `queue:work` command has started, it will continue to run until it is manually stopped or you close your terminal:
+Laravel incluye un comando Artisan que iniciará un trabajador en cola y procesará nuevos trabajos a medida que se inserten en la cola. Puede ejecutar el trabajador usando el comando `queue:work` Artisan. Tenga en cuenta que una vez que se haya iniciado el comando `queue:work`, continuará ejecutándose hasta que se detenga manualmente o cierre su terminal:
 
 ```shell
 php artisan queue:work
 ```
 
 > [!NOTE]
-> To keep the `queue:work` process running permanently in the background, you should use a process monitor such as [Supervisor](#supervisor-configuration) to ensure that the queue worker does not stop running.
+> Para mantener el proceso `queue:work` ejecutándose permanentemente en segundo plano, debe utilizar un monitor de proceso como [Supervisor](#supervisor-configuration) para asegurarse de que el trabajador de la cola no deje de ejecutarse.
 
-You may include the `-v` flag when invoking the `queue:work` command if you would like the processed job IDs, connection names, and queue names to be included in the command's output:
+Puede incluir el indicador `-v` al invocar el comando `queue:work` si desea que los ID de trabajo procesados, los nombres de conexión y los nombres de cola se incluyan en la salida del comando:
 
 ```shell
 php artisan queue:work -v
 ```
 
-Remember, queue workers are long-lived processes and store the booted application state in memory. As a result, they will not notice changes in your code base after they have been started. So, during your deployment process, be sure to [restart your queue workers](#queue-workers-and-deployment). In addition, remember that any static state created or modified by your application will not be automatically reset between jobs.
+Recuerde, los trabajadores de la cola son procesos de larga duración y almacenan el estado de la aplicación iniciada en la memoria. Como resultado, no notarán cambios en su código base una vez iniciados. Por lo tanto, durante el proceso de implementación, asegúrese de [reinicie sus trabajadores de cola](#queue-workers-and-deployment). Además, recuerde que cualquier estado estático creado o modificado por su aplicación no se restablecerá automáticamente entre trabajos.
 
-Alternatively, you may run the `queue:listen` command. When using the `queue:listen` command, you don't have to manually restart the worker when you want to reload your updated code or reset the application state; however, this command is significantly less efficient than the `queue:work` command:
+Alternativamente, puede ejecutar el comando `queue:listen`. Al utilizar el comando `queue:listen`, no es necesario reiniciar manualmente el trabajador cuando desee recargar el código actualizado o restablecer el estado de la aplicación; sin embargo, este comando es significativamente menos eficiente que el comando `queue:work`:
 
 ```shell
 php artisan queue:listen
 ```
 
 <a name="running-multiple-queue-workers"></a>
-#### Running Multiple Queue Workers
+#### Ejecución de múltiples trabajadores de cola
 
-To assign multiple workers to a queue and process jobs concurrently, you should simply start multiple `queue:work` processes. This can either be done locally via multiple tabs in your terminal or in production using your process manager's configuration settings. [When using Supervisor](#supervisor-configuration), you may use the `numprocs` configuration value.
+Para asignar varios trabajadores a una cola y procesar trabajos al mismo tiempo, simplemente debe iniciar varios procesos `queue:work`. Esto se puede hacer localmente a través de múltiples pestañas en su terminal o en producción usando los ajustes de configuración de su administrador de procesos. [Cuando se utiliza Supervisor](#supervisor-configuration), puede utilizar el valor de configuración `numprocs`.
 
 <a name="specifying-the-connection-queue"></a>
-#### Specifying the Connection and Queue
+#### Especificación de la conexión y la cola
 
-You may also specify which queue connection the worker should utilize. The connection name passed to the `work` command should correspond to one of the connections defined in your `config/queue.php` configuration file:
+También puede especificar qué conexión de cola debe utilizar el trabajador. El nombre de la conexión pasado al comando `work` debe corresponder a una de las conexiones definidas en su archivo de configuración `config/queue.php`:
 
 ```shell
 php artisan queue:work redis
 ```
 
-By default, the `queue:work` command only processes jobs for the default queue on a given connection. However, you may customize your queue worker even further by only processing particular queues for a given connection. For example, if all of your emails are processed in an `emails` queue on your `redis` queue connection, you may issue the following command to start a worker that only processes that queue:
+De forma predeterminada, el comando `queue:work` solo procesa trabajos para la cola predeterminada en una conexión determinada. Sin embargo, puede personalizar aún más su trabajador de cola procesando solo colas particulares para una conexión determinada. Por ejemplo, si todos sus correos electrónicos se procesan en una cola `emails` en su conexión de cola `redis`, puede emitir el siguiente comando para iniciar un trabajador que solo procese esa cola:
 
 ```shell
 php artisan queue:work redis --queue=emails
 ```
 
 <a name="processing-a-specified-number-of-jobs"></a>
-#### Processing a Specified Number of Jobs
+#### Procesar un número específico de trabajos
 
-The `--once` option may be used to instruct the worker to only process a single job from the queue:
+La opción `--once` se puede utilizar para indicarle al trabajador que solo procese un único trabajo de la cola:
 
 ```shell
 php artisan queue:work --once
 ```
 
-The `--max-jobs` option may be used to instruct the worker to process the given number of jobs and then exit. This option may be useful when combined with [Supervisor](#supervisor-configuration) so that your workers are automatically restarted after processing a given number of jobs, releasing any memory they may have accumulated:
+La opción `--max-jobs` se puede utilizar para indicarle al trabajador que procese la cantidad dada de trabajos y luego salga. Esta opción puede ser útil cuando se combina con [Supervisor](#supervisor-configuration) para que sus trabajadores se reinicien automáticamente después de procesar una cantidad determinada de trabajos, liberando cualquier memoria que puedan haber acumulado:
 
 ```shell
 php artisan queue:work --max-jobs=1000
 ```
 
 <a name="processing-all-queued-jobs-then-exiting"></a>
-#### Processing All Queued Jobs and Then Exiting
+#### Procesar todos los trabajos en cola y luego salir
 
-The `--stop-when-empty` option may be used to instruct the worker to process all jobs and then exit gracefully. This option can be useful when processing Laravel queues within a Docker container if you wish to shutdown the container after the queue is empty:
+La opción `--stop-when-empty` se puede utilizar para indicarle al trabajador que procese todos los trabajos y luego salga correctamente. Esta opción puede resultar útil al procesar colas de Laravel dentro de un contenedor Docker si desea cerrar el contenedor después de que la cola esté vacía:
 
 ```shell
 php artisan queue:work --stop-when-empty
 ```
 
 <a name="processing-jobs-for-a-given-number-of-seconds"></a>
-#### Processing Jobs for a Given Number of Seconds
+#### Procesamiento de trabajos durante un número determinado de segundos
 
-The `--max-time` option may be used to instruct the worker to process jobs for the given number of seconds and then exit. This option may be useful when combined with [Supervisor](#supervisor-configuration) so that your workers are automatically restarted after processing jobs for a given amount of time, releasing any memory they may have accumulated:
+La opción `--max-time` se puede utilizar para indicarle al trabajador que procese trabajos durante la cantidad de segundos especificada y luego salga. Esta opción puede ser útil cuando se combina con [Supervisor](#supervisor-configuration) para que sus trabajadores se reinicien automáticamente después de procesar trabajos durante un período de tiempo determinado, liberando cualquier memoria que puedan haber acumulado:
 
 ```shell
 # Process jobs for one hour and then exit...
@@ -2660,73 +2660,73 @@ php artisan queue:work --max-time=3600
 ```
 
 <a name="worker-sleep-duration"></a>
-#### Worker Sleep Duration
+#### Duración de suspensión del trabajador
 
-When jobs are available on the queue, the worker will keep processing jobs with no delay in between jobs. However, the `sleep` option determines how many seconds the worker will "sleep" if there are no jobs available. Of course, while sleeping, the worker will not process any new jobs:
+Cuando haya trabajos disponibles en la cola, el trabajador seguirá procesando los trabajos sin demora entre trabajos. Sin embargo, la opción `sleep` determina cuántos segundos "dormirá" el trabajador si no hay trabajos disponibles. Por supuesto, mientras duerme, el trabajador no procesará ningún trabajo nuevo:
 
 ```shell
 php artisan queue:work --sleep=3
 ```
 
 <a name="maintenance-mode-queues"></a>
-#### Maintenance Mode and Queues
+#### Modo de mantenimiento y colas
 
-While your application is in [maintenance mode](/docs/{{version}}/configuration#maintenance-mode), no queued jobs will be handled. The jobs will continue to be handled as normal once the application is out of maintenance mode.
+Mientras su aplicación esté en [modo de mantenimiento](/docs/{{version}}/configuration#maintenance-mode), no se manejarán trabajos en cola. Los trabajos continuarán manejándose normalmente una vez que la aplicación salga del modo de mantenimiento.
 
-To force your queue workers to process jobs even if maintenance mode is enabled, you may use `--force` option:
+Para obligar a los trabajadores de su cola a procesar trabajos incluso si el modo de mantenimiento está habilitado, puede usar la opción `--force`:
 
 ```shell
 php artisan queue:work --force
 ```
 
 <a name="resource-considerations"></a>
-#### Resource Considerations
+#### Consideraciones de recursos
 
-The `--memory` option specifies the memory limit in megabytes at which the worker should exit. By default, this limit is 128 megabytes. You may also specify a percentage of PHP's configured `memory_limit`:
+La opción `--memory` especifica el límite de memoria en megabytes al que debe salir el trabajador. Por defecto, este límite es de 128 megas. También puede especificar un porcentaje del `memory_limit` configurado en PHP:
 
 ```shell
 php artisan queue:work --memory=60%
 ```
 
-Percentage-based limits require a finite PHP `memory_limit`. If PHP's memory limit is unlimited (`-1`), use a limit in megabytes instead. A process monitor such as [Supervisor](#supervisor-configuration) can automatically restart the worker after it exits.
+Los límites basados en porcentajes requieren un PHP finito `memory_limit`. Si el límite de memoria de PHP es ilimitado (`-1`), utilice un límite en megabytes. Un monitor de proceso como [Supervisor](#supervisor-configuration) puede reiniciar automáticamente al trabajador después de que sale.
 
-Daemon queue workers do not "reboot" the framework before processing each job. Therefore, you should release any heavy resources after each job completes. For example, if you are doing [image manipulation](/docs/{{version}}/images) with the [GD library](https://www.php.net/manual/en/book.image.php), you should free the memory with `imagedestroy` when you are done processing the image.
+Los workers de cola en modo demonio no "reinician" el framework antes de procesar cada trabajo. Por lo tanto, debe liberar todos los recursos pesados después de que se complete cada trabajo. Por ejemplo, si está haciendo [manipulación de imágenes](/docs/{{version}}/images) con [biblioteca GD](https://www.php.net/manual/en/book.image.php), debe liberar la memoria con `imagedestroy` cuando haya terminado de procesar la imagen.
 
 <a name="queue-priorities"></a>
-### Queue Priorities
+### Prioridades de cola
 
-Sometimes you may wish to prioritize how your queues are processed. For example, in your `config/queue.php` configuration file, you may set the default `queue` for your `redis` connection to `low`. However, occasionally you may wish to push a job to a `high` priority queue like so:
+A veces es posible que desees priorizar cómo se procesan tus colas. Por ejemplo, en su archivo de configuración `config/queue.php`, puede configurar el `queue` predeterminado para su conexión `redis` a `low`. Sin embargo, en ocasiones es posible que desees enviar un trabajo a una cola de prioridad `high` como esta:
 
 ```php
 dispatch((new Job)->onQueue('high'));
 ```
 
-To start a worker that verifies that all of the `high` queue jobs are processed before continuing to any jobs on the `low` queue, pass a comma-delimited list of queue names to the `work` command:
+Para iniciar un trabajador que verifique que todos los trabajos de la cola `high` se procesan antes de continuar con cualquier trabajo en la cola `low`, pase una lista delimitada por comas de nombres de cola al comando `work`:
 
 ```shell
 php artisan queue:work --queue=high,low
 ```
 
 <a name="queue-workers-and-deployment"></a>
-### Queue Workers and Deployment
+### Trabajadores en cola y despliegue
 
-Since queue workers are long-lived processes, they will not notice changes to your code without being restarted. So, the simplest way to deploy an application using queue workers is to restart the workers during your deployment process. You may gracefully restart all of the workers by issuing the `queue:restart` command:
+Dado que los trabajadores de la cola son procesos de larga duración, no notarán cambios en su código sin ser reiniciados. Por lo tanto, la forma más sencilla de implementar una aplicación utilizando trabajadores en cola es reiniciarlos durante el proceso de implementación. Puede reiniciar elegantemente a todos los trabajadores emitiendo el comando `queue:restart`:
 
 ```shell
 php artisan queue:restart
 ```
 
-This command will instruct all queue workers to gracefully exit after they finish processing their current job so that no existing jobs are lost. Since the queue workers will exit when the `queue:restart` command is executed, you should be running a process manager such as [Supervisor](#supervisor-configuration) to automatically restart the queue workers.
+Este comando indicará a todos los trabajadores de la cola que salgan correctamente después de terminar de procesar su trabajo actual para que no se pierdan trabajos existentes. Dado que los trabajadores de la cola saldrán cuando se ejecute el comando `queue:restart`, debe ejecutar un administrador de procesos como [Supervisor](#supervisor-configuration) para reiniciar automáticamente los trabajadores de la cola.
 
 > [!NOTE]
-> The queue uses the [cache](/docs/{{version}}/cache) to store restart signals, so you should verify that a cache driver is properly configured for your application before using this feature.
+> La cola utiliza [cache](/docs/{{version}}/cache) para almacenar señales de reinicio, por lo que debe verificar que un controlador de caché esté configurado correctamente para su aplicación antes de usar esta función.
 
 <a name="reacting-to-worker-signals"></a>
-### Reacting to Worker Signals
+### Reaccionar a las señales de los trabajadores
 
-When a queue worker receives a termination signal such as `SIGQUIT`, `SIGTERM`, or `SIGINT` while processing a job, the worker will finish its current job before exiting. However, your job may need to react to the signal before the process is stopped by your server or container orchestrator. For example, a long-running import job may need to stop pulling new records and save its current progress.
+Cuando un trabajador de la cola recibe una señal de terminación como `SIGQUIT`, `SIGTERM` o `SIGINT` mientras procesa un trabajo, el trabajador finalizará su trabajo actual antes de salir. Sin embargo, es posible que su trabajo deba reaccionar a la señal antes de que su servidor u orquestador de contenedores detenga el proceso. Por ejemplo, es posible que un trabajo de importación de larga duración deba dejar de extraer nuevos registros y guardar su progreso actual.
 
-To react to worker signals from within a job, implement the `Illuminate\Contracts\Queue\Interruptible` interface and define an `interrupted` method on your job. The signal number received by the worker will be passed to the `interrupted` method:
+Para reaccionar a las señales de los trabajadores desde un trabajo, implemente la interfaz `Illuminate\Contracts\Queue\Interruptible` y defina un método `interrupted` en su trabajo. El número de señal recibido por el trabajador se pasará al método `interrupted`:
 
 ```php
 <?php
@@ -2777,72 +2777,72 @@ class ImportProducts implements ShouldQueue, Interruptible
 }
 ```
 
-The `interrupted` method is only invoked when the worker receives a process signal while the job is currently running. It is not a replacement for [timeouts](#worker-timeouts) or the job's [`failed` method](#cleaning-up-after-failed-jobs).
+El método `interrupted` solo se invoca cuando el trabajador recibe una señal de proceso mientras el trabajo se está ejecutando actualmente. No reemplaza a [tiempos de espera](#worker-timeouts) ni al [Método `failed`](#cleaning-up-after-failed-jobs) del trabajo.
 
 <a name="job-expirations-and-timeouts"></a>
-### Job Expirations and Timeouts
+### Vencimientos y tiempos de espera de trabajos
 
 <a name="job-expiration"></a>
-#### Job Expiration
+#### Vencimiento del trabajo
 
-In your `config/queue.php` configuration file, each queue connection defines a `retry_after` option. This option specifies how many seconds the queue connection should wait before retrying a job that is being processed. For example, if the value of `retry_after` is set to `90`, the job will be released back onto the queue if it has been processing for 90 seconds without being released or deleted. Typically, you should set the `retry_after` value to the maximum number of seconds your jobs should reasonably take to complete processing.
+En su archivo de configuración `config/queue.php`, cada conexión de cola define una opción `retry_after`. Esta opción especifica cuántos segundos debe esperar la conexión de la cola antes de volver a intentar un trabajo que se está procesando. Por ejemplo, si el valor de `retry_after` se establece en `90`, el trabajo se devolverá a la cola si se ha estado procesando durante 90 segundos sin liberarse ni eliminarse. Normalmente, debe establecer el valor `retry_after` en el número máximo de segundos que sus trabajos deberían tardar razonablemente en completar el procesamiento.
 
 > [!WARNING]
-> The only queue connection which does not contain a `retry_after` value is Amazon SQS. SQS will retry the job based on the [Default Visibility Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html) which is managed within the AWS console.
+> La única conexión de cola que no contiene un valor `retry_after` es Amazon SQS. SQS volverá a intentar el trabajo según [Tiempo de espera de visibilidad predeterminado](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html) que se administra dentro de la consola de AWS.
 
 <a name="worker-timeouts"></a>
-#### Worker Timeouts
+#### Tiempos de espera de los trabajadores
 
-The `queue:work` Artisan command exposes a `--timeout` option. By default, the `--timeout` value is 60 seconds. If a job is processing for longer than the number of seconds specified by the timeout value, the worker processing the job will exit with an error. Typically, the worker will be restarted automatically by a [process manager configured on your server](#supervisor-configuration):
+El comando `queue:work` Artisan expone una opción `--timeout`. De forma predeterminada, el valor `--timeout` es 60 segundos. Si un trabajo se procesa durante más tiempo que el número de segundos especificado por el valor de tiempo de espera, el trabajador que procesa el trabajo saldrá con un error. Normalmente, un [administrador de procesos configurado en su servidor](#supervisor-configuration) reiniciará automáticamente al trabajador:
 
 ```shell
 php artisan queue:work --timeout=60
 ```
 
-The `retry_after` configuration option and the `--timeout` CLI option are different, but work together to ensure that jobs are not lost and that jobs are only successfully processed once.
+La opción de configuración `retry_after` y la opción CLI `--timeout` son diferentes, pero funcionan juntas para garantizar que los trabajos no se pierdan y que los trabajos solo se procesen correctamente una vez.
 
 > [!WARNING]
-> The `--timeout` value should always be at least several seconds shorter than your `retry_after` configuration value. This will ensure that a worker processing a frozen job is always terminated before the job is retried. If your `--timeout` option is longer than your `retry_after` configuration value, your jobs may be processed twice.
+> El valor `--timeout` siempre debe ser al menos varios segundos más corto que su valor de configuración `retry_after`. Esto garantizará que un trabajador que procesa un trabajo congelado siempre finalice antes de volver a intentarlo. Si su opción `--timeout` es más larga que su valor de configuración `retry_after`, sus trabajos pueden procesarse dos veces.
 
 <a name="pausing-and-resuming-queue-workers"></a>
-### Pausing and Resuming Queue Workers
+### Pausar y reanudar trabajadores en cola
 
-Sometimes you may need to temporarily prevent a queue worker from processing new jobs without stopping the worker entirely. For example, you may want to pause job processing during system maintenance. Laravel provides the `queue:pause` and `queue:continue` Artisan commands to pause and resume queue workers.
+En ocasiones, es posible que necesite impedir temporalmente que un trabajador de la cola procese nuevos trabajos sin detenerlo por completo. Por ejemplo, es posible que desee pausar el procesamiento de trabajos durante el mantenimiento del sistema. Laravel proporciona los comandos Artisan `queue:pause` y `queue:continue` para pausar y reanudar los trabajadores de la cola.
 
-To pause a specific queue, provide the queue connection name and the queue name:
+Para pausar una cola específica, proporcione el nombre de la conexión de la cola y el nombre de la cola:
 
 ```shell
 php artisan queue:pause database:default
 ```
 
-In this example, `database` is the queue connection name and `default` is the queue name. Once a queue is paused, any workers processing jobs from that queue will continue to finish their current job, but will not pick up any new jobs until the queue is resumed.
+En este ejemplo, `database` es el nombre de la conexión de la cola y `default` es el nombre de la cola. Una vez que se pausa una cola, cualquier trabajador que procese trabajos de esa cola continuará terminando su trabajo actual, pero no retomará ningún trabajo nuevo hasta que se reanude la cola.
 
-To pause job processing for every queue on every connection, use the `--all` option:
+Para pausar el procesamiento de trabajos para cada cola en cada conexión, use la opción `--all`:
 
 ```shell
 php artisan queue:pause --all
 ```
 
-To resume processing jobs on a paused queue, use the `queue:continue` command:
+Para reanudar el procesamiento de trabajos en una cola en pausa, utilice el comando `queue:continue`:
 
 ```shell
 php artisan queue:continue database:default
 ```
 
-To resume job processing for every queue on every connection, use the `--all` option with the `queue:resume` command:
+Para reanudar el procesamiento de trabajos para cada cola en cada conexión, use la opción `--all` con el comando `queue:resume`:
 
 ```shell
 php artisan queue:resume --all
 ```
 
-After resuming a queue, workers will begin processing new jobs from that queue immediately. Resuming all queues does not resume queues that were paused individually. Note that pausing a queue does not stop the worker process itself - it only prevents the worker from processing new jobs from the specified queue.
+Después de reanudar una cola, los trabajadores comenzarán a procesar nuevos trabajos de esa cola inmediatamente. Reanudar todas las colas no reanuda las colas que se pausaron individualmente. Tenga en cuenta que pausar una cola no detiene el proceso del trabajador en sí; solo evita que el trabajador procese nuevos trabajos de la cola especificada.
 
 <a name="worker-restart-and-pause-signals"></a>
-#### Worker Restart and Pause Signals
+#### Señales de reinicio y pausa del trabajador
 
-By default, queue workers poll the cache driver for restart and pause signals on each job iteration. While this polling is essential for responding to `queue:restart` and `queue:pause` commands, it does introduce a small performance overhead.
+De forma predeterminada, los trabajadores de la cola sondean el controlador de caché para detectar señales de reinicio y pausa en cada iteración del trabajo. Si bien este sondeo es esencial para responder a los comandos `queue:restart` y `queue:pause`, introduce una pequeña sobrecarga de rendimiento.
 
-If you need to optimize performance and don't require these interruption features, you may disable this polling globally by calling the `withoutInterruptionPolling` method on the `Queue` facade. This should typically be done in the `boot` method of your `AppServiceProvider`:
+Si necesita optimizar el rendimiento y no necesita estas funciones de interrupción, puede desactivar este sondeo globalmente llamando al método `withoutInterruptionPolling` en la fachada `Queue`. Normalmente, esto se debe hacer en el método `boot` de su `AppServiceProvider`:
 
 ```php
 use Illuminate\Support\Facades\Queue;
@@ -2856,7 +2856,7 @@ public function boot(): void
 }
 ```
 
-Alternatively, you may disable restart or pause polling individually by setting the static `$restartable` or `$pausable` properties on the `Illuminate\Queue\Worker` class:
+Alternativamente, puede deshabilitar el reinicio o pausar el sondeo individualmente configurando las propiedades estáticas `$restartable` o `$pausable` en la clase `Illuminate\Queue\Worker`:
 
 ```php
 use Illuminate\Queue\Worker;
@@ -2872,31 +2872,31 @@ public function boot(): void
 ```
 
 > [!WARNING]
-> When interruption polling is disabled, workers will not respond to `queue:restart` or `queue:pause` commands (depending on which features are disabled).
+> Cuando el sondeo de interrupción está deshabilitado, los trabajadores no responderán a los comandos `queue:restart` o `queue:pause` (según las funciones que estén deshabilitadas).
 
 <a name="supervisor-configuration"></a>
-## Supervisor Configuration
+## Configuración del supervisor
 
-In production, you need a way to keep your `queue:work` processes running. A `queue:work` process may stop running for a variety of reasons, such as an exceeded worker timeout or the execution of the `queue:restart` command.
+En producción, necesita una forma de mantener en ejecución sus procesos `queue:work`. Un proceso `queue:work` puede dejar de ejecutarse por diversos motivos, como un tiempo de espera excedido del trabajador o la ejecución del comando `queue:restart`.
 
-For this reason, you need to configure a process monitor that can detect when your `queue:work` processes exit and automatically restart them. In addition, process monitors can allow you to specify how many `queue:work` processes you would like to run concurrently. Supervisor is a process monitor commonly used in Linux environments and we will discuss how to configure it in the following documentation.
+Por este motivo, necesita configurar un monitor de procesos que pueda detectar cuándo salen sus procesos `queue:work` y reiniciarlos automáticamente. Además, los monitores de procesos pueden permitirle especificar cuántos procesos `queue:work` desea ejecutar simultáneamente. Supervisor es un monitor de procesos comúnmente utilizado en entornos Linux y discutiremos cómo configurarlo en la siguiente documentación.
 
 <a name="installing-supervisor"></a>
-#### Installing Supervisor
+#### Instalación de Supervisor
 
-Supervisor is a process monitor for the Linux operating system, and will automatically restart your `queue:work` processes if they fail. To install Supervisor on Ubuntu, you may use the following command:
+Supervisor es un monitor de procesos para el sistema operativo Linux y reiniciará automáticamente sus procesos `queue:work` si fallan. Para instalar Supervisor en Ubuntu, puede usar el siguiente comando:
 
 ```shell
 sudo apt-get install supervisor
 ```
 
 > [!NOTE]
-> If configuring and managing Supervisor yourself sounds overwhelming, consider using [Laravel Cloud](https://cloud.laravel.com), which provides a fully-managed platform for running Laravel queue workers.
+> Si configurar y administrar Supervisor usted mismo le parece abrumador, considere usar [nube laravel](https://cloud.laravel.com), que proporciona una plataforma completamente administrada para ejecutar trabajadores de cola de Laravel.
 
 <a name="configuring-supervisor"></a>
-#### Configuring Supervisor
+#### Configurar supervisor
 
-Supervisor configuration files are typically stored in the `/etc/supervisor/conf.d` directory. Within this directory, you may create any number of configuration files that instruct supervisor how your processes should be monitored. For example, let's create a `laravel-worker.conf` file that starts and monitors `queue:work` processes:
+Los archivos de configuración del supervisor normalmente se almacenan en el directorio `/etc/supervisor/conf.d`. Dentro de este directorio, puede crear cualquier número de archivos de configuración que indiquen al supervisor cómo se deben monitorear sus procesos. Por ejemplo, creemos un archivo `laravel-worker.conf` que inicia y monitorea los procesos `queue:work`:
 
 ```ini
 [program:laravel-worker]
@@ -2913,15 +2913,15 @@ stdout_logfile=/home/forge/app.com/worker.log
 stopwaitsecs=3600
 ```
 
-In this example, the `numprocs` directive will instruct Supervisor to run eight `queue:work` processes and monitor all of them, automatically restarting them if they fail. You should change the `command` directive of the configuration to reflect your desired queue connection and worker options.
+En este ejemplo, la directiva `numprocs` le indicará al Supervisor que ejecute ocho procesos `queue:work` y los supervise todos, reiniciándolos automáticamente si fallan. Debe cambiar la directiva `command` de la configuración para reflejar la conexión de cola deseada y las opciones de trabajo.
 
 > [!WARNING]
-> You should ensure that the value of `stopwaitsecs` is greater than the number of seconds consumed by your longest running job. Otherwise, Supervisor may kill the job before it is finished processing.
+> Debe asegurarse de que el valor de `stopwaitsecs` sea mayor que la cantidad de segundos consumidos por el trabajo de ejecución más larga. De lo contrario, Supervisor puede finalizar el trabajo antes de que termine de procesarse.
 
 <a name="starting-supervisor"></a>
-#### Starting Supervisor
+#### Inicio de Supervisor
 
-Once the configuration file has been created, you may update the Supervisor configuration and start the processes using the following commands:
+Una vez creado el archivo de configuración, puede actualizar la configuración del Supervisor e iniciar los procesos usando los siguientes comandos:
 
 ```shell
 sudo supervisorctl reread
@@ -2931,14 +2931,14 @@ sudo supervisorctl update
 sudo supervisorctl start "laravel-worker:*"
 ```
 
-For more information on Supervisor, consult the [Supervisor documentation](http://supervisord.org/index.html).
+Para obtener más información sobre Supervisor, consulte el [Documentación del supervisor](http://supervisord.org/index.html).
 
 <a name="dealing-with-failed-jobs"></a>
-## Dealing With Failed Jobs
+## Trabajos fallidos
 
-Sometimes your queued jobs will fail. Don't worry, things don't always go as planned! Laravel includes a convenient way to [specify the maximum number of times a job should be attempted](#max-job-attempts-and-timeout). After an asynchronous job has exceeded this number of attempts, it will be inserted into the `failed_jobs` database table. [Synchronously dispatched jobs](/docs/{{version}}/queues#synchronous-dispatching) that fail are not stored in this table and their exceptions are immediately handled by the application.
+A veces, los trabajos en cola fallarán. ¡No te preocupes, las cosas no siempre salen según lo planeado! Laravel incluye una forma conveniente de [especificar el número máximo de veces que se debe intentar un trabajo](#max-job-attempts-and-timeout). Después de que un trabajo asincrónico haya superado este número de intentos, se insertará en la tabla de base de datos `failed_jobs`. [Trabajos enviados sincrónicamente](/docs/{{version}}/queues#synchronous-dispatching) que fallan no se almacenan en esta tabla y la aplicación maneja inmediatamente sus excepciones.
 
-A migration to create the `failed_jobs` table is typically already present in new Laravel applications. However, if your application does not contain a migration for this table, you may use the `make:queue-failed-table` command to create the migration:
+Por lo general, ya está presente una migración para crear la tabla `failed_jobs` en las nuevas aplicaciones de Laravel. Sin embargo, si su aplicación no contiene una migración para esta tabla, puede usar el comando `make:queue-failed-table` para crear la migración:
 
 ```shell
 php artisan make:queue-failed-table
@@ -2946,19 +2946,19 @@ php artisan make:queue-failed-table
 php artisan migrate
 ```
 
-When running a [queue worker](#running-the-queue-worker) process, you may specify the maximum number of times a job should be attempted using the `--tries` switch on the `queue:work` command. If you do not specify a value for the `--tries` option, jobs will only be attempted once or as many times as specified by the job class' `Tries` attribute:
+Al ejecutar un proceso [trabajador de cola](#running-the-queue-worker), puede especificar la cantidad máxima de veces que se debe intentar un trabajo usando la opción `--tries` en el comando `queue:work`. Si no especifica un valor para la opción `--tries`, los trabajos solo se intentarán una vez o tantas veces como especifique el atributo `Tries` de la clase de trabajo:
 
 ```shell
 php artisan queue:work redis --tries=3
 ```
 
-Using the `--backoff` option, you may specify how many seconds Laravel should wait before retrying a job that has encountered an exception. By default, a job is immediately released back onto the queue so that it may be attempted again:
+Usando la opción `--backoff`, puede especificar cuántos segundos debe esperar Laravel antes de volver a intentar un trabajo que ha encontrado una excepción. De forma predeterminada, un trabajo se devuelve inmediatamente a la cola para que se pueda intentar nuevamente:
 
 ```shell
 php artisan queue:work redis --tries=3 --backoff=3
 ```
 
-If you would like to configure how many seconds Laravel should wait before retrying a job that has encountered an exception on a per-job basis, you may use the `Backoff` attribute on your job class:
+Si desea configurar cuántos segundos debe esperar Laravel antes de volver a intentar un trabajo que ha encontrado una excepción por trabajo, puede usar el atributo `Backoff` en su clase de trabajo:
 
 ```php
 <?php
@@ -2974,7 +2974,7 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-If you require more complex logic for determining the job's backoff time, you may define a `backoff` method on your job class:
+Si necesita una lógica más compleja para determinar el tiempo de espera del trabajo, puede definir un método `backoff` en su clase de trabajo:
 
 ```php
 /**
@@ -2986,7 +2986,7 @@ public function backoff(): int
 }
 ```
 
-You may easily configure "exponential" backoffs by defining an array of backoff values. In this example, the retry delay will be 1 second for the first retry, 5 seconds for the second retry, 10 seconds for the third retry, and 10 seconds for every subsequent retry if there are more attempts remaining:
+Puede configurar fácilmente retrocesos "exponenciales" definiendo una serie de valores de retroceso. En este ejemplo, el retraso del reintento será de 1 segundo para el primer reintento, 5 segundos para el segundo reintento, 10 segundos para el tercer reintento y 10 segundos para cada reintento posterior si quedan más intentos:
 
 ```php
 <?php
@@ -3003,9 +3003,9 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 <a name="cleaning-up-after-failed-jobs"></a>
-### Cleaning Up After Failed Jobs
+### Limpieza después de trabajos fallidos
 
-When a particular job fails, you may want to send an alert to your users or revert any actions that were partially completed by the job. To accomplish this, you may define a `failed` method on your job class. The `Throwable` instance that caused the job to fail will be passed to the `failed` method:
+Cuando falla un trabajo en particular, es posible que desee enviar una alerta a sus usuarios o revertir cualquier acción que el trabajo haya completado parcialmente. Para lograr esto, puede definir un método `failed` en su clase de trabajo. La instancia `Throwable` que provocó que el trabajo fallara se pasará al método `failed`:
 
 ```php
 <?php
@@ -3048,80 +3048,80 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 > [!WARNING]
-> A new instance of the job is instantiated before invoking the `failed` method; therefore, any class property modifications that may have occurred within the `handle` method will be lost.
+> Se crea una nueva instancia del trabajo antes de invocar el método `failed`; por lo tanto, se perderá cualquier modificación de propiedad de clase que pueda haber ocurrido dentro del método `handle`.
 
-A failed job is not necessarily one that encountered an unhandled exception. A job may also be considered failed when it has exhausted all of its allowed attempts. These attempts can be consumed in several ways:
+Un trabajo fallido no es necesariamente aquel que encontró una excepción no controlada. También se puede considerar fallido un trabajo cuando ha agotado todos sus intentos permitidos. Estos intentos se pueden consumir de varias maneras:
 
 <div class="content-list" markdown="1">
 
-- The job timed out.
-- The job encounters an unhandled exception during execution.
-- The job is released back to the queue either manually or by a middleware.
+- El trabajo expiró.
+- El trabajo encuentra una excepción no controlada durante la ejecución.
+- El trabajo se devuelve a la cola de forma manual o mediante un middleware.
 
 </div>
 
-If the final attempt fails due to an exception thrown during job execution, that exception will be passed to the job's `failed` method. However, if the job fails because it has reached the maximum number of allowed attempts, the `$exception` will be an instance of `Illuminate\Queue\MaxAttemptsExceededException`. Similarly, if the job fails due to exceeding the configured timeout, the `$exception` will be an instance of `Illuminate\Queue\TimeoutExceededException`.
+Si el último intento falla debido a una excepción lanzada durante la ejecución del trabajo, esa excepción se pasará al método `failed` del trabajo. Sin embargo, si el trabajo falla porque ha alcanzado el número máximo de intentos permitidos, `$exception` será una instancia de `Illuminate\Queue\MaxAttemptsExceededException`. De manera similar, si el trabajo falla debido a que se excede el tiempo de espera configurado, `$exception` será una instancia de `Illuminate\Queue\TimeoutExceededException`.
 
 <a name="retrying-failed-jobs"></a>
-### Retrying Failed Jobs
+### Reintentar trabajos fallidos
 
-To view all of the failed jobs that have been inserted into your `failed_jobs` database table, you may use the `queue:failed` Artisan command:
+Para ver todos los trabajos fallidos que se han insertado en su tabla de base de datos `failed_jobs`, puede usar el comando `queue:failed` Artisan:
 
 ```shell
 php artisan queue:failed
 ```
 
-The `queue:failed` command will list the job ID, connection, queue, failure time, and other information about the job. The job ID may be used to retry the failed job. For instance, to retry a failed job that has an ID of `ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece`, issue the following command:
+El comando `queue:failed` enumerará el ID del trabajo, la conexión, la cola, el tiempo de falla y otra información sobre el trabajo. El ID del trabajo se puede utilizar para volver a intentar el trabajo fallido. Por ejemplo, para volver a intentar un trabajo fallido que tiene un ID de `ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece`, emita el siguiente comando:
 
 ```shell
 php artisan queue:retry ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece
 ```
 
-If necessary, you may pass multiple IDs to the command:
+Si es necesario, puede pasar múltiples ID al comando:
 
 ```shell
 php artisan queue:retry ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece 91401d2c-0784-4f43-824c-34f94a33c24d
 ```
 
-You may also retry all of the failed jobs for a particular queue:
+También puede volver a intentar todos los trabajos fallidos para una cola en particular:
 
 ```shell
 php artisan queue:retry --queue=name
 ```
 
-To retry all of your failed jobs, execute the `queue:retry` command and pass `all` as the ID:
+Para volver a intentar todos los trabajos fallidos, ejecute el comando `queue:retry` y pase `all` como ID:
 
 ```shell
 php artisan queue:retry all
 ```
 
-If you would like to delete a failed job, you may use the `queue:forget` command:
+Si desea eliminar un trabajo fallido, puede utilizar el comando `queue:forget`:
 
 ```shell
 php artisan queue:forget 91401d2c-0784-4f43-824c-34f94a33c24d
 ```
 
 > [!NOTE]
-> When using [Horizon](/docs/{{version}}/horizon), you should use the `horizon:forget` command to delete a failed job instead of the `queue:forget` command.
+> Cuando utilice [Horizon](/docs/{{version}}/horizon), debe utilizar el comando `horizon:forget` para eliminar un trabajo fallido en lugar del comando `queue:forget`.
 
-To delete all of your failed jobs from the `failed_jobs` table, you may use the `queue:flush` command:
+Para eliminar todos sus trabajos fallidos de la tabla `failed_jobs`, puede usar el comando `queue:flush`:
 
 ```shell
 php artisan queue:flush
 ```
 
-The `queue:flush` command removes all failed job records from your queue, no matter how old the failed job is. You may use the `--hours` option to only delete jobs that failed a certain number of hours ago or earlier:
+El comando `queue:flush` elimina todos los registros de trabajos fallidos de su cola, sin importar la antigüedad del trabajo fallido. Puede usar la opción `--hours` para eliminar solo trabajos que fallaron hace una determinada cantidad de horas o antes:
 
 ```shell
 php artisan queue:flush --hours=48
 ```
 
 <a name="ignoring-missing-models"></a>
-### Ignoring Missing Models
+### Ignorar los modelos faltantes
 
-When injecting an Eloquent model into a job, the model is automatically serialized before being placed on the queue and re-retrieved from the database when the job is processed. However, if the model has been deleted while the job was waiting to be processed by a worker, your job may fail with a `ModelNotFoundException`.
+Al inyectar un modelo de Eloquent en un trabajo, el modelo se serializa automáticamente antes de colocarse en la cola y volver a recuperarse de la base de datos cuando se procesa el trabajo. Sin embargo, si el modelo se eliminó mientras el trabajo esperaba ser procesado por un trabajador, su trabajo puede fallar con un `ModelNotFoundException`.
 
-For convenience, you may choose to automatically delete jobs with missing models using the `DeleteWhenMissingModels` attribute on your job class. When this attribute is present, Laravel will quietly discard the job without raising an exception:
+Para mayor comodidad, puede optar por eliminar automáticamente los trabajos a los que les faltan modelos utilizando el atributo `DeleteWhenMissingModels` en su clase de trabajo. Cuando este atributo está presente, Laravel descartará silenciosamente el trabajo sin generar una excepción:
 
 ```php
 <?php
@@ -3138,34 +3138,34 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 <a name="pruning-failed-jobs"></a>
-### Pruning Failed Jobs
+### Poda de trabajos fallidos
 
-You may prune the records in your application's `failed_jobs` table by invoking the `queue:prune-failed` Artisan command:
+Puede podar los registros en la tabla `failed_jobs` de su aplicación invocando el comando `queue:prune-failed` Artisan:
 
 ```shell
 php artisan queue:prune-failed
 ```
 
-By default, all the failed job records that are more than 24 hours old will be pruned. If you provide the `--hours` option to the command, only the failed job records that were inserted within the last N number of hours will be retained. For example, the following command will delete all the failed job records that were inserted more than 48 hours ago:
+De forma predeterminada, se eliminarán todos los registros de trabajos fallidos que tengan más de 24 horas. Si proporciona la opción `--hours` al comando, solo se conservarán los registros de trabajo fallidos que se insertaron dentro de las últimas N horas. Por ejemplo, el siguiente comando eliminará todos los registros de trabajos fallidos que se insertaron hace más de 48 horas:
 
 ```shell
 php artisan queue:prune-failed --hours=48
 ```
 
 <a name="storing-failed-jobs-in-dynamodb"></a>
-### Storing Failed Jobs in DynamoDB
+### Almacenamiento de trabajos fallidos en DynamoDB
 
-Laravel also provides support for storing your failed job records in [DynamoDB](https://aws.amazon.com/dynamodb) instead of a relational database table. However, you must manually create a DynamoDB table to store all of the failed job records. Typically, this table should be named `failed_jobs`, but you should name the table based on the value of the `queue.failed.table` configuration value within your application's `queue` configuration file.
+Laravel también brinda soporte para almacenar los registros de trabajos fallidos en [DinamoDB](https://aws.amazon.com/dynamodb) en lugar de una tabla de base de datos relacional. Sin embargo, debe crear manualmente una tabla de DynamoDB para almacenar todos los registros de trabajos fallidos. Normalmente, esta tabla debe denominarse `failed_jobs`, pero debe nombrar la tabla según el valor de configuración `queue.failed.table` dentro del archivo de configuración `queue` de su aplicación.
 
-The `failed_jobs` table should have a string primary partition key named `application` and a string primary sort key named `uuid`. The `application` portion of the key will contain your application's name as defined by the `name` configuration value within your application's `app` configuration file. Since the application name is part of the DynamoDB table's key, you can use the same table to store failed jobs for multiple Laravel applications.
+La tabla `failed_jobs` debe tener una clave de partición primaria de cadena denominada `application` y una clave de clasificación primaria de cadena denominada `uuid`. La parte `application` de la clave contendrá el nombre de su aplicación según lo definido por el valor de configuración `name` dentro del archivo de configuración `app` de su aplicación. Dado que el nombre de la aplicación es parte de la clave de la tabla de DynamoDB, puede usar la misma tabla para almacenar trabajos fallidos para múltiples aplicaciones de Laravel.
 
-In addition, ensure that you install the AWS SDK so that your Laravel application can communicate with Amazon DynamoDB:
+Además, asegúrese de instalar AWS SDK para que su aplicación Laravel pueda comunicarse con Amazon DynamoDB:
 
 ```shell
 composer require aws/aws-sdk-php
 ```
 
-Next, set the `queue.failed.driver` configuration option's value to `dynamodb`. In addition, you should define `key`, `secret`, and `region` configuration options within the failed job configuration array. These options will be used to authenticate with AWS. When using the `dynamodb` driver, the `queue.failed.database` configuration option is unnecessary:
+A continuación, establezca el valor de la opción de configuración `queue.failed.driver` en `dynamodb`. Además, debe definir las opciones de configuración `key`, `secret` y `region` dentro de la matriz de configuración del trabajo fallido. Estas opciones se utilizarán para autenticarse con AWS. Cuando se utiliza el controlador `dynamodb`, la opción de configuración `queue.failed.database` no es necesaria:
 
 ```php
 'failed' => [
@@ -3178,18 +3178,18 @@ Next, set the `queue.failed.driver` configuration option's value to `dynamodb`. 
 ```
 
 <a name="disabling-failed-job-storage"></a>
-### Disabling Failed Job Storage
+### Deshabilitar el almacenamiento de trabajos fallidos
 
-You may instruct Laravel to discard failed jobs without storing them by setting the `queue.failed.driver` configuration option's value to `null`. Typically, this may be accomplished via the `QUEUE_FAILED_DRIVER` environment variable:
+Puede indicarle a Laravel que descarte los trabajos fallidos sin almacenarlos estableciendo el valor de la opción de configuración `queue.failed.driver` en `null`. Normalmente, esto se puede lograr mediante la variable de entorno `QUEUE_FAILED_DRIVER`:
 
 ```ini
 QUEUE_FAILED_DRIVER=null
 ```
 
 <a name="failed-job-events"></a>
-### Failed Job Events
+### Eventos de trabajo fallidos
 
-If you would like to register an event listener that will be invoked when a job fails, you may use the `Queue` facade's `failing` method. For example, we may attach a closure to this event from the `boot` method of the `AppServiceProvider` that is included with Laravel:
+Si desea registrar un listener de eventos que se invocará cuando falle un trabajo, puede utilizar el método `failing` de la fachada `Queue`. Por ejemplo, podemos adjuntar un cierre a este evento desde el método `boot` del `AppServiceProvider` que se incluye con Laravel:
 
 ```php
 <?php
@@ -3225,38 +3225,38 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="clearing-jobs-from-queues"></a>
-## Clearing Jobs From Queues
+## Borrar trabajos de colas
 
 > [!NOTE]
-> When using [Horizon](/docs/{{version}}/horizon), you should use the `horizon:clear` command to clear jobs from the queue instead of the `queue:clear` command.
+> Cuando utilice [Horizon](/docs/{{version}}/horizon), debe utilizar el comando `horizon:clear` para borrar trabajos de la cola en lugar del comando `queue:clear`.
 
-If you would like to delete all jobs from the default queue of the default connection, you may do so using the `queue:clear` Artisan command:
+Si desea eliminar todos los trabajos de la cola predeterminada de la conexión predeterminada, puede hacerlo usando el comando `queue:clear` Artisan:
 
 ```shell
 php artisan queue:clear
 ```
 
-You may also provide the `connection` argument and `queue` option to delete jobs from a specific connection and queue:
+También puede proporcionar el argumento `connection` y la opción `queue` para eliminar trabajos de una conexión y cola específicas:
 
 ```shell
 php artisan queue:clear redis --queue=emails
 ```
 
 > [!WARNING]
-> Clearing jobs from queues is only available for the SQS, Redis, and database queue drivers. In addition, the SQS message deletion process takes up to 60 seconds, so jobs sent to the SQS queue up to 60 seconds after you clear the queue might also be deleted.
+> La eliminación de trabajos de las colas solo está disponible para los controladores de colas de bases de datos, SQS y Redis. Además, el proceso de eliminación de mensajes SQS tarda hasta 60 segundos, por lo que es posible que también se eliminen los trabajos enviados a la cola SQS hasta 60 segundos después de borrar la cola.
 
 <a name="monitoring-your-queues"></a>
-## Monitoring Your Queues
+## Monitoreando sus colas
 
-If your queue receives a sudden influx of jobs, it could become overwhelmed, leading to a long wait time for jobs to complete. If you wish, Laravel can alert you when your queue job count exceeds a specified threshold.
+Si su cola recibe una afluencia repentina de trabajos, podría verse abrumada, lo que provocaría un largo tiempo de espera para que se completen los trabajos. Si lo desea, Laravel puede alertarle cuando el recuento de trabajos en cola supere un umbral específico.
 
-To get started, you should schedule the `queue:monitor` command to [run every minute](/docs/{{version}}/scheduling). The command accepts the names of the queues you wish to monitor as well as your desired job count threshold:
+Para comenzar, debe programar el comando `queue:monitor` en [corre cada minuto](/docs/{{version}}/scheduling). El comando acepta los nombres de las colas que desea monitorear, así como el umbral de recuento de trabajos deseado:
 
 ```shell
 php artisan queue:monitor redis:default,redis:deployments --max=100
 ```
 
-Scheduling this command alone is not enough to trigger a notification alerting you of the queue's overwhelmed status. When the command encounters a queue that has a job count exceeding your threshold, an `Illuminate\Queue\Events\QueueBusy` event will be dispatched. You may listen for this event within your application's `AppServiceProvider` in order to send a notification to you or your development team:
+Programar este comando por sí solo no es suficiente para activar una notificación que le avise del estado desbordado de la cola. Cuando el comando encuentra una cola que tiene un recuento de trabajos que excede su umbral, se enviará un evento `Illuminate\Queue\Events\QueueBusy`. Puede escuchar este evento dentro del `AppServiceProvider` de su aplicación para enviarle una notificación a usted o a su equipo de desarrollo:
 
 ```php
 use App\Notifications\QueueHasLongWaitTime;
@@ -3281,11 +3281,11 @@ public function boot(): void
 ```
 
 <a name="testing"></a>
-## Testing
+## Pruebas
 
-When testing code that dispatches jobs, you may wish to instruct Laravel to not actually execute the job itself, since the job's code can be tested directly and separately of the code that dispatches it. Of course, to test the job itself, you may instantiate a job instance and invoke the `handle` method directly in your test.
+Al probar el código que distribuye trabajos, es posible que desee indicarle a Laravel que no ejecute el trabajo en sí, ya que el código del trabajo se puede probar directamente y por separado del código que lo distribuye. Por supuesto, para probar el trabajo en sí, puede crear una instancia de trabajo e invocar el método `handle` directamente en su prueba.
 
-You may use the `Queue` facade's `fake` method to prevent queued jobs from actually being pushed to the queue. After calling the `Queue` facade's `fake` method, you may then assert that the application attempted to push jobs to the queue:
+Puede utilizar el método `fake` de la fachada `Queue` para evitar que los trabajos en cola se envíen a la cola. Después de llamar al método `fake` de la fachada `Queue`, puede afirmar que la aplicación intentó enviar trabajos a la cola:
 
 ```php tab=Pest
 <?php
@@ -3376,7 +3376,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-You may pass a closure to the `assertPushed`, `assertNotPushed`, `assertClosurePushed`, or `assertClosureNotPushed` methods in order to assert that a job was pushed that passes a given "truth test". If at least one job was pushed that passes the given truth test then the assertion will be successful:
+Puede pasar un cierre a los métodos `assertPushed`, `assertNotPushed`, `assertClosurePushed` o `assertClosureNotPushed` para afirmar que se envió un trabajo que pasa una "prueba de verdad" determinada. Si se impulsó al menos un trabajo que pasa la prueba de verdad dada, entonces la afirmación será exitosa:
 
 ```php
 use Illuminate\Queue\CallQueuedClosure;
@@ -3390,7 +3390,7 @@ Queue::assertClosurePushed(function (CallQueuedClosure $job) {
 });
 ```
 
-Alternatively, you may pass an array of expected property values as the second argument to `assertPushed` or `assertNotPushed`, or as the third argument to `assertPushedOn`:
+Alternativamente, puede pasar una matriz de valores de propiedad esperados como segundo argumento de `assertPushed` o `assertNotPushed`, o como tercer argumento de `assertPushedOn`:
 
 ```php
 Queue::assertPushed(ShipOrder::class, ['order' => $order]);
@@ -3398,12 +3398,12 @@ Queue::assertPushed(ShipOrder::class, ['order' => $order]);
 Queue::assertPushedOn('shipping', ShipOrder::class, ['order' => $order]);
 ```
 
-All specified properties must match. Values are compared using strict equality, while Eloquent models are compared using their `is` method. The `Bus` facade's `assertDispatched`, `assertNotDispatched`, `assertDispatchedSync`, and `assertDispatchedAfterResponse` methods also accept an array of expected property values as their second argument.
+Todas las propiedades especificadas deben coincidir. Los valores se comparan mediante igualdad estricta, mientras que los modelos Eloquent se comparan mediante su método `is`. Los métodos `assertDispatched`, `assertNotDispatched`, `assertDispatchedSync` y `assertDispatchedAfterResponse` de la fachada `Bus` también aceptan una matriz de valores de propiedad esperados como segundo argumento.
 
 <a name="faking-a-subset-of-jobs"></a>
-### Faking a Subset of Jobs
+### Fingir un subconjunto de trabajos
 
-If you only need to fake specific jobs while allowing your other jobs to execute normally, you may pass the class names of the jobs that should be faked to the `fake` method:
+Si solo necesita falsificar trabajos específicos mientras permite que los demás trabajos se ejecuten normalmente, puede pasar los nombres de clase de los trabajos que deben falsificarse al método `fake`:
 
 ```php tab=Pest
 test('orders can be shipped', function () {
@@ -3432,7 +3432,7 @@ public function test_orders_can_be_shipped(): void
 }
 ```
 
-You may fake all jobs except for a set of specified jobs using the `except` method:
+Puede falsificar todos los trabajos excepto un conjunto de trabajos específicos utilizando el método `except`:
 
 ```php
 Queue::fake()->except([
@@ -3441,9 +3441,9 @@ Queue::fake()->except([
 ```
 
 <a name="testing-job-chains"></a>
-### Testing Job Chains
+### Prueba de cadenas de trabajo
 
-To test job chains, you will need to utilize the `Bus` facade's faking capabilities. The `Bus` facade's `assertChained` method may be used to assert that a [chain of jobs](/docs/{{version}}/queues#job-chaining) was dispatched. The `assertChained` method accepts an array of chained jobs as its first argument:
+Para probar las cadenas de trabajo, deberá utilizar las capacidades de falsificación de la fachada `Bus`. El método `assertChained` de la fachada `Bus` se puede utilizar para afirmar que se envió una [cadena de trabajos](/docs/{{version}}/queues#job-chaining). El método `assertChained` acepta una serie de trabajos encadenados como primer argumento:
 
 ```php
 use App\Jobs\RecordShipment;
@@ -3462,7 +3462,7 @@ Bus::assertChained([
 ]);
 ```
 
-As you can see in the example above, the array of chained jobs may be an array of the job's class names. However, you may also provide an array of actual job instances. When doing so, Laravel will ensure that the job instances are of the same class and have the same property values of the chained jobs dispatched by your application:
+Como puede ver en el ejemplo anterior, la matriz de trabajos encadenados puede ser una matriz de los nombres de clase del trabajo. Sin embargo, también puede proporcionar una variedad de instancias de trabajo reales. Al hacerlo, Laravel se asegurará de que las instancias de trabajo sean de la misma clase y tengan los mismos valores de propiedad de los trabajos encadenados enviados por su aplicación:
 
 ```php
 Bus::assertChained([
@@ -3472,16 +3472,16 @@ Bus::assertChained([
 ]);
 ```
 
-You may use the `assertDispatchedWithoutChain` method to assert that a job was pushed without a chain of jobs:
+Puede utilizar el método `assertDispatchedWithoutChain` para afirmar que un trabajo se envió sin una cadena de trabajos:
 
 ```php
 Bus::assertDispatchedWithoutChain(ShipOrder::class);
 ```
 
 <a name="testing-chain-modifications"></a>
-#### Testing Chain Modifications
+#### Modificaciones de la cadena de prueba
 
-If a chained job [prepends or appends jobs to an existing chain](#adding-jobs-to-the-chain), you may use the job's `assertHasChain` method to assert that the job has the expected chain of remaining jobs:
+Si un trabajo encadenado es [antepone o agrega trabajos a una cadena existente](#adding-jobs-to-the-chain), puede utilizar el método `assertHasChain` del trabajo para afirmar que el trabajo tiene la cadena esperada de trabajos restantes:
 
 ```php
 $job = new ProcessPodcast;
@@ -3495,16 +3495,16 @@ $job->assertHasChain([
 ]);
 ```
 
-The `assertDoesntHaveChain` method may be used to assert that the job's remaining chain is empty:
+El método `assertDoesntHaveChain` se puede utilizar para afirmar que la cadena restante del trabajo está vacía:
 
 ```php
 $job->assertDoesntHaveChain();
 ```
 
 <a name="testing-chained-batches"></a>
-#### Testing Chained Batches
+#### Prueba de lotes encadenados
 
-If your job chain [contains a batch of jobs](#chains-and-batches), you may assert that the chained batch matches your expectations by inserting a `Bus::chainedBatch` definition within your chain assertion:
+Si su cadena de trabajo es [contiene un lote de trabajos](#chains-and-batches), puede afirmar que el lote encadenado coincide con sus expectativas insertando una definición `Bus::chainedBatch` dentro de su afirmación de cadena:
 
 ```php
 use App\Jobs\ShipOrder;
@@ -3522,9 +3522,9 @@ Bus::assertChained([
 ```
 
 <a name="testing-job-batches"></a>
-### Testing Job Batches
+### Prueba de lotes de trabajo
 
-The `Bus` facade's `assertBatched` method may be used to assert that a [batch of jobs](/docs/{{version}}/queues#job-batching) was dispatched. The closure given to the `assertBatched` method receives an instance of `Illuminate\Bus\PendingBatch`, which may be used to inspect the jobs within the batch:
+El método `assertBatched` de la fachada `Bus` se puede utilizar para afirmar que se envió un [lote de trabajos](/docs/{{version}}/queues#job-batching). El cierre dado al método `assertBatched` recibe una instancia de `Illuminate\Bus\PendingBatch`, que puede usarse para inspeccionar los trabajos dentro del lote:
 
 ```php
 use Illuminate\Bus\PendingBatch;
@@ -3540,7 +3540,7 @@ Bus::assertBatched(function (PendingBatch $batch) {
 });
 ```
 
-The `hasJobs` method may be used on the pending batch to verify that the batch contains the expected jobs. The method accepts an array of job instances, class names, or closures:
+El método `hasJobs` se puede utilizar en el lote pendiente para verificar que el lote contiene los trabajos esperados. El método acepta una serie de instancias de trabajo, nombres de clases o cierres:
 
 ```php
 Bus::assertBatched(function (PendingBatch $batch) {
@@ -3552,7 +3552,7 @@ Bus::assertBatched(function (PendingBatch $batch) {
 });
 ```
 
-When using closures, the closure will receive the job instance. The expected job type will be inferred from the closure's type hint:
+Cuando se utilizan cierres, el cierre recibirá la instancia del trabajo. El tipo de trabajo esperado se inferirá de la sugerencia de tipo del cierre:
 
 ```php
 Bus::assertBatched(function (PendingBatch $batch) {
@@ -3564,22 +3564,22 @@ Bus::assertBatched(function (PendingBatch $batch) {
 });
 ```
 
-You may use the `assertBatchCount` method to assert that a given number of batches were dispatched:
+Puede utilizar el método `assertBatchCount` para afirmar que se envió una cantidad determinada de lotes:
 
 ```php
 Bus::assertBatchCount(3);
 ```
 
-You may use `assertNothingBatched` to assert that no batches were dispatched:
+Puede utilizar `assertNothingBatched` para afirmar que no se enviaron lotes:
 
 ```php
 Bus::assertNothingBatched();
 ```
 
 <a name="testing-job-batch-interaction"></a>
-#### Testing Job / Batch Interaction
+#### Prueba de interacción entre trabajo y lote
 
-In addition, you may occasionally need to test an individual job's interaction with its underlying batch. For example, you may need to test if a job cancelled further processing for its batch. To accomplish this, you need to assign a fake batch to the job via the `withFakeBatch` method. The `withFakeBatch` method returns a tuple containing the job instance and the fake batch:
+Además, es posible que en ocasiones necesite probar la interacción de un trabajo individual con su lote subyacente. Por ejemplo, es posible que necesite probar si un trabajo canceló el procesamiento posterior de su lote. Para lograr esto, debe asignar un lote falso al trabajo mediante el método `withFakeBatch`. El método `withFakeBatch` devuelve una tupla que contiene la instancia del trabajo y el lote falso:
 
 ```php
 [$job, $batch] = (new ShipOrder)->withFakeBatch();
@@ -3591,11 +3591,11 @@ $this->assertEmpty($batch->added);
 ```
 
 <a name="testing-job-queue-interactions"></a>
-### Testing Job / Queue Interactions
+### Prueba de interacciones entre trabajos y colas
 
-Sometimes, you may need to test that a queued job [releases itself back onto the queue](#manually-releasing-a-job). Or, you may need to test that the job deleted itself. You may test these queue interactions by instantiating the job and invoking the `withFakeQueueInteractions` method.
+A veces, es posible que necesite probar que un trabajo en cola [se libera de nuevo en la cola](#manually-releasing-a-job). O bien, es posible que necesite comprobar que el trabajo se eliminó a sí mismo. Puede probar estas interacciones de cola creando una instancia del trabajo e invocando el método `withFakeQueueInteractions`.
 
-Once the job's queue interactions have been faked, you may invoke the `handle` method on the job. After invoking the job, various assertion methods are available to verify the job's queue interactions:
+Una vez que se hayan falsificado las interacciones de la cola del trabajo, puede invocar el método `handle` en el trabajo. Después de invocar el trabajo, hay varios métodos de aserción disponibles para verificar las interacciones de la cola del trabajo:
 
 ```php
 use App\Exceptions\CorruptedAudioException;
@@ -3614,9 +3614,9 @@ $job->assertNotFailed();
 ```
 
 <a name="job-events"></a>
-## Job Events
+## Eventos de Trabajo
 
-Using the `before` and `after` methods on the `Queue` [facade](/docs/{{version}}/facades), you may specify callbacks to be executed before or after a queued job is processed. These callbacks are a great opportunity to perform additional logging or increment statistics for a dashboard. Typically, you should call these methods from the `boot` method of a [service provider](/docs/{{version}}/providers). For example, we may use the `AppServiceProvider` that is included with Laravel:
+Al utilizar los métodos `before` y `after` en `Queue` [fachada](/docs/{{version}}/facades), puede especificar devoluciones de llamada que se ejecutarán antes o después de que se procese un trabajo en cola. Estas devoluciones de llamada son una gran oportunidad para realizar registros adicionales o incrementar estadísticas para un panel. Normalmente, deberías llamar a estos métodos desde el método `boot` de un [proveedor de servicios](/docs/{{version}}/providers). Por ejemplo, podemos usar el `AppServiceProvider` que se incluye con Laravel:
 
 ```php
 <?php
@@ -3658,7 +3658,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-Using the `looping` method on the `Queue` [facade](/docs/{{version}}/facades), you may specify callbacks that execute before the worker attempts to fetch a job from a queue. For example, you might register a closure to rollback any transactions that were left open by a previously failed job:
+Al utilizar el método `looping` en `Queue` [fachada](/docs/{{version}}/facades), puede especificar devoluciones de llamada que se ejecuten antes de que el trabajador intente recuperar un trabajo de una cola. Por ejemplo, puede registrar un cierre para revertir cualquier transacción que haya quedado abierta debido a un trabajo fallido anteriormente:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -3671,7 +3671,7 @@ Queue::looping(function () {
 });
 ```
 
-Laravel also dispatches an `Illuminate\Queue\Events\WorkerIdle` event when a queue worker is unable to retrieve a job from the queue:
+Laravel también envía un evento `Illuminate\Queue\Events\WorkerIdle` cuando un trabajador de la cola no puede recuperar un trabajo de la cola:
 
 ```php
 use Illuminate\Queue\Events\WorkerIdle;
