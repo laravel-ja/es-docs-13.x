@@ -1,42 +1,42 @@
-# Controllers
+# Controladores
 
-- [Introduction](#introduction)
-- [Writing Controllers](#writing-controllers)
-    - [Basic Controllers](#basic-controllers)
-    - [Single Action Controllers](#single-action-controllers)
-- [Controller Middleware](#controller-middleware)
-    - [Middleware Attributes](#middleware-attributes)
-    - [Authorization Attributes](#authorization-attributes)
-- [Resource Controllers](#resource-controllers)
-    - [Partial Resource Routes](#restful-partial-resource-routes)
-    - [Nested Resources](#restful-nested-resources)
-    - [Naming Resource Routes](#restful-naming-resource-routes)
-    - [Naming Resource Route Parameters](#restful-naming-resource-route-parameters)
-    - [Scoping Resource Routes](#restful-scoping-resource-routes)
-    - [Localizing Resource URIs](#restful-localizing-resource-uris)
-    - [Supplementing Resource Controllers](#restful-supplementing-resource-controllers)
-    - [Singleton Resource Controllers](#singleton-resource-controllers)
-    - [Middleware and Resource Controllers](#middleware-and-resource-controllers)
-- [Dependency Injection and Controllers](#dependency-injection-and-controllers)
+- [Introducción](#introduction)
+- [Escritura de controladores](#writing-controllers)
+    - [Controladores básicos](#basic-controllers)
+    - [Controladores de una sola acción](#single-action-controllers)
+- [Middleware de controlador](#controller-middleware)
+    - [Atributos de middleware](#middleware-attributes)
+    - [Atributos de autorización](#authorization-attributes)
+- [Controladores de recursos](#resource-controllers)
+    - [Rutas parciales de recursos](#restful-partial-resource-routes)
+    - [Recursos anidados](#restful-nested-resources)
+    - [Nombrar las rutas de recursos](#restful-naming-resource-routes)
+    - [Nombrar los parámetros de ruta de recurso](#restful-naming-resource-route-parameters)
+    - [Delimitación de las rutas de recursos](#restful-scoping-resource-routes)
+    - [Localización de los URI de recursos](#restful-localizing-resource-uris)
+    - [Ampliación de los controladores de recursos](#restful-supplementing-resource-controllers)
+    - [Controladores de recursos singleton](#singleton-resource-controllers)
+    - [Middleware y controladores de recursos](#middleware-and-resource-controllers)
+- [Inyección de dependencias y controladores](#dependency-injection-and-controllers)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Instead of defining all of your request handling logic as closures in your route files, you may wish to organize this behavior using "controller" classes. Controllers can group related request handling logic into a single class. For example, a `UserController` class might handle all incoming requests related to users, including showing, creating, updating, and deleting users. By default, controllers are stored in the `app/Http/Controllers` directory.
+En lugar de definir toda la lógica de gestión de solicitudes como cierres en los archivos de rutas, es posible que desee organizar este comportamiento utilizando clases «controlador». Los controladores pueden agrupar la lógica relacionada con la gestión de solicitudes en una sola clase. Por ejemplo, una clase `UserController` podría gestionar todas las solicitudes entrantes relacionadas con los usuarios, incluido mostrar, crear, actualizar y eliminar usuarios. Por defecto, los controladores se almacenan en el directorio `app/Http/Controllers`.
 
 <a name="writing-controllers"></a>
-## Writing Controllers
+## Escritura de controladores
 
 <a name="basic-controllers"></a>
-### Basic Controllers
+### Controladores básicos
 
-To quickly generate a new controller, you may run the `make:controller` Artisan command. By default, all of the controllers for your application are stored in the `app/Http/Controllers` directory:
+Para generar rápidamente un nuevo controlador, puede ejecutar el comando Artisan `make:controller`. Por defecto, todos los controladores de su aplicación se almacenan en el directorio `app/Http/Controllers`:
 
 ```shell
 php artisan make:controller UserController
 ```
 
-Let's take a look at an example of a basic controller. A controller may have any number of public methods which will respond to incoming HTTP requests:
+Veamos un ejemplo de un controlador básico. Un controlador puede tener cualquier cantidad de métodos públicos que responderán a las solicitudes HTTP entrantes:
 
 ```php
 <?php
@@ -60,7 +60,7 @@ class UserController extends Controller
 }
 ```
 
-Once you have written a controller class and method, you may define a route to the controller method like so:
+Una vez que haya escrito una clase y un método de controlador, puede definir una ruta al método del controlador de la siguiente manera:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -68,15 +68,15 @@ use App\Http\Controllers\UserController;
 Route::get('/user/{id}', [UserController::class, 'show']);
 ```
 
-When an incoming request matches the specified route URI, the `show` method on the `App\Http\Controllers\UserController` class will be invoked and the route parameters will be passed to the method.
+Cuando una solicitud entrante coincide con el URI de ruta especificado, se invocará el método `show` de la clase `App\Http\Controllers\UserController` y los parámetros de ruta se pasarán al método.
 
 > [!NOTE]
-> Controllers are not **required** to extend a base class. However, it is sometimes convenient to extend a base controller class that contains methods that should be shared across all of your controllers.
+> Los controladores no **están obligados** a extender una clase base. Sin embargo, a veces resulta conveniente extender una clase base de controlador que contenga métodos que deberían compartirse entre todos los controladores.
 
 <a name="single-action-controllers"></a>
-### Single Action Controllers
+### Controladores de una sola acción
 
-If a controller action is particularly complex, you might find it convenient to dedicate an entire controller class to that single action. To accomplish this, you may define a single `__invoke` method within the controller:
+Si una acción de controlador es especialmente compleja, podría resultarle conveniente dedicar una clase de controlador completa a esa única acción. Para lograrlo, puede definir un único método `__invoke` dentro del controlador:
 
 ```php
 <?php
@@ -95,7 +95,7 @@ class ProvisionServer extends Controller
 }
 ```
 
-When registering routes for single action controllers, you do not need to specify a controller method. Instead, you may simply pass the name of the controller to the router:
+Al registrar rutas para controladores de una sola acción, no necesita especificar un método de controlador. En su lugar, simplemente puede pasar el nombre del controlador al enrutador:
 
 ```php
 use App\Http\Controllers\ProvisionServer;
@@ -103,25 +103,25 @@ use App\Http\Controllers\ProvisionServer;
 Route::post('/server', ProvisionServer::class);
 ```
 
-You may generate an invokable controller by using the `--invokable` option of the `make:controller` Artisan command:
+Puede generar un controlador invocable utilizando la opción `--invokable` del comando Artisan `make:controller`:
 
 ```shell
 php artisan make:controller ProvisionServer --invokable
 ```
 
 > [!NOTE]
-> Controller stubs may be customized using [stub publishing](/docs/{{version}}/artisan#stub-customization).
+> Los stubs de controlador pueden personalizarse utilizando la [publicación de stubs](/docs/{{version}}/artisan#stub-customization).
 
 <a name="controller-middleware"></a>
-## Controller Middleware
+## Middleware de controlador
 
-[Middleware](/docs/{{version}}/middleware) may be assigned to the controller's routes in your route files:
+El [middleware](/docs/{{version}}/middleware) puede asignarse a las rutas del controlador en los archivos de rutas:
 
 ```php
 Route::get('/profile', [UserController::class, 'show'])->middleware('auth');
 ```
 
-Or, you may find it convenient to specify middleware within your controller class. To do so, your controller should implement the `HasMiddleware` interface, which dictates that the controller should have a static `middleware` method. From this method, you may return an array of middleware that should be applied to the controller's actions:
+O puede resultarle conveniente especificar el middleware dentro de la clase del controlador. Para hacerlo, su controlador debe implementar la interfaz `HasMiddleware`, la cual establece que el controlador debe tener un método estático `middleware`. Desde este método, puede devolver un arreglo de middleware que debería aplicarse a las acciones del controlador:
 
 ```php
 <?php
@@ -149,7 +149,7 @@ class UserController implements HasMiddleware
 }
 ```
 
-You may also define controller middleware as closures, which provides a convenient way to define an inline middleware without writing an entire middleware class:
+También puede definir el middleware del controlador como cierres, lo cual ofrece una forma conveniente de definir un middleware en línea sin escribir una clase de middleware completa:
 
 ```php
 use Closure;
@@ -169,9 +169,9 @@ public static function middleware(): array
 ```
 
 <a name="middleware-attributes"></a>
-### Middleware Attributes
+### Atributos de middleware
 
-You may also assign middleware to controllers using PHP attributes:
+También puede asignar middleware a los controladores utilizando atributos de PHP:
 
 ```php
 <?php
@@ -189,7 +189,7 @@ class UserController
 }
 ```
 
-You may place middleware attributes on individual controller methods as well. Middleware assigned to methods will be merged with middleware assigned at the class level:
+También puede colocar atributos de middleware en métodos individuales del controlador. El middleware asignado a los métodos se combinará con el middleware asignado en el nivel de clase:
 
 ```php
 <?php
@@ -222,7 +222,7 @@ class UserController
 }
 ```
 
-To exclude middleware from a controller or individual controller methods, use the `WithoutMiddleware` attribute. You may use the `only` and `except` arguments to limit a class-level attribute to particular controller methods:
+Para excluir middleware de un controlador o de métodos individuales del controlador, utilice el atributo `WithoutMiddleware`. Puede utilizar los argumentos `only` y `except` para limitar un atributo a nivel de clase a métodos particulares del controlador:
 
 ```php
 <?php
@@ -248,12 +248,12 @@ class UserController
 }
 ```
 
-Class-level `WithoutMiddleware` attributes are inherited by child controllers. The attribute can only remove route middleware and does not apply to [global middleware](/docs/{{version}}/middleware#global-middleware).
+Los atributos `WithoutMiddleware` a nivel de clase son heredados por los controladores hijos. El atributo solo puede eliminar middleware de ruta y no se aplica al [middleware global](/docs/{{version}}/middleware#global-middleware).
 
 <a name="authorization-attributes"></a>
-### Authorization Attributes
+### Atributos de autorización
 
-If you are authorizing controller actions via policies, you may use the `Authorize` attribute as a convenient shortcut for the `can` middleware:
+Si está autorizando acciones de controlador mediante políticas, puede utilizar el atributo `Authorize` como un acceso directo conveniente al middleware `can`:
 
 ```php
 <?php
@@ -280,20 +280,20 @@ class CommentController
 }
 ```
 
-The first argument is the ability you wish to authorize. The second argument is the model class, route parameter, or parameters that should be passed to the policy.
+El primer argumento es la capacidad que desea autorizar. El segundo argumento es la clase del modelo, el parámetro de ruta o los parámetros que deberían pasarse a la política.
 
 <a name="resource-controllers"></a>
-## Resource Controllers
+## Controladores de recursos
 
-If you think of each Eloquent model in your application as a "resource", it is typical to perform the same sets of actions against each resource in your application. For example, imagine your application contains a `Photo` model and a `Movie` model. It is likely that users can create, read, update, or delete these resources.
+Si piensa en cada modelo Eloquent de su aplicación como un «recurso», es habitual realizar los mismos conjuntos de acciones sobre cada recurso de su aplicación. Por ejemplo, imagine que su aplicación contiene un modelo `Photo` y un modelo `Movie`. Es probable que los usuarios puedan crear, leer, actualizar o eliminar estos recursos.
 
-Because of this common use case, Laravel resource routing assigns the typical create, read, update, and delete ("CRUD") routes to a controller with a single line of code. To get started, we can use the `make:controller` Artisan command's `--resource` option to quickly create a controller to handle these actions:
+Debido a este caso de uso común, el enrutamiento de recursos de Laravel asigna las rutas típicas de creación, lectura, actualización y eliminación («CRUD») a un controlador con una sola línea de código. Para empezar, podemos utilizar la opción `--resource` del comando Artisan `make:controller` para crear rápidamente un controlador que gestione estas acciones:
 
 ```shell
 php artisan make:controller PhotoController --resource
 ```
 
-This command will generate a controller at `app/Http/Controllers/PhotoController.php`. The controller will contain a method for each of the available resource operations. Next, you may register a resource route that points to the controller:
+Este comando generará un controlador en `app/Http/Controllers/PhotoController.php`. El controlador contendrá un método para cada una de las operaciones de recurso disponibles. A continuación, puede registrar una ruta de recurso que apunte al controlador:
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -301,9 +301,9 @@ use App\Http\Controllers\PhotoController;
 Route::resource('photos', PhotoController::class);
 ```
 
-This single route declaration creates multiple routes to handle a variety of actions on the resource. The generated controller will already have methods stubbed for each of these actions. Remember, you can always get a quick overview of your application's routes by running the `route:list` Artisan command.
+Esta única declaración de ruta crea múltiples rutas para gestionar una variedad de acciones sobre el recurso. El controlador generado ya tendrá métodos definidos para cada una de estas acciones. Recuerde que siempre puede obtener una visión general rápida de las rutas de su aplicación ejecutando el comando Artisan `route:list`.
 
-You may even register many resource controllers at once by passing an array to the `resources` method:
+Incluso puede registrar muchos controladores de recursos a la vez pasando un arreglo al método `resources`:
 
 ```php
 Route::resources([
@@ -312,7 +312,7 @@ Route::resources([
 ]);
 ```
 
-The `softDeletableResources` method registers many resources controllers that all use the `withTrashed` method:
+El método `softDeletableResources` registra muchos controladores de recursos que utilizan el método `withTrashed` en todos los casos:
 
 ```php
 Route::softDeletableResources([
@@ -322,11 +322,11 @@ Route::softDeletableResources([
 ```
 
 <a name="actions-handled-by-resource-controllers"></a>
-#### Actions Handled by Resource Controllers
+#### Acciones gestionadas por los controladores de recursos
 
 <div class="overflow-auto">
 
-| Verb      | URI                    | Action  | Route Name     |
+| Verbo     | URI                    | Acción  | Nombre de ruta |
 | --------- | ---------------------- | ------- | -------------- |
 | GET       | `/photos`              | index   | photos.index   |
 | GET       | `/photos/create`       | create  | photos.create  |
@@ -339,9 +339,9 @@ Route::softDeletableResources([
 </div>
 
 <a name="customizing-missing-model-behavior"></a>
-#### Customizing Missing Model Behavior
+#### Personalización del comportamiento ante modelos faltantes
 
-Typically, a 404 HTTP response will be generated if an implicitly bound resource model is not found. However, you may customize this behavior by calling the `missing` method when defining your resource route. The `missing` method accepts a closure that will be invoked if an implicitly bound model cannot be found for any of the resource's routes:
+Normalmente, se generará una respuesta HTTP 404 si no se encuentra un modelo de recurso vinculado implícitamente. Sin embargo, puede personalizar este comportamiento llamando al método `missing` al definir su ruta de recurso. El método `missing` acepta un cierre que se invocará si no puede encontrarse un modelo vinculado implícitamente para ninguna de las rutas del recurso:
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -355,9 +355,9 @@ Route::resource('photos', PhotoController::class)
 ```
 
 <a name="soft-deleted-models"></a>
-#### Soft Deleted Models
+#### Modelos con eliminación suave
 
-Typically, implicit model binding will not retrieve models that have been [soft deleted](/docs/{{version}}/eloquent#soft-deleting), and will instead return a 404 HTTP response. However, you can instruct the framework to allow soft deleted models by invoking the `withTrashed` method when defining your resource route:
+Normalmente, la vinculación implícita de modelos no recuperará modelos que hayan sido [eliminados suavemente](/docs/{{version}}/eloquent#soft-deleting) y, en su lugar, devolverá una respuesta HTTP 404. Sin embargo, puede indicar al framework que permita los modelos con eliminación suave invocando el método `withTrashed` al definir su ruta de recurso:
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -365,34 +365,34 @@ use App\Http\Controllers\PhotoController;
 Route::resource('photos', PhotoController::class)->withTrashed();
 ```
 
-Calling `withTrashed` with no arguments will allow soft deleted models for the `show`, `edit`, and `update` resource routes. You may specify a subset of these routes by passing an array to the `withTrashed` method:
+Al llamar a `withTrashed` sin argumentos, se permitirán los modelos con eliminación suave para las rutas de recurso `show`, `edit` y `update`. Puede especificar un subconjunto de estas rutas pasando un arreglo al método `withTrashed`:
 
 ```php
 Route::resource('photos', PhotoController::class)->withTrashed(['show']);
 ```
 
 <a name="specifying-the-resource-model"></a>
-#### Specifying the Resource Model
+#### Especificación del modelo de recurso
 
-If you are using [route model binding](/docs/{{version}}/routing#route-model-binding) and would like the resource controller's methods to type-hint a model instance, you may use the `--model` option when generating the controller:
+Si está utilizando la [vinculación de modelos por ruta](/docs/{{version}}/routing#route-model-binding) y desea que los métodos del controlador de recursos incluyan una indicación de tipo de una instancia del modelo, puede utilizar la opción `--model` al generar el controlador:
 
 ```shell
 php artisan make:controller PhotoController --model=Photo --resource
 ```
 
 <a name="generating-form-requests"></a>
-#### Generating Form Requests
+#### Generación de solicitudes de formulario
 
-You may provide the `--requests` option when generating a resource controller to instruct Artisan to generate [form request classes](/docs/{{version}}/validation#form-request-validation) for the controller's storage and update methods:
+Puede proporcionar la opción `--requests` al generar un controlador de recursos para indicar a Artisan que genere [clases de solicitud de formulario](/docs/{{version}}/validation#form-request-validation) para los métodos de almacenamiento y actualización del controlador:
 
 ```shell
 php artisan make:controller PhotoController --model=Photo --resource --requests
 ```
 
 <a name="restful-partial-resource-routes"></a>
-### Partial Resource Routes
+### Rutas parciales de recursos
 
-When declaring a resource route, you may specify a subset of actions the controller should handle instead of the full set of default actions:
+Al declarar una ruta de recurso, puede especificar un subconjunto de acciones que el controlador debería gestionar en lugar del conjunto completo de acciones predeterminadas:
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -407,9 +407,9 @@ Route::resource('photos', PhotoController::class)->except([
 ```
 
 <a name="api-resource-routes"></a>
-#### API Resource Routes
+#### Rutas de recursos de API
 
-When declaring resource routes that will be consumed by APIs, you will commonly want to exclude routes that present HTML templates such as `create` and `edit`. For convenience, you may use the `apiResource` method to automatically exclude these two routes:
+Al declarar rutas de recursos que serán consumidas por API, normalmente querrá excluir las rutas que presentan plantillas HTML, como `create` y `edit`. Por comodidad, puede utilizar el método `apiResource` para excluir automáticamente estas dos rutas:
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -417,7 +417,7 @@ use App\Http\Controllers\PhotoController;
 Route::apiResource('photos', PhotoController::class);
 ```
 
-You may register many API resource controllers at once by passing an array to the `apiResources` method:
+Puede registrar muchos controladores de recursos de API a la vez pasando un arreglo al método `apiResources`:
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -429,16 +429,16 @@ Route::apiResources([
 ]);
 ```
 
-To quickly generate an API resource controller that does not include the `create` or `edit` methods, use the `--api` switch when executing the `make:controller` command:
+Para generar rápidamente un controlador de recursos de API que no incluya los métodos `create` ni `edit`, utilice el interruptor `--api` al ejecutar el comando `make:controller`:
 
 ```shell
 php artisan make:controller PhotoController --api
 ```
 
 <a name="restful-nested-resources"></a>
-### Nested Resources
+### Recursos anidados
 
-Sometimes you may need to define routes to a nested resource. For example, a photo resource may have multiple comments that may be attached to the photo. To nest the resource controllers, you may use "dot" notation in your route declaration:
+A veces puede necesitar definir rutas a un recurso anidado. Por ejemplo, un recurso de foto puede tener múltiples comentarios que pueden adjuntarse a la foto. Para anidar los controladores de recursos, puede utilizar la notación «de punto» en la declaración de ruta:
 
 ```php
 use App\Http\Controllers\PhotoCommentController;
@@ -446,21 +446,21 @@ use App\Http\Controllers\PhotoCommentController;
 Route::resource('photos.comments', PhotoCommentController::class);
 ```
 
-This route will register a nested resource that may be accessed with URIs like the following:
+Esta ruta registrará un recurso anidado al que se podrá acceder con URI como los siguientes:
 
 ```text
 /photos/{photo}/comments/{comment}
 ```
 
 <a name="scoping-nested-resources"></a>
-#### Scoping Nested Resources
+#### Delimitación de recursos anidados
 
-Laravel's [implicit model binding](/docs/{{version}}/routing#implicit-model-binding-scoping) feature can automatically scope nested bindings such that the resolved child model is confirmed to belong to the parent model. By using the `scoped` method when defining your nested resource, you may enable automatic scoping as well as instruct Laravel which field the child resource should be retrieved by. For more information on how to accomplish this, please see the documentation on [scoping resource routes](#restful-scoping-resource-routes).
+La función de [vinculación implícita de modelos](/docs/{{version}}/routing#implicit-model-binding-scoping) de Laravel puede delimitar automáticamente las vinculaciones anidadas de modo que se confirme que el modelo hijo resuelto pertenece al modelo padre. Al utilizar el método `scoped` al definir su recurso anidado, puede habilitar la delimitación automática y también indicar a Laravel por qué campo debería recuperarse el recurso hijo. Para obtener más información sobre cómo lograrlo, consulte la documentación sobre la [delimitación de rutas de recursos](#restful-scoping-resource-routes).
 
 <a name="shallow-nesting"></a>
-#### Shallow Nesting
+#### Anidamiento superficial
 
-Often, it is not entirely necessary to have both the parent and the child IDs within a URI since the child ID is already a unique identifier. When using unique identifiers such as auto-incrementing primary keys to identify your models in URI segments, you may choose to use "shallow nesting":
+A menudo, no es del todo necesario tener tanto el ID del padre como el del hijo dentro de un URI, ya que el ID del hijo ya es un identificador único. Al utilizar identificadores únicos, como claves primarias autoincrementales, para identificar sus modelos en los segmentos de URI, puede optar por utilizar el «anidamiento superficial»:
 
 ```php
 use App\Http\Controllers\CommentController;
@@ -468,12 +468,12 @@ use App\Http\Controllers\CommentController;
 Route::resource('photos.comments', CommentController::class)->shallow();
 ```
 
-This route definition will define the following routes:
+Esta definición de ruta definirá las siguientes rutas:
 
 <div class="overflow-auto">
 
-| Verb      | URI                               | Action  | Route Name             |
-| --------- | --------------------------------- | ------- | ---------------------- |
+| Verbo     | URI                               | Acción  | Nombre de ruta     |
+| --------- | --------------------------------- | ------- | ------------------ |
 | GET       | `/photos/{photo}/comments`        | index   | photos.comments.index  |
 | GET       | `/photos/{photo}/comments/create` | create  | photos.comments.create |
 | POST      | `/photos/{photo}/comments`        | store   | photos.comments.store  |
@@ -485,9 +485,9 @@ This route definition will define the following routes:
 </div>
 
 <a name="restful-naming-resource-routes"></a>
-### Naming Resource Routes
+### Nombrar las rutas de recursos
 
-By default, all resource controller actions have a route name; however, you can override these names by passing a `names` array with your desired route names:
+Por defecto, todas las acciones del controlador de recursos tienen un nombre de ruta; sin embargo, puede sobrescribir estos nombres pasando un arreglo `names` con los nombres de ruta deseados:
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -498,9 +498,9 @@ Route::resource('photos', PhotoController::class)->names([
 ```
 
 <a name="restful-naming-resource-route-parameters"></a>
-### Naming Resource Route Parameters
+### Nombrar los parámetros de ruta de recurso
 
-By default, `Route::resource` will create the route parameters for your resource routes based on the "singularized" version of the resource name. You can easily override this on a per resource basis using the `parameters` method. The array passed into the `parameters` method should be an associative array of resource names and parameter names:
+Por defecto, `Route::resource` creará los parámetros de ruta para las rutas de recursos basándose en la versión «singularizada» del nombre del recurso. Puede sobrescribirlo fácilmente recurso por recurso utilizando el método `parameters`. El arreglo pasado al método `parameters` debería ser un arreglo asociativo de nombres de recursos y nombres de parámetros:
 
 ```php
 use App\Http\Controllers\AdminUserController;
@@ -510,16 +510,16 @@ Route::resource('users', AdminUserController::class)->parameters([
 ]);
 ```
 
-The example above generates the following URI for the resource's `show` route:
+El ejemplo anterior genera el siguiente URI para la ruta `show` del recurso:
 
 ```text
 /users/{admin_user}
 ```
 
 <a name="restful-scoping-resource-routes"></a>
-### Scoping Resource Routes
+### Delimitación de las rutas de recursos
 
-Laravel's [scoped implicit model binding](/docs/{{version}}/routing#implicit-model-binding-scoping) feature can automatically scope nested bindings such that the resolved child model is confirmed to belong to the parent model. By using the `scoped` method when defining your nested resource, you may enable automatic scoping as well as instruct Laravel which field the child resource should be retrieved by:
+La función de [vinculación implícita delimitada de modelos](/docs/{{version}}/routing#implicit-model-binding-scoping) de Laravel puede delimitar automáticamente las vinculaciones anidadas de modo que se confirme que el modelo hijo resuelto pertenece al modelo padre. Al utilizar el método `scoped` al definir su recurso anidado, puede habilitar la delimitación automática y también indicar a Laravel por qué campo debería recuperarse el recurso hijo:
 
 ```php
 use App\Http\Controllers\PhotoCommentController;
@@ -529,18 +529,18 @@ Route::resource('photos.comments', PhotoCommentController::class)->scoped([
 ]);
 ```
 
-This route will register a scoped nested resource that may be accessed with URIs like the following:
+Esta ruta registrará un recurso anidado delimitado al que se podrá acceder con URI como los siguientes:
 
 ```text
 /photos/{photo}/comments/{comment:slug}
 ```
 
-When using a custom keyed implicit binding as a nested route parameter, Laravel will automatically scope the query to retrieve the nested model by its parent using conventions to guess the relationship name on the parent. In this case, it will be assumed that the `Photo` model has a relationship named `comments` (the plural of the route parameter name) which can be used to retrieve the `Comment` model.
+Al utilizar una vinculación implícita con clave personalizada como parámetro de ruta anidado, Laravel delimitará automáticamente la consulta para recuperar el modelo anidado por su padre utilizando convenciones para inferir el nombre de la relación en el padre. En este caso, se asumirá que el modelo `Photo` tiene una relación denominada `comments` (el plural del nombre del parámetro de ruta) que puede utilizarse para recuperar el modelo `Comment`.
 
 <a name="restful-localizing-resource-uris"></a>
-### Localizing Resource URIs
+### Localización de los URI de recursos
 
-By default, `Route::resource` will create resource URIs using English verbs and plural rules. If you need to localize the `create` and `edit` action verbs, you may use the `Route::resourceVerbs` method. This may be done at the beginning of the `boot` method within your application's `App\Providers\AppServiceProvider`:
+Por defecto, `Route::resource` creará los URI de recursos utilizando verbos en inglés y reglas de pluralización. Si necesita localizar los verbos de acción `create` y `edit`, puede utilizar el método `Route::resourceVerbs`. Esto puede hacerse al principio del método `boot` dentro de `App\Providers\AppServiceProvider` de su aplicación:
 
 ```php
 /**
@@ -555,7 +555,7 @@ public function boot(): void
 }
 ```
 
-Laravel's pluralizer supports [several different languages which you may configure based on your needs](/docs/{{version}}/localization#pluralization-language). Once the verbs and pluralization language have been customized, a resource route registration such as `Route::resource('publicacion', PublicacionController::class)` will produce the following URIs:
+El pluralizador de Laravel admite [varios idiomas diferentes que puede configurar según sus necesidades](/docs/{{version}}/localization#pluralization-language). Una vez personalizados los verbos y el idioma de pluralización, un registro de ruta de recurso como `Route::resource('publicacion', PublicacionController::class)` producirá los siguientes URI:
 
 ```text
 /publicacion/crear
@@ -564,9 +564,9 @@ Laravel's pluralizer supports [several different languages which you may configu
 ```
 
 <a name="restful-supplementing-resource-controllers"></a>
-### Supplementing Resource Controllers
+### Ampliación de los controladores de recursos
 
-If you need to add additional routes to a resource controller beyond the default set of resource routes, you should define those routes before your call to the `Route::resource` method; otherwise, the routes defined by the `resource` method may unintentionally take precedence over your supplemental routes:
+Si necesita agregar rutas adicionales a un controlador de recursos más allá del conjunto predeterminado de rutas de recursos, debería definir esas rutas antes de su llamada al método `Route::resource`; de lo contrario, las rutas definidas por el método `resource` podrían tener precedencia involuntariamente sobre sus rutas suplementarias:
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -576,12 +576,12 @@ Route::resource('photos', PhotoController::class);
 ```
 
 > [!NOTE]
-> Remember to keep your controllers focused. If you find yourself routinely needing methods outside of the typical set of resource actions, consider splitting your controller into two, smaller controllers.
+> Recuerde mantener sus controladores enfocados. Si se encuentra necesitando rutinariamente métodos fuera del conjunto típico de acciones de recursos, considere dividir su controlador en dos controladores más pequeños.
 
 <a name="singleton-resource-controllers"></a>
-### Singleton Resource Controllers
+### Controladores de recursos singleton
 
-Sometimes, your application will have resources that may only have a single instance. For example, a user's "profile" can be edited or updated, but a user may not have more than one "profile". Likewise, an image may have a single "thumbnail". These resources are called "singleton resources", meaning one and only one instance of the resource may exist. In these scenarios, you may register a "singleton" resource controller:
+A veces, su aplicación tendrá recursos que solo pueden tener una única instancia. Por ejemplo, el «perfil» de un usuario puede editarse o actualizarse, pero un usuario no puede tener más de un «perfil». Asimismo, una imagen puede tener una única «miniatura». Estos recursos se denominan «recursos singleton», es decir, solo puede existir una única instancia del recurso. En estos escenarios, puede registrar un controlador de recursos «singleton»:
 
 ```php
 use App\Http\Controllers\ProfileController;
@@ -590,11 +590,11 @@ use Illuminate\Support\Facades\Route;
 Route::singleton('profile', ProfileController::class);
 ```
 
-The singleton resource definition above will register the following routes. As you can see, "creation" routes are not registered for singleton resources, and the registered routes do not accept an identifier since only one instance of the resource may exist:
+La definición del recurso singleton anterior registrará las siguientes rutas. Como puede ver, las rutas de «creación» no se registran para los recursos singleton y las rutas registradas no aceptan un identificador, ya que solo puede existir una única instancia del recurso:
 
 <div class="overflow-auto">
 
-| Verb      | URI             | Action | Route Name     |
+| Verbo     | URI             | Acción | Nombre de ruta |
 | --------- | --------------- | ------ | -------------- |
 | GET       | `/profile`      | show   | profile.show   |
 | GET       | `/profile/edit` | edit   | profile.edit   |
@@ -602,18 +602,18 @@ The singleton resource definition above will register the following routes. As y
 
 </div>
 
-Singleton resources may also be nested within a standard resource:
+Los recursos singleton también pueden anidarse dentro de un recurso estándar:
 
 ```php
 Route::singleton('photos.thumbnail', ThumbnailController::class);
 ```
 
-In this example, the `photos` resource would receive all of the [standard resource routes](#actions-handled-by-resource-controllers); however, the `thumbnail` resource would be a singleton resource with the following routes:
+En este ejemplo, el recurso `photos` recibiría todas las [rutas de recursos estándar](#actions-handled-by-resource-controllers); sin embargo, el recurso `thumbnail` sería un recurso singleton con las siguientes rutas:
 
 <div class="overflow-auto">
 
-| Verb      | URI                              | Action | Route Name              |
-| --------- | -------------------------------- | ------ | ----------------------- |
+| Verbo     | URI                              | Acción | Nombre de ruta              |
+| --------- | -------------------------------- | ------ | --------------------------- |
 | GET       | `/photos/{photo}/thumbnail`      | show   | photos.thumbnail.show   |
 | GET       | `/photos/{photo}/thumbnail/edit` | edit   | photos.thumbnail.edit   |
 | PUT/PATCH | `/photos/{photo}/thumbnail`      | update | photos.thumbnail.update |
@@ -621,19 +621,19 @@ In this example, the `photos` resource would receive all of the [standard resour
 </div>
 
 <a name="creatable-singleton-resources"></a>
-#### Creatable Singleton Resources
+#### Recursos singleton creables
 
-Occasionally, you may want to define creation and storage routes for a singleton resource. To accomplish this, you may invoke the `creatable` method when registering the singleton resource route:
+Ocasionalmente, es posible que desee definir rutas de creación y almacenamiento para un recurso singleton. Para lograrlo, puede invocar el método `creatable` al registrar la ruta del recurso singleton:
 
 ```php
 Route::singleton('photos.thumbnail', ThumbnailController::class)->creatable();
 ```
 
-In this example, the following routes will be registered. As you can see, a `DELETE` route will also be registered for creatable singleton resources:
+En este ejemplo, se registrarán las siguientes rutas. Como puede ver, también se registrará una ruta `DELETE` para los recursos singleton creables:
 
 <div class="overflow-auto">
 
-| Verb      | URI                                | Action  | Route Name               |
+| Verbo     | URI                                | Acción  | Nombre de ruta               |
 | --------- | ---------------------------------- | ------- | ------------------------ |
 | GET       | `/photos/{photo}/thumbnail/create` | create  | photos.thumbnail.create  |
 | POST      | `/photos/{photo}/thumbnail`        | store   | photos.thumbnail.store   |
@@ -644,34 +644,34 @@ In this example, the following routes will be registered. As you can see, a `DEL
 
 </div>
 
-If you would like Laravel to register the `DELETE` route for a singleton resource but not register the creation or storage routes, you may utilize the `destroyable` method:
+Si desea que Laravel registre la ruta `DELETE` para un recurso singleton pero no registre las rutas de creación o almacenamiento, puede utilizar el método `destroyable`:
 
 ```php
 Route::singleton(...)->destroyable();
 ```
 
 <a name="api-singleton-resources"></a>
-#### API Singleton Resources
+#### Recursos singleton de API
 
-The `apiSingleton` method may be used to register a singleton resource that will be manipulated via an API, thus rendering the `create` and `edit` routes unnecessary:
+El método `apiSingleton` puede utilizarse para registrar un recurso singleton que se manipulará mediante una API, lo que hace innecesarias las rutas `create` y `edit`:
 
 ```php
 Route::apiSingleton('profile', ProfileController::class);
 ```
 
-Of course, API singleton resources may also be `creatable`, which will register `store` and `destroy` routes for the resource:
+Por supuesto, los recursos singleton de API también pueden ser `creatable`, lo que registrará las rutas `store` y `destroy` para el recurso:
 
 ```php
 Route::apiSingleton('photos.thumbnail', ProfileController::class)->creatable();
 ```
 <a name="middleware-and-resource-controllers"></a>
-### Middleware and Resource Controllers
+### Middleware y controladores de recursos
 
-Laravel allows you to assign middleware to all, or only specific, methods of resource routes using the `middleware`, `middlewareFor`, and `withoutMiddlewareFor` methods. These methods provide fine-grained control over which middleware is applied to each resource action.
+Laravel le permite asignar middleware a todos los métodos, o solo a métodos específicos, de las rutas de recursos utilizando los métodos `middleware`, `middlewareFor` y `withoutMiddlewareFor`. Estos métodos ofrecen un control detallado sobre qué middleware se aplica a cada acción de recurso.
 
-#### Applying Middleware to all Methods
+#### Aplicación de middleware a todos los métodos
 
-You may use the `middleware` method to assign middleware to all routes generated by a resource or singleton resource route:
+Puede utilizar el método `middleware` para asignar middleware a todas las rutas generadas por una ruta de recurso o de recurso singleton:
 
 ```php
 Route::resource('users', UserController::class)
@@ -681,9 +681,9 @@ Route::singleton('profile', ProfileController::class)
     ->middleware('auth');
 ```
 
-#### Applying Middleware to Specific Methods
+#### Aplicación de middleware a métodos específicos
 
-You may use the `middlewareFor` method to assign middleware to one or more specific methods of a given resource controller:
+Puede utilizar el método `middlewareFor` para asignar middleware a uno o más métodos específicos de un controlador de recursos determinado:
 
 ```php
 Route::resource('users', UserController::class)
@@ -700,7 +700,7 @@ Route::apiResource('users', UserController::class)
     ->middlewareFor(['show', 'update'], ['auth', 'verified']);
 ```
 
-The `middlewareFor` method may also be used in conjunction with singleton and API singleton resource controllers:
+El método `middlewareFor` también puede utilizarse junto con controladores de recursos singleton y controladores de recursos singleton de API:
 
 ```php
 Route::singleton('profile', ProfileController::class)
@@ -710,9 +710,9 @@ Route::apiSingleton('profile', ProfileController::class)
     ->middlewareFor(['show', 'update'], 'auth');
 ```
 
-#### Excluding Middleware from Specific Methods
+#### Exclusión de middleware en métodos específicos
 
-You may use the `withoutMiddlewareFor` method to exclude middleware from specific methods of a resource controller:
+Puede utilizar el método `withoutMiddlewareFor` para excluir middleware de métodos específicos de un controlador de recursos:
 
 ```php
 Route::middleware(['auth', 'verified', 'subscribed'])->group(function () {
@@ -724,12 +724,12 @@ Route::middleware(['auth', 'verified', 'subscribed'])->group(function () {
 ```
 
 <a name="dependency-injection-and-controllers"></a>
-## Dependency Injection and Controllers
+## Inyección de dependencias y controladores
 
 <a name="constructor-injection"></a>
-#### Constructor Injection
+#### Inyección por constructor
 
-The Laravel [service container](/docs/{{version}}/container) is used to resolve all Laravel controllers. As a result, you are able to type-hint any dependencies your controller may need in its constructor. The declared dependencies will automatically be resolved and injected into the controller instance:
+El [contenedor de servicios](/docs/{{version}}/container) de Laravel se utiliza para resolver todos los controladores de Laravel. Como resultado, puede indicar el tipo de cualquier dependencia que su controlador pueda necesitar en su constructor. Las dependencias declaradas se resolverán automáticamente y se inyectarán en la instancia del controlador:
 
 ```php
 <?php
@@ -750,9 +750,9 @@ class UserController extends Controller
 ```
 
 <a name="method-injection"></a>
-#### Method Injection
+#### Inyección por método
 
-In addition to constructor injection, you may also type-hint dependencies on your controller's methods. A common use-case for method injection is injecting the `Illuminate\Http\Request` instance into your controller methods:
+Además de la inyección por constructor, también puede indicar el tipo de dependencias en los métodos de su controlador. Un caso de uso común para la inyección por método es inyectar la instancia `Illuminate\Http\Request` en los métodos de su controlador:
 
 ```php
 <?php
@@ -778,7 +778,7 @@ class UserController extends Controller
 }
 ```
 
-If your controller method is also expecting input from a route parameter, list your route arguments after your other dependencies. For example, if your route is defined like so:
+Si su método de controlador también espera entrada desde un parámetro de ruta, enumere sus argumentos de ruta después de sus demás dependencias. Por ejemplo, si su ruta se define así:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -786,7 +786,7 @@ use App\Http\Controllers\UserController;
 Route::put('/user/{id}', [UserController::class, 'update']);
 ```
 
-You may still type-hint the `Illuminate\Http\Request` and access your `id` parameter by defining your controller method as follows:
+Aún puede indicar el tipo de `Illuminate\Http\Request` y acceder a su parámetro `id` definiendo su método de controlador de la siguiente manera:
 
 ```php
 <?php

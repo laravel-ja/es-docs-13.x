@@ -1,66 +1,66 @@
 # Laravel Octane
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Server Prerequisites](#server-prerequisites)
+- [Introducción](#introduction)
+- [Instalación](#installation)
+- [Requisitos previos del servidor](#server-prerequisites)
     - [FrankenPHP](#frankenphp)
     - [RoadRunner](#roadrunner)
     - [Swoole](#swoole)
-- [Serving Your Application](#serving-your-application)
-    - [Serving Your Application via HTTPS](#serving-your-application-via-https)
-    - [Serving Your Application via Nginx](#serving-your-application-via-nginx)
-    - [Watching for File Changes](#watching-for-file-changes)
-    - [Specifying the Worker Count](#specifying-the-worker-count)
-    - [Specifying the Max Request Count](#specifying-the-max-request-count)
-    - [Specifying the Max Execution Time](#specifying-the-max-execution-time)
-    - [Reloading the Workers](#reloading-the-workers)
-    - [Stopping the Server](#stopping-the-server)
-- [Dependency Injection and Octane](#dependency-injection-and-octane)
-    - [Container Injection](#container-injection)
-    - [Request Injection](#request-injection)
-    - [Configuration Repository Injection](#configuration-repository-injection)
-- [Managing Memory Leaks](#managing-memory-leaks)
-- [Concurrent Tasks](#concurrent-tasks)
-- [Ticks and Intervals](#ticks-and-intervals)
-- [The Octane Cache](#the-octane-cache)
-    - [Cache Intervals](#cache-intervals)
-- [Tables](#tables)
+- [Servir tu aplicación](#serving-your-application)
+    - [Servir tu aplicación vía HTTPS](#serving-your-application-via-https)
+    - [Servir tu aplicación vía Nginx](#serving-your-application-via-nginx)
+    - [Observar los cambios en los archivos](#watching-for-file-changes)
+    - [Especificar la cantidad de trabajadores](#specifying-the-worker-count)
+    - [Especificar la cantidad máxima de solicitudes](#specifying-the-max-request-count)
+    - [Especificar el tiempo máximo de ejecución](#specifying-the-max-execution-time)
+    - [Recargar los trabajadores](#reloading-the-workers)
+    - [Detener el servidor](#stopping-the-server)
+- [Inyección de dependencias y Octane](#dependency-injection-and-octane)
+    - [Inyección del contenedor](#container-injection)
+    - [Inyección de la solicitud](#request-injection)
+    - [Inyección del repositorio de configuración](#configuration-repository-injection)
+- [Gestión de las fugas de memoria](#managing-memory-leaks)
+- [Tareas concurrentes](#concurrent-tasks)
+- [Ticks e intervalos](#ticks-and-intervals)
+- [La caché de Octane](#the-octane-cache)
+    - [Intervalos de la caché](#cache-intervals)
+- [Tablas](#tables)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-[Laravel Octane](https://github.com/laravel/octane) supercharges your application's performance by serving your application using high-powered application servers, including [FrankenPHP](https://frankenphp.dev/), [Open Swoole](https://openswoole.com/), [Swoole](https://github.com/swoole/swoole-src), and [RoadRunner](https://roadrunner.dev). Octane boots your application once, keeps it in memory, and then feeds it requests at supersonic speeds.
+[Laravel Octane](https://github.com/laravel/octane) potencia el rendimiento de tu aplicación al servirla mediante servidores de aplicaciones de alto rendimiento, entre los que se incluyen [FrankenPHP](https://frankenphp.dev/), [Open Swoole](https://openswoole.com/), [Swoole](https://github.com/swoole/swoole-src) y [RoadRunner](https://roadrunner.dev). Octane inicia tu aplicación una sola vez, la mantiene en memoria y luego le envía solicitudes a velocidades supersónicas.
 
 <a name="installation"></a>
-## Installation
+## Instalación
 
-Octane may be installed via the Composer package manager:
+Octane se puede instalar mediante el administrador de paquetes de Composer:
 
 ```shell
 composer require laravel/octane
 ```
 
-After installing Octane, you may execute the `octane:install` Artisan command, which will install Octane's configuration file into your application:
+Después de instalar Octane, puedes ejecutar el comando Artisan `octane:install`, que instalará el archivo de configuración de Octane en tu aplicación:
 
 ```shell
 php artisan octane:install
 ```
 
 <a name="server-prerequisites"></a>
-## Server Prerequisites
+## Requisitos previos del servidor
 
 <a name="frankenphp"></a>
 ### FrankenPHP
 
-[FrankenPHP](https://frankenphp.dev) is a PHP application server, written in Go, that supports modern web features like early hints, Brotli, and Zstandard compression. When you install Octane and choose FrankenPHP as your server, Octane will automatically download and install the FrankenPHP binary for you.
+[FrankenPHP](https://frankenphp.dev) es un servidor de aplicaciones PHP, escrito en Go, que admite funciones web modernas como las indicaciones anticipadas (early hints), la compresión Brotli y Zstandard. Cuando instalas Octane y eliges FrankenPHP como tu servidor, Octane descargará e instalará automáticamente el binario de FrankenPHP por ti.
 
 > [!WARNING]
-> The FrankenPHP static binary includes its own copy of PHP, so updating your system's PHP installation will not update the PHP version used by Octane. You may check the bundled PHP version using the `./frankenphp version` command. To apply PHP security updates, delete the `frankenphp` binary from your project's root directory and run the `php artisan octane:install --server=frankenphp` Artisan command to download the latest release, then restart Octane. If FrankenPHP is installed system-wide, update it using the method you used to install it.
+> El binario estático de FrankenPHP incluye su propia copia de PHP, por lo que actualizar la instalación de PHP de tu sistema no actualizará la versión de PHP que utiliza Octane. Puedes comprobar la versión de PHP incluida con el comando `./frankenphp version`. Para aplicar las actualizaciones de seguridad de PHP, elimina el binario `frankenphp` del directorio raíz de tu proyecto y ejecuta el comando Artisan `php artisan octane:install --server=frankenphp` para descargar la última versión, y luego reinicia Octane. Si FrankenPHP está instalado en todo el sistema, actualízalo con el mismo método que utilizaste para instalarlo.
 
 <a name="frankenphp-via-laravel-sail"></a>
-#### FrankenPHP via Laravel Sail
+#### FrankenPHP vía Laravel Sail
 
-If you plan to develop your application using [Laravel Sail](/docs/{{version}}/sail), you should run the following commands to install Octane and FrankenPHP:
+Si planeas desarrollar tu aplicación utilizando [Laravel Sail](/docs/{{version}}/sail), debes ejecutar los siguientes comandos para instalar Octane y FrankenPHP:
 
 ```shell
 ./vendor/bin/sail up
@@ -68,13 +68,13 @@ If you plan to develop your application using [Laravel Sail](/docs/{{version}}/s
 ./vendor/bin/sail composer require laravel/octane
 ```
 
-Next, you should use the `octane:install` Artisan command to install the FrankenPHP binary:
+A continuación, debes utilizar el comando Artisan `octane:install` para instalar el binario de FrankenPHP:
 
 ```shell
 ./vendor/bin/sail artisan octane:install --server=frankenphp
 ```
 
-Finally, add a `SUPERVISOR_PHP_COMMAND` environment variable to the `laravel.test` service definition in your application's `docker-compose.yml` file. This environment variable will contain the command that Sail will use to serve your application using Octane instead of the PHP development server:
+Por último, agrega una variable de entorno `SUPERVISOR_PHP_COMMAND` a la definición del servicio `laravel.test` en el archivo `docker-compose.yml` de tu aplicación. Esta variable de entorno contendrá el comando que Sail utilizará para servir tu aplicación con Octane en lugar del servidor de desarrollo de PHP:
 
 ```yaml
 services:
@@ -85,7 +85,7 @@ services:
       XDG_DATA_HOME:  /var/www/html/data # [tl! add]
 ```
 
-To enable HTTPS, HTTP/2, and HTTP/3, apply these modifications instead:
+Para habilitar HTTPS, HTTP/2 y HTTP/3, aplica estas modificaciones en su lugar:
 
 ```yaml
 services:
@@ -101,14 +101,14 @@ services:
       XDG_DATA_HOME:  /var/www/html/data # [tl! add]
 ```
 
-Typically, you should access your FrankenPHP Sail application via `https://localhost`, as using `https://127.0.0.1` requires additional configuration and is [discouraged](https://frankenphp.dev/docs/known-issues/#using-https127001-with-docker).
+Por lo general, debes acceder a tu aplicación FrankenPHP con Sail mediante `https://localhost`, ya que el uso de `https://127.0.0.1` requiere configuración adicional y es [desaconsejado](https://frankenphp.dev/docs/known-issues/#using-https127001-with-docker).
 
 <a name="frankenphp-via-docker"></a>
-#### FrankenPHP via Docker
+#### FrankenPHP vía Docker
 
-Using FrankenPHP's official Docker images can offer improved performance and the use of additional extensions not included with static installations of FrankenPHP. In addition, the official Docker images provide support for running FrankenPHP on platforms it doesn't natively support, such as Windows. FrankenPHP's official Docker images are suitable for both local development and production usage.
+El uso de las imágenes oficiales de Docker de FrankenPHP puede ofrecer un mejor rendimiento y el uso de extensiones adicionales que no se incluyen en las instalaciones estáticas de FrankenPHP. Además, las imágenes oficiales de Docker proporcionan compatibilidad para ejecutar FrankenPHP en plataformas que no admite de forma nativa, como Windows. Las imágenes oficiales de Docker de FrankenPHP son adecuadas tanto para el desarrollo local como para el uso en producción.
 
-You may use the following Dockerfile as a starting point for containerizing your FrankenPHP powered Laravel application:
+Puedes utilizar el siguiente Dockerfile como punto de partida para contenerizar tu aplicación Laravel impulsada por FrankenPHP:
 
 ```dockerfile
 FROM dunglas/frankenphp
@@ -122,7 +122,7 @@ COPY . /app
 ENTRYPOINT ["php", "artisan", "octane:frankenphp"]
 ```
 
-Then, during development, you may utilize the following Docker Compose file to run your application:
+Luego, durante el desarrollo, puedes utilizar el siguiente archivo de Docker Compose para ejecutar tu aplicación:
 
 ```yaml
 # compose.yaml
@@ -137,30 +137,30 @@ services:
       - .:/app
 ```
 
-If the `--log-level` option is explicitly passed to the `php artisan octane:start` command, Octane will use FrankenPHP's native logger and, unless configured differently, will produce structured JSON logs.
+Si la opción `--log-level` se pasa explícitamente al comando `php artisan octane:start`, Octane utilizará el registrador nativo de FrankenPHP y, a menos que se configure de otra manera, generará registros JSON estructurados.
 
-You may consult [the official FrankenPHP documentation](https://frankenphp.dev/docs/docker/) for more information on running FrankenPHP with Docker.
+Puedes consultar [la documentación oficial de FrankenPHP](https://frankenphp.dev/docs/docker/) para obtener más información sobre cómo ejecutar FrankenPHP con Docker.
 
 <a name="frankenphp-caddyfile"></a>
-#### Custom Caddyfile Configuration
+#### Configuración personalizada de Caddyfile
 
-When using FrankenPHP, you may specify a custom Caddyfile using the `--caddyfile` option when starting Octane:
+Cuando uses FrankenPHP, puedes especificar un Caddyfile personalizado utilizando la opción `--caddyfile` al iniciar Octane:
 
 ```shell
 php artisan octane:start --server=frankenphp --caddyfile=/path/to/your/Caddyfile
 ```
 
-This allows you to customize FrankenPHP's configuration beyond the default settings, such as adding custom middleware, configuring advanced routing, or setting up custom directives. You may consult the [official Caddy documentation](https://caddyserver.com/docs/caddyfile) for more information on Caddyfile syntax and configuration options.
+Esto te permite personalizar la configuración de FrankenPHP más allá de los ajustes predeterminados, como agregar middleware personalizado, configurar el enrutamiento avanzado o establecer directivas personalizadas. Puedes consultar la [documentación oficial de Caddy](https://caddyserver.com/docs/caddyfile) para obtener más información sobre la sintaxis de Caddyfile y las opciones de configuración.
 
 <a name="roadrunner"></a>
 ### RoadRunner
 
-[RoadRunner](https://roadrunner.dev) is powered by the RoadRunner binary, which is built using Go. The first time you start a RoadRunner based Octane server, Octane will offer to download and install the RoadRunner binary for you.
+[RoadRunner](https://roadrunner.dev) funciona con el binario de RoadRunner, que está compilado con Go. La primera vez que inicies un servidor Octane basado en RoadRunner, Octane te ofrecerá descargar e instalar el binario de RoadRunner por ti.
 
 <a name="roadrunner-via-laravel-sail"></a>
-#### RoadRunner via Laravel Sail
+#### RoadRunner vía Laravel Sail
 
-If you plan to develop your application using [Laravel Sail](/docs/{{version}}/sail), you should run the following commands to install Octane and RoadRunner:
+Si planeas desarrollar tu aplicación utilizando [Laravel Sail](/docs/{{version}}/sail), debes ejecutar los siguientes comandos para instalar Octane y RoadRunner:
 
 ```shell
 ./vendor/bin/sail up
@@ -168,7 +168,7 @@ If you plan to develop your application using [Laravel Sail](/docs/{{version}}/s
 ./vendor/bin/sail composer require laravel/octane spiral/roadrunner-cli spiral/roadrunner-http
 ```
 
-Next, you should start a Sail shell and use the `rr` executable to retrieve the latest Linux based build of the RoadRunner binary:
+A continuación, debes iniciar una terminal de Sail y utilizar el ejecutable `rr` para obtener la compilación más reciente del binario de RoadRunner para Linux:
 
 ```shell
 ./vendor/bin/sail shell
@@ -177,7 +177,7 @@ Next, you should start a Sail shell and use the `rr` executable to retrieve the 
 ./vendor/bin/rr get-binary
 ```
 
-Then, add a `SUPERVISOR_PHP_COMMAND` environment variable to the `laravel.test` service definition in your application's `docker-compose.yml` file. This environment variable will contain the command that Sail will use to serve your application using Octane instead of the PHP development server:
+Luego, agrega una variable de entorno `SUPERVISOR_PHP_COMMAND` a la definición del servicio `laravel.test` en el archivo `docker-compose.yml` de tu aplicación. Esta variable de entorno contendrá el comando que Sail utilizará para servir tu aplicación con Octane en lugar del servidor de desarrollo de PHP:
 
 ```yaml
 services:
@@ -186,7 +186,7 @@ services:
       SUPERVISOR_PHP_COMMAND: "/usr/bin/php -d variables_order=EGPCS /var/www/html/artisan octane:start --server=roadrunner --host=0.0.0.0 --rpc-port=6001 --port='${APP_PORT:-80}'" # [tl! add]
 ```
 
-Finally, ensure the `rr` binary is executable and build your Sail images:
+Por último, asegúrate de que el binario `rr` sea ejecutable y compila tus imágenes de Sail:
 
 ```shell
 chmod +x ./rr
@@ -197,7 +197,7 @@ chmod +x ./rr
 <a name="swoole"></a>
 ### Swoole
 
-If you plan to use the Swoole application server to serve your Laravel Octane application, you must install the Swoole PHP extension. Typically, this can be done via PECL:
+Si planeas utilizar el servidor de aplicaciones Swoole para servir tu aplicación Laravel Octane, debes instalar la extensión de PHP Swoole. Por lo general, esto se puede hacer mediante PECL:
 
 ```shell
 pecl install swoole
@@ -206,23 +206,23 @@ pecl install swoole
 <a name="openswoole"></a>
 #### Open Swoole
 
-If you want to use the Open Swoole application server to serve your Laravel Octane application, you must install the Open Swoole PHP extension. Typically, this can be done via PECL:
+Si deseas utilizar el servidor de aplicaciones Open Swoole para servir tu aplicación Laravel Octane, debes instalar la extensión de PHP de Open Swoole. Por lo general, esto se puede hacer mediante PECL:
 
 ```shell
 pecl install openswoole
 ```
 
-Using Laravel Octane with Open Swoole grants the same functionality provided by Swoole, such as concurrent tasks, ticks, and intervals.
+El uso de Laravel Octane con Open Swoole otorga la misma funcionalidad proporcionada por Swoole, como las tareas concurrentes, los ticks y los intervalos.
 
 <a name="swoole-via-laravel-sail"></a>
-#### Swoole via Laravel Sail
+#### Swoole vía Laravel Sail
 
 > [!WARNING]
-> Before serving an Octane application via Sail, ensure you have the latest version of Laravel Sail and execute `./vendor/bin/sail build --no-cache` within your application's root directory.
+> Antes de servir una aplicación Octane mediante Sail, asegúrate de tener la versión más reciente de Laravel Sail y ejecuta `./vendor/bin/sail build --no-cache` dentro del directorio raíz de tu aplicación.
 
-Alternatively, you may develop your Swoole based Octane application using [Laravel Sail](/docs/{{version}}/sail), the official Docker based development environment for Laravel. Laravel Sail includes the Swoole extension by default. However, you will still need to adjust the `docker-compose.yml` file used by Sail.
+Como alternativa, puedes desarrollar tu aplicación Octane basada en Swoole utilizando [Laravel Sail](/docs/{{version}}/sail), el entorno oficial de desarrollo basado en Docker para Laravel. Laravel Sail incluye la extensión de Swoole de forma predeterminada. Sin embargo, aún necesitarás ajustar el archivo `docker-compose.yml` que utiliza Sail.
 
-To get started, add a `SUPERVISOR_PHP_COMMAND` environment variable to the `laravel.test` service definition in your application's `docker-compose.yml` file. This environment variable will contain the command that Sail will use to serve your application using Octane instead of the PHP development server:
+Para empezar, agrega una variable de entorno `SUPERVISOR_PHP_COMMAND` a la definición del servicio `laravel.test` en el archivo `docker-compose.yml` de tu aplicación. Esta variable de entorno contendrá el comando que Sail utilizará para servir tu aplicación con Octane en lugar del servidor de desarrollo de PHP:
 
 ```yaml
 services:
@@ -231,16 +231,16 @@ services:
       SUPERVISOR_PHP_COMMAND: "/usr/bin/php -d variables_order=EGPCS /var/www/html/artisan octane:start --server=swoole --host=0.0.0.0 --port='${APP_PORT:-80}'" # [tl! add]
 ```
 
-Finally, build your Sail images:
+Por último, compila tus imágenes de Sail:
 
 ```shell
 ./vendor/bin/sail build --no-cache
 ```
 
 <a name="swoole-configuration"></a>
-#### Swoole Configuration
+#### Configuración de Swoole
 
-Swoole supports a few additional configuration options that you may add to your `octane` configuration file if necessary. Because they rarely need to be modified, these options are not included in the default configuration file:
+Swoole admite algunas opciones de configuración adicionales que puedes agregar a tu archivo de configuración `octane` si es necesario. Como rara vez necesitan modificarse, estas opciones no se incluyen en el archivo de configuración predeterminado:
 
 ```php
 'swoole' => [
@@ -252,20 +252,20 @@ Swoole supports a few additional configuration options that you may add to your 
 ```
 
 <a name="serving-your-application"></a>
-## Serving Your Application
+## Servir tu aplicación
 
-The Octane server can be started via the `octane:start` Artisan command. By default, this command will utilize the server specified by the `server` configuration option of your application's `octane` configuration file:
+El servidor de Octane se puede iniciar mediante el comando Artisan `octane:start`. De forma predeterminada, este comando utilizará el servidor especificado por la opción de configuración `server` del archivo de configuración `octane` de tu aplicación:
 
 ```shell
 php artisan octane:start
 ```
 
-By default, Octane will start the server on port 8000, so you may access your application in a web browser via `http://localhost:8000`.
+De forma predeterminada, Octane iniciará el servidor en el puerto 8000, por lo que puedes acceder a tu aplicación en un navegador web mediante `http://localhost:8000`.
 
 <a name="keeping-octane-running-in-production"></a>
-#### Keeping Octane Running in Production
+#### Mantener Octane en ejecución en producción
 
-If you are deploying your Octane application to production, you should use a process monitor such as Supervisor to ensure the Octane server stays running. A sample Supervisor configuration file for Octane might look like the following:
+Si vas a implementar tu aplicación Octane en producción, debes utilizar un monitor de procesos como Supervisor para asegurarte de que el servidor de Octane se mantenga en ejecución. Un archivo de configuración de Supervisor de ejemplo para Octane podría verse así:
 
 ```ini
 [program:octane]
@@ -280,23 +280,23 @@ stopwaitsecs=3600
 ```
 
 <a name="serving-your-application-via-https"></a>
-### Serving Your Application via HTTPS
+### Servir tu aplicación vía HTTPS
 
-By default, applications running via Octane generate links prefixed with `http://`. The `OCTANE_HTTPS` environment variable, used within your application's `config/octane.php` configuration file, can be set to `true` when serving your application via HTTPS. When this configuration value is set to `true`, Octane will instruct Laravel to prefix all generated links with `https://`:
+De forma predeterminada, las aplicaciones que se ejecutan mediante Octane generan enlaces con el prefijo `http://`. La variable de entorno `OCTANE_HTTPS`, utilizada dentro del archivo de configuración `config/octane.php` de tu aplicación, se puede establecer en `true` cuando sirvas tu aplicación vía HTTPS. Cuando este valor de configuración se establece en `true`, Octane indicará a Laravel que agregue el prefijo `https://` a todos los enlaces generados:
 
 ```php
 'https' => env('OCTANE_HTTPS', false),
 ```
 
 <a name="serving-your-application-via-nginx"></a>
-### Serving Your Application via Nginx
+### Servir tu aplicación vía Nginx
 
 > [!NOTE]
-> If you aren't quite ready to manage your own server configuration or aren't comfortable configuring all of the various services needed to run a robust Laravel Octane application, check out [Laravel Cloud](https://cloud.laravel.com), which offers fully-managed Laravel Octane support.
+> Si aún no estás listo para administrar tu propia configuración del servidor o no te sientes cómodo configurando todos los diversos servicios necesarios para ejecutar una aplicación Laravel Octane robusta, consulta [Laravel Cloud](https://cloud.laravel.com), que ofrece compatibilidad totalmente administrada con Laravel Octane.
 
-In production environments, you should serve your Octane application behind a traditional web server such as Nginx or Apache. Doing so will allow the web server to serve your static assets such as images and stylesheets, as well as manage your SSL certificate termination.
+En entornos de producción, debes servir tu aplicación Octane detrás de un servidor web tradicional como Nginx o Apache. Al hacerlo, el servidor web podrá servir tus activos estáticos, como imágenes y hojas de estilo, y también administrar la terminación de tu certificado SSL.
 
-In the Nginx configuration example below, Nginx will serve the site's static assets and proxy requests to the Octane server that is running on port 8000:
+En el siguiente ejemplo de configuración de Nginx, Nginx servirá los activos estáticos del sitio y enviará las solicitudes al servidor de Octane que se ejecuta en el puerto 8000:
 
 ```nginx
 map $http_upgrade $connection_upgrade {
@@ -353,100 +353,100 @@ server {
 ```
 
 <a name="watching-for-file-changes"></a>
-### Watching for File Changes
+### Observar los cambios en los archivos
 
-Since your application is loaded in memory once when the Octane server starts, any changes to your application's files will not be reflected when you refresh your browser. For example, route definitions added to your `routes/web.php` file will not be reflected until the server is restarted. For convenience, you may use the `--watch` flag to instruct Octane to automatically restart the server on any file changes within your application:
+Dado que tu aplicación se carga en memoria una sola vez cuando se inicia el servidor de Octane, cualquier cambio en los archivos de tu aplicación no se reflejará cuando actualices tu navegador. Por ejemplo, las definiciones de ruta agregadas a tu archivo `routes/web.php` no se reflejarán hasta que el servidor se reinicie. Para mayor comodidad, puedes utilizar la opción `--watch` para indicar a Octane que reinicie automáticamente el servidor ante cualquier cambio en los archivos de tu aplicación:
 
 ```shell
 php artisan octane:start --watch
 ```
 
-Before using this feature, you should ensure that [Node](https://nodejs.org) is installed within your local development environment. In addition, you should install the [Chokidar](https://github.com/paulmillr/chokidar) file-watching library within your project:
+Antes de utilizar esta función, debes asegurarte de que [Node](https://nodejs.org) esté instalado en tu entorno local de desarrollo. Además, debes instalar la biblioteca de observación de archivos [Chokidar](https://github.com/paulmillr/chokidar) dentro de tu proyecto:
 
 ```shell
 npm install --save-dev chokidar
 ```
 
-You may configure the directories and files that should be watched using the `watch` configuration option within your application's `config/octane.php` configuration file.
+Puedes configurar los directorios y archivos que deben observarse utilizando la opción de configuración `watch` dentro del archivo de configuración `config/octane.php` de tu aplicación.
 
 <a name="specifying-the-worker-count"></a>
-### Specifying the Worker Count
+### Especificar la cantidad de trabajadores
 
-By default, Octane will start an application request worker for each CPU core provided by your machine. These workers will then be used to serve incoming HTTP requests as they enter your application. You may manually specify how many workers you would like to start using the `--workers` option when invoking the `octane:start` command:
+De forma predeterminada, Octane iniciará un trabajador de solicitudes de la aplicación por cada núcleo de CPU que proporcione tu máquina. Luego, estos trabajadores se utilizarán para servir las solicitudes HTTP entrantes a medida que ingresen a tu aplicación. Puedes especificar manualmente cuántos trabajadores deseas iniciar utilizando la opción `--workers` al invocar el comando `octane:start`:
 
 ```shell
 php artisan octane:start --workers=4
 ```
 
-If you are using the Swoole application server, you may also specify how many ["task workers"](#concurrent-tasks) you wish to start:
+Si utilizas el servidor de aplicaciones Swoole, también puedes especificar cuántos ["trabajadores de tareas"](#concurrent-tasks) deseas iniciar:
 
 ```shell
 php artisan octane:start --workers=4 --task-workers=6
 ```
 
 <a name="specifying-the-max-request-count"></a>
-### Specifying the Max Request Count
+### Especificar la cantidad máxima de solicitudes
 
-To help prevent stray memory leaks, Octane gracefully restarts any worker once it has handled 500 requests. To adjust this number, you may use the `--max-requests` option:
+Para ayudar a prevenir fugas de memoria ocasionales, Octane reinicia correctamente cualquier trabajador una vez que ha procesado 500 solicitudes. Para ajustar este número, puedes utilizar la opción `--max-requests`:
 
 ```shell
 php artisan octane:start --max-requests=250
 ```
 
 <a name="specifying-the-max-execution-time"></a>
-### Specifying the Max Execution Time
+### Especificar el tiempo máximo de ejecución
 
-By default, Laravel Octane sets a maximum execution time of 30 seconds for incoming requests via the `max_execution_time` option in your application's `config/octane.php` configuration file:
+De forma predeterminada, Laravel Octane establece un tiempo máximo de ejecución de 30 segundos para las solicitudes entrantes mediante la opción `max_execution_time` en el archivo de configuración `config/octane.php` de tu aplicación:
 
 ```php
 'max_execution_time' => 30,
 ```
 
-This setting defines the maximum number of seconds that an incoming request is allowed to execute before being terminated. Setting this value to `0` will disable the execution time limit entirely. This configuration option is particularly useful for applications that handle long-running requests, such as file uploads, data processing, or API calls to external services.
+Esta configuración define la cantidad máxima de segundos que una solicitud entrante puede ejecutarse antes de ser terminada. Establecer este valor en `0` deshabilitará por completo el límite de tiempo de ejecución. Esta opción de configuración es especialmente útil para aplicaciones que procesan solicitudes de larga duración, como las cargas de archivos, el procesamiento de datos o las llamadas a la API de servicios externos.
 
 > [!WARNING]
-> When you modify the `max_execution_time` configuration, you must restart the Octane server for the changes to take effect.
+> Cuando modifiques la configuración `max_execution_time`, debes reiniciar el servidor de Octane para que los cambios surtan efecto.
 
 <a name="reloading-the-workers"></a>
-### Reloading the Workers
+### Recargar los trabajadores
 
-You may gracefully restart the Octane server's application workers using the `octane:reload` command. Typically, this should be done after deployment so that your newly deployed code is loaded into memory and is used to serve to subsequent requests:
+Puedes reiniciar correctamente los trabajadores de la aplicación del servidor de Octane utilizando el comando `octane:reload`. Por lo general, esto debe hacerse después de la implementación para que el código recién implementado se cargue en memoria y se utilice para atender las solicitudes posteriores:
 
 ```shell
 php artisan octane:reload
 ```
 
 <a name="stopping-the-server"></a>
-### Stopping the Server
+### Detener el servidor
 
-You may stop the Octane server using the `octane:stop` Artisan command:
+Puedes detener el servidor de Octane utilizando el comando Artisan `octane:stop`:
 
 ```shell
 php artisan octane:stop
 ```
 
 <a name="checking-the-server-status"></a>
-#### Checking the Server Status
+#### Comprobar el estado del servidor
 
-You may check the current status of the Octane server using the `octane:status` Artisan command:
+Puedes comprobar el estado actual del servidor de Octane utilizando el comando Artisan `octane:status`:
 
 ```shell
 php artisan octane:status
 ```
 
 <a name="dependency-injection-and-octane"></a>
-## Dependency Injection and Octane
+## Inyección de dependencias y Octane
 
-Since Octane boots your application once and keeps it in memory while serving requests, there are a few caveats you should consider while building your application. For example, the `register` and `boot` methods of your application's service providers will only be executed once when the request worker initially boots. On subsequent requests, the same application instance will be reused.
+Dado que Octane inicia tu aplicación una sola vez y la mantiene en memoria mientras atiende las solicitudes, hay algunas advertencias que debes considerar al crear tu aplicación. Por ejemplo, los métodos `register` y `boot` de los proveedores de servicios de tu aplicación solo se ejecutarán una vez cuando el trabajador de solicitudes se inicie inicialmente. En las solicitudes posteriores, se reutilizará la misma instancia de la aplicación.
 
-In light of this, you should take special care when injecting the application service container or request into any object's constructor. By doing so, that object may have a stale version of the container or request on subsequent requests.
+En vista de esto, debes tener especial cuidado al inyectar el contenedor de servicios de la aplicación o la solicitud en el constructor de cualquier objeto. Al hacerlo, ese objeto puede tener una versión obsoleta del contenedor o de la solicitud en las solicitudes posteriores.
 
-Octane will automatically handle resetting any first-party framework state between requests. However, Octane does not always know how to reset the global state created by your application. Therefore, you should be aware of how to build your application in a way that is Octane friendly. Below, we will discuss the most common situations that may cause problems while using Octane.
+Octane se encargará automáticamente de restablecer cualquier estado interno del marco entre solicitudes. Sin embargo, Octane no siempre sabe cómo restablecer el estado global creado por tu aplicación. Por lo tanto, debes ser consciente de cómo crear tu aplicación de una manera compatible con Octane. A continuación, analizaremos las situaciones más comunes que pueden causar problemas al utilizar Octane.
 
 <a name="container-injection"></a>
-### Container Injection
+### Inyección del contenedor
 
-In general, you should avoid injecting the application service container or HTTP request instance into the constructors of other objects. For example, the following binding injects the entire application service container into an object that is bound as a singleton:
+En general, debes evitar inyectar el contenedor de servicios de la aplicación o la instancia de solicitud HTTP en los constructores de otros objetos. Por ejemplo, la siguiente vinculación inyecta todo el contenedor de servicios de la aplicación en un objeto que está vinculado como singleton:
 
 ```php
 use App\Service;
@@ -463,9 +463,9 @@ public function register(): void
 }
 ```
 
-In this example, if the `Service` instance is resolved during the application boot process, the container will be injected into the service and that same container will be held by the `Service` instance on subsequent requests. This **may** not be a problem for your particular application; however, it can lead to the container unexpectedly missing bindings that were added later in the boot cycle or by a subsequent request.
+En este ejemplo, si la instancia de `Service` se resuelve durante el proceso de arranque de la aplicación, el contenedor se inyectará en el servicio y ese mismo contenedor será retenido por la instancia de `Service` en las solicitudes posteriores. Esto **puede** no ser un problema para tu aplicación en particular; sin embargo, puede hacer que al contenedor le falten inesperadamente vinculaciones que se agregaron más tarde en el ciclo de arranque o mediante una solicitud posterior.
 
-As a work-around, you could either stop registering the binding as a singleton, or you could inject a container resolver closure into the service that always resolves the current container instance:
+Como solución alternativa, podrías dejar de registrar la vinculación como singleton, o podrías inyectar en el servicio un cierre de resolución del contenedor que siempre resuelva la instancia actual del contenedor:
 
 ```php
 use App\Service;
@@ -481,12 +481,12 @@ $this->app->singleton(Service::class, function () {
 });
 ```
 
-The global `app` helper and the `Container::getInstance()` method will always return the latest version of the application container.
+El ayudante global `app` y el método `Container::getInstance()` siempre devolverán la versión más reciente del contenedor de la aplicación.
 
 <a name="request-injection"></a>
-### Request Injection
+### Inyección de la solicitud
 
-In general, you should avoid injecting the application service container or HTTP request instance into the constructors of other objects. For example, the following binding injects the entire request instance into an object that is bound as a singleton:
+En general, debes evitar inyectar el contenedor de servicios de la aplicación o la instancia de solicitud HTTP en los constructores de otros objetos. Por ejemplo, la siguiente vinculación inyecta toda la instancia de solicitud en un objeto que está vinculado como singleton:
 
 ```php
 use App\Service;
@@ -503,9 +503,9 @@ public function register(): void
 }
 ```
 
-In this example, if the `Service` instance is resolved during the application boot process, the HTTP request will be injected into the service and that same request will be held by the `Service` instance on subsequent requests. Therefore, all headers, input, and query string data will be incorrect, as well as all other request data.
+En este ejemplo, si la instancia de `Service` se resuelve durante el proceso de arranque de la aplicación, la solicitud HTTP se inyectará en el servicio y esa misma solicitud será retenida por la instancia de `Service` en las solicitudes posteriores. Por lo tanto, todos los encabezados, la entrada y los datos de la cadena de consulta serán incorrectos, al igual que todos los demás datos de la solicitud.
 
-As a work-around, you could either stop registering the binding as a singleton, or you could inject a request resolver closure into the service that always resolves the current request instance. Or, the most recommended approach is simply to pass the specific request information your object needs to one of the object's methods at runtime:
+Como solución alternativa, podrías dejar de registrar la vinculación como singleton, o podrías inyectar en el servicio un cierre de resolución de solicitudes que siempre resuelva la instancia actual de la solicitud. O, el enfoque más recomendado es simplemente pasar la información específica de la solicitud que tu objeto necesita a uno de los métodos del objeto en tiempo de ejecución:
 
 ```php
 use App\Service;
@@ -524,15 +524,15 @@ $this->app->singleton(Service::class, function (Application $app) {
 $service->method($request->input('name'));
 ```
 
-The global `request` helper will always return the request the application is currently handling and is therefore safe to use within your application.
+El ayudante global `request` siempre devolverá la solicitud que la aplicación está procesando actualmente y, por lo tanto, es seguro utilizarlo dentro de tu aplicación.
 
 > [!NOTE]
-> It is acceptable to type-hint the `Illuminate\Http\Request` instance on your controller methods and route closures.
+> Es aceptable anotar el tipo de la instancia de `Illuminate\Http\Request` en los métodos de tu controlador y en los cierres de ruta.
 
 <a name="configuration-repository-injection"></a>
-### Configuration Repository Injection
+### Inyección del repositorio de configuración
 
-In general, you should avoid injecting the configuration repository instance into the constructors of other objects. For example, the following binding injects the configuration repository into an object that is bound as a singleton:
+En general, debes evitar inyectar la instancia del repositorio de configuración en los constructores de otros objetos. Por ejemplo, la siguiente vinculación inyecta el repositorio de configuración en un objeto que está vinculado como singleton:
 
 ```php
 use App\Service;
@@ -549,9 +549,9 @@ public function register(): void
 }
 ```
 
-In this example, if the configuration values change between requests, that service will not have access to the new values because it's depending on the original repository instance.
+En este ejemplo, si los valores de configuración cambian entre solicitudes, ese servicio no tendrá acceso a los nuevos valores porque depende de la instancia original del repositorio.
 
-As a work-around, you could either stop registering the binding as a singleton, or you could inject a configuration repository resolver closure to the class:
+Como solución alternativa, podrías dejar de registrar la vinculación como singleton, o podrías inyectar en la clase un cierre de resolución del repositorio de configuración:
 
 ```php
 use App\Service;
@@ -567,12 +567,12 @@ $this->app->singleton(Service::class, function () {
 });
 ```
 
-The global `config` will always return the latest version of the configuration repository and is therefore safe to use within your application.
+El global `config` siempre devolverá la versión más reciente del repositorio de configuración y, por lo tanto, es seguro utilizarlo dentro de tu aplicación.
 
 <a name="managing-memory-leaks"></a>
-### Managing Memory Leaks
+### Gestión de las fugas de memoria
 
-Remember, Octane keeps your application in memory between requests; therefore, adding data to a statically maintained array will result in a memory leak. For example, the following controller has a memory leak since each request to the application will continue to add data to the static `$data` array:
+Recuerda que Octane mantiene tu aplicación en memoria entre solicitudes; por lo tanto, agregar datos a un arreglo mantenido de forma estática dará como resultado una fuga de memoria. Por ejemplo, el siguiente controlador tiene una fuga de memoria porque cada solicitud a la aplicación seguirá agregando datos al arreglo estático `$data`:
 
 ```php
 use App\Service;
@@ -592,15 +592,15 @@ public function index(Request $request): array
 }
 ```
 
-While building your application, you should take special care to avoid creating these types of memory leaks. It is recommended that you monitor your application's memory usage during local development to ensure you are not introducing new memory leaks into your application.
+Al crear tu aplicación, debes tener especial cuidado para evitar crear estos tipos de fugas de memoria. Se recomienda que supervises el uso de memoria de tu aplicación durante el desarrollo local para asegurarte de no introducir nuevas fugas de memoria en tu aplicación.
 
 <a name="concurrent-tasks"></a>
-## Concurrent Tasks
+## Tareas concurrentes
 
 > [!WARNING]
-> This feature requires [Swoole](#swoole).
+> Esta función requiere [Swoole](#swoole).
 
-When using Swoole, you may execute operations concurrently via light-weight background tasks. You may accomplish this using Octane's `concurrently` method. You may combine this method with PHP array destructuring to retrieve the results of each operation:
+Cuando uses Swoole, puedes ejecutar operaciones de forma concurrente mediante tareas en segundo plano ligeras. Puedes lograrlo utilizando el método `concurrently` de Octane. Puedes combinar este método con la desestructuración de arreglos de PHP para recuperar los resultados de cada operación:
 
 ```php
 use App\Models\User;
@@ -613,30 +613,30 @@ use Laravel\Octane\Facades\Octane;
 ]);
 ```
 
-Concurrent tasks processed by Octane utilize Swoole's "task workers", and execute within an entirely different process than the incoming request. The amount of workers available to process concurrent tasks is determined by the `--task-workers` directive on the `octane:start` command:
+Las tareas concurrentes procesadas por Octane utilizan los "trabajadores de tareas" de Swoole y se ejecutan dentro de un proceso completamente diferente al de la solicitud entrante. La cantidad de trabajadores disponibles para procesar tareas concurrentes está determinada por la directiva `--task-workers` en el comando `octane:start`:
 
 ```shell
 php artisan octane:start --workers=4 --task-workers=6
 ```
 
-When invoking the `concurrently` method, you should not provide more than 1024 tasks due to limitations imposed by Swoole's task system.
+Al invocar el método `concurrently`, no debes proporcionar más de 1024 tareas debido a las limitaciones impuestas por el sistema de tareas de Swoole.
 
 <a name="ticks-and-intervals"></a>
-## Ticks and Intervals
+## Ticks e intervalos
 
 > [!WARNING]
-> This feature requires [Swoole](#swoole).
+> Esta función requiere [Swoole](#swoole).
 
-When using Swoole, you may register "tick" operations that will be executed every specified number of seconds. You may register "tick" callbacks via the `tick` method. The first argument provided to the `tick` method should be a string that represents the name of the ticker. The second argument should be a callable that will be invoked at the specified interval.
+Cuando uses Swoole, puedes registrar operaciones "tick" que se ejecutarán cada cantidad especificada de segundos. Puedes registrar devoluciones de llamada "tick" mediante el método `tick`. El primer argumento proporcionado al método `tick` debe ser una cadena que represente el nombre del marcador periódico. El segundo argumento debe ser un invocable que se invocará en el intervalo especificado.
 
-In this example, we will register a closure to be invoked every 10 seconds. Typically, the `tick` method should be called within the `boot` method of one of your application's service providers:
+En este ejemplo, registraremos un cierre para que se invoque cada 10 segundos. Por lo general, el método `tick` debe llamarse dentro del método `boot` de uno de los proveedores de servicios de tu aplicación:
 
 ```php
 Octane::tick('simple-ticker', fn () => ray('Ticking...'))
     ->seconds(10);
 ```
 
-Using the `immediate` method, you may instruct Octane to immediately invoke the tick callback when the Octane server initially boots, and every N seconds thereafter:
+Utilizando el método `immediate`, puedes indicar a Octane que invoque inmediatamente la devolución de llamada tick cuando el servidor de Octane se inicie inicialmente, y cada N segundos a partir de entonces:
 
 ```php
 Octane::tick('simple-ticker', fn () => ray('Ticking...'))
@@ -645,26 +645,26 @@ Octane::tick('simple-ticker', fn () => ray('Ticking...'))
 ```
 
 <a name="the-octane-cache"></a>
-## The Octane Cache
+## La caché de Octane
 
 > [!WARNING]
-> This feature requires [Swoole](#swoole).
+> Esta función requiere [Swoole](#swoole).
 
-When using Swoole, you may leverage the Octane cache driver, which provides read and write speeds of up to 2 million operations per second. Therefore, this cache driver is an excellent choice for applications that need extreme read / write speeds from their caching layer.
+Cuando uses Swoole, puedes aprovechar el controlador de caché de Octane, que proporciona velocidades de lectura y escritura de hasta 2 millones de operaciones por segundo. Por lo tanto, este controlador de caché es una excelente opción para aplicaciones que necesitan velocidades extremas de lectura y escritura de su capa de caché.
 
-This cache driver is powered by [Swoole tables](https://www.swoole.co.uk/docs/modules/swoole-table). All data stored in the cache is available to all workers on the server. However, the cached data will be flushed when the server is restarted:
+Este controlador de caché funciona con [tablas de Swoole](https://www.swoole.co.uk/docs/modules/swoole-table). Todos los datos almacenados en la caché están disponibles para todos los trabajadores del servidor. Sin embargo, los datos en caché se vaciarán cuando el servidor se reinicie:
 
 ```php
 Cache::store('octane')->put('framework', 'Laravel', 30);
 ```
 
 > [!NOTE]
-> The maximum number of entries allowed in the Octane cache may be defined in your application's `octane` configuration file.
+> La cantidad máxima de entradas permitidas en la caché de Octane se puede definir en el archivo de configuración `octane` de tu aplicación.
 
 <a name="cache-intervals"></a>
-### Cache Intervals
+### Intervalos de la caché
 
-In addition to the typical methods provided by Laravel's cache system, the Octane cache driver features interval based caches. These caches are automatically refreshed at the specified interval and should be registered within the `boot` method of one of your application's service providers. For example, the following cache will be refreshed every five seconds:
+Además de los métodos típicos proporcionados por el sistema de caché de Laravel, el controlador de caché de Octane incluye cachés basadas en intervalos. Estas cachés se actualizan automáticamente en el intervalo especificado y deben registrarse dentro del método `boot` de uno de los proveedores de servicios de tu aplicación. Por ejemplo, la siguiente caché se actualizará cada cinco segundos:
 
 ```php
 use Illuminate\Support\Str;
@@ -675,14 +675,14 @@ Cache::store('octane')->interval('random', function () {
 ```
 
 <a name="tables"></a>
-## Tables
+## Tablas
 
 > [!WARNING]
-> This feature requires [Swoole](#swoole).
+> Esta función requiere [Swoole](#swoole).
 
-When using Swoole, you may define and interact with your own arbitrary [Swoole tables](https://www.swoole.co.uk/docs/modules/swoole-table). Swoole tables provide extreme performance throughput and the data in these tables can be accessed by all workers on the server. However, the data within them will be lost when the server is restarted.
+Cuando uses Swoole, puedes definir e interactuar con tus propias [tablas de Swoole](https://www.swoole.co.uk/docs/modules/swoole-table) arbitrarias. Las tablas de Swoole proporcionan un rendimiento extremo y los datos de estas tablas pueden ser accedidos por todos los trabajadores del servidor. Sin embargo, los datos dentro de ellas se perderán cuando el servidor se reinicie.
 
-Tables should be defined within the `tables` configuration array of your application's `octane` configuration file. An example table that allows a maximum of 1000 rows is already configured for you. The maximum size of string columns may be configured by specifying the column size after the column type as seen below:
+Las tablas deben definirse dentro del arreglo de configuración `tables` del archivo de configuración `octane` de tu aplicación. Una tabla de ejemplo que permite un máximo de 1000 filas ya está configurada para ti. El tamaño máximo de las columnas de cadena se puede configurar especificando el tamaño de la columna después del tipo de columna, como se muestra a continuación:
 
 ```php
 'tables' => [
@@ -693,7 +693,7 @@ Tables should be defined within the `tables` configuration array of your applica
 ],
 ```
 
-To access a table, you may use the `Octane::table` method:
+Para acceder a una tabla, puedes utilizar el método `Octane::table`:
 
 ```php
 use Laravel\Octane\Facades\Octane;
@@ -707,4 +707,4 @@ return Octane::table('example')->get('uuid');
 ```
 
 > [!WARNING]
-> The column types supported by Swoole tables are: `string`, `int`, and `float`.
+> Los tipos de columna admitidos por las tablas de Swoole son: `string`, `int` y `float`.
