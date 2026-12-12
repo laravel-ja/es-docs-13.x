@@ -1,80 +1,80 @@
-# Notifications
+# Notificaciones
 
-- [Introduction](#introduction)
-- [Generating Notifications](#generating-notifications)
-- [Sending Notifications](#sending-notifications)
-    - [Using the Notifiable Trait](#using-the-notifiable-trait)
-    - [Using the Notification Facade](#using-the-notification-facade)
-    - [Specifying Delivery Channels](#specifying-delivery-channels)
-    - [Queueing Notifications](#queueing-notifications)
-    - [On-Demand Notifications](#on-demand-notifications)
-- [Mail Notifications](#mail-notifications)
-    - [Formatting Mail Messages](#formatting-mail-messages)
-    - [Customizing the Sender](#customizing-the-sender)
-    - [Customizing the Recipient](#customizing-the-recipient)
-    - [Customizing the Subject](#customizing-the-subject)
-    - [Customizing the Mailer](#customizing-the-mailer)
-    - [Customizing the Templates](#customizing-the-templates)
-    - [Attachments](#mail-attachments)
-    - [Adding Tags and Metadata](#adding-tags-metadata)
-    - [Customizing the Symfony Message](#customizing-the-symfony-message)
-    - [Using Mailables](#using-mailables)
-    - [Previewing Mail Notifications](#previewing-mail-notifications)
-- [Markdown Mail Notifications](#markdown-mail-notifications)
-    - [Generating the Message](#generating-the-message)
-    - [Writing the Message](#writing-the-message)
-    - [Customizing the Components](#customizing-the-components)
-- [Database Notifications](#database-notifications)
-    - [Prerequisites](#database-prerequisites)
-    - [Formatting Database Notifications](#formatting-database-notifications)
-    - [Accessing the Notifications](#accessing-the-notifications)
-    - [Marking Notifications as Read](#marking-notifications-as-read)
-- [Broadcast Notifications](#broadcast-notifications)
-    - [Prerequisites](#broadcast-prerequisites)
-    - [Formatting Broadcast Notifications](#formatting-broadcast-notifications)
-    - [Listening for Notifications](#listening-for-notifications)
-- [SMS Notifications](#sms-notifications)
-    - [Prerequisites](#sms-prerequisites)
-    - [Formatting SMS Notifications](#formatting-sms-notifications)
-    - [Customizing the "From" Number](#customizing-the-from-number)
-    - [Adding a Client Reference](#adding-a-client-reference)
-    - [Routing SMS Notifications](#routing-sms-notifications)
-- [Slack Notifications](#slack-notifications)
-    - [Prerequisites](#slack-prerequisites)
-    - [Formatting Slack Notifications](#formatting-slack-notifications)
-    - [Slack Interactivity](#slack-interactivity)
-    - [Routing Slack Notifications](#routing-slack-notifications)
-    - [Notifying External Slack Workspaces](#notifying-external-slack-workspaces)
-- [Localizing Notifications](#localizing-notifications)
-- [Testing](#testing)
-- [Notification Events](#notification-events)
-- [Custom Channels](#custom-channels)
+- [Introducción](#introduction)
+- [Generar notificaciones](#generating-notifications)
+- [Enviar notificaciones](#sending-notifications)
+    - [Uso del trait Notifiable](#using-the-notifiable-trait)
+    - [Uso de la fachada Notification](#using-the-notification-facade)
+    - [Especificar canales de entrega](#specifying-delivery-channels)
+    - [Poner notificaciones en cola](#queueing-notifications)
+    - [Notificaciones bajo demanda](#on-demand-notifications)
+- [Notificaciones por correo](#mail-notifications)
+    - [Formatear mensajes de correo](#formatting-mail-messages)
+    - [Personalizar el remitente](#customizing-the-sender)
+    - [Personalizar el destinatario](#customizing-the-recipient)
+    - [Personalizar el asunto](#customizing-the-subject)
+    - [Personalizar el mailer](#customizing-the-mailer)
+    - [Personalizar las plantillas](#customizing-the-templates)
+    - [Adjuntos](#mail-attachments)
+    - [Agregar etiquetas y metadatos](#adding-tags-metadata)
+    - [Personalizar el mensaje de Symfony](#customizing-the-symfony-message)
+    - [Uso de mailables](#using-mailables)
+    - [Vista previa de notificaciones por correo](#previewing-mail-notifications)
+- [Notificaciones por correo Markdown](#markdown-mail-notifications)
+    - [Generar el mensaje](#generating-the-message)
+    - [Escribir el mensaje](#writing-the-message)
+    - [Personalizar los componentes](#customizing-the-components)
+- [Notificaciones en la base de datos](#database-notifications)
+    - [Requisitos previos](#database-prerequisites)
+    - [Formatear notificaciones en la base de datos](#formatting-database-notifications)
+    - [Acceder a las notificaciones](#accessing-the-notifications)
+    - [Marcar notificaciones como leídas](#marking-notifications-as-read)
+- [Notificaciones por difusión](#broadcast-notifications)
+    - [Requisitos previos](#broadcast-prerequisites)
+    - [Formatear notificaciones por difusión](#formatting-broadcast-notifications)
+    - [Escuchar notificaciones](#listening-for-notifications)
+- [Notificaciones SMS](#sms-notifications)
+    - [Requisitos previos](#sms-prerequisites)
+    - [Formatear notificaciones SMS](#formatting-sms-notifications)
+    - [Personalizar el número "From"](#customizing-the-from-number)
+    - [Agregar una referencia de cliente](#adding-a-client-reference)
+    - [Enrutamiento de notificaciones SMS](#routing-sms-notifications)
+- [Notificaciones de Slack](#slack-notifications)
+    - [Requisitos previos](#slack-prerequisites)
+    - [Formatear notificaciones de Slack](#formatting-slack-notifications)
+    - [Interactividad de Slack](#slack-interactivity)
+    - [Enrutamiento de notificaciones de Slack](#routing-slack-notifications)
+    - [Notificar espacios de trabajo externos de Slack](#notifying-external-slack-workspaces)
+- [Localización de notificaciones](#localizing-notifications)
+- [Pruebas](#testing)
+- [Eventos de notificación](#notification-events)
+- [Canales personalizados](#custom-channels)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-In addition to support for [sending email](/docs/{{version}}/mail), Laravel provides support for sending notifications across a variety of delivery channels, including email, SMS (via [Vonage](https://www.vonage.com/communications-apis/), formerly known as Nexmo), and [Slack](https://slack.com). In addition, a variety of [community built notification channels](https://laravel-notification-channels.com/about/#suggesting-a-new-channel) have been created to send notifications over dozens of different channels! Notifications may also be stored in a database so they may be displayed in your web interface.
+Además del soporte para [enviar correo electrónico](/docs/{{version}}/mail), Laravel ofrece soporte para enviar notificaciones mediante una variedad de canales de entrega, como el correo electrónico, los SMS (a través de [Vonage](https://www.vonage.com/communications-apis/), antes conocido como Nexmo) y [Slack](https://slack.com). Además, se han creado una variedad de [canales de notificación creados por la comunidad](https://laravel-notification-channels.com/about/#suggesting-a-new-channel) para enviar notificaciones por docenas de canales diferentes. Las notificaciones también pueden almacenarse en una base de datos para que puedan mostrarse en tu interfaz web.
 
-Typically, notifications should be short, informational messages that notify users of something that occurred in your application. For example, if you are writing a billing application, you might send an "Invoice Paid" notification to your users via the email and SMS channels.
+Normalmente, las notificaciones deben ser mensajes breves e informativos que avisen a los usuarios de algo que ocurrió en tu aplicación. Por ejemplo, si estás escribiendo una aplicación de facturación, podrías enviar una notificación de "Factura pagada" a tus usuarios a través de los canales de correo electrónico y SMS.
 
 <a name="generating-notifications"></a>
-## Generating Notifications
+## Generar notificaciones
 
-In Laravel, each notification is represented by a single class that is typically stored in the `app/Notifications` directory. Don't worry if you don't see this directory in your application - it will be created for you when you run the `make:notification` Artisan command:
+En Laravel, cada notificación está representada por una única clase que normalmente se almacena en el directorio `app/Notifications`. No te preocupes si no ves este directorio en tu aplicación: se creará para ti cuando ejecutes el comando de Artisan `make:notification`:
 
 ```shell
 php artisan make:notification InvoicePaid
 ```
 
-This command will place a fresh notification class in your `app/Notifications` directory. Each notification class contains a `via` method and a variable number of message building methods, such as `toMail` or `toDatabase`, that convert the notification to a message tailored for that particular channel.
+Este comando colocará una nueva clase de notificación en tu directorio `app/Notifications`. Cada clase de notificación contiene un método `via` y un número variable de métodos para construir el mensaje, como `toMail` o `toDatabase`, que convierten la notificación en un mensaje adaptado a ese canal concreto.
 
 <a name="sending-notifications"></a>
-## Sending Notifications
+## Enviar notificaciones
 
 <a name="using-the-notifiable-trait"></a>
-### Using the Notifiable Trait
+### Uso del trait Notifiable
 
-Notifications may be sent in two ways: using the `notify` method of the `Notifiable` trait or using the `Notification` [facade](/docs/{{version}}/facades). The `Notifiable` trait is included on your application's `App\Models\User` model by default:
+Las notificaciones se pueden enviar de dos maneras: usando el método `notify` del trait `Notifiable` o usando la [fachada](/docs/{{version}}/facades) `Notification`. El trait `Notifiable` está incluido de forma predeterminada en el modelo `App\Models\User` de tu aplicación:
 
 ```php
 <?php
@@ -90,7 +90,7 @@ class User extends Authenticatable
 }
 ```
 
-The `notify` method that is provided by this trait expects to receive a notification instance:
+El método `notify` que proporciona este trait espera recibir una instancia de notificación:
 
 ```php
 use App\Notifications\InvoicePaid;
@@ -99,12 +99,12 @@ $user->notify(new InvoicePaid($invoice));
 ```
 
 > [!NOTE]
-> Remember, you may use the `Notifiable` trait on any of your models. You are not limited to only including it on your `User` model.
+> Recuerda que puedes usar el trait `Notifiable` en cualquiera de tus modelos. No te limitas a incluirlo solo en tu modelo `User`.
 
 <a name="using-the-notification-facade"></a>
-### Using the Notification Facade
+### Uso de la fachada Notification
 
-Alternatively, you may send notifications via the `Notification` [facade](/docs/{{version}}/facades). This approach is useful when you need to send a notification to multiple notifiable entities such as a collection of users. To send notifications using the facade, pass all of the notifiable entities and the notification instance to the `send` method:
+Como alternativa, puedes enviar notificaciones a través de la [fachada](/docs/{{version}}/facades) `Notification`. Este enfoque es útil cuando necesitas enviar una notificación a varias entidades notificables, como una colección de usuarios. Para enviar notificaciones usando la fachada, pasa todas las entidades notificables y la instancia de notificación al método `send`:
 
 ```php
 use Illuminate\Support\Facades\Notification;
@@ -112,21 +112,21 @@ use Illuminate\Support\Facades\Notification;
 Notification::send($users, new InvoicePaid($invoice));
 ```
 
-You can also send notifications immediately using the `sendNow` method. This method will send the notification immediately even if the notification implements the `ShouldQueue` interface:
+También puedes enviar notificaciones inmediatamente usando el método `sendNow`. Este método enviará la notificación de inmediato incluso si la notificación implementa la interfaz `ShouldQueue`:
 
 ```php
 Notification::sendNow($developers, new DeploymentCompleted($deployment));
 ```
 
 <a name="specifying-delivery-channels"></a>
-### Specifying Delivery Channels
+### Especificar canales de entrega
 
-Every notification class has a `via` method that determines on which channels the notification will be delivered. Notifications may be sent on the `mail`, `database`, `broadcast`, `vonage`, and `slack` channels.
+Cada clase de notificación tiene un método `via` que determina en qué canales se entregará la notificación. Las notificaciones se pueden enviar por los canales `mail`, `database`, `broadcast`, `vonage` y `slack`.
 
 > [!NOTE]
-> If you would like to use other delivery channels such as Telegram or Pusher, check out the community driven [Laravel Notification Channels website](http://laravel-notification-channels.com).
+> Si quieres usar otros canales de entrega, como Telegram o Pusher, consulta el sitio web [Laravel Notification Channels](http://laravel-notification-channels.com), impulsado por la comunidad.
 
-The `via` method receives a `$notifiable` instance, which will be an instance of the class to which the notification is being sent. You may use `$notifiable` to determine which channels the notification should be delivered on:
+El método `via` recibe una instancia `$notifiable`, que será una instancia de la clase a la que se le está enviando la notificación. Puedes usar `$notifiable` para determinar en qué canales debe entregarse la notificación:
 
 ```php
 /**
@@ -141,12 +141,12 @@ public function via(object $notifiable): array
 ```
 
 <a name="queueing-notifications"></a>
-### Queueing Notifications
+### Poner notificaciones en cola
 
 > [!WARNING]
-> Before queueing notifications, you should configure your queue and [start a worker](/docs/{{version}}/queues#running-the-queue-worker).
+> Antes de poner notificaciones en cola, debes configurar tu cola e [iniciar un worker](/docs/{{version}}/queues#running-the-queue-worker).
 
-Sending notifications can take time, especially if the channel needs to make an external API call to deliver the notification. To speed up your application's response time, let your notification be queued by adding the `ShouldQueue` interface and `Queueable` trait to your class. The interface and trait are already imported for all notifications generated using the `make:notification` command, so you may immediately add them to your notification class:
+Enviar notificaciones puede llevar tiempo, especialmente si el canal necesita hacer una llamada a una API externa para entregar la notificación. Para acelerar el tiempo de respuesta de tu aplicación, deja que tu notificación se ponga en cola agregando la interfaz `ShouldQueue` y el trait `Queueable` a tu clase. La interfaz y el trait ya están importados para todas las notificaciones generadas con el comando `make:notification`, así que puedes agregarlos de inmediato a tu clase de notificación:
 
 ```php
 <?php
@@ -165,18 +165,18 @@ class InvoicePaid extends Notification implements ShouldQueue
 }
 ```
 
-Once the `ShouldQueue` interface has been added to your notification, you may send the notification like normal. Laravel will detect the `ShouldQueue` interface on the class and automatically queue the delivery of the notification:
+Una vez que la interfaz `ShouldQueue` se haya agregado a tu notificación, puedes enviar la notificación como de costumbre. Laravel detectará la interfaz `ShouldQueue` en la clase y pondrá automáticamente la entrega de la notificación en cola:
 
 ```php
 $user->notify(new InvoicePaid($invoice));
 ```
 
-When queueing notifications, a queued job will be created for each recipient and channel combination. For example, six jobs will be dispatched to the queue if your notification has three recipients and two channels.
+Al poner notificaciones en cola, se creará un trabajo en cola por cada combinación de destinatario y canal. Por ejemplo, se enviarán seis trabajos a la cola si tu notificación tiene tres destinatarios y dos canales.
 
 <a name="delaying-notifications"></a>
-#### Delaying Notifications
+#### Retrasar notificaciones
 
-If you would like to delay the delivery of the notification, you may chain the `delay` method onto your notification instantiation:
+Si quieres retrasar la entrega de la notificación, puedes encadenar el método `delay` en la instanciación de tu notificación:
 
 ```php
 $delay = now()->plus(minutes: 10);
@@ -184,7 +184,7 @@ $delay = now()->plus(minutes: 10);
 $user->notify((new InvoicePaid($invoice))->delay($delay));
 ```
 
-You may pass an array to the `delay` method to specify the delay amount for specific channels:
+Puedes pasar un array al método `delay` para especificar la cantidad de retraso para canales específicos:
 
 ```php
 $user->notify((new InvoicePaid($invoice))->delay([
@@ -193,7 +193,7 @@ $user->notify((new InvoicePaid($invoice))->delay([
 ]));
 ```
 
-Alternatively, you may define a `withDelay` method on the notification class itself. The `withDelay` method should return an array of channel names and delay values:
+Como alternativa, puedes definir un método `withDelay` en la propia clase de notificación. El método `withDelay` debe devolver un array de nombres de canal y valores de retraso:
 
 ```php
 /**
@@ -211,9 +211,9 @@ public function withDelay(object $notifiable): array
 ```
 
 <a name="customizing-the-notification-queue-connection"></a>
-#### Customizing the Notification Queue Connection
+#### Personalizar la conexión de cola de la notificación
 
-By default, queued notifications will be queued using your application's default queue connection. If you would like to specify a different connection that should be used for a particular notification, you may call the `onConnection` method from your notification's constructor:
+De forma predeterminada, las notificaciones en cola se pondrán en cola utilizando la conexión de cola predeterminada de tu aplicación. Si quieres especificar una conexión diferente que se debe usar para una notificación concreta, puedes llamar al método `onConnection` desde el constructor de tu notificación:
 
 ```php
 <?php
@@ -238,7 +238,7 @@ class InvoicePaid extends Notification implements ShouldQueue
 }
 ```
 
-Or, if you would like to specify a specific queue connection that should be used for each notification channel supported by the notification, you may define a `viaConnections` method on your notification. This method should return an array of channel name / queue connection name pairs:
+O, si quieres especificar una conexión de cola concreta que se debe usar para cada canal de notificación admitido por la notificación, puedes definir un método `viaConnections` en tu notificación. Este método debe devolver un array de pares de nombre de canal / nombre de conexión de cola:
 
 ```php
 /**
@@ -256,9 +256,9 @@ public function viaConnections(): array
 ```
 
 <a name="customizing-notification-channel-queues"></a>
-#### Customizing Notification Channel Queues
+#### Personalizar las colas de los canales de notificación
 
-If you would like to specify a specific queue that should be used for each notification channel supported by the notification, you may define a `viaQueues` method on your notification. This method should return an array of channel name / queue name pairs:
+Si quieres especificar una cola concreta que se debe usar para cada canal de notificación admitido por la notificación, puedes definir un método `viaQueues` en tu notificación. Este método debe devolver un array de pares de nombre de canal / nombre de cola:
 
 ```php
 /**
@@ -276,9 +276,9 @@ public function viaQueues(): array
 ```
 
 <a name="customizing-queued-notification-job-properties"></a>
-#### Customizing Queued Notification Job Attributes
+#### Personalizar los atributos del trabajo de notificación en cola
 
-You may customize the behavior of the underlying queued job by defining queue attributes on your notification class. These attributes will be inherited by the queued job that sends the notification:
+Puedes personalizar el comportamiento del trabajo en cola subyacente definiendo atributos de cola en tu clase de notificación. Estos atributos serán heredados por el trabajo en cola que envía la notificación:
 
 ```php
 <?php
@@ -305,7 +305,7 @@ class InvoicePaid extends Notification implements ShouldQueue
 }
 ```
 
-If you would like to ensure the privacy and integrity of a queued notification's data via [encryption](/docs/{{version}}/encryption), add the `ShouldBeEncrypted` interface to your notification class:
+Si quieres garantizar la privacidad y la integridad de los datos de una notificación en cola mediante [cifrado](/docs/{{version}}/encryption), agrega la interfaz `ShouldBeEncrypted` a tu clase de notificación:
 
 ```php
 <?php
@@ -325,7 +325,7 @@ class InvoicePaid extends Notification implements ShouldQueue, ShouldBeEncrypted
 }
 ```
 
-In addition to defining these attributes directly on your notification class, you may also define the `RetryFor` attribute or define `backoff` and `retryUntil` methods to specify the backoff strategy and retry timeout for the queued notification job:
+Además de definir estos atributos directamente en tu clase de notificación, también puedes definir el atributo `RetryFor` o definir los métodos `backoff` y `retryUntil` para especificar la estrategia de backoff y el tiempo límite de reintento para el trabajo de notificación en cola:
 
 ```php
 use DateTime;
@@ -348,12 +348,12 @@ public function retryUntil(): DateTime
 ```
 
 > [!NOTE]
-> For more information on these job attributes and methods, please review the documentation on [queued jobs](/docs/{{version}}/queues#max-job-attempts-and-timeout).
+> Para obtener más información sobre estos atributos y métodos de trabajo, consulta la documentación sobre [trabajos en cola](/docs/{{version}}/queues#max-job-attempts-and-timeout).
 
 <a name="queued-notification-middleware"></a>
-#### Queued Notification Middleware
+#### Middleware de notificaciones en cola
 
-Queued notifications may define middleware [just like queued jobs](/docs/{{version}}/queues#job-middleware). To get started, define a `middleware` method on your notification class. The `middleware` method will receive `$notifiable` and `$channel` variables, which allow you to customize the returned middleware based on the notification's destination:
+Las notificaciones en cola pueden definir middleware [igual que los trabajos en cola](/docs/{{version}}/queues#job-middleware). Para empezar, define un método `middleware` en tu clase de notificación. El método `middleware` recibirá las variables `$notifiable` y `$channel`, que te permiten personalizar el middleware devuelto según el destino de la notificación:
 
 ```php
 use Illuminate\Queue\Middleware\RateLimited;
@@ -374,11 +374,11 @@ public function middleware(object $notifiable, string $channel)
 ```
 
 <a name="queued-notifications-and-database-transactions"></a>
-#### Queued Notifications and Database Transactions
+#### Notificaciones en cola y transacciones de base de datos
 
-When queued notifications are dispatched within database transactions, they may be processed by the queue before the database transaction has committed. When this happens, any updates you have made to models or database records during the database transaction may not yet be reflected in the database. In addition, any models or database records created within the transaction may not exist in the database. If your notification depends on these models, unexpected errors can occur when the job that sends the queued notification is processed.
+Cuando las notificaciones en cola se envían dentro de transacciones de base de datos, la cola puede procesarlas antes de que la transacción de base de datos se confirme. Cuando esto ocurre, es posible que las actualizaciones que hayas realizado en modelos o registros de la base de datos durante la transacción de base de datos aún no se reflejen en la base de datos. Además, es posible que los modelos o registros de la base de datos creados dentro de la transacción aún no existan en la base de datos. Si tu notificación depende de estos modelos, pueden producirse errores inesperados cuando se procese el trabajo que envía la notificación en cola.
 
-If your queue connection's `after_commit` configuration option is set to `false`, you may still indicate that a particular queued notification should be dispatched after all open database transactions have been committed by calling the `afterCommit` method when sending the notification:
+Si la opción de configuración `after_commit` de tu conexión de cola está establecida en `false`, aun así puedes indicar que una notificación en cola concreta debe enviarse después de que todas las transacciones de base de datos abiertas se hayan confirmado, llamando al método `afterCommit` al enviar la notificación:
 
 ```php
 use App\Notifications\InvoicePaid;
@@ -386,7 +386,7 @@ use App\Notifications\InvoicePaid;
 $user->notify((new InvoicePaid($invoice))->afterCommit());
 ```
 
-Alternatively, you may call the `afterCommit` method from your notification's constructor:
+Como alternativa, puedes llamar al método `afterCommit` desde el constructor de tu notificación:
 
 ```php
 <?php
@@ -412,14 +412,14 @@ class InvoicePaid extends Notification implements ShouldQueue
 ```
 
 > [!NOTE]
-> To learn more about working around these issues, please review the documentation regarding [queued jobs and database transactions](/docs/{{version}}/queues#jobs-and-database-transactions).
+> Para saber más sobre cómo evitar estos problemas, consulta la documentación sobre [trabajos en cola y transacciones de base de datos](/docs/{{version}}/queues#jobs-and-database-transactions).
 
 <a name="determining-if-the-queued-notification-should-be-sent"></a>
-#### Determining if a Queued Notification Should Be Sent
+#### Determinar si debe enviarse una notificación en cola
 
-After a queued notification has been dispatched for the queue for background processing, it will typically be accepted by a queue worker and sent to its intended recipient.
+Después de que una notificación en cola se haya enviado a la cola para su procesamiento en segundo plano, normalmente será aceptada por un worker de cola y enviada a su destinatario previsto.
 
-However, if you would like to make the final determination on whether the queued notification should be sent after it is being processed by a queue worker, you may define a `shouldSend` method on the notification class. If this method returns `false`, the notification will not be sent:
+Sin embargo, si quieres tomar la decisión final sobre si la notificación en cola debe enviarse después de que la esté procesando un worker de cola, puedes definir un método `shouldSend` en la clase de notificación. Si este método devuelve `false`, la notificación no se enviará:
 
 ```php
 /**
@@ -432,9 +432,9 @@ public function shouldSend(object $notifiable, string $channel): bool
 ```
 
 <a name="after-sending-notifications"></a>
-#### After Sending Notifications
+#### Después de enviar notificaciones
 
-If you would like to execute code after a notification has been sent, you may define an `afterSending` method on the notification class. This method will receive the notifiable entity, the channel name, and the response from the channel:
+Si quieres ejecutar código después de que se haya enviado una notificación, puedes definir un método `afterSending` en la clase de notificación. Este método recibirá la entidad notificable, el nombre del canal y la respuesta del canal:
 
 ```php
 /**
@@ -447,9 +447,9 @@ public function afterSending(object $notifiable, string $channel, mixed $respons
 ```
 
 <a name="on-demand-notifications"></a>
-### On-Demand Notifications
+### Notificaciones bajo demanda
 
-Sometimes you may need to send a notification to someone who is not stored as a "user" of your application. Using the `Notification` facade's `route` method, you may specify ad-hoc notification routing information before sending the notification:
+A veces puede que necesites enviar una notificación a alguien que no está almacenado como "usuario" de tu aplicación. Usando el método `route` de la fachada `Notification`, puedes especificar información de enrutamiento de notificaciones ad hoc antes de enviar la notificación:
 
 ```php
 use Illuminate\Broadcasting\Channel;
@@ -462,7 +462,7 @@ Notification::route('mail', 'taylor@example.com')
     ->notify(new InvoicePaid($invoice));
 ```
 
-If you would like to provide the recipient's name when sending an on-demand notification to the `mail` route, you may provide an array that contains the email address as the key and the name as the value of the first element in the array:
+Si quieres proporcionar el nombre del destinatario al enviar una notificación bajo demanda a la ruta `mail`, puedes proporcionar un array que contenga la dirección de correo electrónico como clave y el nombre como valor del primer elemento del array:
 
 ```php
 Notification::route('mail', [
@@ -470,7 +470,7 @@ Notification::route('mail', [
 ])->notify(new InvoicePaid($invoice));
 ```
 
-Using the `routes` method, you may provide ad-hoc routing information for multiple notification channels at once:
+Usando el método `routes`, puedes proporcionar información de enrutamiento ad hoc para varios canales de notificación a la vez:
 
 ```php
 Notification::routes([
@@ -480,14 +480,14 @@ Notification::routes([
 ```
 
 <a name="mail-notifications"></a>
-## Mail Notifications
+## Notificaciones por correo
 
 <a name="formatting-mail-messages"></a>
-### Formatting Mail Messages
+### Formatear mensajes de correo
 
-If a notification supports being sent as an email, you should define a `toMail` method on the notification class. This method will receive a `$notifiable` entity and should return an `Illuminate\Notifications\Messages\MailMessage` instance.
+Si una notificación admite ser enviada como un correo electrónico, debes definir un método `toMail` en la clase de notificación. Este método recibirá una entidad `$notifiable` y debe devolver una instancia de `Illuminate\Notifications\Messages\MailMessage`.
 
-The `MailMessage` class contains a few simple methods to help you build transactional email messages. Mail messages may contain lines of text as well as a "call to action". Let's take a look at an example `toMail` method:
+La clase `MailMessage` contiene algunos métodos simples para ayudarte a construir mensajes de correo electrónico transaccionales. Los mensajes de correo pueden contener líneas de texto, así como una "llamada a la acción". Veamos un ejemplo de método `toMail`:
 
 ```php
 /**
@@ -507,19 +507,19 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 > [!NOTE]
-> Note we are using `$this->invoice->id` in our `toMail` method. You may pass any data your notification needs to generate its message into the notification's constructor.
+> Ten en cuenta que estamos usando `$this->invoice->id` en nuestro método `toMail`. Puedes pasar cualquier dato que tu notificación necesite para generar su mensaje al constructor de la notificación.
 
-In this example, we register a greeting, a line of text, a call to action, and then another line of text. These methods provided by the `MailMessage` object make it simple and fast to format small transactional emails. The mail channel will then translate the message components into a beautiful, responsive HTML email template with a plain-text counterpart. Here is an example of an email generated by the `mail` channel:
+En este ejemplo, registramos un saludo, una línea de texto, una llamada a la acción y después otra línea de texto. Los métodos proporcionados por el objeto `MailMessage` hacen que sea simple y rápido formatear pequeños correos electrónicos transaccionales. Entonces, el canal de correo traducirá los componentes del mensaje a una hermosa plantilla de correo HTML adaptable, con su equivalente en texto plano. Aquí tienes un ejemplo de un correo electrónico generado por el canal `mail`:
 
 <img src="https://laravel.com/img/docs/notification-example-2.png">
 
 > [!NOTE]
-> When sending mail notifications, be sure to set the `name` configuration option in your `config/app.php` configuration file. This value will be used in the header and footer of your mail notification messages.
+> Al enviar notificaciones por correo, asegúrate de establecer la opción de configuración `name` en tu archivo de configuración `config/app.php`. Este valor se utilizará en el encabezado y el pie de página de tus mensajes de notificación por correo.
 
 <a name="error-messages"></a>
-#### Error Messages
+#### Mensajes de error
 
-Some notifications inform users of errors, such as a failed invoice payment. You may indicate that a mail message is regarding an error by calling the `error` method when building your message. When using the `error` method on a mail message, the call to action button will be red instead of black:
+Algunas notificaciones informan a los usuarios de errores, como un pago de factura fallido. Puedes indicar que un mensaje de correo trata sobre un error llamando al método `error` al construir tu mensaje. Cuando se usa el método `error` en un mensaje de correo, el botón de llamada a la acción será rojo en lugar de negro:
 
 ```php
 /**
@@ -535,9 +535,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="other-mail-notification-formatting-options"></a>
-#### Other Mail Notification Formatting Options
+#### Otras opciones de formato de notificaciones por correo
 
-Instead of defining the "lines" of text in the notification class, you may use the `view` method to specify a custom template that should be used to render the notification email:
+En lugar de definir las "líneas" de texto en la clase de notificación, puedes usar el método `view` para especificar una plantilla personalizada que se debe usar para renderizar el correo electrónico de la notificación:
 
 ```php
 /**
@@ -551,7 +551,7 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-You may specify a plain-text view for the mail message by passing the view name as the second element of an array that is given to the `view` method:
+Puedes especificar una vista de texto plano para el mensaje de correo pasando el nombre de la vista como segundo elemento de un array que se pasa al método `view`:
 
 ```php
 /**
@@ -566,7 +566,7 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-Or, if your message only has a plain-text view, you may utilize the `text` method:
+O, si tu mensaje solo tiene una vista de texto plano, puedes utilizar el método `text`:
 
 ```php
 /**
@@ -581,9 +581,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="customizing-the-sender"></a>
-### Customizing the Sender
+### Personalizar el remitente
 
-By default, the email's sender / from address is defined in the `config/mail.php` configuration file. However, you may specify the from address for a specific notification using the `from` method:
+De forma predeterminada, el remitente / dirección from del correo electrónico se define en el archivo de configuración `config/mail.php`. Sin embargo, puedes especificar la dirección from para una notificación concreta usando el método `from`:
 
 ```php
 /**
@@ -598,9 +598,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="customizing-the-recipient"></a>
-### Customizing the Recipient
+### Personalizar el destinatario
 
-When sending notifications via the `mail` channel, the notification system will automatically look for an `email` property on your notifiable entity. You may customize which email address is used to deliver the notification by defining a `routeNotificationForMail` method on the notifiable entity:
+Al enviar notificaciones a través del canal `mail`, el sistema de notificaciones buscará automáticamente una propiedad `email` en tu entidad notificable. Puedes personalizar qué dirección de correo electrónico se utiliza para entregar la notificación definiendo un método `routeNotificationForMail` en la entidad notificable:
 
 ```php
 <?php
@@ -632,9 +632,9 @@ class User extends Authenticatable
 ```
 
 <a name="customizing-the-subject"></a>
-### Customizing the Subject
+### Personalizar el asunto
 
-By default, the email's subject is the class name of the notification formatted to "Title Case". So, if your notification class is named `InvoicePaid`, the email's subject will be `Invoice Paid`. If you would like to specify a different subject for the message, you may call the `subject` method when building your message:
+De forma predeterminada, el asunto del correo electrónico es el nombre de clase de la notificación formateado en "Title Case". Así, si tu clase de notificación se llama `InvoicePaid`, el asunto del correo electrónico será `Invoice Paid`. Si quieres especificar un asunto diferente para el mensaje, puedes llamar al método `subject` al construir tu mensaje:
 
 ```php
 /**
@@ -649,9 +649,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="customizing-the-mailer"></a>
-### Customizing the Mailer
+### Personalizar el mailer
 
-By default, the email notification will be sent using the default mailer defined in the `config/mail.php` configuration file. However, you may specify a different mailer at runtime by calling the `mailer` method when building your message:
+De forma predeterminada, la notificación por correo electrónico se enviará usando el mailer predeterminado definido en el archivo de configuración `config/mail.php`. Sin embargo, puedes especificar un mailer diferente en tiempo de ejecución llamando al método `mailer` al construir tu mensaje:
 
 ```php
 /**
@@ -666,18 +666,18 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="customizing-the-templates"></a>
-### Customizing the Templates
+### Personalizar las plantillas
 
-You can modify the HTML and plain-text template used by mail notifications by publishing the notification package's resources. After running this command, the mail notification templates will be located in the `resources/views/vendor/notifications` directory:
+Puedes modificar la plantilla HTML y de texto plano utilizada por las notificaciones por correo publicando los recursos del paquete de notificaciones. Después de ejecutar este comando, las plantillas de notificaciones por correo se ubicarán en el directorio `resources/views/vendor/notifications`:
 
 ```shell
 php artisan vendor:publish --tag=laravel-notifications
 ```
 
 <a name="mail-attachments"></a>
-### Attachments
+### Adjuntos
 
-To add attachments to an email notification, use the `attach` method while building your message. The `attach` method accepts the absolute path to the file as its first argument:
+Para agregar adjuntos a una notificación por correo electrónico, usa el método `attach` mientras construyes tu mensaje. El método `attach` acepta la ruta absoluta al archivo como primer argumento:
 
 ```php
 /**
@@ -692,9 +692,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 > [!NOTE]
-> The `attach` method offered by notification mail messages also accepts [attachable objects](/docs/{{version}}/mail#attachable-objects). Please consult the comprehensive [attachable object documentation](/docs/{{version}}/mail#attachable-objects) to learn more.
+> El método `attach` ofrecido por los mensajes de correo de notificación también acepta [objetos adjuntables](/docs/{{version}}/mail#attachable-objects). Consulta la documentación completa sobre [objetos adjuntables](/docs/{{version}}/mail#attachable-objects) para obtener más información.
 
-When attaching files to a message, you may also specify the display name and / or MIME type by passing an `array` as the second argument to the `attach` method:
+Al adjuntar archivos a un mensaje, también puedes especificar el nombre para mostrar y / o el tipo MIME pasando un `array` como segundo argumento al método `attach`:
 
 ```php
 /**
@@ -711,7 +711,7 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-When necessary, multiple files may be attached to a message using the `attachMany` method:
+Cuando sea necesario, se pueden adjuntar varios archivos a un mensaje usando el método `attachMany`:
 
 ```php
 /**
@@ -731,7 +731,7 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-You may use the `attachFromStorageDisk` method to attach a file that exists on a specific [filesystem disk](/docs/{{version}}/filesystem). This method accepts the disk name and the path to the file on that disk:
+Puedes usar el método `attachFromStorageDisk` para adjuntar un archivo que existe en un [disco de sistema de archivos](/docs/{{version}}/filesystem) concreto. Este método acepta el nombre del disco y la ruta al archivo en ese disco:
 
 ```php
 use App\Mail\InvoicePaid as InvoicePaidMailable;
@@ -750,9 +750,9 @@ public function toMail(object $notifiable): Mailable
 ```
 
 <a name="raw-data-attachments"></a>
-#### Raw Data Attachments
+#### Adjuntos de datos sin formato
 
-The `attachData` method may be used to attach a raw string of bytes as an attachment. When calling the `attachData` method, you should provide the filename that should be assigned to the attachment:
+El método `attachData` se puede usar para adjuntar una cadena sin formato de bytes como adjunto. Al llamar al método `attachData`, debes proporcionar el nombre de archivo que se debe asignar al adjunto:
 
 ```php
 /**
@@ -769,9 +769,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="adding-tags-metadata"></a>
-### Adding Tags and Metadata
+### Agregar etiquetas y metadatos
 
-Some third-party email providers such as Mailgun and Postmark support message "tags" and "metadata", which may be used to group and track emails sent by your application. You may add tags and metadata to an email message via the `tag` and `metadata` methods:
+Algunos proveedores de correo electrónico de terceros, como Mailgun y Postmark, admiten "etiquetas" y "metadatos" de mensaje, que pueden usarse para agrupar y rastrear los correos electrónicos enviados por tu aplicación. Puedes agregar etiquetas y metadatos a un mensaje de correo electrónico a través de los métodos `tag` y `metadata`:
 
 ```php
 /**
@@ -786,14 +786,14 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-If your application is using the Mailgun driver, you may consult Mailgun's documentation for more information on [tags](https://documentation.mailgun.com/docs/mailgun/user-manual/tracking-messages/#tags) and [metadata](https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/#attaching-metadata-to-messages). Likewise, the Postmark documentation may also be consulted for more information on their support for [tags](https://postmarkapp.com/blog/tags-support-for-smtp) and [metadata](https://postmarkapp.com/support/article/1125-custom-metadata-faq).
+Si tu aplicación está usando el driver de Mailgun, puedes consultar la documentación de Mailgun para obtener más información sobre [etiquetas](https://documentation.mailgun.com/docs/mailgun/user-manual/tracking-messages/#tags) y [metadatos](https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/#attaching-metadata-to-messages). Del mismo modo, también puedes consultar la documentación de Postmark para obtener más información sobre su compatibilidad con [etiquetas](https://postmarkapp.com/blog/tags-support-for-smtp) y [metadatos](https://postmarkapp.com/support/article/1125-custom-metadata-faq).
 
-If your application is using Amazon SES to send emails, you should use the `metadata` method to attach [SES "tags"](https://docs.aws.amazon.com/ses/latest/APIReference/API_MessageTag.html) to the message.
+Si tu aplicación está usando Amazon SES para enviar correos electrónicos, debes usar el método `metadata` para adjuntar [etiquetas de SES](https://docs.aws.amazon.com/ses/latest/APIReference/API_MessageTag.html) al mensaje.
 
 <a name="customizing-the-symfony-message"></a>
-### Customizing the Symfony Message
+### Personalizar el mensaje de Symfony
 
-The `withSymfonyMessage` method of the `MailMessage` class allows you to register a closure which will be invoked with the Symfony Message instance before sending the message. This gives you an opportunity to deeply customize the message before it is delivered:
+El método `withSymfonyMessage` de la clase `MailMessage` te permite registrar un closure que se invocará con la instancia del mensaje de Symfony antes de enviar el mensaje. Esto te brinda la oportunidad de personalizar profundamente el mensaje antes de que se entregue:
 
 ```php
 use Symfony\Component\Mime\Email;
@@ -813,9 +813,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="using-mailables"></a>
-### Using Mailables
+### Uso de mailables
 
-If needed, you may return a full [mailable object](/docs/{{version}}/mail) from your notification's `toMail` method. When returning a `Mailable` instead of a `MailMessage`, you will need to specify the message recipient using the mailable object's `to` method:
+Si es necesario, puedes devolver un [objeto mailable](/docs/{{version}}/mail) completo desde el método `toMail` de tu notificación. Al devolver un `Mailable` en lugar de un `MailMessage`, deberás especificar el destinatario del mensaje usando el método `to` del objeto mailable:
 
 ```php
 use App\Mail\InvoicePaid as InvoicePaidMailable;
@@ -832,9 +832,9 @@ public function toMail(object $notifiable): Mailable
 ```
 
 <a name="mailables-and-on-demand-notifications"></a>
-#### Mailables and On-Demand Notifications
+#### Mailables y notificaciones bajo demanda
 
-If you are sending an [on-demand notification](#on-demand-notifications), the `$notifiable` instance given to the `toMail` method will be an instance of `Illuminate\Notifications\AnonymousNotifiable`, which offers a `routeNotificationFor` method that may be used to retrieve the email address the on-demand notification should be sent to:
+Si estás enviando una [notificación bajo demanda](#on-demand-notifications), la instancia `$notifiable` proporcionada al método `toMail` será una instancia de `Illuminate\Notifications\AnonymousNotifiable`, que ofrece un método `routeNotificationFor` que se puede usar para recuperar la dirección de correo electrónico a la que debe enviarse la notificación bajo demanda:
 
 ```php
 use App\Mail\InvoicePaid as InvoicePaidMailable;
@@ -856,9 +856,9 @@ public function toMail(object $notifiable): Mailable
 ```
 
 <a name="previewing-mail-notifications"></a>
-### Previewing Mail Notifications
+### Vista previa de notificaciones por correo
 
-When designing a mail notification template, it is convenient to quickly preview the rendered mail message in your browser like a typical Blade template. For this reason, Laravel allows you to return any mail message generated by a mail notification directly from a route closure or controller. When a `MailMessage` is returned, it will be rendered and displayed in the browser, allowing you to quickly preview its design without needing to send it to an actual email address:
+Al diseñar una plantilla de notificación por correo, es conveniente previsualizar rápidamente el mensaje de correo renderizado en tu navegador como una plantilla Blade típica. Por este motivo, Laravel te permite devolver directamente desde el closure de una ruta o desde un controlador cualquier mensaje de correo generado por una notificación por correo. Cuando se devuelve un `MailMessage`, se renderizará y se mostrará en el navegador, lo que te permitirá previsualizar rápidamente su diseño sin necesidad de enviarlo a una dirección de correo electrónico real:
 
 ```php
 use App\Models\Invoice;
@@ -873,20 +873,20 @@ Route::get('/notification', function () {
 ```
 
 <a name="markdown-mail-notifications"></a>
-## Markdown Mail Notifications
+## Notificaciones por correo Markdown
 
-Markdown mail notifications allow you to take advantage of the pre-built templates of mail notifications, while giving you more freedom to write longer, customized messages. Since the messages are written in Markdown, Laravel is able to render beautiful, responsive HTML templates for the messages while also automatically generating a plain-text counterpart.
+Las notificaciones por correo Markdown te permiten aprovechar las plantillas predefinidas de las notificaciones por correo, a la vez que te dan más libertad para escribir mensajes más largos y personalizados. Como los mensajes están escritos en Markdown, Laravel puede renderizar hermosas plantillas HTML adaptables para los mensajes, generando también automáticamente su equivalente en texto plano.
 
 <a name="generating-the-message"></a>
-### Generating the Message
+### Generar el mensaje
 
-To generate a notification with a corresponding Markdown template, you may use the `--markdown` option of the `make:notification` Artisan command:
+Para generar una notificación con su plantilla Markdown correspondiente, puedes usar la opción `--markdown` del comando de Artisan `make:notification`:
 
 ```shell
 php artisan make:notification InvoicePaid --markdown=mail.invoice.paid
 ```
 
-Like all other mail notifications, notifications that use Markdown templates should define a `toMail` method on their notification class. However, instead of using the `line` and `action` methods to construct the notification, use the `markdown` method to specify the name of the Markdown template that should be used. An array of data you wish to make available to the template may be passed as the method's second argument:
+Como todas las demás notificaciones por correo, las notificaciones que usan plantillas Markdown deben definir un método `toMail` en su clase de notificación. Sin embargo, en lugar de usar los métodos `line` y `action` para construir la notificación, usa el método `markdown` para especificar el nombre de la plantilla Markdown que se debe usar. Puedes pasar como segundo argumento del método un array de datos que desees poner a disposición de la plantilla:
 
 ```php
 /**
@@ -903,9 +903,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="writing-the-message"></a>
-### Writing the Message
+### Escribir el mensaje
 
-Markdown mail notifications use a combination of Blade components and Markdown syntax which allow you to easily construct notifications while leveraging Laravel's pre-crafted notification components:
+Las notificaciones por correo Markdown utilizan una combinación de componentes Blade y sintaxis Markdown que te permite construir notificaciones fácilmente aprovechando los componentes de notificación preconstruidos de Laravel:
 
 ```blade
 <x-mail::message>
@@ -923,12 +923,12 @@ Thanks,<br>
 ```
 
 > [!NOTE]
-> Do not use excess indentation when writing Markdown emails. Per Markdown standards, Markdown parsers will render indented content as code blocks.
+> No uses una sangría excesiva al escribir correos Markdown. Según los estándares de Markdown, los analizadores de Markdown renderizarán el contenido sangrado como bloques de código.
 
 <a name="button-component"></a>
-#### Button Component
+#### Componente de botón
 
-The button component renders a centered button link. The component accepts two arguments, a `url` and an optional `color`. Supported colors are `primary`, `green`, and `red`. You may add as many button components to a notification as you wish:
+El componente de botón renderiza un enlace de botón centrado. El componente acepta dos argumentos, una `url` y un `color` opcional. Los colores admitidos son `primary`, `green` y `red`. Puedes agregar tantos componentes de botón a una notificación como desees:
 
 ```blade
 <x-mail::button :url="$url" color="green">
@@ -937,9 +937,9 @@ View Invoice
 ```
 
 <a name="panel-component"></a>
-#### Panel Component
+#### Componente de panel
 
-The panel component renders the given block of text in a panel that has a slightly different background color than the rest of the notification. This allows you to draw attention to a given block of text:
+El componente de panel renderiza el bloque de texto dado en un panel que tiene un color de fondo ligeramente diferente al resto de la notificación. Esto te permite llamar la atención sobre un bloque de texto concreto:
 
 ```blade
 <x-mail::panel>
@@ -948,9 +948,9 @@ This is the panel content.
 ```
 
 <a name="table-component"></a>
-#### Table Component
+#### Componente de tabla
 
-The table component allows you to transform a Markdown table into an HTML table. The component accepts the Markdown table as its content. Table column alignment is supported using the default Markdown table alignment syntax:
+El componente de tabla te permite transformar una tabla Markdown en una tabla HTML. El componente acepta la tabla Markdown como su contenido. La alineación de columnas de la tabla se admite usando la sintaxis de alineación de tablas Markdown predeterminada:
 
 ```blade
 <x-mail::table>
@@ -962,24 +962,24 @@ The table component allows you to transform a Markdown table into an HTML table.
 ```
 
 <a name="customizing-the-components"></a>
-### Customizing the Components
+### Personalizar los componentes
 
-You may export all of the Markdown notification components to your own application for customization. To export the components, use the `vendor:publish` Artisan command to publish the `laravel-mail` asset tag:
+Puedes exportar todos los componentes de notificación Markdown a tu propia aplicación para personalizarlos. Para exportar los componentes, usa el comando de Artisan `vendor:publish` para publicar la etiqueta de recurso `laravel-mail`:
 
 ```shell
 php artisan vendor:publish --tag=laravel-mail
 ```
 
-This command will publish the Markdown mail components to the `resources/views/vendor/mail` directory. The `mail` directory will contain an `html` and a `text` directory, each containing their respective representations of every available component. You are free to customize these components however you like.
+Este comando publicará los componentes de correo Markdown en el directorio `resources/views/vendor/mail`. El directorio `mail` contendrá un directorio `html` y un directorio `text`, cada uno con sus respectivas representaciones de cada componente disponible. Puedes personalizar estos componentes como desees.
 
 <a name="customizing-the-css"></a>
-#### Customizing the CSS
+#### Personalizar el CSS
 
-After exporting the components, the `resources/views/vendor/mail/html/themes` directory will contain a `default.css` file. You may customize the CSS in this file and your styles will automatically be in-lined within the HTML representations of your Markdown notifications.
+Después de exportar los componentes, el directorio `resources/views/vendor/mail/html/themes` contendrá un archivo `default.css`. Puedes personalizar el CSS en este archivo y tus estilos se insertarán automáticamente en línea en las representaciones HTML de tus notificaciones Markdown.
 
-If you would like to build an entirely new theme for Laravel's Markdown components, you may place a CSS file within the `html/themes` directory. After naming and saving your CSS file, update the `theme` option of the `mail` configuration file to match the name of your new theme.
+Si quieres construir un tema completamente nuevo para los componentes Markdown de Laravel, puedes colocar un archivo CSS dentro del directorio `html/themes`. Después de nombrar y guardar tu archivo CSS, actualiza la opción `theme` del archivo de configuración `mail` para que coincida con el nombre de tu nuevo tema.
 
-To customize the theme for an individual notification, you may call the `theme` method while building the notification's mail message. The `theme` method accepts the name of the theme that should be used when sending the notification:
+Para personalizar el tema de una notificación individual, puedes llamar al método `theme` mientras construyes el mensaje de correo de la notificación. El método `theme` acepta el nombre del tema que se debe usar al enviar la notificación:
 
 ```php
 /**
@@ -995,14 +995,14 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="database-notifications"></a>
-## Database Notifications
+## Notificaciones en la base de datos
 
 <a name="database-prerequisites"></a>
-### Prerequisites
+### Requisitos previos
 
-The `database` notification channel stores the notification information in a database table. This table will contain information such as the notification type as well as a JSON data structure that describes the notification.
+El canal de notificación `database` almacena la información de la notificación en una tabla de base de datos. Esta tabla contendrá información como el tipo de notificación, así como una estructura de datos JSON que describe la notificación.
 
-You can query the table to display the notifications in your application's user interface. But, before you can do that, you will need to create a database table to hold your notifications. You may use the `make:notifications-table` command to generate a [migration](/docs/{{version}}/migrations) with the proper table schema:
+Puedes consultar la tabla para mostrar las notificaciones en la interfaz de usuario de tu aplicación. Pero, antes de poder hacer eso, deberás crear una tabla de base de datos para guardar tus notificaciones. Puedes usar el comando `make:notifications-table` para generar una [migración](/docs/{{version}}/migrations) con el esquema de tabla adecuado:
 
 ```shell
 php artisan make:notifications-table
@@ -1011,12 +1011,12 @@ php artisan migrate
 ```
 
 > [!NOTE]
-> If your notifiable models are using [UUID or ULID primary keys](/docs/{{version}}/eloquent#uuid-and-ulid-keys), you should replace the `morphs` method with [uuidMorphs](/docs/{{version}}/migrations#column-method-uuidMorphs) or [ulidMorphs](/docs/{{version}}/migrations#column-method-ulidMorphs) in the notification table migration.
+> Si tus modelos notificables están usando [claves primarias UUID o ULID](/docs/{{version}}/eloquent#uuid-and-ulid-keys), debes reemplazar el método `morphs` por [uuidMorphs](/docs/{{version}}/migrations#column-method-uuidMorphs) o [ulidMorphs](/docs/{{version}}/migrations#column-method-ulidMorphs) en la migración de la tabla de notificaciones.
 
 <a name="formatting-database-notifications"></a>
-### Formatting Database Notifications
+### Formatear notificaciones en la base de datos
 
-If a notification supports being stored in a database table, you should define a `toDatabase` or `toArray` method on the notification class. This method will receive a `$notifiable` entity and should return a plain PHP array. The returned array will be encoded as JSON and stored in the `data` column of your `notifications` table. Let's take a look at an example `toArray` method:
+Si una notificación admite almacenarse en una tabla de base de datos, debes definir un método `toDatabase` o `toArray` en la clase de notificación. Este método recibirá una entidad `$notifiable` y debe devolver un array PHP simple. El array devuelto se codificará como JSON y se almacenará en la columna `data` de tu tabla `notifications`. Veamos un ejemplo de método `toArray`:
 
 ```php
 /**
@@ -1033,7 +1033,7 @@ public function toArray(object $notifiable): array
 }
 ```
 
-When a notification is stored in your application's database, the `type` column will be set to the notification's class name by default, and the `read_at` column will be `null`. However, you can customize this behavior by defining the `databaseType` and `initialDatabaseReadAtValue` methods in your notification class:
+Cuando una notificación se almacena en la base de datos de tu aplicación, la columna `type` se establecerá de forma predeterminada en el nombre de clase de la notificación, y la columna `read_at` será `null`. Sin embargo, puedes personalizar este comportamiento definiendo los métodos `databaseType` e `initialDatabaseReadAtValue` en tu clase de notificación:
 
 ```php
 use Illuminate\Support\Carbon;
@@ -1056,14 +1056,14 @@ public function initialDatabaseReadAtValue(): ?Carbon
 ```
 
 <a name="todatabase-vs-toarray"></a>
-#### `toDatabase` vs. `toArray`
+#### `toDatabase` frente a `toArray`
 
-The `toArray` method is also used by the `broadcast` channel to determine which data to broadcast to your JavaScript powered frontend. If you would like to have two different array representations for the `database` and `broadcast` channels, you should define a `toDatabase` method instead of a `toArray` method.
+El método `toArray` también lo utiliza el canal `broadcast` para determinar qué datos se deben difundir a tu frontend basado en JavaScript. Si quieres tener dos representaciones de array diferentes para los canales `database` y `broadcast`, debes definir un método `toDatabase` en lugar de un método `toArray`.
 
 <a name="accessing-the-notifications"></a>
-### Accessing the Notifications
+### Acceder a las notificaciones
 
-Once notifications are stored in the database, you need a convenient way to access them from your notifiable entities. The `Illuminate\Notifications\Notifiable` trait, which is included on Laravel's default `App\Models\User` model, includes a `notifications` [Eloquent relationship](/docs/{{version}}/eloquent-relationships) that returns the notifications for the entity. To fetch notifications, you may access this method like any other Eloquent relationship. By default, notifications will be sorted by the `created_at` timestamp with the most recent notifications at the beginning of the collection:
+Una vez que las notificaciones se almacenan en la base de datos, necesitas una forma conveniente de acceder a ellas desde tus entidades notificables. El trait `Illuminate\Notifications\Notifiable`, que está incluido en el modelo `App\Models\User` predeterminado de Laravel, incluye una [relación de Eloquent](/docs/{{version}}/eloquent-relationships) `notifications` que devuelve las notificaciones de la entidad. Para obtener notificaciones, puedes acceder a este método como cualquier otra relación de Eloquent. De forma predeterminada, las notificaciones se ordenarán por la marca de tiempo `created_at`, con las notificaciones más recientes al principio de la colección:
 
 ```php
 $user = App\Models\User::find(1);
@@ -1073,7 +1073,7 @@ foreach ($user->notifications as $notification) {
 }
 ```
 
-If you want to retrieve only the "unread" notifications, you may use the `unreadNotifications` relationship. Again, these notifications will be sorted by the `created_at` timestamp with the most recent notifications at the beginning of the collection:
+Si quieres recuperar solo las notificaciones "no leídas", puedes usar la relación `unreadNotifications`. De nuevo, estas notificaciones se ordenarán por la marca de tiempo `created_at`, con las notificaciones más recientes al principio de la colección:
 
 ```php
 $user = App\Models\User::find(1);
@@ -1083,7 +1083,7 @@ foreach ($user->unreadNotifications as $notification) {
 }
 ```
 
-If you want to retrieve only the "read" notifications, you may use the `readNotifications` relationship:
+Si quieres recuperar solo las notificaciones "leídas", puedes usar la relación `readNotifications`:
 
 ```php
 $user = App\Models\User::find(1);
@@ -1094,12 +1094,12 @@ foreach ($user->readNotifications as $notification) {
 ```
 
 > [!NOTE]
-> To access your notifications from your JavaScript client, you should define a notification controller for your application which returns the notifications for a notifiable entity, such as the current user. You may then make an HTTP request to that controller's URL from your JavaScript client.
+> Para acceder a tus notificaciones desde tu cliente JavaScript, debes definir un controlador de notificaciones para tu aplicación que devuelva las notificaciones de una entidad notificable, como el usuario actual. Después puedes hacer una solicitud HTTP a la URL de ese controlador desde tu cliente JavaScript.
 
 <a name="marking-notifications-as-read"></a>
-### Marking Notifications as Read
+### Marcar notificaciones como leídas
 
-Typically, you will want to mark a notification as "read" when a user views it. The `Illuminate\Notifications\Notifiable` trait provides a `markAsRead` method, which updates the `read_at` column on the notification's database record:
+Normalmente, querrás marcar una notificación como "leída" cuando un usuario la vea. El trait `Illuminate\Notifications\Notifiable` proporciona un método `markAsRead`, que actualiza la columna `read_at` en el registro de base de datos de la notificación:
 
 ```php
 $user = App\Models\User::find(1);
@@ -1109,13 +1109,13 @@ foreach ($user->unreadNotifications as $notification) {
 }
 ```
 
-However, instead of looping through each notification, you may use the `markAsRead` method directly on a collection of notifications:
+Sin embargo, en lugar de recorrer cada notificación en un bucle, puedes usar el método `markAsRead` directamente en una colección de notificaciones:
 
 ```php
 $user->unreadNotifications->markAsRead();
 ```
 
-You may also use a mass-update query to mark all of the notifications as read without retrieving them from the database:
+También puedes usar una consulta de actualización masiva para marcar todas las notificaciones como leídas sin recuperarlas de la base de datos:
 
 ```php
 $user = App\Models\User::find(1);
@@ -1123,24 +1123,24 @@ $user = App\Models\User::find(1);
 $user->unreadNotifications()->update(['read_at' => now()]);
 ```
 
-You may `delete` the notifications to remove them from the table entirely:
+Puedes `delete` las notificaciones para eliminarlas por completo de la tabla:
 
 ```php
 $user->notifications()->delete();
 ```
 
 <a name="broadcast-notifications"></a>
-## Broadcast Notifications
+## Notificaciones por difusión
 
 <a name="broadcast-prerequisites"></a>
-### Prerequisites
+### Requisitos previos
 
-Before broadcasting notifications, you should configure and be familiar with Laravel's [event broadcasting](/docs/{{version}}/broadcasting) services. Event broadcasting provides a way to react to server-side Laravel events from your JavaScript powered frontend.
+Antes de difundir notificaciones, debes configurar y familiarizarte con los servicios de [difusión de eventos](/docs/{{version}}/broadcasting) de Laravel. La difusión de eventos proporciona una forma de reaccionar a eventos de Laravel del lado del servidor desde tu frontend basado en JavaScript.
 
 <a name="formatting-broadcast-notifications"></a>
-### Formatting Broadcast Notifications
+### Formatear notificaciones por difusión
 
-The `broadcast` channel broadcasts notifications using Laravel's [event broadcasting](/docs/{{version}}/broadcasting) services, allowing your JavaScript powered frontend to catch notifications in realtime. If a notification supports broadcasting, you can define a `toBroadcast` method on the notification class. This method will receive a `$notifiable` entity and should return a `BroadcastMessage` instance. If the `toBroadcast` method does not exist, the `toArray` method will be used to gather the data that should be broadcast. The returned data will be encoded as JSON and broadcast to your JavaScript powered frontend. Let's take a look at an example `toBroadcast` method:
+El canal `broadcast` difunde notificaciones usando los servicios de [difusión de eventos](/docs/{{version}}/broadcasting) de Laravel, lo que permite a tu frontend basado en JavaScript recibir notificaciones en tiempo real. Si una notificación admite difusión, puedes definir un método `toBroadcast` en la clase de notificación. Este método recibirá una entidad `$notifiable` y debe devolver una instancia de `BroadcastMessage`. Si no existe el método `toBroadcast`, se usará el método `toArray` para reunir los datos que se deben difundir. Los datos devueltos se codificarán como JSON y se difundirán a tu frontend basado en JavaScript. Veamos un ejemplo de método `toBroadcast`:
 
 ```php
 use Illuminate\Notifications\Messages\BroadcastMessage;
@@ -1158,9 +1158,9 @@ public function toBroadcast(object $notifiable): BroadcastMessage
 ```
 
 <a name="broadcast-queue-configuration"></a>
-#### Broadcast Queue Configuration
+#### Configuración de la cola de difusión
 
-All broadcast notifications are queued for broadcasting. If you would like to configure the queue connection or queue name that is used to queue the broadcast operation, you may use the `onConnection` and `onQueue` methods of the `BroadcastMessage`:
+Todas las notificaciones por difusión se ponen en cola para su difusión. Si quieres configurar la conexión de cola o el nombre de cola que se utiliza para poner en cola la operación de difusión, puedes usar los métodos `onConnection` y `onQueue` de `BroadcastMessage`:
 
 ```php
 return (new BroadcastMessage($data))
@@ -1169,9 +1169,9 @@ return (new BroadcastMessage($data))
 ```
 
 <a name="customizing-the-notification-type"></a>
-#### Customizing the Notification Type
+#### Personalizar el tipo de notificación
 
-In addition to the data you specify, all broadcast notifications also have a `type` field containing the full class name of the notification. If you would like to customize the notification `type`, you may define a `broadcastType` method on the notification class:
+Además de los datos que especificas, todas las notificaciones por difusión también tienen un campo `type` que contiene el nombre de clase completo de la notificación. Si quieres personalizar el `type` de la notificación, puedes definir un método `broadcastType` en la clase de notificación:
 
 ```php
 /**
@@ -1184,9 +1184,9 @@ public function broadcastType(): string
 ```
 
 <a name="listening-for-notifications"></a>
-### Listening for Notifications
+### Escuchar notificaciones
 
-Notifications will broadcast on a private channel formatted using a `{notifiable}.{id}` convention. So, if you are sending a notification to an `App\Models\User` instance with an ID of `1`, the notification will be broadcast on the `App.Models.User.1` private channel. When using [Laravel Echo](/docs/{{version}}/broadcasting#client-side-installation), you may easily listen for notifications on a channel using the `notification` method:
+Las notificaciones se difundirán en un canal privado formateado usando la convención `{notifiable}.{id}`. Así, si estás enviando una notificación a una instancia de `App\Models\User` con un ID de `1`, la notificación se difundirá en el canal privado `App.Models.User.1`. Cuando uses [Laravel Echo](/docs/{{version}}/broadcasting#client-side-installation), puedes escuchar fácilmente notificaciones en un canal usando el método `notification`:
 
 ```js
 Echo.private('App.Models.User.' + userId)
@@ -1196,9 +1196,9 @@ Echo.private('App.Models.User.' + userId)
 ```
 
 <a name="using-react-or-vue"></a>
-#### Using React, Vue, or Svelte
+#### Uso de React, Vue o Svelte
 
-Laravel Echo includes React, Vue, and Svelte hooks that make it painless to listen for notifications. To get started, invoke the `useEchoNotification` hook, which is used to listen for notifications. The `useEchoNotification` hook will automatically leave channels when the consuming component is unmounted:
+Laravel Echo incluye hooks de React, Vue y Svelte que hacen indoloro escuchar notificaciones. Para empezar, invoca el hook `useEchoNotification`, que se utiliza para escuchar notificaciones. El hook `useEchoNotification` abandonará automáticamente los canales cuando el componente que lo consume se desmonte:
 
 ```js tab=React
 import { useEchoNotification } from "@laravel/echo-react";
@@ -1237,7 +1237,7 @@ useEchoNotification(
 </script>
 ```
 
-By default, the hook listens to all notifications. To specify the notification types you would like to listen to, you can provide either a string or array of types to `useEchoNotification`:
+De forma predeterminada, el hook escucha todas las notificaciones. Para especificar los tipos de notificación que quieres escuchar, puedes proporcionar una cadena o un array de tipos a `useEchoNotification`:
 
 ```js tab=React
 import { useEchoNotification } from "@laravel/echo-react";
@@ -1279,7 +1279,7 @@ useEchoNotification(
 </script>
 ```
 
-You may also specify the shape of the notification payload data, providing greater type safety and editing convenience:
+También puedes especificar la forma de los datos del payload de la notificación, proporcionando mayor seguridad de tipos y comodidad al editar:
 
 ```ts
 type InvoicePaidNotification = {
@@ -1299,9 +1299,9 @@ useEchoNotification<InvoicePaidNotification>(
 ```
 
 <a name="customizing-the-notification-channel"></a>
-#### Customizing the Notification Channel
+#### Personalizar el canal de notificación
 
-If you would like to customize which channel that an entity's broadcast notifications are broadcast on, you may define a `receivesBroadcastNotificationsOn` method on the notifiable entity:
+Si quieres personalizar en qué canal se difunden las notificaciones por difusión de una entidad, puedes definir un método `receivesBroadcastNotificationsOn` en la entidad notificable:
 
 ```php
 <?php
@@ -1327,29 +1327,29 @@ class User extends Authenticatable
 ```
 
 <a name="sms-notifications"></a>
-## SMS Notifications
+## Notificaciones SMS
 
 <a name="sms-prerequisites"></a>
-### Prerequisites
+### Requisitos previos
 
-Sending SMS notifications in Laravel is powered by [Vonage](https://www.vonage.com/) (formerly known as Nexmo). Before you can send notifications via Vonage, you need to install the `laravel/vonage-notification-channel` and `guzzlehttp/guzzle` packages:
+El envío de notificaciones SMS en Laravel funciona gracias a [Vonage](https://www.vonage.com/) (antes conocido como Nexmo). Antes de poder enviar notificaciones a través de Vonage, debes instalar los paquetes `laravel/vonage-notification-channel` y `guzzlehttp/guzzle`:
 
 ```shell
 composer require laravel/vonage-notification-channel guzzlehttp/guzzle
 ```
 
-The package includes a [configuration file](https://github.com/laravel/vonage-notification-channel/blob/3.x/config/vonage.php). However, you are not required to export this configuration file to your own application. You can simply use the `VONAGE_KEY` and `VONAGE_SECRET` environment variables to define your Vonage public and secret keys.
+El paquete incluye un [archivo de configuración](https://github.com/laravel/vonage-notification-channel/blob/3.x/config/vonage.php). Sin embargo, no es necesario que exportes este archivo de configuración a tu propia aplicación. Simplemente puedes usar las variables de entorno `VONAGE_KEY` y `VONAGE_SECRET` para definir tus claves pública y secreta de Vonage.
 
-After defining your keys, you should set a `VONAGE_SMS_FROM` environment variable that defines the phone number that your SMS messages should be sent from by default. You may generate this phone number within the Vonage control panel:
+Después de definir tus claves, debes establecer una variable de entorno `VONAGE_SMS_FROM` que defina el número de teléfono desde el que deben enviarse tus mensajes SMS de forma predeterminada. Puedes generar este número de teléfono dentro del panel de control de Vonage:
 
 ```ini
 VONAGE_SMS_FROM=15556666666
 ```
 
 <a name="formatting-sms-notifications"></a>
-### Formatting SMS Notifications
+### Formatear notificaciones SMS
 
-If a notification supports being sent as an SMS, you should define a `toVonage` method on the notification class. This method will receive a `$notifiable` entity and should return an `Illuminate\Notifications\Messages\VonageMessage` instance:
+Si una notificación admite ser enviada como un SMS, debes definir un método `toVonage` en la clase de notificación. Este método recibirá una entidad `$notifiable` y debe devolver una instancia de `Illuminate\Notifications\Messages\VonageMessage`:
 
 ```php
 use Illuminate\Notifications\Messages\VonageMessage;
@@ -1365,9 +1365,9 @@ public function toVonage(object $notifiable): VonageMessage
 ```
 
 <a name="unicode-content"></a>
-#### Unicode Content
+#### Contenido Unicode
 
-If your SMS message will contain unicode characters, you should call the `unicode` method when constructing the `VonageMessage` instance:
+Si tu mensaje SMS contendrá caracteres unicode, debes llamar al método `unicode` al construir la instancia de `VonageMessage`:
 
 ```php
 use Illuminate\Notifications\Messages\VonageMessage;
@@ -1384,9 +1384,9 @@ public function toVonage(object $notifiable): VonageMessage
 ```
 
 <a name="customizing-the-from-number"></a>
-### Customizing the "From" Number
+### Personalizar el número "From"
 
-If you would like to send some notifications from a phone number that is different from the phone number specified by your `VONAGE_SMS_FROM` environment variable, you may call the `from` method on a `VonageMessage` instance:
+Si quieres enviar algunas notificaciones desde un número de teléfono diferente al especificado por tu variable de entorno `VONAGE_SMS_FROM`, puedes llamar al método `from` en una instancia de `VonageMessage`:
 
 ```php
 use Illuminate\Notifications\Messages\VonageMessage;
@@ -1403,9 +1403,9 @@ public function toVonage(object $notifiable): VonageMessage
 ```
 
 <a name="adding-a-client-reference"></a>
-### Adding a Client Reference
+### Agregar una referencia de cliente
 
-If you would like to keep track of costs per user, team, or client, you may add a "client reference" to the notification. Vonage will allow you to generate reports using this client reference so that you can better understand a particular customer's SMS usage. The client reference can be any string up to 40 characters:
+Si quieres llevar un registro de los costos por usuario, equipo o cliente, puedes agregar una "referencia de cliente" a la notificación. Vonage te permitirá generar informes usando esta referencia de cliente para que puedas entender mejor el uso de SMS de un cliente concreto. La referencia de cliente puede ser cualquier cadena de hasta 40 caracteres:
 
 ```php
 use Illuminate\Notifications\Messages\VonageMessage;
@@ -1422,9 +1422,9 @@ public function toVonage(object $notifiable): VonageMessage
 ```
 
 <a name="routing-sms-notifications"></a>
-### Routing SMS Notifications
+### Enrutamiento de notificaciones SMS
 
-To route Vonage notifications to the proper phone number, define a `routeNotificationForVonage` method on your notifiable entity:
+Para enrutar las notificaciones de Vonage al número de teléfono correcto, define un método `routeNotificationForVonage` en tu entidad notificable:
 
 ```php
 <?php
@@ -1450,22 +1450,22 @@ class User extends Authenticatable
 ```
 
 <a name="slack-notifications"></a>
-## Slack Notifications
+## Notificaciones de Slack
 
 <a name="slack-prerequisites"></a>
-### Prerequisites
+### Requisitos previos
 
-Before sending Slack notifications, you should install the Slack notification channel via Composer:
+Antes de enviar notificaciones de Slack, debes instalar el canal de notificación de Slack a través de Composer:
 
 ```shell
 composer require laravel/slack-notification-channel
 ```
 
-Additionally, you must create a [Slack App](https://api.slack.com/apps?new_app=1) for your Slack workspace.
+Además, debes crear una [aplicación de Slack](https://api.slack.com/apps?new_app=1) para tu espacio de trabajo de Slack.
 
-If you only need to send notifications to the same Slack workspace that the App is created in, you should ensure that your App has the `chat:write`, `chat:write.public`, and `chat:write.customize` scopes. These scopes can be added from the "OAuth & Permissions" App management tab within Slack.
+Si solo necesitas enviar notificaciones al mismo espacio de trabajo de Slack en el que se creó la aplicación, debes asegurarte de que tu aplicación tenga los alcances `chat:write`, `chat:write.public` y `chat:write.customize`. Estos alcances se pueden agregar desde la pestaña de gestión de la aplicación "OAuth & Permissions" dentro de Slack.
 
-Next, copy the App's "Bot User OAuth Token" and place it within a `slack` configuration array in your application's `services.php` configuration file. This token can be found on the "OAuth & Permissions" tab within Slack:
+A continuación, copia el "Bot User OAuth Token" de la aplicación y colócalo dentro de un array de configuración `slack` en el archivo de configuración `services.php` de tu aplicación. Este token se puede encontrar en la pestaña "OAuth & Permissions" dentro de Slack:
 
 ```php
 'slack' => [
@@ -1477,14 +1477,14 @@ Next, copy the App's "Bot User OAuth Token" and place it within a `slack` config
 ```
 
 <a name="slack-app-distribution"></a>
-#### App Distribution
+#### Distribución de la aplicación
 
-If your application will be sending notifications to external Slack workspaces that are owned by your application's users, you will need to "distribute" your App via Slack. App distribution can be managed from your App's "Manage Distribution" tab within Slack. Once your App has been distributed, you may use [Socialite](/docs/{{version}}/socialite) to [obtain Slack Bot tokens](/docs/{{version}}/socialite#slack-bot-scopes) on behalf of your application's users.
+Si tu aplicación enviará notificaciones a espacios de trabajo externos de Slack propiedad de los usuarios de tu aplicación, deberás "distribuir" tu aplicación a través de Slack. La distribución de aplicaciones se puede gestionar desde la pestaña "Manage Distribution" de tu aplicación dentro de Slack. Una vez que tu aplicación se haya distribuido, puedes usar [Socialite](/docs/{{version}}/socialite) para [obtener tokens de bot de Slack](/docs/{{version}}/socialite#slack-bot-scopes) en nombre de los usuarios de tu aplicación.
 
 <a name="formatting-slack-notifications"></a>
-### Formatting Slack Notifications
+### Formatear notificaciones de Slack
 
-If a notification supports being sent as a Slack message, you should define a `toSlack` method on the notification class. This method will receive a `$notifiable` entity and should return an `Illuminate\Notifications\Slack\SlackMessage` instance. You can construct rich notifications using [Slack's Block Kit API](https://api.slack.com/block-kit). The following example may be previewed in [Slack's Block Kit builder](https://app.slack.com/block-kit-builder/T01KWS6K23Z#%7B%22blocks%22:%5B%7B%22type%22:%22header%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Invoice%20Paid%22%7D%7D,%7B%22type%22:%22context%22,%22elements%22:%5B%7B%22type%22:%22plain_text%22,%22text%22:%22Customer%20%231234%22%7D%5D%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22An%20invoice%20has%20been%20paid.%22%7D,%22fields%22:%5B%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20No:*%5Cn1000%22%7D,%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20Recipient:*%5Cntaylor@laravel.com%22%7D%5D%7D,%7B%22type%22:%22divider%22%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Congratulations!%22%7D%7D%5D%7D):
+Si una notificación admite ser enviada como un mensaje de Slack, debes definir un método `toSlack` en la clase de notificación. Este método recibirá una entidad `$notifiable` y debe devolver una instancia de `Illuminate\Notifications\Slack\SlackMessage`. Puedes construir notificaciones enriquecidas usando la [API Block Kit de Slack](https://api.slack.com/block-kit). El siguiente ejemplo puede previsualizarse en el [constructor de Block Kit de Slack](https://app.slack.com/block-kit-builder/T01KWS6K23Z#%7B%22blocks%22:%5B%7B%22type%22:%22header%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Invoice%20Paid%22%7D%7D,%7B%22type%22:%22context%22,%22elements%22:%5B%7B%22type%22:%22plain_text%22,%22text%22:%22Customer%20%231234%22%7D%5D%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22An%20invoice%20has%20been%20paid.%22%7D,%22fields%22:%5B%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20No:*%5Cn1000%22%7D,%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20Recipient:*%5Cntaylor@laravel.com%22%7D%5D%7D,%7B%22type%22:%22divider%22%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Congratulations!%22%7D%7D%5D%7D):
 
 ```php
 use Illuminate\Notifications\Slack\BlockKit\Blocks\ContextBlock;
@@ -1515,9 +1515,9 @@ public function toSlack(object $notifiable): SlackMessage
 ```
 
 <a name="using-slacks-block-kit-builder-template"></a>
-#### Using Slack's Block Kit Builder Template
+#### Uso de la plantilla Block Kit Builder de Slack
 
-Instead of using the fluent message builder methods to construct your Block Kit message, you may provide the raw JSON payload generated by Slack's Block Kit Builder to the `usingBlockKitTemplate` method:
+En lugar de usar los métodos fluidos de construcción de mensajes para construir tu mensaje Block Kit, puedes proporcionar el payload JSON sin formato generado por el Block Kit Builder de Slack al método `usingBlockKitTemplate`:
 
 ```php
 use Illuminate\Notifications\Slack\SlackMessage;
@@ -1555,11 +1555,11 @@ public function toSlack(object $notifiable): SlackMessage
 ```
 
 <a name="slack-interactivity"></a>
-### Slack Interactivity
+### Interactividad de Slack
 
-Slack's Block Kit notification system provides powerful features to [handle user interaction](https://api.slack.com/interactivity/handling). To utilize these features, your Slack App should have "Interactivity" enabled and a "Request URL" configured that points to a URL served by your application. These settings can be managed from the "Interactivity & Shortcuts" App management tab within Slack.
+El sistema de notificaciones Block Kit de Slack proporciona funciones potentes para [gestionar la interacción del usuario](https://api.slack.com/interactivity/handling). Para utilizar estas funciones, tu aplicación de Slack debe tener "Interactivity" habilitado y una "Request URL" configurada que apunte a una URL servida por tu aplicación. Estos ajustes se pueden gestionar desde la pestaña de gestión de la aplicación "Interactivity & Shortcuts" dentro de Slack.
 
-In the following example, which utilizes the `actionsBlock` method, Slack will send a `POST` request to your "Request URL" with a payload containing the Slack user who clicked the button, the ID of the clicked button, and more. Your application can then determine the action to take based on the payload. You should also [verify the request](https://api.slack.com/authentication/verifying-requests-from-slack) was made by Slack:
+En el siguiente ejemplo, que utiliza el método `actionsBlock`, Slack enviará una solicitud `POST` a tu "Request URL" con un payload que contiene el usuario de Slack que hizo clic en el botón, el ID del botón en el que se hizo clic, y más. Tu aplicación puede entonces determinar la acción a realizar basándose en el payload. También debes [verificar que la solicitud](https://api.slack.com/authentication/verifying-requests-from-slack) fue realizada por Slack:
 
 ```php
 use Illuminate\Notifications\Slack\BlockKit\Blocks\ActionsBlock;
@@ -1592,9 +1592,9 @@ public function toSlack(object $notifiable): SlackMessage
 ```
 
 <a name="slack-confirmation-modals"></a>
-#### Confirmation Modals
+#### Modales de confirmación
 
-If you would like users to be required to confirm an action before it is performed, you may invoke the `confirm` method when defining your button. The `confirm` method accepts a message and a closure which receives a `ConfirmObject` instance:
+Si quieres que los usuarios tengan que confirmar una acción antes de que se realice, puedes invocar el método `confirm` al definir tu botón. El método `confirm` acepta un mensaje y un closure que recibe una instancia de `ConfirmObject`:
 
 ```php
 use Illuminate\Notifications\Slack\BlockKit\Blocks\ActionsBlock;
@@ -1632,9 +1632,9 @@ public function toSlack(object $notifiable): SlackMessage
 ```
 
 <a name="inspecting-slack-blocks"></a>
-#### Inspecting Slack Blocks
+#### Inspeccionar bloques de Slack
 
-If you would like to quickly inspect the blocks you've been building, you can invoke the `dd` method on the `SlackMessage` instance. The `dd` method will generate and dump a URL to Slack's [Block Kit Builder](https://app.slack.com/block-kit-builder/), which displays a preview of the payload and notification in your browser. You may pass `true` to the `dd` method to dump the raw payload:
+Si quieres inspeccionar rápidamente los bloques que has estado construyendo, puedes invocar el método `dd` en la instancia de `SlackMessage`. El método `dd` generará y volcará una URL al [Block Kit Builder de Slack](https://app.slack.com/block-kit-builder/), que muestra una vista previa del payload y la notificación en tu navegador. Puedes pasar `true` al método `dd` para volcar el payload sin formato:
 
 ```php
 return (new SlackMessage)
@@ -1644,15 +1644,15 @@ return (new SlackMessage)
 ```
 
 <a name="routing-slack-notifications"></a>
-### Routing Slack Notifications
+### Enrutamiento de notificaciones de Slack
 
-To direct Slack notifications to the appropriate Slack team and channel, define a `routeNotificationForSlack` method on your notifiable model. This method can return one of three values:
+Para dirigir las notificaciones de Slack al equipo y canal de Slack adecuados, define un método `routeNotificationForSlack` en tu modelo notificable. Este método puede devolver uno de tres valores:
 
-- `null` - which defers routing to the channel configured in the notification itself. You may use the `to` method when building your `SlackMessage` to configure the channel within the notification.
-- A string specifying the Slack channel to send the notification to, e.g. `#support-channel`.
-- A `SlackRoute` instance, which allows you to specify an OAuth token and channel name, e.g. `SlackRoute::make($this->slack_channel, $this->slack_token)`. This method should be used to send notifications to external workspaces.
+- `null` - que difiere el enrutamiento al canal configurado en la propia notificación. Puedes usar el método `to` al construir tu `SlackMessage` para configurar el canal dentro de la notificación.
+- Una cadena que especifica el canal de Slack al que enviar la notificación, p. ej., `#support-channel`.
+- Una instancia de `SlackRoute`, que te permite especificar un token de OAuth y un nombre de canal, p. ej., `SlackRoute::make($this->slack_channel, $this->slack_token)`. Este método debe usarse para enviar notificaciones a espacios de trabajo externos.
 
-For instance, returning `#support-channel` from the `routeNotificationForSlack` method will send the notification to the `#support-channel` channel in the workspace associated with the Bot User OAuth token located in your application's `services.php` configuration file:
+Por ejemplo, devolver `#support-channel` desde el método `routeNotificationForSlack` enviará la notificación al canal `#support-channel` en el espacio de trabajo asociado con el Bot User OAuth token ubicado en el archivo de configuración `services.php` de tu aplicación:
 
 ```php
 <?php
@@ -1678,14 +1678,14 @@ class User extends Authenticatable
 ```
 
 <a name="notifying-external-slack-workspaces"></a>
-### Notifying External Slack Workspaces
+### Notificar espacios de trabajo externos de Slack
 
 > [!NOTE]
-> Before sending notifications to external Slack workspaces, your Slack App must be [distributed](#slack-app-distribution).
+> Antes de enviar notificaciones a espacios de trabajo externos de Slack, tu aplicación de Slack debe estar [distribuida](#slack-app-distribution).
 
-Of course, you will often want to send notifications to the Slack workspaces owned by your application's users. To do so, you will first need to obtain a Slack OAuth token for the user. Thankfully, [Laravel Socialite](/docs/{{version}}/socialite) includes a Slack driver that will allow you to easily authenticate your application's users with Slack and [obtain a bot token](/docs/{{version}}/socialite#slack-bot-scopes).
+Por supuesto, a menudo querrás enviar notificaciones a los espacios de trabajo de Slack propiedad de los usuarios de tu aplicación. Para hacerlo, primero necesitarás obtener un token OAuth de Slack para el usuario. Afortunadamente, [Laravel Socialite](/docs/{{version}}/socialite) incluye un controlador de Slack que te permitirá autenticar fácilmente a los usuarios de tu aplicación con Slack y [obtener un token de bot](/docs/{{version}}/socialite#slack-bot-scopes).
 
-Once you have obtained the bot token and stored it within your application's database, you may utilize the `SlackRoute::make` method to route a notification to the user's workspace. In addition, your application will likely need to offer an opportunity for the user to specify which channel notifications should be sent to:
+Una vez que hayas obtenido el token de bot y lo hayas almacenado en la base de datos de tu aplicación, puedes utilizar el método `SlackRoute::make` para enrutar una notificación al espacio de trabajo del usuario. Además, es probable que tu aplicación necesite ofrecer al usuario la oportunidad de especificar a qué canal deben enviarse las notificaciones:
 
 ```php
 <?php
@@ -1712,17 +1712,17 @@ class User extends Authenticatable
 ```
 
 <a name="localizing-notifications"></a>
-## Localizing Notifications
+## Localización de notificaciones
 
-Laravel allows you to send notifications in a locale other than the HTTP request's current locale, and will even remember this locale if the notification is queued.
+Laravel te permite enviar notificaciones en una configuración regional distinta de la configuración regional actual de la solicitud HTTP, e incluso recordará esta configuración regional si la notificación se pone en cola.
 
-To accomplish this, the `Illuminate\Notifications\Notification` class offers a `locale` method to set the desired language. The application will change into this locale when the notification is being evaluated and then revert back to the previous locale when evaluation is complete:
+Para lograrlo, la clase `Illuminate\Notifications\Notification` ofrece un método `locale` para establecer la configuración regional deseada. La aplicación cambiará a esta configuración regional cuando se evalúe la notificación y luego volverá a la configuración regional anterior cuando finalice la evaluación:
 
 ```php
 $user->notify((new InvoicePaid($invoice))->locale('es'));
 ```
 
-Localization of multiple notifiable entries may also be achieved via the `Notification` facade:
+La localización de varias entradas notificables también se puede lograr a través de la fachada `Notification`:
 
 ```php
 Notification::locale('es')->send(
@@ -1731,9 +1731,9 @@ Notification::locale('es')->send(
 ```
 
 <a name="user-preferred-locales"></a>
-#### User Preferred Locales
+#### Configuraciones regionales preferidas del usuario
 
-Sometimes, applications store each user's preferred locale. By implementing the `HasLocalePreference` contract on your notifiable model, you may instruct Laravel to use this stored locale when sending a notification:
+A veces, las aplicaciones almacenan la configuración regional preferida de cada usuario. Implementando el contrato `HasLocalePreference` en tu modelo notificable, puedes indicar a Laravel que use esta configuración regional almacenada al enviar una notificación:
 
 ```php
 use Illuminate\Contracts\Translation\HasLocalePreference;
@@ -1750,18 +1750,18 @@ class User extends Model implements HasLocalePreference
 }
 ```
 
-Once you have implemented the interface, Laravel will automatically use the preferred locale when sending notifications and mailables to the model. Therefore, there is no need to call the `locale` method when using this interface:
+Una vez que hayas implementado la interfaz, Laravel utilizará automáticamente la configuración regional preferida al enviar notificaciones y mailables al modelo. Por lo tanto, no es necesario llamar al método `locale` cuando se usa esta interfaz:
 
 ```php
 $user->notify(new InvoicePaid($invoice));
 ```
 
 <a name="testing"></a>
-## Testing
+## Pruebas
 
-You may use the `Notification` facade's `fake` method to prevent notifications from being sent. Typically, sending notifications is unrelated to the code you are actually testing. Most likely, it is sufficient to simply assert that Laravel was instructed to send a given notification.
+Puedes usar el método `fake` de la fachada `Notification` para evitar que se envíen notificaciones. Normalmente, enviar notificaciones no está relacionado con el código que realmente estás probando. Lo más probable es que sea suficiente simplemente afirmar que se instruyó a Laravel para que enviara una notificación dada.
 
-After calling the `Notification` facade's `fake` method, you may then assert that notifications were instructed to be sent to users and even inspect the data the notifications received:
+Después de llamar al método `fake` de la fachada `Notification`, puedes afirmar que se instruyó el envío de notificaciones a usuarios e incluso inspeccionar los datos que recibieron las notificaciones:
 
 ```php tab=Pest
 <?php
@@ -1840,7 +1840,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-You may pass a closure to the `assertSentTo` or `assertNotSentTo` methods in order to assert that a notification was sent that passes a given "truth test". If at least one notification was sent that passes the given truth test then the assertion will be successful:
+Puedes pasar un closure a los métodos `assertSentTo` o `assertNotSentTo` para afirmar que se envió una notificación que supera una determinada "prueba de veracidad". Si se envió al menos una notificación que supera la prueba de veracidad dada, la afirmación tendrá éxito:
 
 ```php
 Notification::assertSentTo(
@@ -1851,25 +1851,25 @@ Notification::assertSentTo(
 );
 ```
 
-Alternatively, you may pass an array of expected property values as the third argument to `assertSentTo` or `assertNotSentTo`:
+Como alternativa, puedes pasar un array de valores de propiedad esperados como tercer argumento a `assertSentTo` o `assertNotSentTo`:
 
 ```php
 Notification::assertSentTo($user, OrderShipped::class, ['order' => $order]);
 ```
 
-All specified properties must match. Values are compared using strict equality, while Eloquent models are compared using their `is` method. You may also pass an array of expected property values as the second argument to `assertSentOnDemand`.
+Todas las propiedades especificadas deben coincidir. Los valores se comparan usando igualdad estricta, mientras que los modelos de Eloquent se comparan usando su método `is`. También puedes pasar un array de valores de propiedad esperados como segundo argumento a `assertSentOnDemand`.
 
 <a name="testing-on-demand-notifications"></a>
-#### On-Demand Notifications
+#### Notificaciones bajo demanda
 
-If the code you are testing sends [on-demand notifications](#on-demand-notifications), you can test that the on-demand notification was sent via the `assertSentOnDemand` method:
+Si el código que estás probando envía [notificaciones bajo demanda](#on-demand-notifications), puedes comprobar que la notificación bajo demanda se envió mediante el método `assertSentOnDemand`:
 
 ```php
 Notification::assertSentOnDemand(OrderShipped::class);
 Notification::assertSentOnDemandOnce(OrderShipped::class);
 ```
 
-By passing a closure as the second argument to the `assertSentOnDemand` method, you may determine if an on-demand notification was sent to the correct "route" address:
+Pasando un closure como segundo argumento al método `assertSentOnDemand`, puedes determinar si una notificación bajo demanda se envió a la dirección de "ruta" correcta:
 
 ```php
 Notification::assertSentOnDemand(
@@ -1881,12 +1881,12 @@ Notification::assertSentOnDemand(
 ```
 
 <a name="notification-events"></a>
-## Notification Events
+## Eventos de notificación
 
 <a name="notification-sending-event"></a>
-#### Notification Sending Event
+#### Evento de envío de notificación
 
-When a notification is sending, the `Illuminate\Notifications\Events\NotificationSending` event is dispatched by the notification system. This contains the "notifiable" entity and the notification instance itself. You may create [event listeners](/docs/{{version}}/events) for this event within your application:
+Cuando se está enviando una notificación, el sistema de notificaciones envía el evento `Illuminate\Notifications\Events\NotificationSending`. Esto contiene la entidad "notificable" y la propia instancia de notificación. Puedes crear [listeners de eventos](/docs/{{version}}/events) para este evento dentro de tu aplicación:
 
 ```php
 use Illuminate\Notifications\Events\NotificationSending;
@@ -1903,7 +1903,7 @@ class CheckNotificationStatus
 }
 ```
 
-The notification will not be sent if an event listener for the `NotificationSending` event returns `false` from its `handle` method:
+La notificación no se enviará si un listener de eventos para el evento `NotificationSending` devuelve `false` desde su método `handle`:
 
 ```php
 /**
@@ -1915,7 +1915,7 @@ public function handle(NotificationSending $event): bool
 }
 ```
 
-Within an event listener, you may access the `notifiable`, `notification`, and `channel` properties on the event to learn more about the notification recipient or the notification itself:
+Dentro de un listener de eventos, puedes acceder a las propiedades `notifiable`, `notification` y `channel` en el evento para obtener más información sobre el destinatario de la notificación o sobre la propia notificación:
 
 ```php
 /**
@@ -1930,9 +1930,9 @@ public function handle(NotificationSending $event): void
 ```
 
 <a name="notification-sent-event"></a>
-#### Notification Sent Event
+#### Evento de notificación enviada
 
-When a notification is sent, the `Illuminate\Notifications\Events\NotificationSent` [event](/docs/{{version}}/events) is dispatched by the notification system. This contains the "notifiable" entity and the notification instance itself. You may create [event listeners](/docs/{{version}}/events) for this event within your application:
+Cuando se envía una notificación, el sistema de notificaciones envía el [evento](/docs/{{version}}/events) `Illuminate\Notifications\Events\NotificationSent`. Esto contiene la entidad "notificable" y la propia instancia de notificación. Puedes crear [listeners de eventos](/docs/{{version}}/events) para este evento dentro de tu aplicación:
 
 ```php
 use Illuminate\Notifications\Events\NotificationSent;
@@ -1949,7 +1949,7 @@ class LogNotification
 }
 ```
 
-Within an event listener, you may access the `notifiable`, `notification`, `channel`, and `response` properties on the event to learn more about the notification recipient or the notification itself:
+Dentro de un listener de eventos, puedes acceder a las propiedades `notifiable`, `notification`, `channel` y `response` en el evento para obtener más información sobre el destinatario de la notificación o sobre la propia notificación:
 
 ```php
 /**
@@ -1965,11 +1965,11 @@ public function handle(NotificationSent $event): void
 ```
 
 <a name="custom-channels"></a>
-## Custom Channels
+## Canales personalizados
 
-Laravel ships with a handful of notification channels, but you may want to write your own drivers to deliver notifications via other channels. Laravel makes it simple. To get started, define a class that contains a `send` method. The method should receive two arguments: a `$notifiable` and a `$notification`.
+Laravel incluye algunos canales de notificación, pero es posible que quieras escribir tus propios drivers para entregar notificaciones a través de otros canales. Laravel lo hace simple. Para empezar, define una clase que contenga un método `send`. El método debe recibir dos argumentos: un `$notifiable` y una `$notification`.
 
-Within the `send` method, you may call methods on the notification to retrieve a message object understood by your channel and then send the notification to the `$notifiable` instance however you wish:
+Dentro del método `send`, puedes llamar a métodos de la notificación para recuperar un objeto de mensaje que tu canal entienda y luego enviar la notificación a la instancia `$notifiable` como desees:
 
 ```php
 <?php
@@ -1992,7 +1992,7 @@ class VoiceChannel
 }
 ```
 
-Once your notification channel class has been defined, you may return the class name from the `via` method of any of your notifications. In this example, the `toVoice` method of your notification can return whatever object you choose to represent voice messages. For example, you might define your own `VoiceMessage` class to represent these messages:
+Una vez definida tu clase de canal de notificación, puedes devolver el nombre de clase desde el método `via` de cualquiera de tus notificaciones. En este ejemplo, el método `toVoice` de tu notificación puede devolver cualquier objeto que elijas para representar los mensajes de voz. Por ejemplo, podrías definir tu propia clase `VoiceMessage` para representar estos mensajes:
 
 ```php
 <?php

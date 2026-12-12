@@ -1,59 +1,59 @@
-# Database: Query Builder
+# Base de datos: Query Builder
 
-- [Introduction](#introduction)
-- [Running Database Queries](#running-database-queries)
-    - [Chunking Results](#chunking-results)
-    - [Streaming Results Lazily](#streaming-results-lazily)
-    - [Aggregates](#aggregates)
-- [Select Statements](#select-statements)
-- [Raw Expressions](#raw-expressions)
-- [Joins](#joins)
-- [Unions](#unions)
-- [Basic Where Clauses](#basic-where-clauses)
-    - [Where Clauses](#where-clauses)
-    - [Or Where Clauses](#or-where-clauses)
-    - [Where Not Clauses](#where-not-clauses)
-    - [Where Any / All / None Clauses](#where-any-all-none-clauses)
-    - [JSON Where Clauses](#json-where-clauses)
-    - [Additional Where Clauses](#additional-where-clauses)
-    - [Logical Grouping](#logical-grouping)
-- [Advanced Where Clauses](#advanced-where-clauses)
-    - [Where Exists Clauses](#where-exists-clauses)
-    - [Subquery Where Clauses](#subquery-where-clauses)
-    - [Full Text Where Clauses](#full-text-where-clauses)
-    - [Vector Similarity Clauses](#vector-similarity-clauses)
-- [Ordering, Grouping, Limit and Offset](#ordering-grouping-limit-and-offset)
-    - [Ordering](#ordering)
-    - [Grouping](#grouping)
-    - [Limit and Offset](#limit-and-offset)
-- [Conditional Clauses](#conditional-clauses)
-- [Insert Statements](#insert-statements)
+- [Introducción](#introduction)
+- [Ejecutar consultas de base de datos](#running-database-queries)
+    - [División de resultados en fragmentos](#chunking-results)
+    - [Transmisión perezosa de resultados](#streaming-results-lazily)
+    - [Agregados](#aggregates)
+- [Instrucciones SELECT](#select-statements)
+- [Expresiones sin procesar](#raw-expressions)
+- [Uniones (joins)](#joins)
+- [Uniones UNION](#unions)
+- [Cláusulas WHERE básicas](#basic-where-clauses)
+    - [Cláusulas WHERE](#where-clauses)
+    - [Cláusulas OR WHERE](#or-where-clauses)
+    - [Cláusulas WHERE NOT](#where-not-clauses)
+    - [Cláusulas WHERE ANY / ALL / NONE](#where-any-all-none-clauses)
+    - [Cláusulas WHERE de JSON](#json-where-clauses)
+    - [Cláusulas WHERE adicionales](#additional-where-clauses)
+    - [Agrupación lógica](#logical-grouping)
+- [Cláusulas WHERE avanzadas](#advanced-where-clauses)
+    - [Cláusulas WHERE EXISTS](#where-exists-clauses)
+    - [Cláusulas WHERE de subconsulta](#subquery-where-clauses)
+    - [Cláusulas WHERE de texto completo](#full-text-where-clauses)
+    - [Cláusulas WHERE de similitud vectorial](#vector-similarity-clauses)
+- [Ordenamiento, agrupación, límite y desplazamiento](#ordering-grouping-limit-and-offset)
+    - [Ordenamiento](#ordering)
+    - [Agrupación](#grouping)
+    - [Límite y desplazamiento](#limit-and-offset)
+- [Cláusulas condicionales](#conditional-clauses)
+- [Instrucciones INSERT](#insert-statements)
     - [Upserts](#upserts)
-- [Update Statements](#update-statements)
-    - [Updating JSON Columns](#updating-json-columns)
-    - [Increment and Decrement](#increment-and-decrement)
-- [Delete Statements](#delete-statements)
-- [Pessimistic Locking](#pessimistic-locking)
-- [Reusable Query Components](#reusable-query-components)
-- [Debugging](#debugging)
+- [Instrucciones UPDATE](#update-statements)
+    - [Actualización de columnas JSON](#updating-json-columns)
+    - [Incremento y decremento](#increment-and-decrement)
+- [Instrucciones DELETE](#delete-statements)
+- [Bloqueo pesimista](#pessimistic-locking)
+- [Componentes de consulta reutilizables](#reusable-query-components)
+- [Depuración](#debugging)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Laravel's database query builder provides a convenient, fluent interface to creating and running database queries. It can be used to perform most database operations in your application and works perfectly with all of Laravel's supported database systems.
+El constructor de consultas (query builder) de la base de datos de Laravel proporciona una interfaz fluida y conveniente para crear y ejecutar consultas de base de datos. Se puede utilizar para realizar la mayoría de las operaciones de base de datos en su aplicación y funciona perfectamente con todos los sistemas de base de datos compatibles con Laravel.
 
-The Laravel query builder uses PDO parameter binding to protect your application against SQL injection attacks. There is no need to clean or sanitize strings passed to the query builder as query bindings.
+El constructor de consultas de Laravel utiliza la vinculación de parámetros de PDO para proteger su aplicación contra ataques de inyección SQL. No es necesario limpiar ni sanear las cadenas pasadas al constructor de consultas como vínculos de consulta.
 
 > [!WARNING]
-> PDO does not support binding column names. Therefore, you should never allow user input to dictate the column names referenced by your queries, including "order by" columns.
+> PDO no admite la vinculación de nombres de columnas. Por lo tanto, nunca debe permitir que la entrada del usuario determine los nombres de columna a los que hacen referencia sus consultas, incluidas las columnas de "order by".
 
 <a name="running-database-queries"></a>
-## Running Database Queries
+## Ejecución de consultas de base de datos
 
 <a name="retrieving-all-rows-from-a-table"></a>
-#### Retrieving All Rows From a Table
+#### Recuperación de todas las filas de una tabla
 
-You may use the `table` method provided by the `DB` facade to begin a query. The `table` method returns a fluent query builder instance for the given table, allowing you to chain more constraints onto the query and then finally retrieve the results of the query using the `get` method:
+Puede utilizar el método `table` proporcionado por la fachada `DB` para iniciar una consulta. El método `table` devuelve una instancia fluida del constructor de consultas para la tabla indicada, lo que le permite encadenar más restricciones a la consulta y finalmente recuperar los resultados de la consulta mediante el método `get`:
 
 ```php
 <?php
@@ -77,7 +77,7 @@ class UserController extends Controller
 }
 ```
 
-The `get` method returns an `Illuminate\Support\Collection` instance containing the results of the query where each result is an instance of the PHP `stdClass` object. You may access each column's value by accessing the column as a property of the object:
+El método `get` devuelve una instancia de `Illuminate\Support\Collection` que contiene los resultados de la consulta, donde cada resultado es una instancia del objeto PHP `stdClass`. Puede acceder al valor de cada columna accediendo a la columna como una propiedad del objeto:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -90,12 +90,12 @@ foreach ($users as $user) {
 ```
 
 > [!NOTE]
-> Laravel collections provide a variety of extremely powerful methods for mapping and reducing data. For more information on Laravel collections, check out the [collection documentation](/docs/{{version}}/collections).
+> Las colecciones de Laravel proporcionan una variedad de métodos extremadamente potentes para mapear y reducir datos. Para obtener más información sobre las colecciones de Laravel, consulte la [documentación de colecciones](/docs/{{version}}/collections).
 
 <a name="retrieving-a-single-row-column-from-a-table"></a>
-#### Retrieving a Single Row / Column From a Table
+#### Recuperación de una sola fila / columna de una tabla
 
-If you just need to retrieve a single row from a database table, you may use the `DB` facade's `first` method. This method will return a single `stdClass` object:
+Si solo necesita recuperar una sola fila de una tabla de base de datos, puede utilizar el método `first` de la fachada `DB`. Este método devolverá un solo objeto `stdClass`:
 
 ```php
 $user = DB::table('users')->where('name', 'John')->first();
@@ -103,34 +103,34 @@ $user = DB::table('users')->where('name', 'John')->first();
 return $user->email;
 ```
 
-If you would like to retrieve a single row from a database table, but throw an `Illuminate\Database\RecordNotFoundException` if no matching row is found, you may use the `firstOrFail` method. If the `RecordNotFoundException` is not caught, a 404 HTTP response is automatically sent back to the client:
+Si desea recuperar una sola fila de una tabla de base de datos, pero lanzar una `Illuminate\Database\RecordNotFoundException` si no se encuentra ninguna fila coincidente, puede utilizar el método `firstOrFail`. Si no se captura la `RecordNotFoundException`, se enviará automáticamente una respuesta HTTP 404 al cliente:
 
 ```php
 $user = DB::table('users')->where('name', 'John')->firstOrFail();
 ```
 
-If you don't need an entire row, you may extract a single value from a record using the `value` method. This method will return the value of the column directly:
+Si no necesita una fila completa, puede extraer un solo valor de un registro usando el método `value`. Este método devolverá directamente el valor de la columna:
 
 ```php
 $email = DB::table('users')->where('name', 'John')->value('email');
 ```
 
-The `soleValue` method retrieves the column's value only if exactly one row matches the query. If no matching row is found, an `Illuminate\Database\RecordsNotFoundException` will be thrown. If more than one row matches, an `Illuminate\Database\MultipleRecordsFoundException` will be thrown:
+El método `soleValue` recupera el valor de la columna solo si exactamente una fila coincide con la consulta. Si no se encuentra ninguna fila coincidente, se lanzará una `Illuminate\Database\RecordsNotFoundException`. Si coincide más de una fila, se lanzará una `Illuminate\Database\MultipleRecordsFoundException`:
 
 ```php
 $email = DB::table('users')->where('name', 'John')->soleValue('email');
 ```
 
-To retrieve a single row by its `id` column value, use the `find` method:
+Para recuperar una sola fila por el valor de su columna `id`, utilice el método `find`:
 
 ```php
 $user = DB::table('users')->find(3);
 ```
 
 <a name="retrieving-a-list-of-column-values"></a>
-#### Retrieving a List of Column Values
+#### Recuperación de una lista de valores de columna
 
-If you would like to retrieve an `Illuminate\Support\Collection` instance containing the values of a single column, you may use the `pluck` method. In this example, we'll retrieve a collection of user titles:
+Si desea recuperar una instancia de `Illuminate\Support\Collection` que contenga los valores de una sola columna, puede utilizar el método `pluck`. En este ejemplo, recuperaremos una colección de títulos de usuarios:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -142,7 +142,7 @@ foreach ($titles as $title) {
 }
 ```
 
-You may specify the column that the resulting collection should use as its keys by providing a second argument to the `pluck` method:
+Puede especificar la columna que la colección resultante debe usar como claves proporcionando un segundo argumento al método `pluck`:
 
 ```php
 $titles = DB::table('users')->pluck('title', 'name');
@@ -153,9 +153,9 @@ foreach ($titles as $name => $title) {
 ```
 
 <a name="chunking-results"></a>
-### Chunking Results
+### División de resultados en fragmentos
 
-If you need to work with thousands of database records, consider using the `chunk` method provided by the `DB` facade. This method retrieves a small chunk of results at a time and feeds each chunk into a closure for processing. For example, let's retrieve the entire `users` table in chunks of 100 records at a time:
+Si necesita trabajar con miles de registros de base de datos, considere utilizar el método `chunk` proporcionado por la fachada `DB`. Este método recupera un pequeño fragmento de resultados a la vez y entrega cada fragmento a una clausura para su procesamiento. Por ejemplo, recuperemos toda la tabla `users` en fragmentos de 100 registros a la vez:
 
 ```php
 use Illuminate\Support\Collection;
@@ -168,7 +168,7 @@ DB::table('users')->orderBy('id')->chunk(100, function (Collection $users) {
 });
 ```
 
-You may stop further chunks from being processed by returning `false` from the closure:
+Puede detener el procesamiento de fragmentos adicionales devolviendo `false` desde la clausura:
 
 ```php
 DB::table('users')->orderBy('id')->chunk(100, function (Collection $users) {
@@ -178,7 +178,7 @@ DB::table('users')->orderBy('id')->chunk(100, function (Collection $users) {
 });
 ```
 
-If you are updating database records while chunking results, your chunk results could change in unexpected ways. If you plan to update the retrieved records while chunking, it is always best to use the `chunkById` method instead. This method will automatically paginate the results based on the record's primary key:
+Si está actualizando registros de base de datos mientras divide los resultados en fragmentos, los resultados de sus fragmentos podrían cambiar de maneras inesperadas. Si planea actualizar los registros recuperados mientras los divide en fragmentos, siempre es mejor utilizar el método `chunkById` en su lugar. Este método paginará automáticamente los resultados según la clave primaria del registro:
 
 ```php
 DB::table('users')->where('active', false)
@@ -191,7 +191,7 @@ DB::table('users')->where('active', false)
     });
 ```
 
-Since the `chunkById` and `lazyById` methods add their own "where" conditions to the query being executed, you should typically [logically group](#logical-grouping) your own conditions within a closure:
+Dado que los métodos `chunkById` y `lazyById` agregan sus propias condiciones "where" a la consulta que se está ejecutando, normalmente debe [agrupar lógicamente](#logical-grouping) sus propias condiciones dentro de una clausura:
 
 ```php
 DB::table('users')->where(function ($query) {
@@ -206,12 +206,12 @@ DB::table('users')->where(function ($query) {
 ```
 
 > [!WARNING]
-> When updating or deleting records inside the chunk callback, any changes to the primary key or foreign keys could affect the chunk query. This could potentially result in records not being included in the chunked results.
+> Al actualizar o eliminar registros dentro de la devolución de llamada de fragmento, cualquier cambio en la clave primaria o las claves foráneas podría afectar la consulta de fragmento. Esto podría hacer potencialmente que algunos registros no se incluyan en los resultados fragmentados.
 
 <a name="streaming-results-lazily"></a>
-### Streaming Results Lazily
+### Transmisión perezosa de resultados
 
-The `lazy` method works similarly to [the chunk method](#chunking-results) in the sense that it executes the query in chunks. However, instead of passing each chunk into a callback, the `lazy()` method returns a [LazyCollection](/docs/{{version}}/collections#lazy-collections), which lets you interact with the results as a single stream:
+El método `lazy` funciona de manera similar al [método chunk](#chunking-results) en el sentido de que ejecuta la consulta en fragmentos. Sin embargo, en lugar de pasar cada fragmento a una devolución de llamada, el método `lazy()` devuelve una [LazyCollection](/docs/{{version}}/collections#lazy-collections), que le permite interactuar con los resultados como un solo flujo:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -221,7 +221,7 @@ DB::table('users')->orderBy('id')->lazy()->each(function (object $user) {
 });
 ```
 
-Once again, if you plan to update the retrieved records while iterating over them, it is best to use the `lazyById` or `lazyByIdDesc` methods instead. These methods will automatically paginate the results based on the record's primary key:
+Una vez más, si planea actualizar los registros recuperados mientras itera sobre ellos, es mejor utilizar los métodos `lazyById` o `lazyByIdDesc` en su lugar. Estos métodos paginarán automáticamente los resultados según la clave primaria del registro:
 
 ```php
 DB::table('users')->where('active', false)
@@ -233,12 +233,12 @@ DB::table('users')->where('active', false)
 ```
 
 > [!WARNING]
-> When updating or deleting records while iterating over them, any changes to the primary key or foreign keys could affect the chunk query. This could potentially result in records not being included in the results.
+> Al actualizar o eliminar registros mientras itera sobre ellos, cualquier cambio en la clave primaria o las claves foráneas podría afectar la consulta de fragmento. Esto podría hacer potencialmente que algunos registros no se incluyan en los resultados.
 
 <a name="aggregates"></a>
-### Aggregates
+### Agregados
 
-The query builder also provides a variety of methods for retrieving aggregate values like `count`, `max`, `min`, `avg`, and `sum`. You may call any of these methods after constructing your query:
+El constructor de consultas también proporciona una variedad de métodos para recuperar valores agregados como `count`, `max`, `min`, `avg` y `sum`. Puede llamar a cualquiera de estos métodos después de construir su consulta:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -248,7 +248,7 @@ $users = DB::table('users')->count();
 $price = DB::table('orders')->max('price');
 ```
 
-Of course, you may combine these methods with other clauses to fine-tune how your aggregate value is calculated:
+Por supuesto, puede combinar estos métodos con otras cláusulas para ajustar cómo se calcula su valor agregado:
 
 ```php
 $price = DB::table('orders')
@@ -257,9 +257,9 @@ $price = DB::table('orders')
 ```
 
 <a name="determining-if-records-exist"></a>
-#### Determining if Records Exist
+#### Determinación de si existen registros
 
-Instead of using the `count` method to determine if any records exist that match your query's constraints, you may use the `exists` and `doesntExist` methods:
+En lugar de utilizar el método `count` para determinar si existe algún registro que coincida con las restricciones de su consulta, puede utilizar los métodos `exists` y `doesntExist`:
 
 ```php
 if (DB::table('orders')->where('finalized', 1)->exists()) {
@@ -272,12 +272,12 @@ if (DB::table('orders')->where('finalized', 1)->doesntExist()) {
 ```
 
 <a name="select-statements"></a>
-## Select Statements
+## Instrucciones SELECT
 
 <a name="specifying-a-select-clause"></a>
-#### Specifying a Select Clause
+#### Especificación de una cláusula SELECT
 
-You may not always want to select all columns from a database table. Using the `select` method, you can specify a custom "select" clause for the query:
+No siempre querrá seleccionar todas las columnas de una tabla de base de datos. Utilizando el método `select`, puede especificar una cláusula "select" personalizada para la consulta:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -287,13 +287,13 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `distinct` method allows you to force the query to return distinct results:
+El método `distinct` le permite forzar que la consulta devuelva resultados distintos:
 
 ```php
 $users = DB::table('users')->distinct()->get();
 ```
 
-If you already have a query builder instance and you wish to add a column to its existing select clause, you may use the `addSelect` method:
+Si ya tiene una instancia del constructor de consultas y desea agregar una columna a su cláusula select existente, puede utilizar el método `addSelect`:
 
 ```php
 $query = DB::table('users')->select('name');
@@ -302,9 +302,9 @@ $users = $query->addSelect('age')->get();
 ```
 
 <a name="raw-expressions"></a>
-## Raw Expressions
+## Expresiones sin procesar
 
-Sometimes you may need to insert an arbitrary string into a query. To create a raw string expression, you may use the `raw` method provided by the `DB` facade:
+A veces puede necesitar insertar una cadena arbitraria en una consulta. Para crear una expresión de cadena sin procesar, puede utilizar el método `raw` proporcionado por la fachada `DB`:
 
 ```php
 $users = DB::table('users')
@@ -315,17 +315,17 @@ $users = DB::table('users')
 ```
 
 > [!WARNING]
-> Raw statements will be injected into the query as strings, so you should be extremely careful to avoid creating SQL injection vulnerabilities.
+> Las instrucciones sin procesar se inyectarán en la consulta como cadenas, por lo que debe tener extrema precaución para evitar crear vulnerabilidades de inyección SQL.
 
 <a name="raw-methods"></a>
-### Raw Methods
+### Métodos sin procesar
 
-Instead of using the `DB::raw` method, you may also use the following methods to insert a raw expression into various parts of your query. **Remember, Laravel cannot guarantee that any query using raw expressions is protected against SQL injection vulnerabilities.**
+En lugar de utilizar el método `DB::raw`, también puede utilizar los siguientes métodos para insertar una expresión sin procesar en varias partes de su consulta. **Recuerde, Laravel no puede garantizar que ninguna consulta que utilice expresiones sin procesar esté protegida contra vulnerabilidades de inyección SQL.**
 
 <a name="selectraw"></a>
 #### `selectRaw`
 
-The `selectRaw` method can be used in place of `addSelect(DB::raw(/* ... */))`. This method accepts an optional array of bindings as its second argument:
+El método `selectRaw` se puede utilizar en lugar de `addSelect(DB::raw(/* ... */))`. Este método acepta un arreglo opcional de vínculos como su segundo argumento:
 
 ```php
 $orders = DB::table('orders')
@@ -336,7 +336,7 @@ $orders = DB::table('orders')
 <a name="whereraw-orwhereraw"></a>
 #### `whereRaw / orWhereRaw`
 
-The `whereRaw` and `orWhereRaw` methods can be used to inject a raw "where" clause into your query. These methods accept an optional array of bindings as their second argument:
+Los métodos `whereRaw` y `orWhereRaw` se pueden utilizar para inyectar una cláusula "where" sin procesar en su consulta. Estos métodos aceptan un arreglo opcional de vínculos como su segundo argumento:
 
 ```php
 $orders = DB::table('orders')
@@ -347,7 +347,7 @@ $orders = DB::table('orders')
 <a name="havingraw-orhavingraw"></a>
 #### `havingRaw / orHavingRaw`
 
-The `havingRaw` and `orHavingRaw` methods may be used to provide a raw string as the value of the "having" clause. These methods accept an optional array of bindings as their second argument:
+Los métodos `havingRaw` y `orHavingRaw` se pueden utilizar para proporcionar una cadena sin procesar como el valor de la cláusula "having". Estos métodos aceptan un arreglo opcional de vínculos como su segundo argumento:
 
 ```php
 $orders = DB::table('orders')
@@ -360,7 +360,7 @@ $orders = DB::table('orders')
 <a name="orderbyraw"></a>
 #### `orderByRaw`
 
-The `orderByRaw` method may be used to provide a raw string as the value of the "order by" clause:
+El método `orderByRaw` se puede utilizar para proporcionar una cadena sin procesar como el valor de la cláusula "order by":
 
 ```php
 $orders = DB::table('orders')
@@ -371,7 +371,7 @@ $orders = DB::table('orders')
 <a name="groupbyraw"></a>
 #### `groupByRaw`
 
-The `groupByRaw` method may be used to provide a raw string as the value of the `group by` clause:
+El método `groupByRaw` se puede utilizar para proporcionar una cadena sin procesar como el valor de la cláusula `group by`:
 
 ```php
 $orders = DB::table('orders')
@@ -381,12 +381,12 @@ $orders = DB::table('orders')
 ```
 
 <a name="joins"></a>
-## Joins
+## Uniones (joins)
 
 <a name="inner-join-clause"></a>
-#### Inner Join Clause
+#### Cláusula de unión interna (inner join)
 
-The query builder may also be used to add join clauses to your queries. To perform a basic "inner join", you may use the `join` method on a query builder instance. The first argument passed to the `join` method is the name of the table you need to join to, while the remaining arguments specify the column constraints for the join. You may even join multiple tables in a single query:
+El constructor de consultas también se puede utilizar para agregar cláusulas de unión a sus consultas. Para realizar una "unión interna" (inner join) básica, puede utilizar el método `join` en una instancia del constructor de consultas. El primer argumento pasado al método `join` es el nombre de la tabla a la que necesita unirse, mientras que los argumentos restantes especifican las restricciones de columna para la unión. Incluso puede unir varias tablas en una sola consulta:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -399,9 +399,9 @@ $users = DB::table('users')
 ```
 
 <a name="left-join-right-join-clause"></a>
-#### Left Join / Right Join Clause
+#### Cláusula de unión izquierda / derecha (left join / right join)
 
-If you would like to perform a "left join" or "right join" instead of an "inner join", use the `leftJoin` or `rightJoin` methods. These methods have the same signature as the `join` method:
+Si desea realizar una "unión izquierda" (left join) o una "unión derecha" (right join) en lugar de una "unión interna" (inner join), utilice los métodos `leftJoin` o `rightJoin`. Estos métodos tienen la misma firma que el método `join`:
 
 ```php
 $users = DB::table('users')
@@ -414,9 +414,9 @@ $users = DB::table('users')
 ```
 
 <a name="cross-join-clause"></a>
-#### Cross Join Clause
+#### Cláusula de unión cruzada (cross join)
 
-You may use the `crossJoin` method to perform a "cross join". Cross joins generate a cartesian product between the first table and the joined table:
+Puede utilizar el método `crossJoin` para realizar una "unión cruzada" (cross join). Las uniones cruzadas generan un producto cartesiano entre la primera tabla y la tabla unida:
 
 ```php
 $sizes = DB::table('sizes')
@@ -425,9 +425,9 @@ $sizes = DB::table('sizes')
 ```
 
 <a name="advanced-join-clauses"></a>
-#### Advanced Join Clauses
+#### Cláusulas de unión avanzadas
 
-You may also specify more advanced join clauses. To get started, pass a closure as the second argument to the `join` method. The closure will receive a `Illuminate\Database\Query\JoinClause` instance which allows you to specify constraints on the "join" clause:
+También puede especificar cláusulas de unión más avanzadas. Para empezar, pase una clausura como el segundo argumento al método `join`. La clausura recibirá una instancia de `Illuminate\Database\Query\JoinClause` que le permite especificar restricciones en la cláusula de "join":
 
 ```php
 DB::table('users')
@@ -437,7 +437,7 @@ DB::table('users')
     ->get();
 ```
 
-If you would like to use a "where" clause on your joins, you may use the `where` and `orWhere` methods provided by the `JoinClause` instance. Instead of comparing two columns, these methods will compare the column against a value:
+Si desea utilizar una cláusula "where" en sus uniones, puede utilizar los métodos `where` y `orWhere` proporcionados por la instancia `JoinClause`. En lugar de comparar dos columnas, estos métodos compararán la columna con un valor:
 
 ```php
 DB::table('users')
@@ -449,9 +449,9 @@ DB::table('users')
 ```
 
 <a name="subquery-joins"></a>
-#### Subquery Joins
+#### Uniones con subconsultas
 
-You may use the `joinSub`, `leftJoinSub`, and `rightJoinSub` methods to join a query to a subquery. Each of these methods receives three arguments: the subquery, its table alias, and a closure that defines the related columns. In this example, we will retrieve a collection of users where each user record also contains the `created_at` timestamp of the user's most recently published blog post:
+Puede utilizar los métodos `joinSub`, `leftJoinSub` y `rightJoinSub` para unir una consulta a una subconsulta. Cada uno de estos métodos recibe tres argumentos: la subconsulta, su alias de tabla y una clausura que define las columnas relacionadas. En este ejemplo, recuperaremos una colección de usuarios donde cada registro de usuario también contiene la marca de tiempo `created_at` de la publicación de blog más reciente del usuario:
 
 ```php
 $latestPosts = DB::table('posts')
@@ -466,14 +466,14 @@ $users = DB::table('users')
 ```
 
 <a name="lateral-joins"></a>
-#### Lateral Joins
+#### Uniones laterales
 
 > [!WARNING]
-> Lateral joins are currently supported by PostgreSQL, MySQL >= 8.0.14, and SQL Server.
+> Actualmente, las uniones laterales son compatibles con PostgreSQL, MySQL >= 8.0.14 y SQL Server.
 
-You may use the `joinLateral` and `leftJoinLateral` methods to perform a "lateral join" with a subquery. Each of these methods receives two arguments: the subquery and its table alias. The join condition(s) should be specified within the `where` clause of the given subquery. Lateral joins are evaluated for each row and can reference columns outside the subquery.
+Puede utilizar los métodos `joinLateral` y `leftJoinLateral` para realizar una "unión lateral" (lateral join) con una subconsulta. Cada uno de estos métodos recibe dos argumentos: la subconsulta y su alias de tabla. La(s) condición(es) de unión debe(n) especificarse dentro de la cláusula `where` de la subconsulta indicada. Las uniones laterales se evalúan para cada fila y pueden referenciar columnas externas a la subconsulta.
 
-In this example, we will retrieve a collection of users as well as the user's three most recent blog posts. Each user can produce up to three rows in the result set: one for each of their most recent blog posts. The join condition is specified with a `whereColumn` clause within the subquery, referencing the current user row:
+En este ejemplo, recuperaremos una colección de usuarios junto con las tres publicaciones de blog más recientes de cada usuario. Cada usuario puede producir hasta tres filas en el conjunto de resultados: una por cada una de sus publicaciones de blog más recientes. La condición de unión se especifica con una cláusula `whereColumn` dentro de la subconsulta, referenciando la fila del usuario actual:
 
 ```php
 $latestPosts = DB::table('posts')
@@ -488,9 +488,9 @@ $users = DB::table('users')
 ```
 
 <a name="unions"></a>
-## Unions
+## Uniones UNION
 
-The query builder also provides a convenient method to "union" two or more queries together. For example, you may create an initial query and use the `union` method to union it with more queries:
+El constructor de consultas también proporciona un método conveniente para "unir" (union) dos o más consultas. Por ejemplo, puede crear una consulta inicial y utilizar el método `union` para unirla con más consultas:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -504,17 +504,17 @@ $users = DB::table('users')
     ->get();
 ```
 
-In addition to the `union` method, the query builder provides a `unionAll` method. Queries that are combined using the `unionAll` method will not have their duplicate results removed. The `unionAll` method has the same method signature as the `union` method.
+Además del método `union`, el constructor de consultas proporciona un método `unionAll`. Las consultas combinadas con el método `unionAll` no tendrán eliminados sus resultados duplicados. El método `unionAll` tiene la misma firma de método que el método `union`.
 
 <a name="basic-where-clauses"></a>
-## Basic Where Clauses
+## Cláusulas WHERE básicas
 
 <a name="where-clauses"></a>
-### Where Clauses
+### Cláusulas WHERE
 
-You may use the query builder's `where` method to add "where" clauses to the query. The most basic call to the `where` method requires three arguments. The first argument is the name of the column. The second argument is an operator, which can be any of the database's supported operators. The third argument is the value to compare against the column's value.
+Puede utilizar el método `where` del constructor de consultas para agregar cláusulas "where" a la consulta. La llamada más básica al método `where` requiere tres argumentos. El primer argumento es el nombre de la columna. El segundo argumento es un operador, que puede ser cualquiera de los operadores compatibles con la base de datos. El tercer argumento es el valor contra el que se comparará el valor de la columna.
 
-For example, the following query retrieves users where the value of the `votes` column is equal to `100` and the value of the `age` column is greater than `35`:
+Por ejemplo, la siguiente consulta recupera usuarios donde el valor de la columna `votes` es igual a `100` y el valor de la columna `age` es mayor que `35`:
 
 ```php
 $users = DB::table('users')
@@ -523,13 +523,13 @@ $users = DB::table('users')
     ->get();
 ```
 
-For convenience, if you want to verify that a column is `=` to a given value, you may pass the value as the second argument to the `where` method. Laravel will assume you would like to use the `=` operator:
+Por conveniencia, si desea verificar que una columna es `=` a un valor dado, puede pasar el valor como el segundo argumento al método `where`. Laravel asumirá que desea utilizar el operador `=`:
 
 ```php
 $users = DB::table('users')->where('votes', 100)->get();
 ```
 
-You may also provide an associative array to the `where` method to quickly query against multiple columns:
+También puede proporcionar un arreglo asociativo al método `where` para consultar rápidamente contra múltiples columnas:
 
 ```php
 $users = DB::table('users')->where([
@@ -538,7 +538,7 @@ $users = DB::table('users')->where([
 ])->get();
 ```
 
-As previously mentioned, you may use any operator that is supported by your database system:
+Como se mencionó anteriormente, puede utilizar cualquier operador compatible con su sistema de base de datos:
 
 ```php
 $users = DB::table('users')
@@ -554,7 +554,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-You may also pass an array of conditions to the `where` function. Each element of the array should be an array containing the three arguments typically passed to the `where` method:
+También puede pasar un arreglo de condiciones a la función `where`. Cada elemento del arreglo debe ser un arreglo que contenga los tres argumentos que normalmente se pasan al método `where`:
 
 ```php
 $users = DB::table('users')->where([
@@ -564,15 +564,15 @@ $users = DB::table('users')->where([
 ```
 
 > [!WARNING]
-> PDO does not support binding column names. Therefore, you should never allow user input to dictate the column names referenced by your queries, including "order by" columns.
+> PDO no admite la vinculación de nombres de columnas. Por lo tanto, nunca debe permitir que la entrada del usuario determine los nombres de columna a los que hacen referencia sus consultas, incluidas las columnas de "order by".
 
 > [!WARNING]
-> MySQL and MariaDB automatically typecast strings to integers in string-number comparisons. In this process, non-numeric strings are converted to `0`, which can lead to unexpected results. For example, if your table has a `secret` column with a value of `aaa` and you run `User::where('secret', 0)`, that row will be returned. To avoid this, ensure all values are typecast to their appropriate types before using them in queries.
+> MySQL y MariaDB convierten automáticamente las cadenas a enteros en las comparaciones entre cadenas y números. En este proceso, las cadenas no numéricas se convierten a `0`, lo que puede llevar a resultados inesperados. Por ejemplo, si su tabla tiene una columna `secret` con un valor de `aaa` y ejecuta `User::where('secret', 0)`, esa fila será devuelta. Para evitar esto, asegúrese de que todos los valores se conviertan a sus tipos apropiados antes de usarlos en consultas.
 
 <a name="or-where-clauses"></a>
-### Or Where Clauses
+### Cláusulas OR WHERE
 
-When chaining together calls to the query builder's `where` method, the "where" clauses will be joined together using the `and` operator. However, you may use the `orWhere` method to join a clause to the query using the `or` operator. The `orWhere` method accepts the same arguments as the `where` method:
+Al encadenar llamadas al método `where` del constructor de consultas, las cláusulas "where" se unirán utilizando el operador `and`. Sin embargo, puede utilizar el método `orWhere` para unir una cláusula a la consulta usando el operador `or`. El método `orWhere` acepta los mismos argumentos que el método `where`:
 
 ```php
 $users = DB::table('users')
@@ -581,7 +581,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-If you need to group an "or" condition within parentheses, you may pass a closure as the first argument to the `orWhere` method:
+Si necesita agrupar una condición "or" entre paréntesis, puede pasar una clausura como el primer argumento al método `orWhere`:
 
 ```php
 use Illuminate\Database\Query\Builder;
@@ -595,19 +595,19 @@ $users = DB::table('users')
     ->get();
 ```
 
-The example above will produce the following SQL:
+El ejemplo anterior producirá el siguiente SQL:
 
 ```sql
 select * from users where votes > 100 or (name = 'Abigail' and votes > 50)
 ```
 
 > [!WARNING]
-> You should always group `orWhere` calls in order to avoid unexpected behavior when global scopes are applied.
+> Siempre debe agrupar las llamadas a `orWhere` para evitar un comportamiento inesperado cuando se aplican alcances globales.
 
 <a name="where-not-clauses"></a>
-### Where Not Clauses
+### Cláusulas WHERE NOT
 
-The `whereNot` and `orWhereNot` methods may be used to negate a given group of query constraints. For example, the following query excludes products that are on clearance or which have a price that is less than ten:
+Los métodos `whereNot` y `orWhereNot` se pueden utilizar para negar un grupo dado de restricciones de consulta. Por ejemplo, la siguiente consulta excluye los productos que están en liquidación o que tienen un precio inferior a diez:
 
 ```php
 $products = DB::table('products')
@@ -619,9 +619,9 @@ $products = DB::table('products')
 ```
 
 <a name="where-any-all-none-clauses"></a>
-### Where Any / All / None Clauses
+### Cláusulas WHERE ANY / ALL / NONE
 
-Sometimes you may need to apply the same query constraints to multiple columns. For example, you may want to retrieve all records where any columns in a given list are `LIKE` a given value. You may accomplish this using the `whereAny` method:
+A veces puede necesitar aplicar las mismas restricciones de consulta a múltiples columnas. Por ejemplo, puede querer recuperar todos los registros donde alguna columna de una lista dada es `LIKE` un valor dado. Puede lograr esto utilizando el método `whereAny`:
 
 ```php
 $users = DB::table('users')
@@ -634,7 +634,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The query above will result in the following SQL:
+La consulta anterior dará como resultado el siguiente SQL:
 
 ```sql
 SELECT *
@@ -646,7 +646,7 @@ WHERE active = true AND (
 )
 ```
 
-Similarly, the `whereAll` method may be used to retrieve records where all of the given columns match a given constraint:
+De manera similar, el método `whereAll` se puede utilizar para recuperar registros donde todas las columnas dadas coinciden con una restricción dada:
 
 ```php
 $posts = DB::table('posts')
@@ -658,7 +658,7 @@ $posts = DB::table('posts')
     ->get();
 ```
 
-The query above will result in the following SQL:
+La consulta anterior dará como resultado el siguiente SQL:
 
 ```sql
 SELECT *
@@ -669,7 +669,7 @@ WHERE published = true AND (
 )
 ```
 
-The `whereNone` method may be used to retrieve records where none of the given columns match a given constraint:
+El método `whereNone` se puede utilizar para recuperar registros donde ninguna de las columnas dadas coincide con una restricción dada:
 
 ```php
 $albums = DB::table('albums')
@@ -682,7 +682,7 @@ $albums = DB::table('albums')
     ->get();
 ```
 
-The query above will result in the following SQL:
+La consulta anterior dará como resultado el siguiente SQL:
 
 ```sql
 SELECT *
@@ -695,9 +695,9 @@ WHERE published = true AND NOT (
 ```
 
 <a name="json-where-clauses"></a>
-### JSON Where Clauses
+### Cláusulas WHERE de JSON
 
-Laravel also supports querying JSON column types on databases that provide support for JSON column types. Currently, this includes MariaDB 10.3+, MySQL 8.0+, PostgreSQL 12.0+, SQL Server 2017+, and SQLite 3.39.0+. To query a JSON column, use the `->` operator:
+Laravel también admite consultar tipos de columna JSON en bases de datos que proporcionan compatibilidad con tipos de columna JSON. Actualmente, esto incluye MariaDB 10.3+, MySQL 8.0+, PostgreSQL 12.0+, SQL Server 2017+ y SQLite 3.39.0+. Para consultar una columna JSON, utilice el operador `->`:
 
 ```php
 $users = DB::table('users')
@@ -709,7 +709,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-You may use the `whereJsonContains` and `whereJsonDoesntContain` methods to query JSON arrays:
+Puede utilizar los métodos `whereJsonContains` y `whereJsonDoesntContain` para consultar arreglos JSON:
 
 ```php
 $users = DB::table('users')
@@ -721,7 +721,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-If your application uses the MariaDB, MySQL, or PostgreSQL databases, you may pass an array of values to the `whereJsonContains` and `whereJsonDoesntContain` methods:
+Si su aplicación utiliza las bases de datos MariaDB, MySQL o PostgreSQL, puede pasar un arreglo de valores a los métodos `whereJsonContains` y `whereJsonDoesntContain`:
 
 ```php
 $users = DB::table('users')
@@ -733,7 +733,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-In addition, you may use the `whereJsonContainsKey` or `whereJsonDoesntContainKey` methods to retrieve the results that include or do not include a JSON key:
+Además, puede utilizar los métodos `whereJsonContainsKey` o `whereJsonDoesntContainKey` para recuperar los resultados que incluyen o no incluyen una clave JSON:
 
 ```php
 $users = DB::table('users')
@@ -745,7 +745,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-Finally, you may use `whereJsonLength` method to query JSON arrays by their length:
+Finalmente, puede utilizar el método `whereJsonLength` para consultar arreglos JSON por su longitud:
 
 ```php
 $users = DB::table('users')
@@ -758,11 +758,11 @@ $users = DB::table('users')
 ```
 
 <a name="additional-where-clauses"></a>
-### Additional Where Clauses
+### Cláusulas WHERE adicionales
 
 **whereLike / orWhereLike / whereNotLike / orWhereNotLike**
 
-The `whereLike` method allows you to add "LIKE" clauses to your query for pattern matching. These methods provide a database-agnostic way of performing string matching queries, with the ability to toggle case-sensitivity. By default, string matching is case-insensitive:
+El método `whereLike` le permite agregar cláusulas "LIKE" a su consulta para la coincidencia de patrones. Estos métodos proporcionan una manera agnóstica a la base de datos de realizar consultas de coincidencia de cadenas, con la capacidad de alternar la sensibilidad a mayúsculas y minúsculas. Por defecto, la coincidencia de cadenas no distingue mayúsculas de minúsculas:
 
 ```php
 $users = DB::table('users')
@@ -770,7 +770,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-You can enable a case-sensitive search via the `caseSensitive` argument:
+Puede habilitar una búsqueda que distinga mayúsculas de minúsculas mediante el argumento `caseSensitive`:
 
 ```php
 $users = DB::table('users')
@@ -778,7 +778,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `orWhereLike` method allows you to add an "or" clause with a LIKE condition:
+El método `orWhereLike` le permite agregar una cláusula "or" con una condición LIKE:
 
 ```php
 $users = DB::table('users')
@@ -787,7 +787,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `whereNotLike` method allows you to add "NOT LIKE" clauses to your query:
+El método `whereNotLike` le permite agregar cláusulas "NOT LIKE" a su consulta:
 
 ```php
 $users = DB::table('users')
@@ -795,7 +795,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-Similarly, you can use `orWhereNotLike` to add an "or" clause with a NOT LIKE condition:
+De manera similar, puede utilizar `orWhereNotLike` para agregar una cláusula "or" con una condición NOT LIKE:
 
 ```php
 $users = DB::table('users')
@@ -805,11 +805,11 @@ $users = DB::table('users')
 ```
 
 > [!WARNING]
-> The `whereLike` case-sensitive search option is currently not supported on SQL Server.
+> La opción de búsqueda que distingue mayúsculas de minúsculas de `whereLike` actualmente no es compatible con SQL Server.
 
 **whereIn / whereNotIn / orWhereIn / orWhereNotIn**
 
-The `whereIn` method verifies that a given column's value is contained within the given array:
+El método `whereIn` verifica que el valor de una columna dada esté contenido dentro del arreglo dado:
 
 ```php
 $users = DB::table('users')
@@ -817,7 +817,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `whereNotIn` method verifies that the given column's value is not contained in the given array:
+El método `whereNotIn` verifica que el valor de la columna dada no esté contenido en el arreglo dado:
 
 ```php
 $users = DB::table('users')
@@ -825,7 +825,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-You may also provide a query object as the `whereIn` method's second argument:
+También puede proporcionar un objeto de consulta como el segundo argumento del método `whereIn`:
 
 ```php
 $activeUsers = DB::table('users')->select('id')->where('is_active', 1);
@@ -835,7 +835,7 @@ $comments = DB::table('comments')
     ->get();
 ```
 
-The example above will produce the following SQL:
+El ejemplo anterior producirá el siguiente SQL:
 
 ```sql
 select * from comments where user_id in (
@@ -846,11 +846,11 @@ select * from comments where user_id in (
 ```
 
 > [!NOTE]
-> If you are adding a large array of integer bindings to your query, the `whereIntegerInRaw` or `whereIntegerNotInRaw` methods may be used to greatly reduce your memory usage.
+> Si está agregando un arreglo grande de vínculos enteros a su consulta, los métodos `whereIntegerInRaw` o `whereIntegerNotInRaw` se pueden utilizar para reducir enormemente su uso de memoria.
 
 **whereBetween / orWhereBetween**
 
-The `whereBetween` method verifies that a column's value is between two values:
+El método `whereBetween` verifica que el valor de una columna esté entre dos valores:
 
 ```php
 $users = DB::table('users')
@@ -860,7 +860,7 @@ $users = DB::table('users')
 
 **whereNotBetween / orWhereNotBetween**
 
-The `whereNotBetween` method verifies that a column's value lies outside of two values:
+El método `whereNotBetween` verifica que el valor de una columna esté fuera de dos valores:
 
 ```php
 $users = DB::table('users')
@@ -870,7 +870,7 @@ $users = DB::table('users')
 
 **whereBetweenColumns / whereNotBetweenColumns / orWhereBetweenColumns / orWhereNotBetweenColumns**
 
-The `whereBetweenColumns` method verifies that a column's value is between the two values of two columns in the same table row:
+El método `whereBetweenColumns` verifica que el valor de una columna esté entre los dos valores de dos columnas en la misma fila de tabla:
 
 ```php
 $patients = DB::table('patients')
@@ -878,7 +878,7 @@ $patients = DB::table('patients')
     ->get();
 ```
 
-The `whereNotBetweenColumns` method verifies that a column's value lies outside the two values of two columns in the same table row:
+El método `whereNotBetweenColumns` verifica que el valor de una columna esté fuera de los dos valores de dos columnas en la misma fila de tabla:
 
 ```php
 $patients = DB::table('patients')
@@ -888,7 +888,7 @@ $patients = DB::table('patients')
 
 **whereValueBetween / whereValueNotBetween / orWhereValueBetween / orWhereValueNotBetween**
 
-The `whereValueBetween` method verifies that a given value is between the values of two columns of the same type in the same table row:
+El método `whereValueBetween` verifica que un valor dado esté entre los valores de dos columnas del mismo tipo en la misma fila de tabla:
 
 ```php
 $products = DB::table('products')
@@ -896,7 +896,7 @@ $products = DB::table('products')
     ->get();
 ```
 
-The `whereValueNotBetween` method verifies that a value lies outside the values of two columns in the same table row:
+El método `whereValueNotBetween` verifica que un valor esté fuera de los valores de dos columnas en la misma fila de tabla:
 
 ```php
 $products = DB::table('products')
@@ -906,7 +906,7 @@ $products = DB::table('products')
 
 **whereNull / whereNotNull / orWhereNull / orWhereNotNull**
 
-The `whereNull` method verifies that the value of the given column is `NULL`:
+El método `whereNull` verifica que el valor de la columna dada sea `NULL`:
 
 ```php
 $users = DB::table('users')
@@ -914,7 +914,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `whereNotNull` method verifies that the column's value is not `NULL`:
+El método `whereNotNull` verifica que el valor de la columna no sea `NULL`:
 
 ```php
 $users = DB::table('users')
@@ -924,7 +924,7 @@ $users = DB::table('users')
 
 **whereNullSafeEquals / orWhereNullSafeEquals**
 
-The `whereNullSafeEquals` and `orWhereNullSafeEquals` methods may be used to compare a column's value against a given value while treating two `NULL` values as equal:
+Los métodos `whereNullSafeEquals` y `orWhereNullSafeEquals` se pueden utilizar para comparar el valor de una columna contra un valor dado tratando dos valores `NULL` como iguales:
 
 ```php
 $lastLoginIp = $request->input('last_login_ip');
@@ -936,7 +936,7 @@ $users = DB::table('users')
 
 **whereDate / whereMonth / whereDay / whereYear / whereTime**
 
-The `whereDate` method may be used to compare a column's value against a date:
+El método `whereDate` se puede utilizar para comparar el valor de una columna contra una fecha:
 
 ```php
 $users = DB::table('users')
@@ -944,7 +944,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `whereMonth` method may be used to compare a column's value against a specific month:
+El método `whereMonth` se puede utilizar para comparar el valor de una columna contra un mes específico:
 
 ```php
 $users = DB::table('users')
@@ -952,7 +952,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `whereDay` method may be used to compare a column's value against a specific day of the month:
+El método `whereDay` se puede utilizar para comparar el valor de una columna contra un día específico del mes:
 
 ```php
 $users = DB::table('users')
@@ -960,7 +960,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `whereYear` method may be used to compare a column's value against a specific year:
+El método `whereYear` se puede utilizar para comparar el valor de una columna contra un año específico:
 
 ```php
 $users = DB::table('users')
@@ -968,7 +968,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `whereTime` method may be used to compare a column's value against a specific time:
+El método `whereTime` se puede utilizar para comparar el valor de una columna contra una hora específica:
 
 ```php
 $users = DB::table('users')
@@ -978,7 +978,7 @@ $users = DB::table('users')
 
 **wherePast / whereFuture / whereToday / whereBeforeToday / whereAfterToday**
 
-The `wherePast` and `whereFuture` methods may be used to determine if a column's value is in the past or future:
+Los métodos `wherePast` y `whereFuture` se pueden utilizar para determinar si el valor de una columna está en el pasado o en el futuro:
 
 ```php
 $invoices = DB::table('invoices')
@@ -990,7 +990,7 @@ $invoices = DB::table('invoices')
     ->get();
 ```
 
-The `whereNowOrPast` and `whereNowOrFuture` methods may be used to determine if a column's value is in the past or future, inclusive of the current date and time:
+Los métodos `whereNowOrPast` y `whereNowOrFuture` se pueden utilizar para determinar si el valor de una columna está en el pasado o en el futuro, inclusive la fecha y hora actuales:
 
 ```php
 $invoices = DB::table('invoices')
@@ -1002,7 +1002,7 @@ $invoices = DB::table('invoices')
     ->get();
 ```
 
-The `whereToday`, `whereBeforeToday`, and `whereAfterToday` methods may be used to determine if a column's value is today, before today, or after today, respectively:
+Los métodos `whereToday`, `whereBeforeToday` y `whereAfterToday` se pueden utilizar para determinar si el valor de una columna es hoy, antes de hoy o después de hoy, respectivamente:
 
 ```php
 $invoices = DB::table('invoices')
@@ -1018,7 +1018,7 @@ $invoices = DB::table('invoices')
     ->get();
 ```
 
-Similarly, the `whereTodayOrBefore` and `whereTodayOrAfter` methods may be used to determine if a column's value is before today or after today, inclusive of today's date:
+De manera similar, los métodos `whereTodayOrBefore` y `whereTodayOrAfter` se pueden utilizar para determinar si el valor de una columna está antes de hoy o después de hoy, inclusive la fecha de hoy:
 
 ```php
 $invoices = DB::table('invoices')
@@ -1032,7 +1032,7 @@ $invoices = DB::table('invoices')
 
 **whereColumn / orWhereColumn**
 
-The `whereColumn` method may be used to verify that two columns are equal:
+El método `whereColumn` se puede utilizar para verificar que dos columnas sean iguales:
 
 ```php
 $users = DB::table('users')
@@ -1040,7 +1040,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-You may also pass a comparison operator to the `whereColumn` method:
+También puede pasar un operador de comparación al método `whereColumn`:
 
 ```php
 $users = DB::table('users')
@@ -1048,7 +1048,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-You may also pass an array of column comparisons to the `whereColumn` method. These conditions will be joined using the `and` operator:
+También puede pasar un arreglo de comparaciones de columnas al método `whereColumn`. Estas condiciones se unirán utilizando el operador `and`:
 
 ```php
 $users = DB::table('users')
@@ -1059,9 +1059,9 @@ $users = DB::table('users')
 ```
 
 <a name="logical-grouping"></a>
-### Logical Grouping
+### Agrupación lógica
 
-Sometimes you may need to group several "where" clauses within parentheses in order to achieve your query's desired logical grouping. In fact, you should generally always group calls to the `orWhere` method in parentheses in order to avoid unexpected query behavior. To accomplish this, you may pass a closure to the `where` method:
+A veces puede necesitar agrupar varias cláusulas "where" entre paréntesis para lograr la agrupación lógica deseada de su consulta. De hecho, en general siempre debe agrupar las llamadas al método `orWhere` entre paréntesis para evitar un comportamiento de consulta inesperado. Para lograr esto, puede pasar una clausura al método `where`:
 
 ```php
 $users = DB::table('users')
@@ -1073,22 +1073,22 @@ $users = DB::table('users')
     ->get();
 ```
 
-As you can see, passing a closure into the `where` method instructs the query builder to begin a constraint group. The closure will receive a query builder instance which you can use to set the constraints that should be contained within the parenthesis group. The example above will produce the following SQL:
+Como puede ver, pasar una clausura al método `where` instruye al constructor de consultas para que inicie un grupo de restricciones. La clausura recibirá una instancia del constructor de consultas que puede utilizar para establecer las restricciones que deben contenerse dentro del grupo entre paréntesis. El ejemplo anterior producirá el siguiente SQL:
 
 ```sql
 select * from users where name = 'John' and (votes > 100 or title = 'Admin')
 ```
 
 > [!WARNING]
-> You should always group `orWhere` calls in order to avoid unexpected behavior when global scopes are applied.
+> Siempre debe agrupar las llamadas a `orWhere` para evitar un comportamiento inesperado cuando se aplican alcances globales.
 
 <a name="advanced-where-clauses"></a>
-## Advanced Where Clauses
+## Cláusulas WHERE avanzadas
 
 <a name="where-exists-clauses"></a>
-### Where Exists Clauses
+### Cláusulas WHERE EXISTS
 
-The `whereExists` method allows you to write "where exists" SQL clauses. The `whereExists` method accepts a closure which will receive a query builder instance, allowing you to define the query that should be placed inside of the "exists" clause:
+El método `whereExists` le permite escribir cláusulas SQL "where exists". El método `whereExists` acepta una clausura que recibirá una instancia del constructor de consultas, lo que le permite definir la consulta que debe colocarse dentro de la cláusula "exists":
 
 ```php
 $users = DB::table('users')
@@ -1100,7 +1100,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-Alternatively, you may provide a query object to the `whereExists` method instead of a closure:
+Como alternativa, puede proporcionar un objeto de consulta al método `whereExists` en lugar de una clausura:
 
 ```php
 $orders = DB::table('orders')
@@ -1112,7 +1112,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-Both of the examples above will produce the following SQL:
+Ambos ejemplos anteriores producirán el siguiente SQL:
 
 ```sql
 select * from users
@@ -1124,9 +1124,9 @@ where exists (
 ```
 
 <a name="subquery-where-clauses"></a>
-### Subquery Where Clauses
+### Cláusulas WHERE de subconsulta
 
-Sometimes you may need to construct a "where" clause that compares the results of a subquery to a given value. You may accomplish this by passing a closure and a value to the `where` method. For example, the following query will retrieve all users who have a recent "membership" of a given type;
+A veces puede necesitar construir una cláusula "where" que compare los resultados de una subconsulta con un valor dado. Puede lograr esto pasando una clausura y un valor al método `where`. Por ejemplo, la siguiente consulta recuperará todos los usuarios que tengan una "membresía" reciente de un tipo dado;
 
 ```php
 use App\Models\User;
@@ -1141,7 +1141,7 @@ $users = User::where(function (Builder $query) {
 }, 'Pro')->get();
 ```
 
-Or, you may need to construct a "where" clause that compares a column to the results of a subquery. You may accomplish this by passing a column, operator, and closure to the `where` method. For example, the following query will retrieve all income records where the amount is less than average;
+O bien, puede necesitar construir una cláusula "where" que compare una columna con los resultados de una subconsulta. Puede lograr esto pasando una columna, un operador y una clausura al método `where`. Por ejemplo, la siguiente consulta recuperará todos los registros de ingresos donde el monto es menor que el promedio;
 
 ```php
 use App\Models\Income;
@@ -1153,12 +1153,12 @@ $incomes = Income::where('amount', '<', function (Builder $query) {
 ```
 
 <a name="full-text-where-clauses"></a>
-### Full Text Where Clauses
+### Cláusulas WHERE de texto completo
 
 > [!WARNING]
-> Full text where clauses are currently supported by MariaDB, MySQL, and PostgreSQL.
+> Actualmente, las cláusulas where de texto completo son compatibles con MariaDB, MySQL y PostgreSQL.
 
-The `whereFullText` and `orWhereFullText` methods may be used to add full text "where" clauses to a query for columns that have [full text indexes](/docs/{{version}}/migrations#available-index-types). These methods will be transformed into the appropriate SQL for the underlying database system by Laravel. For example, a `MATCH AGAINST` clause will be generated for applications utilizing MariaDB or MySQL:
+Los métodos `whereFullText` y `orWhereFullText` se pueden utilizar para agregar cláusulas "where" de texto completo a una consulta para columnas que tienen [índices de texto completo](/docs/{{version}}/migrations#available-index-types). Laravel transformará estos métodos en el SQL apropiado para el sistema de base de datos subyacente. Por ejemplo, se generará una cláusula `MATCH AGAINST` para las aplicaciones que utilizan MariaDB o MySQL:
 
 ```php
 $users = DB::table('users')
@@ -1167,12 +1167,12 @@ $users = DB::table('users')
 ```
 
 <a name="vector-similarity-clauses"></a>
-### Vector Similarity Clauses
+### Cláusulas WHERE de similitud vectorial
 
 > [!NOTE]
-> Vector similarity clauses are currently supported on PostgreSQL connections using the `pgvector` extension and MariaDB 11.7 or later. For information on defining vector columns and indexes, consult the [migration documentation](/docs/{{version}}/migrations#available-column-types).
+> Actualmente, las cláusulas de similitud vectorial son compatibles con conexiones PostgreSQL que utilizan la extensión `pgvector` y con MariaDB 11.7 o posterior. Para obtener información sobre cómo definir columnas e índices vectoriales, consulte la [documentación de migraciones](/docs/{{version}}/migrations#available-column-types).
 
-The `whereVectorSimilarTo` method filters results by cosine similarity to a given vector and orders the results by relevance. The `minSimilarity` threshold should be a value between `0.0` and `1.0`, where `1.0` is identical:
+El método `whereVectorSimilarTo` filtra los resultados por similitud coseno con un vector dado y ordena los resultados por relevancia. El umbral `minSimilarity` debe ser un valor entre `0.0` y `1.0`, donde `1.0` es idéntico:
 
 ```php
 $documents = DB::table('documents')
@@ -1181,7 +1181,7 @@ $documents = DB::table('documents')
     ->get();
 ```
 
-When a plain string is given as the vector argument, Laravel will automatically generate embeddings for it using the [Laravel AI SDK](/docs/{{version}}/ai-sdk#embeddings):
+Cuando se proporciona una cadena simple como el argumento vectorial, Laravel generará automáticamente embeddings para ella utilizando el [SDK de IA de Laravel](/docs/{{version}}/ai-sdk#embeddings):
 
 ```php
 $documents = DB::table('documents')
@@ -1190,7 +1190,7 @@ $documents = DB::table('documents')
     ->get();
 ```
 
-By default, `whereVectorSimilarTo` also orders results by distance (most similar first). You may disable this ordering by passing `false` as the `order` argument:
+Por defecto, `whereVectorSimilarTo` también ordena los resultados por distancia (los más similares primero). Puede desactivar este ordenamiento pasando `false` como el argumento `order`:
 
 ```php
 $documents = DB::table('documents')
@@ -1200,7 +1200,7 @@ $documents = DB::table('documents')
     ->get();
 ```
 
-If you need more control, you may use the `selectVectorDistance`, `whereVectorDistanceLessThan`, and `orderByVectorDistance` methods independently:
+Si necesita más control, puede utilizar los métodos `selectVectorDistance`, `whereVectorDistanceLessThan` y `orderByVectorDistance` de forma independiente:
 
 ```php
 $documents = DB::table('documents')
@@ -1212,22 +1212,22 @@ $documents = DB::table('documents')
     ->get();
 ```
 
-When utilizing PostgreSQL, the `pgvector` extension must be loaded before `vector` columns can be created:
+Al utilizar PostgreSQL, la extensión `pgvector` debe cargarse antes de que se puedan crear columnas `vector`:
 
 ```php
 Schema::ensureVectorExtensionExists();
 ```
 
 <a name="ordering-grouping-limit-and-offset"></a>
-## Ordering, Grouping, Limit and Offset
+## Ordenamiento, agrupación, límite y desplazamiento
 
 <a name="ordering"></a>
-### Ordering
+### Ordenamiento
 
 <a name="orderby"></a>
-#### The `orderBy` Method
+#### El método `orderBy`
 
-The `orderBy` method allows you to sort the results of the query by a given column. The first argument accepted by the `orderBy` method should be the column you wish to sort by, while the second argument determines the direction of the sort and may be either `asc` or `desc`:
+El método `orderBy` le permite ordenar los resultados de la consulta por una columna dada. El primer argumento aceptado por el método `orderBy` debe ser la columna por la que desea ordenar, mientras que el segundo argumento determina la dirección del ordenamiento y puede ser `asc` o `desc`:
 
 ```php
 $users = DB::table('users')
@@ -1235,7 +1235,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-To sort by multiple columns, you may simply invoke `orderBy` as many times as necessary:
+Para ordenar por múltiples columnas, simplemente puede invocar `orderBy` tantas veces como sea necesario:
 
 ```php
 $users = DB::table('users')
@@ -1244,7 +1244,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The sort direction is optional, and is ascending by default. If you want to sort in descending order, you can specify the second parameter for the `orderBy` method, or just use `orderByDesc`:
+La dirección de ordenamiento es opcional y es ascendente por defecto. Si desea ordenar en orden descendente, puede especificar el segundo parámetro para el método `orderBy`, o simplemente utilizar `orderByDesc`:
 
 ```php
 $users = DB::table('users')
@@ -1252,7 +1252,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-Finally, using the `->` operator, the results can be sorted by a value within a JSON column:
+Finalmente, utilizando el operador `->`, los resultados se pueden ordenar por un valor dentro de una columna JSON:
 
 ```php
 $corporations = DB::table('corporations')
@@ -1262,9 +1262,9 @@ $corporations = DB::table('corporations')
 ```
 
 <a name="latest-oldest"></a>
-#### The `latest` and `oldest` Methods
+#### Los métodos `latest` y `oldest`
 
-The `latest` and `oldest` methods allow you to easily order results by date. By default, the result will be ordered by the table's `created_at` column. Or, you may pass the column name that you wish to sort by:
+Los métodos `latest` y `oldest` le permiten ordenar fácilmente los resultados por fecha. Por defecto, el resultado se ordenará por la columna `created_at` de la tabla. O bien, puede pasar el nombre de la columna por la que desea ordenar:
 
 ```php
 $user = DB::table('users')
@@ -1273,9 +1273,9 @@ $user = DB::table('users')
 ```
 
 <a name="sequence-ordering"></a>
-#### Sequence Ordering
+#### Ordenamiento por secuencia
 
-The `inOrderOf` method allows you to order query results using a sequence of values, such as strings or enums:
+El método `inOrderOf` le permite ordenar los resultados de la consulta utilizando una secuencia de valores, como cadenas o enumeraciones:
 
 ```php
 $orders = DB::table('orders')
@@ -1284,9 +1284,9 @@ $orders = DB::table('orders')
 ```
 
 <a name="random-ordering"></a>
-#### Random Ordering
+#### Ordenamiento aleatorio
 
-The `inRandomOrder` method may be used to sort the query results randomly. For example, you may use this method to fetch a random user:
+El método `inRandomOrder` se puede utilizar para ordenar los resultados de la consulta aleatoriamente. Por ejemplo, puede utilizar este método para obtener un usuario aleatorio:
 
 ```php
 $randomUser = DB::table('users')
@@ -1295,9 +1295,9 @@ $randomUser = DB::table('users')
 ```
 
 <a name="removing-existing-orderings"></a>
-#### Removing Existing Orderings
+#### Eliminación de ordenamientos existentes
 
-The `reorder` method removes all of the "order by" clauses that have previously been applied to the query:
+El método `reorder` elimina todas las cláusulas de "order by" que se han aplicado previamente a la consulta:
 
 ```php
 $query = DB::table('users')->orderBy('name');
@@ -1305,7 +1305,7 @@ $query = DB::table('users')->orderBy('name');
 $unorderedUsers = $query->reorder()->get();
 ```
 
-You may pass a column and direction when calling the `reorder` method in order to remove all existing "order by" clauses and apply an entirely new order to the query:
+Puede pasar una columna y una dirección al llamar al método `reorder` para eliminar todas las cláusulas de "order by" existentes y aplicar un orden completamente nuevo a la consulta:
 
 ```php
 $query = DB::table('users')->orderBy('name');
@@ -1313,7 +1313,7 @@ $query = DB::table('users')->orderBy('name');
 $usersOrderedByEmail = $query->reorder('email', 'desc')->get();
 ```
 
-For convenience, you may use the `reorderDesc` method to reorder the query results in descending order:
+Por conveniencia, puede utilizar el método `reorderDesc` para reordenar los resultados de la consulta en orden descendente:
 
 ```php
 $query = DB::table('users')->orderBy('name');
@@ -1322,12 +1322,12 @@ $usersOrderedByEmail = $query->reorderDesc('email')->get();
 ```
 
 <a name="grouping"></a>
-### Grouping
+### Agrupación
 
 <a name="groupby-having"></a>
-#### The `groupBy` and `having` Methods
+#### Los métodos `groupBy` y `having`
 
-As you might expect, the `groupBy` and `having` methods may be used to group the query results. The `having` method's signature is similar to that of the `where` method:
+Los métodos `groupBy` y `having` se pueden utilizar para agrupar los resultados de la consulta. La firma del método `having` es similar a la del método `where`:
 
 ```php
 $users = DB::table('users')
@@ -1336,7 +1336,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-You can use the `havingBetween` method to filter the results within a given range:
+Puede utilizar el método `havingBetween` para filtrar los resultados dentro de un rango dado:
 
 ```php
 $report = DB::table('orders')
@@ -1346,7 +1346,7 @@ $report = DB::table('orders')
     ->get();
 ```
 
-You may pass multiple arguments to the `groupBy` method to group by multiple columns:
+Puede pasar múltiples argumentos al método `groupBy` para agrupar por múltiples columnas:
 
 ```php
 $users = DB::table('users')
@@ -1355,12 +1355,12 @@ $users = DB::table('users')
     ->get();
 ```
 
-To build more advanced `having` statements, see the [havingRaw](#raw-methods) method.
+Para construir instrucciones `having` más avanzadas, consulte el método [havingRaw](#raw-methods).
 
 <a name="limit-and-offset"></a>
-### Limit and Offset
+### Límite y desplazamiento
 
-You may use the `limit` and `offset` methods to limit the number of results returned from the query or to skip a given number of results in the query:
+Puede utilizar los métodos `limit` y `offset` para limitar el número de resultados devueltos por la consulta o para omitir un determinado número de resultados en la consulta:
 
 ```php
 $users = DB::table('users')
@@ -1370,9 +1370,9 @@ $users = DB::table('users')
 ```
 
 <a name="conditional-clauses"></a>
-## Conditional Clauses
+## Cláusulas condicionales
 
-Sometimes you may want certain query clauses to apply to a query based on another condition. For instance, you may only want to apply a `where` statement if a given input value is present on the incoming HTTP request. You may accomplish this using the `when` method:
+A veces puede querer que ciertas cláusulas de consulta se apliquen a una consulta según otra condición. Por instancia, puede querer aplicar una instrucción `where` solo si un valor de entrada dado está presente en la solicitud HTTP entrante. Puede lograr esto utilizando el método `when`:
 
 ```php
 $role = $request->input('role');
@@ -1384,9 +1384,9 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `when` method only executes the given closure when the first argument is `true`. If the first argument is `false`, the closure will not be executed. So, in the example above, the closure given to the `when` method will only be invoked if the `role` field is present on the incoming request and evaluates to `true`.
+El método `when` solo ejecuta la clausura dada cuando el primer argumento es `true`. Si el primer argumento es `false`, la clausura no se ejecutará. Por lo tanto, en el ejemplo anterior, la clausura dada al método `when` solo se invocará si el campo `role` está presente en la solicitud entrante y se evalúa como `true`.
 
-You may pass another closure as the third argument to the `when` method. This closure will only execute if the first argument evaluates as `false`. To illustrate how this feature may be used, we will use it to configure the default ordering of a query:
+Puede pasar otra clausura como el tercer argumento al método `when`. Esta clausura solo se ejecutará si el primer argumento se evalúa como `false`. Para ilustrar cómo se puede utilizar esta característica, la usaremos para configurar el ordenamiento predeterminado de una consulta:
 
 ```php
 $sortByVotes = $request->boolean('sort_by_votes');
@@ -1401,9 +1401,9 @@ $users = DB::table('users')
 ```
 
 <a name="insert-statements"></a>
-## Insert Statements
+## Instrucciones INSERT
 
-The query builder also provides an `insert` method that may be used to insert records into the database table. The `insert` method accepts an array of column names and values:
+El constructor de consultas también proporciona un método `insert` que se puede utilizar para insertar registros en la tabla de base de datos. El método `insert` acepta un arreglo de nombres de columna y valores:
 
 ```php
 DB::table('users')->insert([
@@ -1412,7 +1412,7 @@ DB::table('users')->insert([
 ]);
 ```
 
-You may insert several records at once by passing an array of arrays. Each array represents a record that should be inserted into the table:
+Puede insertar varios registros a la vez pasando un arreglo de arreglos. Cada arreglo representa un registro que debe insertarse en la tabla:
 
 ```php
 DB::table('users')->insert([
@@ -1421,7 +1421,7 @@ DB::table('users')->insert([
 ]);
 ```
 
-The `insertOrIgnore` method will ignore errors while inserting records into the database. When using this method, you should be aware that duplicate record errors will be ignored and other types of errors may also be ignored depending on the database engine. For example, `insertOrIgnore` will [bypass MySQL's strict mode](https://dev.mysql.com/doc/refman/en/sql-mode.html#ignore-effect-on-execution):
+El método `insertOrIgnore` ignorará los errores al insertar registros en la base de datos. Al utilizar este método, debe ser consciente de que se ignorarán los errores de registro duplicado y es posible que también se ignoren otros tipos de errores según el motor de base de datos. Por ejemplo, `insertOrIgnore` [omitirá el modo estricto de MySQL](https://dev.mysql.com/doc/refman/en/sql-mode.html#ignore-effect-on-execution):
 
 ```php
 DB::table('users')->insertOrIgnore([
@@ -1430,7 +1430,7 @@ DB::table('users')->insertOrIgnore([
 ]);
 ```
 
-The `insertUsing` method will insert new records into the table while using a subquery to determine the data that should be inserted:
+El método `insertUsing` insertará nuevos registros en la tabla utilizando una subconsulta para determinar los datos que deben insertarse:
 
 ```php
 DB::table('pruned_users')->insertUsing([
@@ -1441,9 +1441,9 @@ DB::table('pruned_users')->insertUsing([
 ```
 
 <a name="auto-incrementing-ids"></a>
-#### Auto-Incrementing IDs
+#### ID con incremento automático
 
-If the table has an auto-incrementing id, use the `insertGetId` method to insert a record and then retrieve the ID:
+Si la tabla tiene un `id` con incremento automático, utilice el método `insertGetId` para insertar un registro y luego recuperar el ID:
 
 ```php
 $id = DB::table('users')->insertGetId(
@@ -1452,12 +1452,12 @@ $id = DB::table('users')->insertGetId(
 ```
 
 > [!WARNING]
-> When using PostgreSQL the `insertGetId` method expects the auto-incrementing column to be named `id`. If you would like to retrieve the ID from a different "sequence", you may pass the column name as the second parameter to the `insertGetId` method.
+> Al utilizar PostgreSQL, el método `insertGetId` espera que la columna con incremento automático se llame `id`. Si desea recuperar el ID de una "secuencia" diferente, puede pasar el nombre de la columna como el segundo parámetro al método `insertGetId`.
 
 <a name="upserts"></a>
 ### Upserts
 
-The `upsert` method will insert records that do not exist and update the records that already exist with new values that you may specify. The method's first argument consists of the values to insert or update, while the second argument lists the column(s) that uniquely identify records within the associated table. The method's third and final argument is an array of columns that should be updated if a matching record already exists in the database:
+El método `upsert` insertará los registros que no existen y actualizará los registros que ya existen con nuevos valores que puede especificar. El primer argumento del método consiste en los valores que se insertarán o actualizarán, mientras que el segundo argumento enumera la(s) columna(s) que identifican de forma única los registros dentro de la tabla asociada. El tercer y último argumento del método es un arreglo de columnas que deben actualizarse si ya existe un registro coincidente en la base de datos:
 
 ```php
 DB::table('flights')->upsert(
@@ -1470,15 +1470,15 @@ DB::table('flights')->upsert(
 );
 ```
 
-In the example above, Laravel will attempt to insert two records. If a record already exists with the same `departure` and `destination` column values, Laravel will update that record's `price` column.
+En el ejemplo anterior, Laravel intentará insertar dos registros. Si ya existe un registro con los mismos valores de columna `departure` y `destination`, Laravel actualizará la columna `price` de ese registro.
 
 > [!WARNING]
-> All databases except SQL Server require the columns in the second argument of the `upsert` method to have a "primary" or "unique" index. In addition, the MariaDB and MySQL database drivers ignore the second argument of the `upsert` method and always use the "primary" and "unique" indexes of the table to detect existing records.
+> Todas las bases de datos excepto SQL Server requieren que las columnas del segundo argumento del método `upsert` tengan un índice "primary" o "unique". Además, los controladores de base de datos MariaDB y MySQL ignoran el segundo argumento del método `upsert` y siempre utilizan los índices "primary" y "unique" de la tabla para detectar registros existentes.
 
 <a name="update-statements"></a>
-## Update Statements
+## Instrucciones UPDATE
 
-In addition to inserting records into the database, the query builder can also update existing records using the `update` method. The `update` method, like the `insert` method, accepts an array of column and value pairs indicating the columns to be updated. The `update` method returns the number of affected rows. You may constrain the `update` query using `where` clauses:
+Además de insertar registros en la base de datos, el constructor de consultas también puede actualizar registros existentes utilizando el método `update`. El método `update`, como el método `insert`, acepta un arreglo de pares de columna y valor que indican las columnas que se actualizarán. El método `update` devuelve el número de filas afectadas. Puede restringir la consulta `update` utilizando cláusulas `where`:
 
 ```php
 $affected = DB::table('users')
@@ -1487,11 +1487,11 @@ $affected = DB::table('users')
 ```
 
 <a name="update-or-insert"></a>
-#### Update or Insert
+#### Actualizar o insertar
 
-Sometimes you may want to update an existing record in the database or create it if no matching record exists. In this scenario, the `updateOrInsert` method may be used. The `updateOrInsert` method accepts two arguments: an array of conditions by which to find the record, and an array of column and value pairs indicating the columns to be updated.
+A veces puede querer actualizar un registro existente en la base de datos o crearlo si no existe ningún registro coincidente. En este escenario, se puede utilizar el método `updateOrInsert`. El método `updateOrInsert` acepta dos argumentos: un arreglo de condiciones por las que encontrar el registro, y un arreglo de pares de columna y valor que indican las columnas que se actualizarán.
 
-The `updateOrInsert` method will attempt to locate a matching database record using the first argument's column and value pairs. If the record exists, it will be updated with the values in the second argument. If the record cannot be found, a new record will be inserted with the merged attributes of both arguments:
+El método `updateOrInsert` intentará localizar un registro coincidente en la base de datos utilizando los pares de columna y valor del primer argumento. Si el registro existe, se actualizará con los valores del segundo argumento. Si no se puede encontrar el registro, se insertará un nuevo registro con los atributos combinados de ambos argumentos:
 
 ```php
 DB::table('users')
@@ -1501,7 +1501,7 @@ DB::table('users')
     );
 ```
 
-You may provide a closure to the `updateOrInsert` method to customize the attributes that are updated or inserted into the database based on the existence of a matching record:
+Puede proporcionar una clausura al método `updateOrInsert` para personalizar los atributos que se actualizan o insertan en la base de datos según la existencia de un registro coincidente:
 
 ```php
 DB::table('users')->updateOrInsert(
@@ -1518,9 +1518,9 @@ DB::table('users')->updateOrInsert(
 ```
 
 <a name="updating-json-columns"></a>
-### Updating JSON Columns
+### Actualización de columnas JSON
 
-When updating a JSON column, you should use `->` syntax to update the appropriate key in the JSON object. This operation is supported on MariaDB 10.3+, MySQL 5.7+, and PostgreSQL 9.5+:
+Al actualizar una columna JSON, debe utilizar la sintaxis `->` para actualizar la clave apropiada en el objeto JSON. Esta operación es compatible con MariaDB 10.3+, MySQL 5.7+ y PostgreSQL 9.5+:
 
 ```php
 $affected = DB::table('users')
@@ -1529,9 +1529,9 @@ $affected = DB::table('users')
 ```
 
 <a name="increment-and-decrement"></a>
-### Increment and Decrement
+### Incremento y decremento
 
-The query builder also provides convenient methods for incrementing or decrementing the value of a given column. Both of these methods accept at least one argument: the column to modify. A second argument may be provided to specify the amount by which the column should be incremented or decremented:
+El constructor de consultas también proporciona métodos convenientes para incrementar o decrementar el valor de una columna dada. Ambos métodos aceptan al menos un argumento: la columna que se modificará. Se puede proporcionar un segundo argumento para especificar la cantidad en la que debe incrementarse o decrementarse la columna:
 
 ```php
 DB::table('users')->increment('votes');
@@ -1543,13 +1543,13 @@ DB::table('users')->decrement('votes');
 DB::table('users')->decrement('votes', 5);
 ```
 
-If needed, you may also specify additional columns to update during the increment or decrement operation:
+Si es necesario, también puede especificar columnas adicionales para actualizar durante la operación de incremento o decremento:
 
 ```php
 DB::table('users')->increment('votes', 1, ['name' => 'John']);
 ```
 
-In addition, you may increment or decrement multiple columns at once using the `incrementEach` and `decrementEach` methods:
+Además, puede incrementar o decrementar múltiples columnas a la vez utilizando los métodos `incrementEach` y `decrementEach`:
 
 ```php
 DB::table('users')->incrementEach([
@@ -1559,9 +1559,9 @@ DB::table('users')->incrementEach([
 ```
 
 <a name="delete-statements"></a>
-## Delete Statements
+## Instrucciones DELETE
 
-The query builder's `delete` method may be used to delete records from the table. The `delete` method returns the number of affected rows. You may constrain `delete` statements by adding "where" clauses before calling the `delete` method:
+El método `delete` del constructor de consultas se puede utilizar para eliminar registros de la tabla. El método `delete` devuelve el número de filas afectadas. Puede restringir las instrucciones `delete` agregando cláusulas "where" antes de llamar al método `delete`:
 
 ```php
 $deleted = DB::table('users')->delete();
@@ -1570,9 +1570,9 @@ $deleted = DB::table('users')->where('votes', '>', 100)->delete();
 ```
 
 <a name="pessimistic-locking"></a>
-## Pessimistic Locking
+## Bloqueo pesimista
 
-The query builder also includes a few functions to help you achieve "pessimistic locking" when executing your `select` statements. To execute a statement with a "shared lock", you may call the `sharedLock` method. A shared lock prevents the selected rows from being modified until your transaction is committed:
+El constructor de consultas también incluye algunas funciones para ayudarle a lograr un "bloqueo pesimista" al ejecutar sus instrucciones `select`. Para ejecutar una instrucción con un "bloqueo compartido", puede llamar al método `sharedLock`. Un bloqueo compartido evita que las filas seleccionadas se modifiquen hasta que su transacción se confirme:
 
 ```php
 DB::table('users')
@@ -1581,7 +1581,7 @@ DB::table('users')
     ->get();
 ```
 
-Alternatively, you may use the `lockForUpdate` method. A "for update" lock prevents the selected records from being modified or from being selected with another shared lock:
+Como alternativa, puede utilizar el método `lockForUpdate`. Un bloqueo "for update" evita que los registros seleccionados se modifiquen o se seleccionen con otro bloqueo compartido:
 
 ```php
 DB::table('users')
@@ -1590,7 +1590,7 @@ DB::table('users')
     ->get();
 ```
 
-While not obligatory, it is recommended to wrap pessimistic locks within a [transaction](/docs/{{version}}/database#database-transactions). This ensures that the data retrieved remains unaltered in the database until the entire operation completes. In case of a failure, the transaction will roll back any changes and release the locks automatically:
+Si bien no es obligatorio, se recomienda envolver los bloqueos pesimistas dentro de una [transacción](/docs/{{version}}/database#database-transactions). Esto garantiza que los datos recuperados permanezcan sin cambios en la base de datos hasta que se complete toda la operación. En caso de falla, la transacción revertirá cualquier cambio y liberará los bloqueos automáticamente:
 
 ```php
 DB::transaction(function () {
@@ -1621,9 +1621,9 @@ DB::transaction(function () {
 ```
 
 <a name="reusable-query-components"></a>
-## Reusable Query Components
+## Componentes de consulta reutilizables
 
-If you have repeated query logic throughout your application, you may extract the logic into reusable objects using the query builder's `tap` and `pipe` methods. Imagine you have these two different queries in your application:
+Si tiene lógica de consulta repetida en toda su aplicación, puede extraer la lógica en objetos reutilizables utilizando los métodos `tap` y `pipe` del constructor de consultas. Imagine que tiene estas dos consultas diferentes en su aplicación:
 
 ```php
 use Illuminate\Database\Query\Builder;
@@ -1651,7 +1651,7 @@ DB::table('flights')
     ->get();
 ```
 
-You may like to extract the destination filtering that is common between the queries into a reusable object:
+Es posible que desee extraer el filtrado por destino que es común entre las consultas en un objeto reutilizable:
 
 ```php
 <?php
@@ -1677,7 +1677,7 @@ class DestinationFilter
 }
 ```
 
-Then, you can use the query builder's `tap` method to apply the object's logic to the query:
+Luego, puede utilizar el método `tap` del constructor de consultas para aplicar la lógica del objeto a la consulta:
 
 ```php
 use App\Scopes\DestinationFilter;
@@ -1705,11 +1705,11 @@ DB::table('flights')
 ```
 
 <a name="query-pipes"></a>
-#### Query Pipes
+#### Pipes de consulta (Query Pipes)
 
-The `tap` method will always return the query builder. If you would like to extract an object that executes the query and returns another value, you may use the `pipe` method instead.
+El método `tap` siempre devolverá el constructor de consultas. Si desea extraer un objeto que ejecuta la consulta y devuelve otro valor, puede utilizar el método `pipe` en su lugar.
 
-Consider the following query object that contains shared [pagination](/docs/{{version}}/pagination) logic used throughout an application. Unlike the `DestinationFilter`, which applies query conditions to the query, the `Paginate` object executes the query and returns a paginator instance:
+Considere el siguiente objeto de consulta que contiene la lógica compartida de [paginación](/docs/{{version}}/pagination) utilizada en toda una aplicación. A diferencia de `DestinationFilter`, que aplica condiciones de consulta a la consulta, el objeto `Paginate` ejecuta la consulta y devuelve una instancia de paginador:
 
 ```php
 <?php
@@ -1737,7 +1737,7 @@ class Paginate
 }
 ```
 
-Using the query builder's `pipe` method, we can leverage this object to apply our shared pagination logic:
+Utilizando el método `pipe` del constructor de consultas, podemos aprovechar este objeto para aplicar nuestra lógica de paginación compartida:
 
 ```php
 $flights = DB::table('flights')
@@ -1746,9 +1746,9 @@ $flights = DB::table('flights')
 ```
 
 <a name="debugging"></a>
-## Debugging
+## Depuración
 
-You may use the `dd` and `dump` methods while building a query to dump the current query bindings and SQL. The `dd` method will display the debug information and then stop executing the request. The `dump` method will display the debug information but allow the request to continue executing:
+Puede utilizar los métodos `dd` y `dump` mientras construye una consulta para volcar los vínculos de consulta actuales y el SQL. El método `dd` mostrará la información de depuración y luego detendrá la ejecución de la solicitud. El método `dump` mostrará la información de depuración pero permitirá que la solicitud continúe ejecutándose:
 
 ```php
 DB::table('users')->where('votes', '>', 100)->dd();
@@ -1756,7 +1756,7 @@ DB::table('users')->where('votes', '>', 100)->dd();
 DB::table('users')->where('votes', '>', 100)->dump();
 ```
 
-The `dumpRawSql` and `ddRawSql` methods may be invoked on a query to dump the query's SQL with all parameter bindings properly substituted:
+Los métodos `dumpRawSql` y `ddRawSql` se pueden invocar en una consulta para volcar el SQL de la consulta con todos los parámetros correctamente sustituidos:
 
 ```php
 DB::table('users')->where('votes', '>', 100)->dumpRawSql();
