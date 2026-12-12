@@ -1,78 +1,78 @@
-# AI Assisted Development
+# Desarrollo asistido por IA
 
- - [Introduction](#introduction)
-     - [Why Laravel for AI Development?](#why-laravel-for-ai-development)
+ - [Introducción](#introduction)
+     - [¿Por qué Laravel para el desarrollo con IA?](#why-laravel-for-ai-development)
  - [Laravel Boost](#laravel-boost)
-     - [Installation](#installation)
-     - [Available Tools](#available-tools)
-     - [AI Guidelines](#ai-guidelines)
+     - [Instalación](#installation)
+     - [Herramientas disponibles](#available-tools)
+     - [Guías de IA](#ai-guidelines)
      - [Agent Skills](#agent-skills)
-     - [Documentation Search](#documentation-search)
-     - [Agents Integration](#agents-integration)
+     - [Búsqueda de documentación](#documentation-search)
+     - [Integración de agentes](#agents-integration)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Laravel is uniquely positioned to be the best framework for AI assisted and agentic development. The rise of AI coding agents like [Claude Code](https://docs.anthropic.com/en/docs/claude-code), [OpenCode](https://opencode.ai), [Cursor](https://cursor.com), and [GitHub Copilot](https://github.com/features/copilot) has transformed how developers write code. These tools can generate entire features, debug complex issues, and refactor code at unprecedented speed - but their effectiveness depends heavily on how well they understand your codebase.
+Laravel está en una posición única para ser el mejor framework para el desarrollo asistido por IA y por agentes. El auge de los agentes de codificación con IA como [Claude Code](https://docs.anthropic.com/en/docs/claude-code), [OpenCode](https://opencode.ai), [Cursor](https://cursor.com) y [GitHub Copilot](https://github.com/features/copilot) ha transformado la forma en que los desarrolladores escriben código. Estas herramientas pueden generar características completas, depurar problemas complejos y refactorizar código a una velocidad sin precedentes, pero su eficacia depende en gran medida de qué tan bien entienden tu base de código.
 
 <a name="why-laravel-for-ai-development"></a>
-### Why Laravel for AI Development?
+### ¿Por qué Laravel para el desarrollo con IA?
 
-Laravel's opinionated conventions and well-defined structure make it an ideal framework for AI assisted development. When you ask an AI agent to add a controller, it knows exactly where to place it. When you need a new migration, the naming conventions and file locations are predictable. This consistency eliminates the guesswork that often trips up AI tools in more flexible frameworks.
+Las convenciones con opiniones definidas y la estructura bien definida de Laravel lo convierten en un framework ideal para el desarrollo asistido por IA. Cuando le pides a un agente de IA que agregue un controlador, sabe exactamente dónde colocarlo. Cuando necesitas una migración nueva, las convenciones de nombres y las ubicaciones de los archivos son predecibles. Esta consistencia elimina las conjeturas que suelen dificultar a las herramientas de IA en frameworks más flexibles.
 
-Beyond file organization, Laravel's expressive syntax and comprehensive documentation give AI agents the context they need to generate accurate, idiomatic code. Features like Eloquent relationships, form requests, and middleware follow patterns that agents can reliably understand and replicate. The result is AI-generated code that looks like it was written by a seasoned Laravel developer, not stitched together from generic PHP snippets.
+Más allá de la organización de archivos, la sintaxis expresiva y la documentación completa de Laravel dan a los agentes de IA el contexto que necesitan para generar código preciso e idiomático. Características como las relaciones de Eloquent, las solicitudes de formulario y el middleware siguen patrones que los agentes pueden entender y replicar de forma fiable. El resultado es código generado por IA que parece haber sido escrito por un desarrollador de Laravel experimentado, y no concatenado a partir de fragmentos genéricos de PHP.
 
 <a name="laravel-boost"></a>
 ## Laravel Boost
 
-[Laravel Boost](https://github.com/laravel/boost) bridges the gap between AI coding agents and your Laravel application. Boost is an MCP (Model Context Protocol) server equipped with over 15 specialized tools that provide AI agents with deep insight into your application's structure, database, routes, and more. When you install Boost, your AI agent transforms from a general-purpose code assistant into a Laravel expert that understands your specific application.
+[Laravel Boost](https://github.com/laravel/boost) tiende un puente entre los agentes de codificación con IA y tu aplicación Laravel. Boost es un servidor MCP (Model Context Protocol) equipado con más de 15 herramientas especializadas que dan a los agentes de IA una visión profunda de la estructura, la base de datos, las rutas y más de tu aplicación. Cuando instalas Boost, tu agente de IA se transforma de un asistente de código de propósito general en un experto en Laravel que entiende tu aplicación específica.
 
-Boost provides three major capabilities: a suite of MCP tools for inspecting and interacting with your application, composable AI guidelines crafted specifically for the Laravel ecosystem, and a powerful documentation API containing over 17,000 pieces of Laravel-specific knowledge.
+Boost ofrece tres capacidades principales: un conjunto de herramientas MCP para inspeccionar e interactuar con tu aplicación, guías de IA componibles creadas específicamente para el ecosistema Laravel y una potente API de documentación que contiene más de 17,000 piezas de conocimiento específico de Laravel.
 
 <a name="installation"></a>
-### Installation
+### Instalación
 
-Boost can be installed in Laravel 10, 11, 12, and 13 applications running PHP 8.1 or higher. To get started, install Boost as a development dependency:
+Boost puede instalarse en aplicaciones Laravel 10, 11, 12 y 13 que ejecuten PHP 8.1 o superior. Para empezar, instala Boost como dependencia de desarrollo:
 
 ```shell
 composer require laravel/boost --dev
 ```
 
-Once installed, run the interactive installer:
+Una vez instalado, ejecuta el instalador interactivo:
 
 ```shell
 php artisan boost:install
 ```
 
-The installer will auto-detect your IDE and AI agents, allowing you to select the integrations that make sense for your project. Boost will generate the necessary configuration files, such as `.mcp.json` for MCP-compatible editors and guideline files for AI context.
+El instalador detectará automáticamente tu IDE y tus agentes de IA, lo que te permitirá seleccionar las integraciones que tengan sentido para tu proyecto. Boost generará los archivos de configuración necesarios, como `.mcp.json` para editores compatibles con MCP y archivos de guías para el contexto de IA.
 
 > [!NOTE]
-> Generated configuration files like `.mcp.json`, `CLAUDE.md`, and `boost.json` can be safely added to your `.gitignore` if you prefer each developer to configure their own environment.
+> Los archivos de configuración generados como `.mcp.json`, `CLAUDE.md` y `boost.json` pueden añadirse de forma segura a tu `.gitignore` si prefieres que cada desarrollador configure su propio entorno.
 
 <a name="available-tools"></a>
-### Available Tools
+### Herramientas disponibles
 
-Boost exposes a comprehensive set of tools to AI agents via the Model Context Protocol. These tools allow agents to deeply understand and interact with your Laravel application:
+Boost expone un conjunto completo de herramientas a los agentes de IA a través del Model Context Protocol. Estas herramientas permiten a los agentes entender e interactuar profundamente con tu aplicación Laravel:
 
 <div class="content-list" markdown="1">
 
-- **Application Introspection** - Query your PHP and Laravel versions, list installed packages, and inspect your application's configuration and environment variables.
-- **Database Tools** - Inspect your database schema, execute read-only queries, and understand your data structure without leaving the conversation.
-- **Route Inspection** - List all registered routes with their middleware, controllers, and parameters.
-- **Artisan Commands** - Discover available Artisan commands and their arguments, enabling agents to suggest and execute the right commands for your task.
-- **Log Analysis** - Read and analyze your application's log files to help debug issues.
-- **Browser Logs** - Access browser console logs and errors when developing with Laravel's frontend tools.
-- **Tinker Integration** - Execute PHP code in the context of your application via Laravel Tinker, allowing agents to test hypotheses and verify behavior.
-- **Documentation Search** - Search Laravel ecosystem documentation with results tailored to your installed package versions.
+- **Inspección de la aplicación** - Consulta tus versiones de PHP y Laravel, enumera los paquetes instalados e inspecciona la configuración y las variables de entorno de tu aplicación.
+- **Herramientas de base de datos** - Inspecciona el esquema de tu base de datos, ejecuta consultas de solo lectura y entiende la estructura de tus datos sin salir de la conversación.
+- **Inspección de rutas** - Enumera todas las rutas registradas con su middleware, controladores y parámetros.
+- **Comandos Artisan** - Descubre los comandos de Artisan disponibles y sus argumentos, lo que permite a los agentes sugerir y ejecutar los comandos adecuados para tu tarea.
+- **Análisis de registros** - Lee y analiza los archivos de registro de tu aplicación para ayudar a depurar problemas.
+- **Registros del navegador** - Accede a los registros y errores de la consola del navegador al desarrollar con las herramientas de frontend de Laravel.
+- **Integración con Tinker** - Ejecuta código PHP en el contexto de tu aplicación mediante Laravel Tinker, lo que permite a los agentes probar hipótesis y verificar el comportamiento.
+- **Búsqueda de documentación** - Busca en la documentación del ecosistema Laravel con resultados adaptados a tus versiones de paquetes instaladas.
 
 </div>
 
 <a name="ai-guidelines"></a>
-### AI Guidelines
+### Guías de IA
 
-Boost includes a comprehensive set of AI guidelines specifically crafted for the Laravel ecosystem. These guidelines teach AI agents how to write idiomatic Laravel code, follow framework conventions, and avoid common pitfalls. Guidelines are composable and version-aware, meaning agents receive instructions appropriate for your exact package versions.
+Boost incluye un conjunto completo de guías de IA creadas específicamente para el ecosistema Laravel. Estas guías enseñan a los agentes de IA a escribir código Laravel idiomático, seguir las convenciones del framework y evitar errores comunes. Las guías son componibles y conscientes de la versión, lo que significa que los agentes reciben instrucciones apropiadas para tus versiones exactas de paquetes.
 
-Guidelines are available for Laravel itself and over 16 packages in the Laravel ecosystem, including:
+Las guías están disponibles para Laravel mismo y para más de 16 paquetes del ecosistema Laravel, incluidos:
 
 <div class="content-list" markdown="1">
 
@@ -83,27 +83,27 @@ Guidelines are available for Laravel itself and over 16 packages in the Laravel 
 - PHPUnit
 - Pest PHP
 - Laravel Pint
-- And many more
+- Y muchos más
 
 </div>
 
-When you run `boost:install`, Boost automatically detects which packages your application uses and assembles the relevant guidelines into your project's AI context files.
+Cuando ejecutas `boost:install`, Boost detecta automáticamente qué paquetes utiliza tu aplicación y ensambla las guías pertinentes en los archivos de contexto de IA de tu proyecto.
 
 <a name="agent-skills"></a>
 ### Agent Skills
 
-[Agent Skills](https://agentskills.io/home) are lightweight, targeted knowledge modules that agents can activate on-demand when working on specific domains. Unlike guidelines, which are loaded upfront, skills allow detailed patterns and best practices to be loaded only when relevant, reducing context bloat and improving the relevance of AI-generated code.
+[Agent Skills](https://agentskills.io/home) son módulos de conocimiento ligeros y específicos que los agentes pueden activar bajo demanda al trabajar en dominios concretos. A diferencia de las guías, que se cargan por adelantado, las habilidades permiten cargar patrones detallados y prácticas recomendadas solo cuando son relevantes, lo que reduce la sobrecarga de contexto y mejora la relevancia del código generado por IA.
 
-Skills are available for popular Laravel packages like Livewire, Inertia, Tailwind CSS, Pest, and more. When you run `boost:install` and select skills as a feature, skills are automatically installed based on the packages detected in your `composer.json`.
+Las habilidades están disponibles para paquetes populares de Laravel como Livewire, Inertia, Tailwind CSS, Pest y más. Cuando ejecutas `boost:install` y seleccionas las habilidades como una característica, estas se instalan automáticamente en función de los paquetes detectados en tu `composer.json`.
 
 <a name="documentation-search"></a>
-### Documentation Search
+### Búsqueda de documentación
 
-Boost includes a powerful documentation API that gives AI agents access to over 17,000 pieces of Laravel ecosystem documentation. Unlike generic web searches, this documentation is indexed, vectorized, and filtered to match your exact package versions.
+Boost incluye una potente API de documentación que da a los agentes de IA acceso a más de 17,000 piezas de documentación del ecosistema Laravel. A diferencia de las búsquedas web genéricas, esta documentación está indexada, vectorizada y filtrada para coincidir exactamente con tus versiones de paquetes.
 
-When an agent needs to understand how a feature works, it can search Boost's documentation API and receive accurate, version-specific information. This eliminates the common problem of AI agents suggesting deprecated methods or syntax from older framework versions.
+Cuando un agente necesita entender cómo funciona una característica, puede buscar en la API de documentación de Boost y recibir información precisa y específica de la versión. Esto elimina el problema común de que los agentes de IA sugieran métodos obsoletos o sintaxis de versiones anteriores del framework.
 
 <a name="agents-integration"></a>
-### Agents Integration
+### Integración de agentes
 
-Boost integrates with popular IDEs and AI tools that support the Model Context Protocol. For detailed setup instructions for Cursor, Claude Code, Codex, Gemini CLI, GitHub Copilot, and Junie, see the [Set Up Your Agents](/docs/{{version}}/boost#set-up-your-agents) section of the Boost documentation.
+Boost se integra con IDE populares y herramientas de IA que admiten el Model Context Protocol. Para obtener instrucciones detalladas de configuración de Cursor, Claude Code, Codex, Gemini CLI, GitHub Copilot y Junie, consulta la sección [Configura tus agentes](/docs/{{version}}/boost#set-up-your-agents) de la documentación de Boost.

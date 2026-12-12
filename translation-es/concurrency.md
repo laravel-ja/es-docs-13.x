@@ -1,35 +1,35 @@
-# Concurrency
+# Concurrencia
 
-- [Introduction](#introduction)
-- [Running Concurrent Tasks](#running-concurrent-tasks)
-    - [Named Results](#named-results)
-    - [Task Timeouts](#task-timeouts)
-- [Deferring Concurrent Tasks](#deferring-concurrent-tasks)
+- [Introducción](#introduction)
+- [Ejecución de tareas concurrentes](#running-concurrent-tasks)
+    - [Resultados con nombre](#named-results)
+    - [Tiempos límite de las tareas](#task-timeouts)
+- [Diferir tareas concurrentes](#deferring-concurrent-tasks)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Sometimes you may need to execute several slow tasks which do not depend on one another. In many cases, significant performance improvements can be realized by executing the tasks concurrently. Laravel's `Concurrency` facade provides a simple, convenient API for executing closures concurrently.
+A veces puede necesitar ejecutar varias tareas lentas que no dependen entre sí. En muchos casos, se pueden lograr mejoras importantes de rendimiento si las tareas se ejecutan de forma concurrente. La fachada `Concurrency` de Laravel ofrece una API sencilla y práctica para ejecutar closures de forma concurrente.
 
 <a name="how-it-works"></a>
-#### How it Works
+#### Cómo funciona
 
-Laravel achieves concurrency by serializing the given closures and dispatching them to a hidden Artisan CLI command, which unserializes the closures and invokes it within its own PHP process. After the closure has been invoked, the resulting value is serialized back to the parent process.
+Laravel logra la concurrencia serializando los closures indicados y enviándolos a un comando oculto de la CLI de Artisan, que los deserializa y los invoca dentro de su propio proceso de PHP. Una vez invocado el closure, el valor resultante se serializa de vuelta al proceso principal.
 
-The `Concurrency` facade supports three drivers: `process` (the default), `fork`, and `sync`.
+La fachada `Concurrency` admite tres drivers: `process` (el predeterminado), `fork` y `sync`.
 
-The `fork` driver offers improved performance compared to the default `process` driver, but it may only be used within PHP's CLI context, as PHP does not support forking during web requests. Before using the `fork` driver, you need to install the `spatie/fork` package:
+El driver `fork` ofrece un mejor rendimiento en comparación con el driver `process` predeterminado, pero solo puede utilizarse en el contexto de CLI de PHP, ya que PHP no admite la bifurcación (forking) durante las solicitudes web. Antes de utilizar el driver `fork`, debe instalar el paquete `spatie/fork`:
 
 ```shell
 composer require spatie/fork
 ```
 
-The `sync` driver is primarily useful during testing when you want to disable all concurrency and simply execute the given closures in sequence within the parent process.
+El driver `sync` resulta especialmente útil durante las pruebas, cuando se desea desactivar toda la concurrencia y simplemente ejecutar los closures indicados secuencialmente en el proceso principal.
 
 <a name="running-concurrent-tasks"></a>
-## Running Concurrent Tasks
+## Ejecución de tareas concurrentes
 
-To run concurrent tasks, you may invoke the `Concurrency` facade's `run` method. The `run` method accepts an array of closures which should be executed simultaneously in child PHP processes:
+Para ejecutar tareas concurrentes, puede invocar el método `run` de la fachada `Concurrency`. El método `run` acepta un array de closures que deben ejecutarse simultáneamente en procesos secundarios de PHP:
 
 ```php
 use Illuminate\Support\Facades\Concurrency;
@@ -41,22 +41,22 @@ use Illuminate\Support\Facades\DB;
 ]);
 ```
 
-To use a specific driver, you may use the `driver` method:
+Para utilizar un driver específico, puede usar el método `driver`:
 
 ```php
 $results = Concurrency::driver('fork')->run(...);
 ```
 
-Or, to change the default concurrency driver, you should publish the `concurrency` configuration file via the `config:publish` Artisan command and update the `default` option within the file:
+O bien, para cambiar el driver de concurrencia predeterminado, debe publicar el archivo de configuración `concurrency` mediante el comando de Artisan `config:publish` y actualizar la opción `default` dentro del archivo:
 
 ```shell
 php artisan config:publish concurrency
 ```
 
 <a name="named-results"></a>
-### Named Results
+### Resultados con nombre
 
-If you would like to access concurrent task results by name rather than by position, you may provide an associative array of closures. Each result will be returned using the same key as its corresponding closure:
+Si desea acceder a los resultados de las tareas concurrentes por nombre en lugar de por posición, puede proporcionar un array asociativo de closures. Cada resultado se devolverá utilizando la misma clave que su closure correspondiente:
 
 ```php
 use Illuminate\Support\Facades\Concurrency;
@@ -72,9 +72,9 @@ $orderCount = $results['orders'];
 ```
 
 <a name="task-timeouts"></a>
-### Task Timeouts
+### Tiempos límite de las tareas
 
-When using the `process` driver (the default), you may specify a maximum number of seconds a concurrent task is allowed to run before it is terminated by providing a timeout to the `run` method:
+Al utilizar el driver `process` (el predeterminado), puede especificar el número máximo de segundos que una tarea concurrente puede ejecutarse antes de ser finalizada, proporcionando un tiempo límite al método `run`:
 
 ```php
 use Illuminate\Support\Facades\Concurrency;
@@ -86,7 +86,7 @@ use Illuminate\Support\Facades\DB;
 ], timeout: 30);
 ```
 
-You may also provide a `CarbonInterval` instance if you prefer a more expressive timeout definition:
+También puede proporcionar una instancia de `CarbonInterval` si prefiere una definición de tiempo límite más expresiva:
 
 ```php
 use Illuminate\Support\Facades\Concurrency;
@@ -97,9 +97,9 @@ Concurrency::run([...], timeout: seconds(30));
 ```
 
 <a name="deferring-concurrent-tasks"></a>
-## Deferring Concurrent Tasks
+## Diferir tareas concurrentes
 
-If you would like to execute an array of closures concurrently, but are not interested in the results returned by those closures, you should consider using the `defer` method. When the `defer` method is invoked, the given closures are not executed immediately. Instead, Laravel will execute the closures concurrently after the HTTP response has been sent to the user:
+Si desea ejecutar un array de closures de forma concurrente, pero no le interesan los resultados que devuelven esos closures, considere utilizar el método `defer`. Cuando se invoca el método `defer`, los closures indicados no se ejecutan inmediatamente. En su lugar, Laravel ejecutará los closures de forma concurrente una vez enviada la respuesta HTTP al usuario:
 
 ```php
 use App\Services\Metrics;

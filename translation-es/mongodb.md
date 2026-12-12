@@ -1,62 +1,62 @@
 # MongoDB
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [MongoDB Driver](#mongodb-driver)
-    - [Starting a MongoDB Server](#starting-a-mongodb-server)
-    - [Install the Laravel MongoDB Package](#install-the-laravel-mongodb-package)
-- [Configuration](#configuration)
-- [Features](#features)
+- [Introducción](#introduction)
+- [Instalación](#installation)
+    - [Controlador de MongoDB](#mongodb-driver)
+    - [Iniciar un servidor de MongoDB](#starting-a-mongodb-server)
+    - [Instalar el paquete Laravel MongoDB](#install-the-laravel-mongodb-package)
+- [Configuración](#configuration)
+- [Características](#features)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-[MongoDB](https://www.mongodb.com/resources/products/fundamentals/why-use-mongodb) is one of the most popular NoSQL document-oriented database, used for its high write load (useful for analytics or IoT) and high availability (easy to set replica sets with automatic failover). It can also shard the database easily for horizontal scalability and has a powerful query language for doing aggregation, text search or geospatial queries.
+[MongoDB](https://www.mongodb.com/resources/products/fundamentals/why-use-mongodb) es una de las bases de datos NoSQL orientadas a documentos más populares, utilizada por su alta carga de escritura (útil para analítica o IoT) y su alta disponibilidad (es fácil configurar conjuntos de réplicas con conmutación por error automática). También puede fragmentar la base de datos fácilmente para lograr escalabilidad horizontal y cuenta con un potente lenguaje de consultas para realizar agregaciones, búsquedas de texto o consultas geoespaciales.
 
-Instead of storing data in tables of rows or columns like SQL databases, each record in a MongoDB database is a document described in BSON, a binary representation of the data. Applications can then retrieve this information in a JSON format. It supports a wide variety of data types, including documents, arrays, embedded documents, and binary data.
+En lugar de almacenar los datos en tablas de filas o columnas como las bases de datos SQL, cada registro en una base de datos MongoDB es un documento descrito en BSON, una representación binaria de los datos. Las aplicaciones pueden luego recuperar esta información en formato JSON. Admite una amplia variedad de tipos de datos, incluidos documentos, arreglos, documentos incrustados y datos binarios.
 
-Before using MongoDB with Laravel, we recommend installing and using the `mongodb/laravel-mongodb` package via Composer. The `laravel-mongodb` package is officially maintained by MongoDB, and while MongoDB is natively supported by PHP through the MongoDB driver, the [Laravel MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/) package provides a richer integration with Eloquent and other Laravel features:
+Antes de usar MongoDB con Laravel, recomendamos instalar y usar el paquete `mongodb/laravel-mongodb` mediante Composer. El paquete `laravel-mongodb` es mantenido oficialmente por MongoDB y, aunque MongoDB cuenta con soporte nativo en PHP mediante el controlador de MongoDB, el paquete [Laravel MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/) ofrece una integración más completa con Eloquent y otras características de Laravel:
 
 ```shell
 composer require mongodb/laravel-mongodb
 ```
 
 <a name="installation"></a>
-## Installation
+## Instalación
 
 <a name="mongodb-driver"></a>
-### MongoDB Driver
+### Controlador de MongoDB
 
-To connect to a MongoDB database, the `mongodb` PHP extension is required. If you are developing locally using [Laravel Herd](https://herd.laravel.com) or installed PHP via `php.new`, you already have this extension installed on your system. However, if you need to install the extension manually, you may do so via PECL:
+Para conectarse a una base de datos MongoDB, se requiere la extensión `mongodb` de PHP. Si estás desarrollando localmente con [Laravel Herd](https://herd.laravel.com) o instalaste PHP mediante `php.new`, ya tienes esta extensión instalada en tu sistema. Sin embargo, si necesitas instalar la extensión manualmente, puedes hacerlo mediante PECL:
 
 ```shell
 pecl install mongodb
 ```
 
-Alternatively, you may install the extension using [PIE](https://github.com/php/pie), the official PHP extension installer:
+Como alternativa, puedes instalar la extensión utilizando [PIE](https://github.com/php/pie), el instalador oficial de extensiones de PHP:
 
 ```shell
 pie install mongodb/mongodb-extension
 ```
 
-For more information on installing the MongoDB PHP extension, check out the [MongoDB PHP extension installation instructions](https://www.php.net/manual/en/mongodb.installation.php).
+Para obtener más información sobre la instalación de la extensión de MongoDB para PHP, consulta las [instrucciones de instalación de la extensión de MongoDB para PHP](https://www.php.net/manual/en/mongodb.installation.php).
 
 <a name="starting-a-mongodb-server"></a>
-### Starting a MongoDB Server
+### Iniciar un servidor de MongoDB
 
-The MongoDB Community Server can be used to run MongoDB locally and is available for installation on Windows, macOS, Linux, or as a Docker container. To learn how to install MongoDB, please refer to the [official MongoDB Community installation guide](https://docs.mongodb.com/manual/administration/install-community/).
+MongoDB Community Server puede utilizarse para ejecutar MongoDB localmente y está disponible para su instalación en Windows, macOS, Linux o como contenedor de Docker. Para saber cómo instalar MongoDB, consulta la [guía oficial de instalación de MongoDB Community](https://docs.mongodb.com/manual/administration/install-community/).
 
-The connection string for the MongoDB server can be set in your `.env` file:
+La cadena de conexión del servidor de MongoDB puede configurarse en tu archivo `.env`:
 
 ```ini
 MONGODB_URI="mongodb://localhost:27017"
 MONGODB_DATABASE="laravel_app"
 ```
 
-For hosting MongoDB in the cloud, consider using [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
-To access a MongoDB Atlas cluster locally from your application, you will need to [add your own IP address in the cluster's network settings](https://www.mongodb.com/docs/atlas/security/add-ip-address-to-list/) to the project's IP Access List.
+Para alojar MongoDB en la nube, considera utilizar [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
+Para acceder localmente desde tu aplicación a un clúster de MongoDB Atlas, deberás [agregar tu propia dirección IP en la configuración de red del clúster](https://www.mongodb.com/docs/atlas/security/add-ip-address-to-list/) a la lista de acceso IP del proyecto.
 
-The connection string for MongoDB Atlas can also be set in your `.env` file:
+La cadena de conexión de MongoDB Atlas también puede configurarse en tu archivo `.env`:
 
 ```ini
 MONGODB_URI="mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<dbname>?retryWrites=true&w=majority"
@@ -64,21 +64,21 @@ MONGODB_DATABASE="laravel_app"
 ```
 
 <a name="install-the-laravel-mongodb-package"></a>
-### Install the Laravel MongoDB Package
+### Instalar el paquete Laravel MongoDB
 
-Finally, use Composer to install the Laravel MongoDB package:
+Por último, utiliza Composer para instalar el paquete Laravel MongoDB:
 
 ```shell
 composer require mongodb/laravel-mongodb
 ```
 
 > [!NOTE]
-> This installation of the package will fail if the `mongodb` PHP extension is not installed. The PHP configuration can differ between the CLI and the web server, so ensure the extension is enabled in both configurations.
+> Esta instalación del paquete fallará si la extensión `mongodb` de PHP no está instalada. La configuración de PHP puede diferir entre la CLI y el servidor web, así que asegúrate de que la extensión esté habilitada en ambas configuraciones.
 
 <a name="configuration"></a>
-## Configuration
+## Configuración
 
-You may configure your MongoDB connection via your application's `config/database.php` configuration file. Within this file, add a `mongodb` connection that utilizes the `mongodb` driver:
+Puedes configurar tu conexión a MongoDB mediante el archivo de configuración `config/database.php` de tu aplicación. Dentro de este archivo, agrega una conexión `mongodb` que utilice el controlador `mongodb`:
 
 ```php
 'connections' => [
@@ -91,17 +91,17 @@ You may configure your MongoDB connection via your application's `config/databas
 ```
 
 <a name="features"></a>
-## Features
+## Características
 
-Once your configuration is complete, you can use the `mongodb` package and database connection in your application to leverage a variety of powerful features:
+Una vez que tu configuración esté completa, puedes usar el paquete `mongodb` y la conexión a la base de datos en tu aplicación para aprovechar diversas características potentes:
 
-- [Using Eloquent](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/eloquent-models/), models can be stored in MongoDB collections. In addition to the standard Eloquent features, the Laravel MongoDB package provides additional features such as embedded relationships. The package also provides direct access to the MongoDB driver, which can be used to execute operations such as raw queries and aggregation pipelines.
-- [Write complex queries](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/query-builder/) using the query builder.
-- [Similarity / vector search](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/fundamentals/vector-search/) using vector embeddings and the `vectorSearch` Eloquent method.
-- The `mongodb` [cache driver](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/cache/) is optimized to use MongoDB features such as TTL indexes to automatically clear expired cache entries.
-- [Dispatch and process queued jobs](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/queues/) with the `mongodb` queue driver.
-- [Storing files in GridFS](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/filesystems/), via the [GridFS Adapter for Flysystem](https://flysystem.thephpleague.com/docs/adapter/gridfs/).
-- [Full-text search](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/scout/) using the `mongodb` Scout engine.
-- Most third party packages using a database connection or Eloquent can be used with MongoDB.
+- [Uso de Eloquent](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/eloquent-models/), los modelos pueden almacenarse en colecciones de MongoDB. Además de las características estándar de Eloquent, el paquete Laravel MongoDB ofrece características adicionales como las relaciones incrustadas. El paquete también ofrece acceso directo al controlador de MongoDB, que puede utilizarse para ejecutar operaciones como consultas sin procesar y canalizaciones de agregación.
+- [Escribir consultas complejas](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/query-builder/) utilizando el constructor de consultas.
+- [Búsqueda por similitud / búsqueda vectorial](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/fundamentals/vector-search/) utilizando incrustaciones vectoriales y el método Eloquent `vectorSearch`.
+- El [controlador de caché](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/cache/) `mongodb` está optimizado para utilizar características de MongoDB como los índices TTL para borrar automáticamente las entradas de caché expiradas.
+- [Despachar y procesar trabajos en cola](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/queues/) con el controlador de cola `mongodb`.
+- [Almacenar archivos en GridFS](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/filesystems/), mediante el [Adaptador GridFS para Flysystem](https://flysystem.thephpleague.com/docs/adapter/gridfs/).
+- [Búsqueda de texto completo](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/scout/) utilizando el motor Scout `mongodb`.
+- La mayoría de los paquetes de terceros que utilizan una conexión a la base de datos o Eloquent pueden utilizarse con MongoDB.
 
-To continue learning how to use MongoDB and Laravel, refer to MongoDB's [Quick Start guide](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/quick-start/).
+Para seguir aprendiendo a utilizar MongoDB y Laravel, consulta la [guía de inicio rápido](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/quick-start/) de MongoDB.
