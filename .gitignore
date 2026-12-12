@@ -5,3 +5,6 @@
 /copy-new-markdowns-to-readouble
 /put-tag-and-push
 /official-docs
+
+# 翻訳に関係のない作業ファイル（プロンプト・進行表・レビュー結果）はバージョン管理の対象外
+/review/
