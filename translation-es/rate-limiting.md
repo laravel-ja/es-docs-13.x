@@ -1,23 +1,23 @@
-# Rate Limiting
+# Limitación de tasa
 
-- [Introduction](#introduction)
-    - [Cache Configuration](#cache-configuration)
-- [Basic Usage](#basic-usage)
-    - [Manually Incrementing Attempts](#manually-incrementing-attempts)
-    - [Clearing Attempts](#clearing-attempts)
+- [Introducción](#introduction)
+    - [Configuración de la caché](#cache-configuration)
+- [Uso básico](#basic-usage)
+    - [Incremento manual de intentos](#manually-incrementing-attempts)
+    - [Restablecimiento de intentos](#clearing-attempts)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Laravel includes a simple to use rate limiting abstraction which, in conjunction with your application's [cache](cache), provides an easy way to limit any action during a specified window of time.
+Laravel incluye una abstracción sencilla de usar para la limitación de tasa que, en conjunto con la [caché](cache) de su aplicación, proporciona una forma fácil de limitar cualquier acción durante un período de tiempo especificado.
 
 > [!NOTE]
-> If you are interested in rate limiting incoming HTTP requests, please consult the [rate limiter middleware documentation](/docs/{{version}}/routing#rate-limiting).
+> Si le interesa la limitación de tasa de las solicitudes HTTP entrantes, consulte la [documentación del middleware limitador de tasa](/docs/{{version}}/routing#rate-limiting).
 
 <a name="cache-configuration"></a>
-### Cache Configuration
+### Configuración de la caché
 
-Typically, the rate limiter utilizes your default application cache as defined by the `default` key within your application's `cache` configuration file. However, you may specify which cache driver the rate limiter should use by defining a `limiter` key within your application's `cache` configuration file:
+Por lo general, el limitador de tasa utiliza la caché predeterminada de su aplicación, tal como se define mediante la clave `default` dentro del archivo de configuración `cache` de su aplicación. Sin embargo, puede especificar qué controlador de caché debe usar el limitador de tasa definiendo una clave `limiter` dentro del archivo de configuración `cache` de su aplicación:
 
 ```php
 'default' => env('CACHE_STORE', 'database'),
@@ -26,11 +26,11 @@ Typically, the rate limiter utilizes your default application cache as defined b
 ```
 
 <a name="basic-usage"></a>
-## Basic Usage
+## Uso básico
 
-The `Illuminate\Support\Facades\RateLimiter` facade may be used to interact with the rate limiter. The simplest method offered by the rate limiter is the `attempt` method, which rate limits a given callback for a given number of seconds.
+La fachada `Illuminate\Support\Facades\RateLimiter` puede usarse para interactuar con el limitador de tasa. El método más sencillo que ofrece el limitador de tasa es el método `attempt`, que limita la tasa de una función de devolución de llamada dada durante un determinado número de segundos.
 
-The `attempt` method returns `false` when the callback has no remaining attempts available; otherwise, the `attempt` method will return the callback's result or `true`. The first argument accepted by the `attempt` method is a rate limiter "key", which may be any string of your choosing that represents the action being rate limited:
+El método `attempt` devuelve `false` cuando a la función de devolución de llamada no le quedan intentos disponibles; de lo contrario, el método `attempt` devolverá el resultado de la función de devolución de llamada o `true`. El primer argumento que acepta el método `attempt` es una "clave" del limitador de tasa, que puede ser cualquier cadena de su elección que represente la acción cuya tasa se está limitando:
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;
@@ -48,7 +48,7 @@ if (! $executed) {
 }
 ```
 
-If necessary, you may provide a fourth argument to the `attempt` method, which is the "decay rate", or the number of seconds until the available attempts are reset. For example, we can modify the example above to allow five attempts every two minutes:
+Si es necesario, puede proporcionar un cuarto argumento al método `attempt`, que es la "tasa de decaimiento", o el número de segundos hasta que los intentos disponibles se restablezcan. Por ejemplo, podemos modificar el ejemplo anterior para permitir cinco intentos cada dos minutos:
 
 ```php
 $executed = RateLimiter::attempt(
@@ -62,9 +62,9 @@ $executed = RateLimiter::attempt(
 ```
 
 <a name="manually-incrementing-attempts"></a>
-### Manually Incrementing Attempts
+### Incremento manual de intentos
 
-If you would like to manually interact with the rate limiter, a variety of other methods are available. For example, you may invoke the `tooManyAttempts` method to determine if a given rate limiter key has exceeded its maximum number of allowed attempts per minute:
+Si desea interactuar manualmente con el limitador de tasa, hay disponibles diversos métodos adicionales. Por ejemplo, puede invocar el método `tooManyAttempts` para determinar si una clave dada del limitador de tasa ha superado su número máximo permitido de intentos por minuto:
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;
@@ -78,7 +78,7 @@ RateLimiter::increment('send-message:'.$user->id);
 // Send message...
 ```
 
-When rate limiting an endpoint that may receive many simultaneous requests, you may wish to check the value returned by the `increment` method instead of using `tooManyAttempts` and `increment` as separate operations. When using the `redis`, `memcached`, or `database` cache stores, this value is incremented atomically, ensuring each concurrent request receives a unique count:
+Cuando se limita la tasa de un punto de conexión que puede recibir muchas solicitudes simultáneas, quizás desee comprobar el valor devuelto por el método `increment` en lugar de usar `tooManyAttempts` e `increment` como operaciones separadas. Cuando se utilizan los almacenes de caché `redis`, `memcached` o `database`, este valor se incrementa de forma atómica, lo que garantiza que cada solicitud concurrente reciba un recuento único:
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;
@@ -92,7 +92,7 @@ if (RateLimiter::increment('send-message:'.$user->id) > $perMinute) {
 // Send message...
 ```
 
-Alternatively, you may use the `remaining` method to retrieve the number of attempts remaining for a given key. If a given key has retries remaining, you may invoke the `increment` method to increment the number of total attempts:
+Alternativamente, puede usar el método `remaining` para recuperar el número de intentos restantes para una clave dada. Si a una clave dada le quedan reintentos, puede invocar el método `increment` para incrementar el número total de intentos:
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;
@@ -104,16 +104,16 @@ if (RateLimiter::remaining('send-message:'.$user->id, $perMinute = 5)) {
 }
 ```
 
-If you would like to increment the value for a given rate limiter key by more than one, you may provide the desired amount to the `increment` method:
+Si desea incrementar el valor de una clave dada del limitador de tasa en más de uno, puede proporcionar la cantidad deseada al método `increment`:
 
 ```php
 RateLimiter::increment('send-message:'.$user->id, amount: 5);
 ```
 
 <a name="determining-limiter-availability"></a>
-#### Determining Limiter Availability
+#### Determinación de la disponibilidad del limitador
 
-When a key has no more attempts left, the `availableIn` method returns the number of seconds remaining until more attempts will be available:
+Cuando a una clave no le quedan más intentos, el método `availableIn` devuelve el número de segundos restantes hasta que haya más intentos disponibles:
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;
@@ -130,9 +130,9 @@ RateLimiter::increment('send-message:'.$user->id);
 ```
 
 <a name="clearing-attempts"></a>
-### Clearing Attempts
+### Restablecimiento de intentos
 
-You may reset the number of attempts for a given rate limiter key using the `clear` method. For example, you may reset the number of attempts when a given message is read by the receiver:
+Puede restablecer el número de intentos de una clave dada del limitador de tasa usando el método `clear`. Por ejemplo, puede restablecer el número de intentos cuando el destinatario lee un mensaje dado:
 
 ```php
 use App\Models\Message;

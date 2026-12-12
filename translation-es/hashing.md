@@ -1,38 +1,38 @@
 # Hashing
 
-- [Introduction](#introduction)
-- [Configuration](#configuration)
-- [Basic Usage](#basic-usage)
-    - [Hashing Passwords](#hashing-passwords)
-    - [Verifying That a Password Matches a Hash](#verifying-that-a-password-matches-a-hash)
-    - [Determining if a Password Needs to be Rehashed](#determining-if-a-password-needs-to-be-rehashed)
-- [Hash Algorithm Verification](#hash-algorithm-verification)
+- [Introducción](#introduction)
+- [Configuración](#configuration)
+- [Uso básico](#basic-usage)
+    - [Hashing de contraseñas](#hashing-passwords)
+    - [Verificación de que una contraseña coincide con un hash](#verifying-that-a-password-matches-a-hash)
+    - [Determinar si una contraseña necesita volver a aplicarse el hash](#determining-if-a-password-needs-to-be-rehashed)
+- [Verificación del algoritmo de hash](#hash-algorithm-verification)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-The Laravel `Hash` [facade](/docs/{{version}}/facades) provides secure Bcrypt and Argon2 hashing for storing user passwords. If you are using one of the [Laravel application starter kits](/docs/{{version}}/starter-kits), Bcrypt will be used for registration and authentication by default.
+La fachada `Hash` de Laravel ofrece un hashing seguro con Bcrypt y Argon2 para almacenar las contraseñas de los usuarios. Si utilizas uno de los [kits iniciales de aplicaciones de Laravel](/docs/{{version}}/starter-kits), Bcrypt se usará de forma predeterminada para el registro y la autenticación.
 
-Bcrypt is a great choice for hashing passwords because its "work factor" is adjustable, which means that the time it takes to generate a hash can be increased as hardware power increases. When hashing passwords, slow is good. The longer an algorithm takes to hash a password, the longer it takes malicious users to generate "rainbow tables" of all possible string hash values that may be used in brute force attacks against applications.
+Bcrypt es una excelente opción para aplicar hashing a las contraseñas porque su "factor de trabajo" es ajustable, lo que significa que el tiempo necesario para generar un hash puede aumentarse a medida que aumenta la potencia del hardware. Al aplicar hashing a las contraseñas, lento es bueno. Cuanto más tiempo tarde un algoritmo en aplicar hashing a una contraseña, tanto más tiempo tardarán los usuarios malintencionados en generar "tablas arcoíris" (rainbow tables) de todos los valores hash de cadena posibles que podrían utilizarse en ataques de fuerza bruta contra las aplicaciones.
 
 <a name="configuration"></a>
-## Configuration
+## Configuración
 
-By default, Laravel uses the `bcrypt` hashing driver when hashing data. However, several other hashing drivers are supported, including [argon](https://en.wikipedia.org/wiki/Argon2) and [argon2id](https://en.wikipedia.org/wiki/Argon2).
+De forma predeterminada, Laravel utiliza el controlador de hashing `bcrypt` al aplicar hashing a los datos. Sin embargo, se admiten varios otros controladores de hashing, incluidos [argon](https://en.wikipedia.org/wiki/Argon2) y [argon2id](https://en.wikipedia.org/wiki/Argon2).
 
-You may specify your application's hashing driver using the `HASH_DRIVER` environment variable. But, if you want to customize all of Laravel's hashing driver options, you should publish the complete `hashing` configuration file using the `config:publish` Artisan command:
+Puedes especificar el controlador de hashing de tu aplicación mediante la variable de entorno `HASH_DRIVER`. Pero, si quieres personalizar todas las opciones del controlador de hashing de Laravel, debes publicar el archivo de configuración `hashing` completo mediante el comando Artisan `config:publish`:
 
 ```shell
 php artisan config:publish hashing
 ```
 
 <a name="basic-usage"></a>
-## Basic Usage
+## Uso básico
 
 <a name="hashing-passwords"></a>
-### Hashing Passwords
+### Hashing de contraseñas
 
-You may hash a password by calling the `make` method on the `Hash` facade:
+Puedes aplicar hashing a una contraseña llamando al método `make` de la fachada `Hash`:
 
 ```php
 <?php
@@ -62,9 +62,9 @@ class PasswordController extends Controller
 ```
 
 <a name="adjusting-the-bcrypt-work-factor"></a>
-#### Adjusting The Bcrypt Work Factor
+#### Ajuste del factor de trabajo de Bcrypt
 
-If you are using the Bcrypt algorithm, the `make` method allows you to manage the work factor of the algorithm using the `rounds` option; however, the default work factor managed by Laravel is acceptable for most applications:
+Si utilizas el algoritmo Bcrypt, el método `make` te permite gestionar el factor de trabajo del algoritmo mediante la opción `rounds`; sin embargo, el factor de trabajo predeterminado que gestiona Laravel es aceptable para la mayoría de las aplicaciones:
 
 ```php
 $hashed = Hash::make('password', [
@@ -73,9 +73,9 @@ $hashed = Hash::make('password', [
 ```
 
 <a name="adjusting-the-argon2-work-factor"></a>
-#### Adjusting The Argon2 Work Factor
+#### Ajuste del factor de trabajo de Argon2
 
-If you are using the Argon2 algorithm, the `make` method allows you to manage the work factor of the algorithm using the `memory`, `time`, and `threads` options; however, the default values managed by Laravel are acceptable for most applications:
+Si utilizas el algoritmo Argon2, el método `make` te permite gestionar el factor de trabajo del algoritmo mediante las opciones `memory`, `time` y `threads`; sin embargo, los valores predeterminados que gestiona Laravel son aceptables para la mayoría de las aplicaciones:
 
 ```php
 $hashed = Hash::make('password', [
@@ -86,12 +86,12 @@ $hashed = Hash::make('password', [
 ```
 
 > [!NOTE]
-> For more information on these options, please refer to the [official PHP documentation regarding Argon hashing](https://secure.php.net/manual/en/function.password-hash.php).
+> Para obtener más información sobre estas opciones, consulta la [documentación oficial de PHP sobre el hashing Argon](https://secure.php.net/manual/en/function.password-hash.php).
 
 <a name="verifying-that-a-password-matches-a-hash"></a>
-### Verifying That a Password Matches a Hash
+### Verificación de que una contraseña coincide con un hash
 
-The `check` method provided by the `Hash` facade allows you to verify that a given plain-text string corresponds to a given hash:
+El método `check` que proporciona la fachada `Hash` te permite verificar que una cadena de texto plano determinada corresponde a un hash determinado:
 
 ```php
 if (Hash::check('plain-text', $hashedPassword)) {
@@ -100,9 +100,9 @@ if (Hash::check('plain-text', $hashedPassword)) {
 ```
 
 <a name="determining-if-a-password-needs-to-be-rehashed"></a>
-### Determining if a Password Needs to be Rehashed
+### Determinar si una contraseña necesita volver a aplicarse el hash
 
-The `needsRehash` method provided by the `Hash` facade allows you to determine if the work factor used by the hasher has changed since the password was hashed. Some applications choose to perform this check during the application's authentication process:
+El método `needsRehash` que proporciona la fachada `Hash` te permite determinar si el factor de trabajo utilizado por el hasher ha cambiado desde que se aplicó hashing a la contraseña. Algunas aplicaciones eligen realizar esta comprobación durante el proceso de autenticación de la aplicación:
 
 ```php
 if (Hash::needsRehash($hashed)) {
@@ -111,11 +111,11 @@ if (Hash::needsRehash($hashed)) {
 ```
 
 <a name="hash-algorithm-verification"></a>
-## Hash Algorithm Verification
+## Verificación del algoritmo de hash
 
-To prevent hash algorithm manipulation, Laravel's `Hash::check` method will first verify the given hash was generated using the application's selected hashing algorithm. If the algorithms are different, a `RuntimeException` exception will be thrown.
+Para evitar la manipulación del algoritmo de hash, el método `Hash::check` de Laravel verificará primero que el hash indicado se haya generado utilizando el algoritmo de hashing seleccionado por la aplicación. Si los algoritmos son diferentes, se lanzará una excepción `RuntimeException`.
 
-This is the expected behavior for most applications, where the hashing algorithm is not expected to change and different algorithms can be an indication of a malicious attack. However, if you need to support multiple hashing algorithms within your application, such as when migrating from one algorithm to another, you can disable hash algorithm verification by setting the `HASH_VERIFY` environment variable to `false`:
+Este es el comportamiento esperado en la mayoría de las aplicaciones, donde no se espera que el algoritmo de hashing cambie y un algoritmo diferente puede ser indicio de un ataque malicioso. Sin embargo, si necesitas admitir varios algoritmos de hashing en tu aplicación, por ejemplo al migrar de un algoritmo a otro, puedes deshabilitar la verificación del algoritmo de hash estableciendo la variable de entorno `HASH_VERIFY` en `false`:
 
 ```ini
 HASH_VERIFY=false
