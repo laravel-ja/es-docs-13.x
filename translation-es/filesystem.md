@@ -1,50 +1,50 @@
-# File Storage
+# Almacenamiento de archivos
 
-- [Introduction](#introduction)
-- [Configuration](#configuration)
-    - [The Local Driver](#the-local-driver)
-    - [The Public Disk](#the-public-disk)
-    - [Driver Prerequisites](#driver-prerequisites)
-    - [Scoped, Read-Only, and Read-Through Filesystems](#scoped-and-read-only-filesystems)
-    - [Amazon S3 Compatible Filesystems](#amazon-s3-compatible-filesystems)
-- [Obtaining Disk Instances](#obtaining-disk-instances)
-    - [On-Demand Disks](#on-demand-disks)
-- [Retrieving Files](#retrieving-files)
-    - [Downloading Files](#downloading-files)
-    - [File URLs](#file-urls)
-    - [Temporary URLs](#temporary-urls)
-    - [File Metadata](#file-metadata)
-- [Storing Files](#storing-files)
-    - [Prepending and Appending To Files](#prepending-appending-to-files)
-    - [Copying and Moving Files](#copying-moving-files)
-    - [Automatic Streaming](#automatic-streaming)
-    - [File Uploads](#file-uploads)
-    - [File Visibility](#file-visibility)
-    - [Image Manipulation](#image-manipulation)
-- [Deleting Files](#deleting-files)
-- [Directories](#directories)
-- [Testing](#testing)
-- [Custom Filesystems](#custom-filesystems)
+- [Introducción](#introduction)
+- [Configuración](#configuration)
+    - [El driver local](#the-local-driver)
+    - [El disco público](#the-public-disk)
+    - [Requisitos previos del driver](#driver-prerequisites)
+    - [Sistemas de archivos con ámbito, de solo lectura y de lectura a través](#scoped-and-read-only-filesystems)
+    - [Sistemas de archivos compatibles con Amazon S3](#amazon-s3-compatible-filesystems)
+- [Obtención de instancias de disco](#obtaining-disk-instances)
+    - [Discos bajo demanda](#on-demand-disks)
+- [Recuperación de archivos](#retrieving-files)
+    - [Descarga de archivos](#downloading-files)
+    - [URL de archivos](#file-urls)
+    - [URL temporales](#temporary-urls)
+    - [Metadatos de archivos](#file-metadata)
+- [Almacenamiento de archivos](#storing-files)
+    - [Incorporación al principio y al final de los archivos](#prepending-appending-to-files)
+    - [Copia y traslado de archivos](#copying-moving-files)
+    - [Streaming automático](#automatic-streaming)
+    - [Subida de archivos](#file-uploads)
+    - [Visibilidad de archivos](#file-visibility)
+    - [Manipulación de imágenes](#image-manipulation)
+- [Eliminación de archivos](#deleting-files)
+- [Directorios](#directories)
+- [Pruebas](#testing)
+- [Sistemas de archivos personalizados](#custom-filesystems)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Laravel provides a powerful filesystem abstraction thanks to the wonderful [Flysystem](https://github.com/thephpleague/flysystem) PHP package by Frank de Jonge. The Laravel Flysystem integration provides simple drivers for working with local filesystems, SFTP, and Amazon S3. Even better, it's amazingly simple to switch between these storage options between your local development machine and production server as the API remains the same for each system.
+Laravel proporciona una potente abstracción de sistemas de archivos gracias al maravilloso paquete PHP [Flysystem](https://github.com/thephpleague/flysystem) de Frank de Jonge. La integración de Laravel con Flysystem proporciona drivers sencillos para trabajar con sistemas de archivos locales, SFTP y Amazon S3. Y lo mejor es que es sorprendentemente sencillo cambiar entre estas opciones de almacenamiento entre tu máquina de desarrollo local y el servidor de producción, ya que la API se mantiene igual en cada sistema.
 
 <a name="configuration"></a>
-## Configuration
+## Configuración
 
-Laravel's filesystem configuration file is located at `config/filesystems.php`. Within this file, you may configure all of your filesystem "disks". Each disk represents a particular storage driver and storage location. Example configurations for each supported driver are included in the configuration file so you can modify the configuration to reflect your storage preferences and credentials.
+El archivo de configuración del sistema de archivos de Laravel se encuentra en `config/filesystems.php`. Dentro de este archivo puedes configurar todos tus "discos" del sistema de archivos. Cada disco representa un driver de almacenamiento concreto y una ubicación de almacenamiento concreta. En el archivo de configuración se incluyen configuraciones de ejemplo para cada driver compatible, para que puedas modificar la configuración según tus preferencias de almacenamiento y tus credenciales.
 
-The `local` driver interacts with files stored locally on the server running the Laravel application, while the `sftp` storage driver is used for SSH key-based FTP. The `s3` driver is used to write to Amazon's S3 cloud storage service.
+El driver `local` interactúa con los archivos almacenados localmente en el servidor que ejecuta la aplicación de Laravel, mientras que el driver de almacenamiento `sftp` se utiliza para FTP basado en claves SSH. El driver `s3` se utiliza para escribir en el servicio de almacenamiento en la nube S3 de Amazon.
 
 > [!NOTE]
-> You may configure as many disks as you like and may even have multiple disks that use the same driver.
+> Puedes configurar tantos discos como quieras e incluso tener varios discos que utilicen el mismo driver.
 
 <a name="the-local-driver"></a>
-### The Local Driver
+### El driver local
 
-When using the `local` driver, all file operations are relative to the `root` directory defined in your `filesystems` configuration file. By default, this value is set to the `storage/app/private` directory. Therefore, the following method would write to `storage/app/private/example.txt`:
+Al utilizar el driver `local`, todas las operaciones con archivos son relativas al directorio `root` definido en tu archivo de configuración `filesystems`. Por defecto, este valor se establece en el directorio `storage/app/private`. Por lo tanto, el siguiente método escribiría en `storage/app/private/example.txt`:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -53,25 +53,25 @@ Storage::disk('local')->put('example.txt', 'Contents');
 ```
 
 <a name="the-public-disk"></a>
-### The Public Disk
+### El disco público
 
-The `public` disk included in your application's `filesystems` configuration file is intended for files that are going to be publicly accessible. By default, the `public` disk uses the `local` driver and stores its files in `storage/app/public`.
+El disco `public` incluido en el archivo de configuración `filesystems` de tu aplicación está pensado para archivos que van a ser accesibles públicamente. Por defecto, el disco `public` utiliza el driver `local` y almacena sus archivos en `storage/app/public`.
 
-If your `public` disk uses the `local` driver and you want to make these files accessible from the web, you should create a symbolic link from source directory `storage/app/public` to target directory `public/storage`:
+Si tu disco `public` utiliza el driver `local` y quieres que estos archivos sean accesibles desde la web, debes crear un enlace simbólico desde el directorio de origen `storage/app/public` hasta el directorio de destino `public/storage`:
 
-To create the symbolic link, you may use the `storage:link` Artisan command:
+Para crear el enlace simbólico puedes utilizar el comando de Artisan `storage:link`:
 
 ```shell
 php artisan storage:link
 ```
 
-Once a file has been stored and the symbolic link has been created, you can create a URL to the files using the `asset` helper:
+Una vez que un archivo se ha almacenado y el enlace simbólico se ha creado, puedes crear una URL a los archivos utilizando el helper `asset`:
 
 ```php
 echo asset('storage/file.txt');
 ```
 
-You may configure additional symbolic links in your `filesystems` configuration file. Each of the configured links will be created when you run the `storage:link` command:
+Puedes configurar enlaces simbólicos adicionales en tu archivo de configuración `filesystems`. Cada uno de los enlaces configurados se creará cuando ejecutes el comando `storage:link`:
 
 ```php
 'links' => [
@@ -80,25 +80,25 @@ You may configure additional symbolic links in your `filesystems` configuration 
 ],
 ```
 
-The `storage:unlink` command may be used to destroy your configured symbolic links:
+El comando `storage:unlink` puede utilizarse para eliminar tus enlaces simbólicos configurados:
 
 ```shell
 php artisan storage:unlink
 ```
 
 <a name="driver-prerequisites"></a>
-### Driver Prerequisites
+### Requisitos previos del driver
 
 <a name="s3-driver-configuration"></a>
-#### S3 Driver Configuration
+#### Configuración del driver S3
 
-Before using the S3 driver, you will need to install the Flysystem S3 package via the Composer package manager:
+Antes de utilizar el driver S3, necesitarás instalar el paquete S3 de Flysystem mediante el gestor de paquetes Composer:
 
 ```shell
 composer require league/flysystem-aws-s3-v3 "^3.0" --with-all-dependencies
 ```
 
-An S3 disk configuration array is located in your `config/filesystems.php` configuration file. Typically, you should configure your S3 information and credentials using the following environment variables which are referenced by the `config/filesystems.php` configuration file:
+En tu archivo de configuración `config/filesystems.php` se encuentra un array de configuración de disco S3. Normalmente, debes configurar tu información y credenciales de S3 utilizando las siguientes variables de entorno, a las que hace referencia el archivo de configuración `config/filesystems.php`:
 
 ```ini
 AWS_ACCESS_KEY_ID=<your-key-id>
@@ -108,18 +108,18 @@ AWS_BUCKET=<your-bucket-name>
 AWS_USE_PATH_STYLE_ENDPOINT=false
 ```
 
-For convenience, these environment variables match the naming convention used by the AWS CLI.
+Por comodidad, estas variables de entorno coinciden con la convención de nombres utilizada por la AWS CLI.
 
 <a name="ftp-driver-configuration"></a>
-#### FTP Driver Configuration
+#### Configuración del driver FTP
 
-Before using the FTP driver, you will need to install the Flysystem FTP package via the Composer package manager:
+Antes de utilizar el driver FTP, necesitarás instalar el paquete FTP de Flysystem mediante el gestor de paquetes Composer:
 
 ```shell
 composer require league/flysystem-ftp "^3.0"
 ```
 
-Laravel's Flysystem integrations work great with FTP; however, a sample configuration is not included with the framework's default `config/filesystems.php` configuration file. If you need to configure an FTP filesystem, you may use the configuration example below:
+Las integraciones de Laravel con Flysystem funcionan muy bien con FTP; sin embargo, el archivo de configuración `config/filesystems.php` por defecto del framework no incluye una configuración de ejemplo. Si necesitas configurar un sistema de archivos FTP, puedes utilizar el ejemplo de configuración siguiente:
 
 ```php
 'ftp' => [
@@ -138,15 +138,15 @@ Laravel's Flysystem integrations work great with FTP; however, a sample configur
 ```
 
 <a name="sftp-driver-configuration"></a>
-#### SFTP Driver Configuration
+#### Configuración del driver SFTP
 
-Before using the SFTP driver, you will need to install the Flysystem SFTP package via the Composer package manager:
+Antes de utilizar el driver SFTP, necesitarás instalar el paquete SFTP de Flysystem mediante el gestor de paquetes Composer:
 
 ```shell
 composer require league/flysystem-sftp-v3 "^3.0"
 ```
 
-Laravel's Flysystem integrations work great with SFTP; however, a sample configuration is not included with the framework's default `config/filesystems.php` configuration file. If you need to configure an SFTP filesystem, you may use the configuration example below:
+Las integraciones de Laravel con Flysystem funcionan muy bien con SFTP; sin embargo, el archivo de configuración `config/filesystems.php` por defecto del framework no incluye una configuración de ejemplo. Si necesitas configurar un sistema de archivos SFTP, puedes utilizar el ejemplo de configuración siguiente:
 
 ```php
 'sftp' => [
@@ -177,15 +177,15 @@ Laravel's Flysystem integrations work great with SFTP; however, a sample configu
 ```
 
 <a name="scoped-and-read-only-filesystems"></a>
-### Scoped, Read-Only, and Read-Through Filesystems
+### Sistemas de archivos con ámbito, de solo lectura y de lectura a través
 
-Scoped disks allow you to define a filesystem where all paths are automatically prefixed with a given path prefix. Before creating a scoped filesystem disk, you will need to install an additional Flysystem package via the Composer package manager:
+Los discos con ámbito te permiten definir un sistema de archivos en el que todas las rutas se prefijan automáticamente con un prefijo de ruta determinado. Antes de crear un disco de sistema de archivos con ámbito, necesitarás instalar un paquete adicional de Flysystem mediante el gestor de paquetes Composer:
 
 ```shell
 composer require league/flysystem-path-prefixing "^3.0"
 ```
 
-You may create a path scoped instance of any existing filesystem disk by defining a disk that utilizes the `scoped` driver. For example, you may create a disk which scopes your existing `s3` disk to a specific path prefix, and then every file operation using your scoped disk will utilize the specified prefix:
+Puedes crear una instancia con ámbito de ruta de cualquier disco de sistema de archivos existente definiendo un disco que utilice el driver `scoped`. Por ejemplo, puedes crear un disco que limite tu disco `s3` existente a un prefijo de ruta específico, y entonces toda operación con archivos que utilice tu disco con ámbito utilizará el prefijo especificado:
 
 ```php
 's3-videos' => [
@@ -195,13 +195,13 @@ You may create a path scoped instance of any existing filesystem disk by definin
 ],
 ```
 
-"Read-only" disks allow you to create filesystem disks that do not allow write operations. Before using the `read-only` configuration option, you will need to install an additional Flysystem package via the Composer package manager:
+"Los discos de solo lectura" te permiten crear discos de sistema de archivos que no admiten operaciones de escritura. Antes de utilizar la opción de configuración `read-only`, necesitarás instalar un paquete adicional de Flysystem mediante el gestor de paquetes Composer:
 
 ```shell
 composer require league/flysystem-read-only "^3.0"
 ```
 
-Next, you may include the `read-only` configuration option in one or more of your disk's configuration arrays:
+A continuación, puedes incluir la opción de configuración `read-only` en uno o más de los arrays de configuración de tu disco:
 
 ```php
 's3-videos' => [
@@ -211,7 +211,7 @@ Next, you may include the `read-only` configuration option in one or more of you
 ],
 ```
 
-Read-through disks allow you to migrate files between disks without downtime. When reading a file, Laravel checks the primary disk first. If the file only exists on the fallback disk, Laravel reads the file from the fallback disk and copies it to the primary disk for future requests:
+Los discos de lectura a través (read-through) te permiten migrar archivos entre discos sin tiempo de inactividad. Al leer un archivo, Laravel comprueba primero el disco principal. Si el archivo solo existe en el disco de respaldo, Laravel lee el archivo desde el disco de respaldo y lo copia al disco principal para futuras solicitudes:
 
 ```php
 'assets' => [
@@ -221,23 +221,23 @@ Read-through disks allow you to migrate files between disks without downtime. Wh
 ],
 ```
 
-Writes and directory listings target the primary disk. File existence and metadata checks use either disk without copying files to the primary disk. If copying a fallback file to the primary disk fails, the read still succeeds by default. To throw an exception instead, set the `throw_on_promotion_failure` configuration option to `true`.
+Las escrituras y los listados de directorios se dirigen al disco principal. Las comprobaciones de existencia y de metadatos de archivos utilizan cualquiera de los discos sin copiar archivos al disco principal. Si copiar un archivo de respaldo al disco principal falla, la lectura sigue teniendo éxito por defecto. Para lanzar una excepción en su lugar, establece la opción de configuración `throw_on_promotion_failure` en `true`.
 
 <a name="amazon-s3-compatible-filesystems"></a>
-### Amazon S3 Compatible Filesystems
+### Sistemas de archivos compatibles con Amazon S3
 
-By default, your application's `filesystems` configuration file contains a disk configuration for the `s3` disk. In addition to using this disk to interact with [Amazon S3](https://aws.amazon.com/s3/), you may use it to interact with any S3-compatible file storage service such as [RustFS](https://github.com/rustfs/rustfs), [DigitalOcean Spaces](https://www.digitalocean.com/products/spaces/), [Vultr Object Storage](https://www.vultr.com/products/object-storage/), [Cloudflare R2](https://www.cloudflare.com/developer-platform/products/r2/), or [Hetzner Cloud Storage](https://www.hetzner.com/storage/object-storage/).
+Por defecto, el archivo de configuración `filesystems` de tu aplicación contiene una configuración de disco para el disco `s3`. Además de utilizar este disco para interactuar con [Amazon S3](https://aws.amazon.com/s3/), puedes utilizarlo para interactuar con cualquier servicio de almacenamiento de archivos compatible con S3, como [RustFS](https://github.com/rustfs/rustfs), [DigitalOcean Spaces](https://www.digitalocean.com/products/spaces/), [Vultr Object Storage](https://www.vultr.com/products/object-storage/), [Cloudflare R2](https://www.cloudflare.com/developer-platform/products/r2/) o [Hetzner Cloud Storage](https://www.hetzner.com/storage/object-storage/).
 
-Typically, after updating the disk's credentials to match the credentials of the service you are planning to use, you only need to update the value of the `endpoint` configuration option. This option's value is typically defined via the `AWS_ENDPOINT` environment variable:
+Normalmente, después de actualizar las credenciales del disco para que coincidan con las credenciales del servicio que planeas utilizar, solo necesitas actualizar el valor de la opción de configuración `endpoint`. El valor de esta opción suele definirse mediante la variable de entorno `AWS_ENDPOINT`:
 
 ```php
 'endpoint' => env('AWS_ENDPOINT', 'https://rustfs:9000'),
 ```
 
 <a name="obtaining-disk-instances"></a>
-## Obtaining Disk Instances
+## Obtención de instancias de disco
 
-The `Storage` facade may be used to interact with any of your configured disks. For example, you may use the `put` method on the facade to store an avatar on the default disk. If you call methods on the `Storage` facade without first calling the `disk` method, the method will automatically be passed to the default disk:
+La fachada `Storage` puede utilizarse para interactuar con cualquiera de tus discos configurados. Por ejemplo, puedes utilizar el método `put` de la fachada para almacenar un avatar en el disco por defecto. Si llamas a métodos de la fachada `Storage` sin llamar antes al método `disk`, el método se pasará automáticamente al disco por defecto:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -245,16 +245,16 @@ use Illuminate\Support\Facades\Storage;
 Storage::put('avatars/1', $content);
 ```
 
-If your application interacts with multiple disks, you may use the `disk` method on the `Storage` facade to work with files on a particular disk:
+Si tu aplicación interactúa con varios discos, puedes utilizar el método `disk` de la fachada `Storage` para trabajar con archivos en un disco concreto:
 
 ```php
 Storage::disk('s3')->put('avatars/1', $content);
 ```
 
 <a name="on-demand-disks"></a>
-### On-Demand Disks
+### Discos bajo demanda
 
-Sometimes you may wish to create a disk at runtime using a given configuration without that configuration actually being present in your application's `filesystems` configuration file. To accomplish this, you may pass a configuration array to the `Storage` facade's `build` method:
+A veces puede que quieras crear un disco en tiempo de ejecución utilizando una configuración determinada sin que esa configuración esté presente realmente en el archivo de configuración `filesystems` de tu aplicación. Para lograrlo, puedes pasar un array de configuración al método `build` de la fachada `Storage`:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -268,21 +268,21 @@ $disk->put('image.jpg', $content);
 ```
 
 <a name="retrieving-files"></a>
-## Retrieving Files
+## Recuperación de archivos
 
-The `get` method may be used to retrieve the contents of a file. The raw string contents of the file will be returned by the method. Remember, all file paths should be specified relative to the disk's "root" location:
+El método `get` puede utilizarse para obtener el contenido de un archivo. El método devolverá el contenido del archivo como cadena sin procesar. Recuerda que todas las rutas de archivo deben especificarse de forma relativa a la ubicación "root" del disco:
 
 ```php
 $contents = Storage::get('file.jpg');
 ```
 
-If the file you are retrieving contains JSON, you may use the `json` method to retrieve the file and decode its contents:
+Si el archivo que estás obteniendo contiene JSON, puedes utilizar el método `json` para obtener el archivo y decodificar su contenido:
 
 ```php
 $orders = Storage::json('orders.json');
 ```
 
-The `exists` method may be used to determine if a file exists on the disk:
+El método `exists` puede utilizarse para determinar si un archivo existe en el disco:
 
 ```php
 if (Storage::disk('s3')->exists('file.jpg')) {
@@ -290,7 +290,7 @@ if (Storage::disk('s3')->exists('file.jpg')) {
 }
 ```
 
-The `missing` method may be used to determine if a file is missing from the disk:
+El método `missing` puede utilizarse para determinar si un archivo falta en el disco:
 
 ```php
 if (Storage::disk('s3')->missing('file.jpg')) {
@@ -299,9 +299,9 @@ if (Storage::disk('s3')->missing('file.jpg')) {
 ```
 
 <a name="downloading-files"></a>
-### Downloading Files
+### Descarga de archivos
 
-The `download` method may be used to generate a response that forces the user's browser to download the file at the given path. The `download` method accepts a filename as the second argument to the method, which will determine the filename that is seen by the user downloading the file. Finally, you may pass an array of HTTP headers as the third argument to the method:
+El método `download` puede utilizarse para generar una respuesta que obligue al navegador del usuario a descargar el archivo en la ruta indicada. El método `download` acepta un nombre de archivo como segundo argumento del método, que determinará el nombre de archivo que verá el usuario que descarga el archivo. Por último, puedes pasar un array de encabezados HTTP como tercer argumento del método:
 
 ```php
 return Storage::download('file.jpg');
@@ -310,9 +310,9 @@ return Storage::download('file.jpg', $name, $headers);
 ```
 
 <a name="file-urls"></a>
-### File URLs
+### URL de archivos
 
-You may use the `url` method to get the URL for a given file. If you are using the `local` driver, this will typically just prepend `/storage` to the given path and return a relative URL to the file. If you are using the `s3` driver, the fully qualified remote URL will be returned:
+Puedes utilizar el método `url` para obtener la URL de un archivo determinado. Si utilizas el driver `local`, normalmente esto solo antepondrá `/storage` a la ruta indicada y devolverá una URL relativa al archivo. Si utilizas el driver `s3`, se devolverá la URL remota completa:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -320,15 +320,15 @@ use Illuminate\Support\Facades\Storage;
 $url = Storage::url('file.jpg');
 ```
 
-When using the `local` driver, all files that should be publicly accessible should be placed in the `storage/app/public` directory. Furthermore, you should [create a symbolic link](#the-public-disk) at `public/storage` which points to the `storage/app/public` directory.
+Al utilizar el driver `local`, todos los archivos que deben ser accesibles públicamente deben colocarse en el directorio `storage/app/public`. Además, debes [crear un enlace simbólico](#the-public-disk) en `public/storage` que apunte al directorio `storage/app/public`.
 
 > [!WARNING]
-> When using the `local` driver, the return value of `url` is not URL encoded. For this reason, we recommend always storing your files using names that will create valid URLs.
+> Al utilizar el driver `local`, el valor devuelto por `url` no está codificado en URL. Por este motivo, recomendamos almacenar siempre tus archivos con nombres que creen URL válidas.
 
 <a name="url-host-customization"></a>
-#### URL Host Customization
+#### Personalización del host de la URL
 
-If you would like to modify the host for URLs generated using the `Storage` facade, you may add or change the `url` option in the disk's configuration array:
+Si quieres modificar el host de las URL generadas utilizando la fachada `Storage`, puedes añadir o cambiar la opción `url` en el array de configuración del disco:
 
 ```php
 'public' => [
@@ -341,9 +341,9 @@ If you would like to modify the host for URLs generated using the `Storage` faca
 ```
 
 <a name="temporary-urls"></a>
-### Temporary URLs
+### URL temporales
 
-Using the `temporaryUrl` method, you may create temporary URLs to files stored using the `local` and `s3` drivers. This method accepts a path and a `DateTime` instance specifying when the URL should expire:
+Utilizando el método `temporaryUrl`, puedes crear URL temporales a archivos almacenados utilizando los drivers `local` y `s3`. Este método acepta una ruta y una instancia de `DateTime` que especifica cuándo debe caducar la URL:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -354,9 +354,9 @@ $url = Storage::temporaryUrl(
 ```
 
 <a name="enabling-local-temporary-urls"></a>
-#### Enabling Local Temporary URLs
+#### Habilitación de URL temporales locales
 
-If you started developing your application before support for temporary URLs was introduced to the `local` driver, you may need to enable local temporary URLs. To do so, add the `serve` option to your `local` disk's configuration array within the `config/filesystems.php` configuration file:
+Si empezaste a desarrollar tu aplicación antes de que se introdujera la compatibilidad con URL temporales en el driver `local`, puede que necesites habilitar las URL temporales locales. Para hacerlo, añade la opción `serve` al array de configuración de tu disco `local` dentro del archivo de configuración `config/filesystems.php`:
 
 ```php
 'local' => [
@@ -368,9 +368,9 @@ If you started developing your application before support for temporary URLs was
 ```
 
 <a name="s3-request-parameters"></a>
-#### S3 Request Parameters
+#### Parámetros de solicitud S3
 
-If you need to specify additional [S3 request parameters](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectGET.html#RESTObjectGET-requests), you may pass the array of request parameters as the third argument to the `temporaryUrl` method:
+Si necesitas especificar [parámetros de solicitud S3](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectGET.html#RESTObjectGET-requests) adicionales, puedes pasar el array de parámetros de solicitud como tercer argumento del método `temporaryUrl`:
 
 ```php
 $url = Storage::temporaryUrl(
@@ -384,9 +384,9 @@ $url = Storage::temporaryUrl(
 ```
 
 <a name="customizing-temporary-urls"></a>
-#### Customizing Temporary URLs
+#### Personalización de URL temporales
 
-If you need to customize how temporary URLs are created for a specific storage disk, you can use the `buildTemporaryUrlsUsing` method. For example, this can be useful if you have a controller that allows you to download files stored via a disk that doesn't typically support temporary URLs. Usually, this method should be called from the `boot` method of a service provider:
+Si necesitas personalizar cómo se crean las URL temporales para un disco de almacenamiento concreto, puedes utilizar el método `buildTemporaryUrlsUsing`. Por ejemplo, esto puede ser útil si tienes un controlador que te permite descargar archivos almacenados mediante un disco que normalmente no admite URL temporales. Normalmente, este método debe llamarse desde el método `boot` de un proveedor de servicios:
 
 ```php
 <?php
@@ -419,12 +419,12 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="temporary-upload-urls"></a>
-#### Temporary Upload URLs
+#### URL temporales de subida
 
 > [!WARNING]
-> The ability to generate temporary upload URLs is only supported by the `s3` and `local` drivers.
+> La capacidad de generar URL temporales de subida solo es compatible con los drivers `s3` y `local`.
 
-If you need to generate a temporary URL that can be used to upload a file directly from your client-side application, you may use the `temporaryUploadUrl` method. This method accepts a path and a `DateTime` instance specifying when the URL should expire. The `temporaryUploadUrl` method returns an associative array which may be destructured into the upload URL and the headers that should be included with the upload request:
+Si necesitas generar una URL temporal que pueda utilizarse para subir un archivo directamente desde tu aplicación del lado del cliente, puedes utilizar el método `temporaryUploadUrl`. Este método acepta una ruta y una instancia de `DateTime` que especifica cuándo debe caducar la URL. El método `temporaryUploadUrl` devuelve un array asociativo que puede desestructurarse en la URL de subida y los encabezados que deben incluirse en la solicitud de subida:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -434,12 +434,12 @@ use Illuminate\Support\Facades\Storage;
 );
 ```
 
-This method is primarily useful in serverless environments that require the client-side application to directly upload files to a cloud storage system such as Amazon S3.
+Este método es principalmente útil en entornos sin servidor que requieren que la aplicación del lado del cliente suba archivos directamente a un sistema de almacenamiento en la nube como Amazon S3.
 
 <a name="file-metadata"></a>
-### File Metadata
+### Metadatos de archivos
 
-In addition to reading and writing files, Laravel can also provide information about the files themselves. For example, the `size` method may be used to get the size of a file in bytes:
+Además de leer y escribir archivos, Laravel también puede proporcionar información sobre los propios archivos. Por ejemplo, el método `size` puede utilizarse para obtener el tamaño de un archivo en bytes:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -447,22 +447,22 @@ use Illuminate\Support\Facades\Storage;
 $size = Storage::size('file.jpg');
 ```
 
-The `lastModified` method returns the UNIX timestamp of the last time the file was modified:
+El método `lastModified` devuelve la marca de tiempo UNIX de la última vez que se modificó el archivo:
 
 ```php
 $time = Storage::lastModified('file.jpg');
 ```
 
-The MIME type of a given file may be obtained via the `mimeType` method:
+El tipo MIME de un archivo determinado puede obtenerse mediante el método `mimeType`:
 
 ```php
 $mime = Storage::mimeType('file.jpg');
 ```
 
 <a name="file-paths"></a>
-#### File Paths
+#### Rutas de archivo
 
-You may use the `path` method to get the path for a given file. If you are using the `local` driver, this will return the absolute path to the file. If you are using the `s3` driver, this method will return the relative path to the file in the S3 bucket:
+Puedes utilizar el método `path` para obtener la ruta de un archivo determinado. Si utilizas el driver `local`, esto devolverá la ruta absoluta al archivo. Si utilizas el driver `s3`, este método devolverá la ruta relativa al archivo en el bucket de S3:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -471,9 +471,9 @@ $path = Storage::path('file.jpg');
 ```
 
 <a name="storing-files"></a>
-## Storing Files
+## Almacenamiento de archivos
 
-The `put` method may be used to store file contents on a disk. You may also pass a PHP `resource` to the `put` method, which will use Flysystem's underlying stream support. Remember, all file paths should be specified relative to the "root" location configured for the disk:
+El método `put` puede utilizarse para almacenar el contenido de un archivo en un disco. También puedes pasar un `resource` de PHP al método `put`, que utilizará la compatibilidad con flujos subyacente de Flysystem. Recuerda que todas las rutas de archivo deben especificarse de forma relativa a la ubicación "root" configurada para el disco:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -484,9 +484,9 @@ Storage::put('file.jpg', $resource);
 ```
 
 <a name="failed-writes"></a>
-#### Failed Writes
+#### Escrituras fallidas
 
-If the `put` method (or other "write" operations) is unable to write the file to disk, `false` will be returned:
+Si el método `put` (u otras operaciones de "escritura") no puede escribir el archivo en el disco, se devolverá `false`:
 
 ```php
 if (! Storage::put('file.jpg', $contents)) {
@@ -494,7 +494,7 @@ if (! Storage::put('file.jpg', $contents)) {
 }
 ```
 
-If you wish, you may define the `throw` option within your filesystem disk's configuration array. When this option is defined as `true`, "write" methods such as `put` will throw an instance of `League\Flysystem\UnableToWriteFile` when write operations fail:
+Si lo deseas, puedes definir la opción `throw` dentro del array de configuración del disco de tu sistema de archivos. Cuando esta opción se define como `true`, los métodos de "escritura" como `put` lanzarán una instancia de `League\Flysystem\UnableToWriteFile` cuando fallen las operaciones de escritura:
 
 ```php
 'public' => [
@@ -504,7 +504,7 @@ If you wish, you may define the `throw` option within your filesystem disk's con
 ],
 ```
 
-Alternatively, you may define the `report` option within your filesystem disk's configuration array. When this option is defined as `true`, Laravel will log the underlying exception using your application's exception handler when a "write" operation fails, without throwing the exception or interrupting the write operation's return value:
+Como alternativa, puedes definir la opción `report` dentro del array de configuración del disco de tu sistema de archivos. Cuando esta opción se define como `true`, Laravel registrará la excepción subyacente utilizando el manejador de excepciones de tu aplicación cuando falle una operación de "escritura", sin lanzar la excepción ni interrumpir el valor devuelto por la operación de escritura:
 
 ```php
 'public' => [
@@ -514,12 +514,12 @@ Alternatively, you may define the `report` option within your filesystem disk's 
 ],
 ```
 
-If neither the `throw` nor `report` options are defined, the disk will silently return `false` on failure and the underlying exception will not be thrown or logged.
+Si no se define ninguna de las opciones `throw` ni `report`, el disco devolverá silenciosamente `false` en caso de fallo y la excepción subyacente no se lanzará ni se registrará.
 
 <a name="prepending-appending-to-files"></a>
-### Prepending and Appending To Files
+### Incorporar contenido al principio y al final de los archivos
 
-The `prepend` and `append` methods allow you to write to the beginning or end of a file:
+Los métodos `prepend` y `append` te permiten escribir al principio o al final de un archivo:
 
 ```php
 Storage::prepend('file.log', 'Prepended Text');
@@ -528,9 +528,9 @@ Storage::append('file.log', 'Appended Text');
 ```
 
 <a name="copying-moving-files"></a>
-### Copying and Moving Files
+### Copia y traslado de archivos
 
-The `copy` method may be used to copy an existing file to a new location on the disk, while the `move` method may be used to rename or move an existing file to a new location:
+El método `copy` puede utilizarse para copiar un archivo existente a una nueva ubicación en el disco, mientras que el método `move` puede utilizarse para renombrar o mover un archivo existente a una nueva ubicación:
 
 ```php
 Storage::copy('old/file.jpg', 'new/file.jpg');
@@ -538,7 +538,7 @@ Storage::copy('old/file.jpg', 'new/file.jpg');
 Storage::move('old/file.jpg', 'new/file.jpg');
 ```
 
-You may use the `copyToDisk` and `moveToDisk` methods to copy or move a file to another disk. The source file's path will be used on the destination disk unless you provide a third argument:
+Puedes utilizar los métodos `copyToDisk` y `moveToDisk` para copiar o mover un archivo a otro disco. Se utilizará la ruta del archivo de origen en el disco de destino, a menos que proporciones un tercer argumento:
 
 ```php
 Storage::disk('local')->copyToDisk('s3', 'reports/report.csv');
@@ -548,7 +548,7 @@ Storage::disk('local')->moveToDisk(
 );
 ```
 
-If you need to specify [visibility](#file-visibility) or driver-specific options, such as S3's `CacheControl` header, for the file on the destination disk, you may pass them as the fourth argument. You may provide a string to specify only the visibility, or an array of options:
+Si necesitas especificar la [visibilidad](#file-visibility) u opciones específicas del driver, como el encabezado `CacheControl` de S3, para el archivo en el disco de destino, puedes pasarlas como cuarto argumento. Puedes proporcionar una cadena para especificar solo la visibilidad, o un array de opciones:
 
 ```php
 Storage::disk('local')->moveToDisk('s3', 'tmp/avatar.jpg', 'avatars/1.jpg', 'public');
@@ -560,9 +560,9 @@ Storage::disk('local')->copyToDisk('s3', 'tmp/report.pdf', 'reports/report.pdf',
 ```
 
 <a name="automatic-streaming"></a>
-### Automatic Streaming
+### Streaming automático
 
-Streaming files to storage offers significantly reduced memory usage. If you would like Laravel to automatically manage streaming a given file to your storage location, you may use the `putFile` or `putFileAs` method. This method accepts either an `Illuminate\Http\File` or `Illuminate\Http\UploadedFile` instance and will automatically stream the file to your desired location:
+Transmitir archivos al almacenamiento ofrece un uso de memoria significativamente reducido. Si quieres que Laravel gestione automáticamente la transmisión de un archivo determinado a tu ubicación de almacenamiento, puedes utilizar el método `putFile` o `putFileAs`. Este método acepta una instancia de `Illuminate\Http\File` o de `Illuminate\Http\UploadedFile` y transmitirá automáticamente el archivo a la ubicación que desees:
 
 ```php
 use Illuminate\Http\File;
@@ -575,18 +575,18 @@ $path = Storage::putFile('photos', new File('/path/to/photo'));
 $path = Storage::putFileAs('photos', new File('/path/to/photo'), 'photo.jpg');
 ```
 
-There are a few important things to note about the `putFile` method. Note that we only specified a directory name and not a filename. By default, the `putFile` method will generate a unique ID to serve as the filename. The file's extension will be determined by examining the file's MIME type. The path to the file will be returned by the `putFile` method so you can store the path, including the generated filename, in your database.
+Hay algunas cosas importantes que debes tener en cuenta sobre el método `putFile`. Ten en cuenta que solo especificamos un nombre de directorio y no un nombre de archivo. Por defecto, el método `putFile` generará un ID único que servirá como nombre de archivo. La extensión del archivo se determinará examinando el tipo MIME del archivo. El método `putFile` devolverá la ruta al archivo, para que puedas almacenar la ruta, incluido el nombre de archivo generado, en tu base de datos.
 
-The `putFile` and `putFileAs` methods also accept an argument to specify the "visibility" of the stored file. This is particularly useful if you are storing the file on a cloud disk such as Amazon S3 and would like the file to be publicly accessible via generated URLs:
+Los métodos `putFile` y `putFileAs` también aceptan un argumento para especificar la "visibilidad" del archivo almacenado. Esto es especialmente útil si almacenas el archivo en un disco en la nube como Amazon S3 y quieres que el archivo sea accesible públicamente mediante URL generadas:
 
 ```php
 Storage::putFile('photos', new File('/path/to/photo'), 'public');
 ```
 
 <a name="file-uploads"></a>
-### File Uploads
+### Subida de archivos
 
-In web applications, one of the most common use-cases for storing files is storing user uploaded files such as photos and documents. Laravel makes it very easy to store uploaded files using the `store` method on an uploaded file instance. Call the `store` method with the path at which you wish to store the uploaded file:
+En las aplicaciones web, uno de los casos de uso más comunes para almacenar archivos es almacenar archivos subidos por el usuario, como fotos y documentos. Laravel hace que almacenar archivos subidos sea muy sencillo utilizando el método `store` en una instancia de archivo subido. Llama al método `store` con la ruta en la que deseas almacenar el archivo subido:
 
 ```php
 <?php
@@ -609,18 +609,18 @@ class UserAvatarController extends Controller
 }
 ```
 
-There are a few important things to note about this example. Note that we only specified a directory name, not a filename. By default, the `store` method will generate a unique ID to serve as the filename. The file's extension will be determined by examining the file's MIME type. The path to the file will be returned by the `store` method so you can store the path, including the generated filename, in your database.
+Hay algunas cosas importantes que debes tener en cuenta sobre este ejemplo. Ten en cuenta que solo especificamos un nombre de directorio, no un nombre de archivo. Por defecto, el método `store` generará un ID único que servirá como nombre de archivo. La extensión del archivo se determinará examinando el tipo MIME del archivo. El método `store` devolverá la ruta al archivo, para que puedas almacenar la ruta, incluido el nombre de archivo generado, en tu base de datos.
 
-You may also call the `putFile` method on the `Storage` facade to perform the same file storage operation as the example above:
+También puedes llamar al método `putFile` de la fachada `Storage` para realizar la misma operación de almacenamiento de archivos que el ejemplo anterior:
 
 ```php
 $path = Storage::putFile('avatars', $request->file('avatar'));
 ```
 
 <a name="specifying-a-file-name"></a>
-#### Specifying a File Name
+#### Especificación de un nombre de archivo
 
-If you do not want a filename to be automatically assigned to your stored file, you may use the `storeAs` method, which receives the path, the filename, and the (optional) disk as its arguments:
+Si no quieres que se asigne automáticamente un nombre de archivo a tu archivo almacenado, puedes utilizar el método `storeAs`, que recibe la ruta, el nombre de archivo y el disco (opcional) como argumentos:
 
 ```php
 $path = $request->file('avatar')->storeAs(
@@ -628,7 +628,7 @@ $path = $request->file('avatar')->storeAs(
 );
 ```
 
-You may also use the `putFileAs` method on the `Storage` facade, which will perform the same file storage operation as the example above:
+También puedes utilizar el método `putFileAs` de la fachada `Storage`, que realizará la misma operación de almacenamiento de archivos que el ejemplo anterior:
 
 ```php
 $path = Storage::putFileAs(
@@ -637,15 +637,15 @@ $path = Storage::putFileAs(
 ```
 
 > [!WARNING]
-> Never derive the filename argument of `storeAs` or `putFileAs` from user-supplied input. An attacker could supply a name such as `shell.php`, causing the stored file to be executed as PHP if it is web-accessible. Use `hashName()` or a system-generated identifier for the stored filename, and persist the original name separately if you need to display it.
+> Nunca derives el argumento de nombre de archivo de `storeAs` o `putFileAs` de una entrada suministrada por el usuario. Un atacante podría suministrar un nombre como `shell.php`, lo que haría que el archivo almacenado se ejecutara como PHP si es accesible desde la web. Utiliza `hashName()` o un identificador generado por el sistema para el nombre de archivo almacenado, y conserva el nombre original por separado si necesitas mostrarlo.
 
 > [!WARNING]
-> Unprintable and invalid unicode characters will automatically be removed from file paths. Therefore, you may wish to sanitize your file paths before passing them to Laravel's file storage methods. File paths are normalized using the `League\Flysystem\WhitespacePathNormalizer::normalizePath` method.
+> Los caracteres Unicode no imprimibles y no válidos se eliminarán automáticamente de las rutas de archivo. Por lo tanto, puede que quieras sanear tus rutas de archivo antes de pasarlas a los métodos de almacenamiento de archivos de Laravel. Las rutas de archivo se normalizan utilizando el método `League\Flysystem\WhitespacePathNormalizer::normalizePath`.
 
 <a name="specifying-a-disk"></a>
-#### Specifying a Disk
+#### Especificación de un disco
 
-By default, this uploaded file's `store` method will use your default disk. If you would like to specify another disk, pass the disk name as the second argument to the `store` method:
+Por defecto, el método `store` de este archivo subido utilizará tu disco por defecto. Si quieres especificar otro disco, pasa el nombre del disco como segundo argumento al método `store`:
 
 ```php
 $path = $request->file('avatar')->store(
@@ -653,7 +653,7 @@ $path = $request->file('avatar')->store(
 );
 ```
 
-If you are using the `storeAs` method, you may pass the disk name as the third argument to the method:
+Si utilizas el método `storeAs`, puedes pasar el nombre del disco como tercer argumento del método:
 
 ```php
 $path = $request->file('avatar')->storeAs(
@@ -664,9 +664,9 @@ $path = $request->file('avatar')->storeAs(
 ```
 
 <a name="other-uploaded-file-information"></a>
-#### Other Uploaded File Information
+#### Otra información sobre el archivo subido
 
-If you would like to get the original name and extension of the uploaded file, you may do so using the `getClientOriginalName` and `getClientOriginalExtension` methods:
+Si quieres obtener el nombre y la extensión originales del archivo subido, puedes hacerlo utilizando los métodos `getClientOriginalName` y `getClientOriginalExtension`:
 
 ```php
 $file = $request->file('avatar');
@@ -675,7 +675,7 @@ $name = $file->getClientOriginalName();
 $extension = $file->getClientOriginalExtension();
 ```
 
-However, keep in mind that the `getClientOriginalName` and `getClientOriginalExtension` methods are considered unsafe, as the file name and extension may be tampered with by a malicious user. For this reason, you should typically prefer the `hashName` and `extension` methods to get a name and an extension for the given file upload:
+Sin embargo, ten en cuenta que los métodos `getClientOriginalName` y `getClientOriginalExtension` se consideran inseguros, ya que el usuario malintencionado puede manipular el nombre de archivo y la extensión. Por este motivo, normalmente debes preferir los métodos `hashName` y `extension` para obtener un nombre y una extensión para la subida de archivo dada:
 
 ```php
 $file = $request->file('avatar');
@@ -685,11 +685,11 @@ $extension = $file->extension(); // Determine the file's extension based on the 
 ```
 
 <a name="file-visibility"></a>
-### File Visibility
+### Visibilidad de archivos
 
-In Laravel's Flysystem integration, "visibility" is an abstraction of file permissions across multiple platforms. Files may either be declared `public` or `private`. When a file is declared `public`, you are indicating that the file should generally be accessible to others. For example, when using the S3 driver, you may retrieve URLs for `public` files.
+En la integración de Laravel con Flysystem, la "visibilidad" es una abstracción de los permisos de archivo en múltiples plataformas. Los archivos pueden declararse `public` o `private`. Cuando un archivo se declara `public`, estás indicando que el archivo debe ser generalmente accesible para otros. Por ejemplo, cuando utilizas el driver S3, puedes recuperar URL para archivos `public`.
 
-You can set the visibility when writing the file via the `put` method:
+Puedes establecer la visibilidad al escribir el archivo mediante el método `put`:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -697,7 +697,7 @@ use Illuminate\Support\Facades\Storage;
 Storage::put('file.jpg', $contents, 'public');
 ```
 
-If the file has already been stored, its visibility can be retrieved and set via the `getVisibility` and `setVisibility` methods:
+Si el archivo ya se ha almacenado, su visibilidad puede recuperarse y establecerse mediante los métodos `getVisibility` y `setVisibility`:
 
 ```php
 $visibility = Storage::getVisibility('file.jpg');
@@ -705,7 +705,7 @@ $visibility = Storage::getVisibility('file.jpg');
 Storage::setVisibility('file.jpg', 'public');
 ```
 
-When interacting with uploaded files, you may use the `storePublicly` and `storePubliclyAs` methods to store the uploaded file with `public` visibility:
+Al interactuar con archivos subidos, puedes utilizar los métodos `storePublicly` y `storePubliclyAs` para almacenar el archivo subido con visibilidad `public`:
 
 ```php
 $path = $request->file('avatar')->storePublicly('avatars', 's3');
@@ -718,9 +718,9 @@ $path = $request->file('avatar')->storePubliclyAs(
 ```
 
 <a name="image-manipulation"></a>
-### Image Manipulation
+### Manipulación de imágenes
 
-If you need to resize, crop, or convert an uploaded image before storing it, you may use Laravel's [image manipulation features](/docs/{{version}}/images):
+Si necesitas redimensionar, recortar o convertir una imagen subida antes de almacenarla, puedes utilizar las [funciones de manipulación de imágenes](/docs/{{version}}/images) de Laravel:
 
 ```php
 $path = $request->image('avatar')
@@ -729,16 +729,16 @@ $path = $request->image('avatar')
     ->storePublicly('avatars', 'public');
 ```
 
-You may also create an image instance from a file already stored on one of your filesystem disks:
+También puedes crear una instancia de imagen a partir de un archivo ya almacenado en uno de tus discos del sistema de archivos:
 
 ```php
 $image = Storage::disk('public')->image('avatars/photo.jpg');
 ```
 
 <a name="local-files-and-visibility"></a>
-#### Local Files and Visibility
+#### Archivos locales y visibilidad
 
-When using the `local` driver, `public` [visibility](#file-visibility) translates to `0755` permissions for directories and `0644` permissions for files. You can modify the permissions mappings in your application's `filesystems` configuration file:
+Al utilizar el driver `local`, la [visibilidad](#file-visibility) `public` se traduce en permisos `0755` para directorios y permisos `0644` para archivos. Puedes modificar las asignaciones de permisos en el archivo de configuración `filesystems` de tu aplicación:
 
 ```php
 'local' => [
@@ -759,9 +759,9 @@ When using the `local` driver, `public` [visibility](#file-visibility) translate
 ```
 
 <a name="deleting-files"></a>
-## Deleting Files
+## Eliminación de archivos
 
-The `delete` method accepts a single filename or an array of files to delete:
+El método `delete` acepta un único nombre de archivo o un array de archivos para eliminar:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -771,7 +771,7 @@ Storage::delete('file.jpg');
 Storage::delete(['file.jpg', 'file2.jpg']);
 ```
 
-If necessary, you may specify the disk that the file should be deleted from:
+Si es necesario, puedes especificar el disco desde el que debe eliminarse el archivo:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -780,12 +780,12 @@ Storage::disk('s3')->delete('path/file.jpg');
 ```
 
 <a name="directories"></a>
-## Directories
+## Directorios
 
 <a name="get-all-files-within-a-directory"></a>
-#### Get All Files Within a Directory
+#### Obtener todos los archivos dentro de un directorio
 
-The `files` method returns an array of all files within a given directory. If you would like to retrieve a list of all files within a given directory including subdirectories, you may use the `allFiles` method:
+El método `files` devuelve un array de todos los archivos dentro de un directorio determinado. Si quieres recuperar una lista de todos los archivos dentro de un directorio determinado, incluidos los subdirectorios, puedes utilizar el método `allFiles`:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -796,9 +796,9 @@ $files = Storage::allFiles($directory);
 ```
 
 <a name="get-all-directories-within-a-directory"></a>
-#### Get All Directories Within a Directory
+#### Obtener todos los directorios dentro de un directorio
 
-The `directories` method returns an array of all directories within a given directory. If you would like to retrieve a list of all directories within a given directory including subdirectories, you may use the `allDirectories` method:
+El método `directories` devuelve un array de todos los directorios dentro de un directorio determinado. Si quieres recuperar una lista de todos los directorios dentro de un directorio determinado, incluidos los subdirectorios, puedes utilizar el método `allDirectories`:
 
 ```php
 $directories = Storage::directories($directory);
@@ -807,27 +807,27 @@ $directories = Storage::allDirectories($directory);
 ```
 
 <a name="create-a-directory"></a>
-#### Create a Directory
+#### Crear un directorio
 
-The `makeDirectory` method will create the given directory, including any needed subdirectories:
+El método `makeDirectory` creará el directorio indicado, incluidos los subdirectorios necesarios:
 
 ```php
 Storage::makeDirectory($directory);
 ```
 
 <a name="delete-a-directory"></a>
-#### Delete a Directory
+#### Eliminar un directorio
 
-Finally, the `deleteDirectory` method may be used to remove a directory and all of its files:
+Por último, el método `deleteDirectory` puede utilizarse para eliminar un directorio y todos sus archivos:
 
 ```php
 Storage::deleteDirectory($directory);
 ```
 
 <a name="testing"></a>
-## Testing
+## Pruebas
 
-The `Storage` facade's `fake` method allows you to easily generate a fake disk that, combined with the file generation utilities of the `Illuminate\Http\UploadedFile` class, greatly simplifies the testing of file uploads. For example:
+El método `fake` de la fachada `Storage` te permite generar fácilmente un disco falso que, combinado con las utilidades de generación de archivos de la clase `Illuminate\Http\UploadedFile`, simplifica enormemente la prueba de la subida de archivos. Por ejemplo:
 
 ```php tab=Pest
 <?php
@@ -902,23 +902,23 @@ class ExampleTest extends TestCase
 }
 ```
 
-By default, the `fake` method will delete all files in its temporary directory. If you would like to keep these files, you may use the "persistentFake" method instead. For more information on testing file uploads, you may consult the [HTTP testing documentation's information on file uploads](/docs/{{version}}/http-tests#testing-file-uploads).
+Por defecto, el método `fake` eliminará todos los archivos de su directorio temporal. Si quieres conservar estos archivos, puedes utilizar el método "persistentFake" en su lugar. Para obtener más información sobre la prueba de la subida de archivos, puedes consultar la [información sobre la subida de archivos de la documentación de pruebas HTTP](/docs/{{version}}/http-tests#testing-file-uploads).
 
 > [!WARNING]
-> The `image` method requires the [GD extension](https://www.php.net/manual/en/book.image.php).
+> El método `image` requiere la [extensión GD](https://www.php.net/manual/en/book.image.php).
 
 <a name="custom-filesystems"></a>
-## Custom Filesystems
+## Sistemas de archivos personalizados
 
-Laravel's Flysystem integration provides support for several "drivers" out of the box; however, Flysystem is not limited to these and has adapters for many other storage systems. You can create a custom driver if you want to use one of these additional adapters in your Laravel application.
+La integración de Laravel con Flysystem proporciona compatibilidad con varios "drivers" de forma inmediata; sin embargo, Flysystem no se limita a estos y tiene adaptadores para muchos otros sistemas de almacenamiento. Puedes crear un driver personalizado si quieres utilizar uno de estos adaptadores adicionales en tu aplicación de Laravel.
 
-In order to define a custom filesystem you will need a Flysystem adapter. Let's add a community maintained Dropbox adapter to our project:
+Para definir un sistema de archivos personalizado necesitarás un adaptador de Flysystem. Añadamos un adaptador de Dropbox mantenido por la comunidad a nuestro proyecto:
 
 ```shell
 composer require spatie/flysystem-dropbox
 ```
 
-Next, you can register the driver within the `boot` method of one of your application's [service providers](/docs/{{version}}/providers). To accomplish this, you should use the `extend` method of the `Storage` facade:
+A continuación, puedes registrar el driver dentro del método `boot` de uno de los [proveedores de servicios](/docs/{{version}}/providers) de tu aplicación. Para lograrlo, debes utilizar el método `extend` de la fachada `Storage`:
 
 ```php
 <?php
@@ -963,6 +963,6 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-The first argument of the `extend` method is the name of the driver and the second is a closure that receives the `$app` and `$config` variables. The closure must return an instance of `Illuminate\Filesystem\FilesystemAdapter`. The `$config` variable contains the values defined in `config/filesystems.php` for the specified disk.
+El primer argumento del método `extend` es el nombre del driver y el segundo es un cierre que recibe las variables `$app` y `$config`. El cierre debe devolver una instancia de `Illuminate\Filesystem\FilesystemAdapter`. La variable `$config` contiene los valores definidos en `config/filesystems.php` para el disco especificado.
 
-Once you have created and registered the extension's service provider, you may use the `dropbox` driver in your `config/filesystems.php` configuration file.
+Una vez que hayas creado y registrado el proveedor de servicios de la extensión, puedes utilizar el driver `dropbox` en tu archivo de configuración `config/filesystems.php`.

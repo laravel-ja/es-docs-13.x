@@ -1,127 +1,127 @@
-# Authentication
+# Autenticación
 
-- [Introduction](#introduction)
-    - [Starter Kits](#starter-kits)
-    - [Database Considerations](#introduction-database-considerations)
-    - [Ecosystem Overview](#ecosystem-overview)
-- [Authentication Quickstart](#authentication-quickstart)
-    - [Install a Starter Kit](#install-a-starter-kit)
-    - [Retrieving the Authenticated User](#retrieving-the-authenticated-user)
-    - [Protecting Routes](#protecting-routes)
-    - [Login Throttling](#login-throttling)
-- [Manually Authenticating Users](#authenticating-users)
-    - [Remembering Users](#remembering-users)
-    - [Other Authentication Methods](#other-authentication-methods)
-- [HTTP Basic Authentication](#http-basic-authentication)
-    - [Stateless HTTP Basic Authentication](#stateless-http-basic-authentication)
-- [Logging Out](#logging-out)
-    - [Invalidating Sessions on Other Devices](#invalidating-sessions-on-other-devices)
-- [Password Confirmation](#password-confirmation)
-    - [Configuration](#password-confirmation-configuration)
-    - [Routing](#password-confirmation-routing)
-    - [Protecting Routes](#password-confirmation-protecting-routes)
-- [Adding Custom Guards](#adding-custom-guards)
-    - [Closure Request Guards](#closure-request-guards)
-- [Adding Custom User Providers](#adding-custom-user-providers)
-    - [The User Provider Contract](#the-user-provider-contract)
-    - [The Authenticatable Contract](#the-authenticatable-contract)
-- [Automatic Password Rehashing](#automatic-password-rehashing)
-- [Social Authentication](/docs/{{version}}/socialite)
-- [Events](#events)
+- [Introducción](#introduction)
+    - [Kits de inicio](#starter-kits)
+    - [Consideraciones sobre la base de datos](#introduction-database-considerations)
+    - [Resumen del ecosistema](#ecosystem-overview)
+- [Guía rápida de autenticación](#authentication-quickstart)
+    - [Instalar un kit de inicio](#install-a-starter-kit)
+    - [Obtener el usuario autenticado](#retrieving-the-authenticated-user)
+    - [Proteger rutas](#protecting-routes)
+    - [Limitación de intentos de inicio de sesión](#login-throttling)
+- [Autenticar usuarios manualmente](#authenticating-users)
+    - [Recordar usuarios](#remembering-users)
+    - [Otros métodos de autenticación](#other-authentication-methods)
+- [Autenticación HTTP básica](#http-basic-authentication)
+    - [Autenticación HTTP básica sin estado](#stateless-http-basic-authentication)
+- [Cerrar sesión](#logging-out)
+    - [Invalidar sesiones en otros dispositivos](#invalidating-sessions-on-other-devices)
+- [Confirmación de la contraseña](#password-confirmation)
+    - [Configuración](#password-confirmation-configuration)
+    - [Enrutamiento](#password-confirmation-routing)
+    - [Proteger rutas](#password-confirmation-protecting-routes)
+- [Añadir guards personalizados](#adding-custom-guards)
+    - [Guards de solicitud por cierre](#closure-request-guards)
+- [Añadir proveedores de usuario personalizados](#adding-custom-user-providers)
+    - [El contrato del proveedor de usuario](#the-user-provider-contract)
+    - [El contrato Authenticatable](#the-authenticatable-contract)
+- [Recálculo automático del hash de la contraseña](#automatic-password-rehashing)
+- [Autenticación social](/docs/{{version}}/socialite)
+- [Eventos](#events)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Many web applications provide a way for their users to authenticate with the application and "login". Implementing this feature in web applications can be a complex and potentially risky endeavor. For this reason, Laravel strives to give you the tools you need to implement authentication quickly, securely, and easily.
+Muchas aplicaciones web ofrecen a sus usuarios una forma de autenticarse en la aplicación e «iniciar sesión». Implementar esta funcionalidad en aplicaciones web puede ser una tarea compleja y potencialmente arriesgada. Por este motivo, Laravel procura ofrecerle las herramientas necesarias para implementar la autenticación de forma rápida, segura y sencilla.
 
-At its core, Laravel's authentication facilities are made up of "guards" and "providers". Guards define how users are authenticated for each request. For example, Laravel ships with a `session` guard which maintains state using session storage and cookies.
+En esencia, las funcionalidades de autenticación de Laravel se componen de «guards» y «proveedores». Los guards definen cómo se autentica a los usuarios en cada solicitud. Por ejemplo, Laravel incluye un guard `session`, que mantiene el estado mediante el almacenamiento de sesión y las cookies.
 
-Providers define how users are retrieved from your persistent storage. Laravel ships with support for retrieving users using [Eloquent](/docs/{{version}}/eloquent) and the database query builder. However, you are free to define additional providers as needed for your application.
+Los proveedores definen cómo se obtienen los usuarios de su almacenamiento persistente. Laravel incluye soporte para obtener usuarios mediante [Eloquent](/docs/{{version}}/eloquent) y el constructor de consultas de la base de datos. Sin embargo, puede definir proveedores adicionales según las necesidades de su aplicación.
 
-Your application's authentication configuration file is located at `config/auth.php`. This file contains several well-documented options for tweaking the behavior of Laravel's authentication services.
+El archivo de configuración de autenticación de su aplicación se encuentra en `config/auth.php`. Este archivo contiene varias opciones bien documentadas para ajustar el comportamiento de los servicios de autenticación de Laravel.
 
 > [!NOTE]
-> Guards and providers should not be confused with "roles" and "permissions". To learn more about authorizing user actions via permissions, please refer to the [authorization](/docs/{{version}}/authorization) documentation.
+> Los guards y los proveedores no deben confundirse con los «roles» y los «permisos». Para obtener más información sobre cómo autorizar las acciones de los usuarios mediante permisos, consulte la documentación sobre [autorización](/docs/{{version}}/authorization).
 
 <a name="starter-kits"></a>
-### Starter Kits
+### Kits de inicio
 
-Want to get started fast? Install a [Laravel application starter kit](/docs/{{version}}/starter-kits) in a fresh Laravel application. After migrating your database, navigate your browser to `/register` or any other URL that is assigned to your application. The starter kits will take care of scaffolding your entire authentication system!
+¿Desea empezar rápidamente? Instale un [kit de inicio de aplicaciones de Laravel](/docs/{{version}}/starter-kits) en una aplicación de Laravel nueva. Después de migrar su base de datos, navegue con su navegador hasta `/register` o cualquier otra URL asignada a su aplicación. ¡Los kits de inicio se encargarán de generar todo su sistema de autenticación!
 
-**Even if you choose not to use a starter kit in your final Laravel application, installing a [starter kit](/docs/{{version}}/starter-kits) can be a wonderful opportunity to learn how to implement all of Laravel's authentication functionality in an actual Laravel project.** Since the Laravel starter kits contain authentication controllers, routes, and views for you, you can examine the code within these files to learn how Laravel's authentication features may be implemented.
+**Aunque decida no utilizar un kit de inicio en su aplicación final de Laravel, instalar un [kit de inicio](/docs/{{version}}/starter-kits) puede ser una excelente oportunidad para aprender a implementar todas las funcionalidades de autenticación de Laravel en un proyecto real de Laravel.** Dado que los kits de inicio de Laravel contienen por usted los controladores, las rutas y las vistas de autenticación, puede examinar el código de estos archivos para aprender cómo pueden implementarse las funcionalidades de autenticación de Laravel.
 
 <a name="introduction-database-considerations"></a>
-### Database Considerations
+### Consideraciones sobre la base de datos
 
-By default, Laravel includes an `App\Models\User` [Eloquent model](/docs/{{version}}/eloquent) in your `app/Models` directory. This model may be used with the default Eloquent authentication driver.
+De forma predeterminada, Laravel incluye un modelo [Eloquent](/docs/{{version}}/eloquent) `App\Models\User` en su directorio `app/Models`. Este modelo puede utilizarse con el mecanismo de autenticación Eloquent predeterminado.
 
-If your application is not using Eloquent, you may use the `database` authentication provider which uses the Laravel query builder. If your application is using MongoDB, check out MongoDB's official [Laravel user authentication documentation](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/user-authentication/).
+Si su aplicación no utiliza Eloquent, puede usar el proveedor de autenticación `database`, que utiliza el constructor de consultas de Laravel. Si su aplicación utiliza MongoDB, consulte la [documentación oficial de autenticación de usuarios de Laravel de MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/user-authentication/).
 
-When building the database schema for the `App\Models\User` model, make sure the password column is at least 60 characters in length. Of course, the `users` table migration that is included in new Laravel applications already creates a column that exceeds this length.
+Al crear el esquema de la base de datos para el modelo `App\Models\User`, asegúrese de que la columna de contraseña tenga al menos 60 caracteres de longitud. Por supuesto, la migración de la tabla `users` incluida en las nuevas aplicaciones de Laravel ya crea una columna que supera esta longitud.
 
-Also, you should verify that your `users` (or equivalent) table contains a nullable, string `remember_token` column of 100 characters. This column will be used to store a token for users that select the "remember me" option when logging into your application. Again, the default `users` table migration that is included in new Laravel applications already contains this column.
+Además, debe verificar que su tabla `users` (o equivalente) contenga una columna `remember_token` de cadena y anulable, de 100 caracteres. Esta columna se utilizará para almacenar un token para los usuarios que seleccionen la opción «recordarme» al iniciar sesión en su aplicación. Una vez más, la migración predeterminada de la tabla `users` incluida en las nuevas aplicaciones de Laravel ya contiene esta columna.
 
 <a name="ecosystem-overview"></a>
-### Ecosystem Overview
+### Resumen del ecosistema
 
-Laravel offers several packages related to authentication. Before continuing, we'll review the general authentication ecosystem in Laravel and discuss each package's intended purpose.
+Laravel ofrece varios paquetes relacionados con la autenticación. Antes de continuar, revisaremos el ecosistema general de autenticación en Laravel y discutiremos el propósito previsto de cada paquete.
 
-First, consider how authentication works. When using a web browser, a user will provide their username and password via a login form. If these credentials are correct, the application will store information about the authenticated user in the user's [session](/docs/{{version}}/session). A cookie issued to the browser contains the session ID so that subsequent requests to the application can associate the user with the correct session. After the session cookie is received, the application will retrieve the session data based on the session ID, note that the authentication information has been stored in the session, and will consider the user as "authenticated".
+Primero, considere cómo funciona la autenticación. Al usar un navegador web, un usuario proporcionará su nombre de usuario y su contraseña a través de un formulario de inicio de sesión. Si estas credenciales son correctas, la aplicación almacenará información sobre el usuario autenticado en la [sesión](/docs/{{version}}/session) del usuario. Una cookie emitida al navegador contiene el ID de sesión para que las solicitudes posteriores a la aplicación puedan asociar al usuario con la sesión correcta. Una vez recibida la cookie de sesión, la aplicación recuperará los datos de la sesión a partir del ID de sesión, observará que la información de autenticación se ha almacenado en la sesión y considerará al usuario como «autenticado».
 
-When a remote service needs to authenticate to access an API, cookies are not typically used for authentication because there is no web browser. Instead, the remote service sends an API token to the API on each request. The application may validate the incoming token against a table of valid API tokens and "authenticate" the request as being performed by the user associated with that API token.
+Cuando un servicio remoto necesita autenticarse para acceder a una API, normalmente no se utilizan cookies para la autenticación porque no hay navegador web. En su lugar, el servicio remoto envía un token de API a la API en cada solicitud. La aplicación puede validar el token entrante frente a una tabla de tokens de API válidos y «autenticar» la solicitud como realizada por el usuario asociado a ese token de API.
 
 <a name="laravels-built-in-browser-authentication-services"></a>
-#### Laravel's Built-in Browser Authentication Services
+#### Servicios de autenticación de navegador integrados de Laravel
 
-Laravel includes built-in authentication and session services which are typically accessed via the `Auth` and `Session` facades. These features provide cookie-based authentication for requests that are initiated from web browsers. They provide methods that allow you to verify a user's credentials and authenticate the user. In addition, these services will automatically store the proper authentication data in the user's session and issue the user's session cookie. A discussion of how to use these services is contained within this documentation.
+Laravel incluye servicios integrados de autenticación y de sesión, a los que normalmente se accede mediante las fachadas `Auth` y `Session`. Estas funcionalidades proporcionan autenticación basada en cookies para las solicitudes iniciadas desde navegadores web. Proporcionan métodos que le permiten verificar las credenciales de un usuario y autenticar al usuario. Además, estos servicios almacenarán automáticamente los datos de autenticación adecuados en la sesión del usuario y emitirán la cookie de sesión del usuario. En esta documentación se explica cómo utilizar estos servicios.
 
-**Application Starter Kits**
+**Kits de inicio de aplicaciones**
 
-As discussed in this documentation, you can interact with these authentication services manually to build your application's own authentication layer. However, to help you get started more quickly, we have released [free starter kits](/docs/{{version}}/starter-kits) that provide robust, modern scaffolding of the entire authentication layer.
+Como se ha comentado en esta documentación, puede interactuar manualmente con estos servicios de autenticación para crear la capa de autenticación propia de su aplicación. Sin embargo, para ayudarle a empezar más rápidamente, hemos publicado [kits de inicio gratuitos](/docs/{{version}}/starter-kits) que proporcionan un andamiaje robusto y moderno de toda la capa de autenticación.
 
 <a name="laravels-api-authentication-services"></a>
-#### Laravel's API Authentication Services
+#### Servicios de autenticación de API de Laravel
 
-Laravel provides two optional packages to assist you in managing API tokens and authenticating requests made with API tokens: [Passport](/docs/{{version}}/passport) and [Sanctum](/docs/{{version}}/sanctum). Please note that these libraries and Laravel's built-in cookie based authentication libraries are not mutually exclusive. These libraries primarily focus on API token authentication while the built-in authentication services focus on cookie based browser authentication. Many applications will use both Laravel's built-in cookie based authentication services and one of Laravel's API authentication packages.
+Laravel proporciona dos paquetes opcionales para ayudarle a gestionar los tokens de API y autenticar las solicitudes realizadas con tokens de API: [Passport](/docs/{{version}}/passport) y [Sanctum](/docs/{{version}}/sanctum). Tenga en cuenta que estas bibliotecas y las bibliotecas integradas de autenticación basada en cookies de Laravel no son mutuamente excluyentes. Estas bibliotecas se centran principalmente en la autenticación mediante tokens de API, mientras que los servicios integrados de autenticación se centran en la autenticación de navegador basada en cookies. Muchas aplicaciones utilizarán tanto los servicios integrados de autenticación basada en cookies de Laravel como uno de los paquetes de autenticación de API de Laravel.
 
 **Passport**
 
-Passport is an OAuth2 authentication provider, offering a variety of OAuth2 "grant types" which allow you to issue various types of tokens. In general, this is a robust and complex package for API authentication. However, most applications do not require the complex features offered by the OAuth2 spec, which can be confusing for both users and developers. In addition, developers have been historically confused about how to authenticate SPA applications or mobile applications using OAuth2 authentication providers like Passport.
+Passport es un proveedor de autenticación OAuth2, que ofrece diversos «tipos de concesión» de OAuth2 que le permiten emitir distintos tipos de tokens. En general, se trata de un paquete robusto y complejo para la autenticación de API. Sin embargo, la mayoría de las aplicaciones no requieren las complejas funcionalidades que ofrece la especificación de OAuth2, que pueden resultar confusas tanto para los usuarios como para los desarrolladores. Además, históricamente los desarrolladores se han confundido sobre cómo autenticar aplicaciones SPA o aplicaciones móviles utilizando proveedores de autenticación OAuth2 como Passport.
 
 **Sanctum**
 
-In response to the complexity of OAuth2 and developer confusion, we set out to build a simpler, more streamlined authentication package that could handle both first-party web requests from a web browser and API requests via tokens. This goal was realized with the release of [Laravel Sanctum](/docs/{{version}}/sanctum), which should be considered the preferred and recommended authentication package for applications that will be offering a first-party web UI in addition to an API, or will be powered by a single-page application (SPA) that exists separately from the backend Laravel application, or applications that offer a mobile client.
+En respuesta a la complejidad de OAuth2 y a la confusión de los desarrolladores, nos propusimos crear un paquete de autenticación más sencillo y optimizado que pudiera gestionar tanto las solicitudes web de primera parte procedentes de un navegador web como las solicitudes de API mediante tokens. Este objetivo se logró con la publicación de [Laravel Sanctum](/docs/{{version}}/sanctum), que debe considerarse el paquete de autenticación preferido y recomendado para las aplicaciones que ofrecerán una interfaz web de primera parte además de una API, o que funcionarán con una aplicación de página única (SPA) que exista por separado de la aplicación de Laravel del backend, o para las aplicaciones que ofrecen un cliente móvil.
 
-Laravel Sanctum is a hybrid web / API authentication package that can manage your application's entire authentication process. This is possible because when Sanctum based applications receive a request, Sanctum will first determine if the request includes a session cookie that references an authenticated session. Sanctum accomplishes this by calling Laravel's built-in authentication services which we discussed earlier. If the request is not being authenticated via a session cookie, Sanctum will inspect the request for an API token. If an API token is present, Sanctum will authenticate the request using that token. To learn more about this process, please consult Sanctum's ["how it works"](/docs/{{version}}/sanctum#how-it-works) documentation.
+Laravel Sanctum es un paquete híbrido de autenticación web/API que puede gestionar todo el proceso de autenticación de su aplicación. Esto es posible porque, cuando las aplicaciones basadas en Sanctum reciben una solicitud, Sanctum determinará primero si la solicitud incluye una cookie de sesión que haga referencia a una sesión autenticada. Sanctum lo logra llamando a los servicios integrados de autenticación de Laravel que comentamos anteriormente. Si la solicitud no se está autenticando mediante una cookie de sesión, Sanctum inspeccionará la solicitud en busca de un token de API. Si hay un token de API presente, Sanctum autenticará la solicitud utilizando ese token. Para obtener más información sobre este proceso, consulte la documentación de Sanctum sobre [«cómo funciona»](/docs/{{version}}/sanctum#how-it-works).
 
 <a name="summary-choosing-your-stack"></a>
-#### Summary and Choosing Your Stack
+#### Resumen y elección de su stack
 
-In summary, if your application will be accessed using a browser and you are building a monolithic Laravel application, your application will use Laravel's built-in authentication services.
+En resumen, si su aplicación se utilizará mediante un navegador y está creando una aplicación monolítica de Laravel, su aplicación utilizará los servicios integrados de autenticación de Laravel.
 
-Next, if your application offers an API that will be consumed by third parties, you will choose between [Passport](/docs/{{version}}/passport) or [Sanctum](/docs/{{version}}/sanctum) to provide API token authentication for your application. In general, Sanctum should be preferred when possible since it is a simple, complete solution for API authentication, SPA authentication, and mobile authentication, including support for "scopes" or "abilities".
+A continuación, si su aplicación ofrece una API que será consumida por terceros, deberá elegir entre [Passport](/docs/{{version}}/passport) o [Sanctum](/docs/{{version}}/sanctum) para proporcionar la autenticación mediante tokens de API a su aplicación. En general, debe preferirse Sanctum cuando sea posible, ya que es una solución sencilla y completa para la autenticación de API, la autenticación de SPA y la autenticación móvil, incluido el soporte para «ámbitos» o «habilidades».
 
-If you are building a single-page application (SPA) that will be powered by a Laravel backend, you should use [Laravel Sanctum](/docs/{{version}}/sanctum). When using Sanctum, you will either need to [manually implement your own backend authentication routes](#authenticating-users) or utilize [Laravel Fortify](/docs/{{version}}/fortify) as a headless authentication backend service that provides routes and controllers for features such as registration, password reset, email verification, and more.
+Si está creando una aplicación de página única (SPA) que funcionará con un backend de Laravel, debe utilizar [Laravel Sanctum](/docs/{{version}}/sanctum). Al utilizar Sanctum, deberá [implementar manualmente sus propias rutas de autenticación del backend](#authenticating-users) o utilizar [Laravel Fortify](/docs/{{version}}/fortify) como servicio de backend de autenticación sin interfaz (headless) que proporciona rutas y controladores para funcionalidades como el registro, el restablecimiento de la contraseña, la verificación del correo electrónico y mucho más.
 
-Passport may be chosen when your application absolutely needs all of the features provided by the OAuth2 specification. Additionally, if you are building an [MCP server](/docs/{{version}}/mcp) that will be accessed by AI clients, you should use Passport, as MCP clients typically expect to [authenticate using OAuth](/docs/{{version}}/mcp#oauth).
+Passport puede elegirse cuando su aplicación necesita absolutamente todas las funcionalidades proporcionadas por la especificación de OAuth2. Además, si está creando un [servidor MCP](/docs/{{version}}/mcp) al que accederán clientes de IA, debe utilizar Passport, ya que los clientes MCP suelen esperar [autenticarse mediante OAuth](/docs/{{version}}/mcp#oauth).
 
-And, if you would like to get started quickly, we are pleased to recommend [our application starter kits](/docs/{{version}}/starter-kits) as a quick way to start a new Laravel application that already uses our preferred authentication stack of Laravel's built-in authentication services.
+Y, si desea empezar rápidamente, nos complace recomendar [nuestros kits de inicio de aplicaciones](/docs/{{version}}/starter-kits) como una forma rápida de iniciar una nueva aplicación de Laravel que ya utiliza nuestro stack de autenticación preferido, los servicios integrados de autenticación de Laravel.
 
 <a name="authentication-quickstart"></a>
-## Authentication Quickstart
+## Guía rápida de autenticación
 
 > [!NOTE]
-> This portion of the documentation discusses authenticating users via the [Laravel application starter kits](/docs/{{version}}/starter-kits), which includes UI scaffolding to help you get started quickly. If you would like to integrate with Laravel's authentication systems directly, check out the documentation on [manually authenticating users](#authenticating-users).
+> Esta parte de la documentación trata sobre la autenticación de usuarios mediante los [kits de inicio de aplicaciones de Laravel](/docs/{{version}}/starter-kits), que incluyen andamiaje de interfaz de usuario para ayudarle a empezar rápidamente. Si desea integrarse directamente con los sistemas de autenticación de Laravel, consulte la documentación sobre la [autenticación manual de usuarios](#authenticating-users).
 
 <a name="install-a-starter-kit"></a>
-### Install a Starter Kit
+### Instalar un kit de inicio
 
-First, you should [install a Laravel application starter kit](/docs/{{version}}/starter-kits). Our starter kits offer beautifully designed starting points for incorporating authentication into your fresh Laravel application.
+Primero, debe [instalar un kit de inicio de aplicaciones de Laravel](/docs/{{version}}/starter-kits). Nuestros kits de inicio ofrecen puntos de partida con un diseño cuidado para incorporar la autenticación a su nueva aplicación de Laravel.
 
 <a name="retrieving-the-authenticated-user"></a>
-### Retrieving the Authenticated User
+### Obtener el usuario autenticado
 
-After creating an application from a starter kit and allowing users to register and authenticate with your application, you will often need to interact with the currently authenticated user. While handling an incoming request, you may access the authenticated user via the `Auth` facade's `user` method:
+Después de crear una aplicación a partir de un kit de inicio y permitir que los usuarios se registren y se autentiquen en su aplicación, a menudo necesitará interactuar con el usuario autenticado actualmente. Al gestionar una solicitud entrante, puede acceder al usuario autenticado mediante el método `user` de la fachada `Auth`:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -133,7 +133,7 @@ $user = Auth::user();
 $id = Auth::id();
 ```
 
-Alternatively, once a user is authenticated, you may access the authenticated user via an `Illuminate\Http\Request` instance. Remember, type-hinted classes will automatically be injected into your controller methods. By type-hinting the `Illuminate\Http\Request` object, you may gain convenient access to the authenticated user from any controller method in your application via the request's `user` method:
+Como alternativa, una vez que un usuario se ha autenticado, puede acceder al usuario autenticado mediante una instancia de `Illuminate\Http\Request`. Recuerde que las clases con tipos definidos se inyectarán automáticamente en los métodos de su controlador. Al definir el tipo del objeto `Illuminate\Http\Request`, puede obtener un acceso cómodo al usuario autenticado desde cualquier método de controlador de su aplicación mediante el método `user` de la solicitud:
 
 ```php
 <?php
@@ -160,9 +160,9 @@ class FlightController extends Controller
 ```
 
 <a name="determining-if-the-current-user-is-authenticated"></a>
-#### Determining if the Current User is Authenticated
+#### Determinar si el usuario actual está autenticado
 
-To determine if the user making the incoming HTTP request is authenticated, you may use the `check` method on the `Auth` facade. This method will return `true` if the user is authenticated:
+Para determinar si el usuario que realiza la solicitud HTTP entrante está autenticado, puede utilizar el método `check` de la fachada `Auth`. Este método devolverá `true` si el usuario está autenticado:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -173,12 +173,12 @@ if (Auth::check()) {
 ```
 
 > [!NOTE]
-> Even though it is possible to determine if a user is authenticated using the `check` method, you will typically use a middleware to verify that the user is authenticated before allowing the user access to certain routes / controllers. To learn more about this, check out the documentation on [protecting routes](/docs/{{version}}/authentication#protecting-routes).
+> Aunque es posible determinar si un usuario está autenticado utilizando el método `check`, normalmente utilizará un middleware para verificar que el usuario está autenticado antes de permitirle el acceso a determinadas rutas o controladores. Para obtener más información sobre esto, consulte la documentación sobre [proteger rutas](/docs/{{version}}/authentication#protecting-routes).
 
 <a name="protecting-routes"></a>
-### Protecting Routes
+### Proteger rutas
 
-[Route middleware](/docs/{{version}}/middleware) can be used to only allow authenticated users to access a given route. Laravel ships with an `auth` middleware, which is a [middleware alias](/docs/{{version}}/middleware#middleware-aliases) for the `Illuminate\Auth\Middleware\Authenticate` class. Since this middleware is already aliased internally by Laravel, all you need to do is attach the middleware to a route definition:
+El [middleware de rutas](/docs/{{version}}/middleware) puede utilizarse para permitir que solo los usuarios autenticados accedan a una ruta determinada. Laravel incluye un middleware `auth`, que es un [alias de middleware](/docs/{{version}}/middleware#middleware-aliases) de la clase `Illuminate\Auth\Middleware\Authenticate`. Dado que Laravel ya asigna un alias interno a este middleware, todo lo que necesita hacer es adjuntar el middleware a una definición de ruta:
 
 ```php
 Route::get('/flights', function () {
@@ -187,9 +187,9 @@ Route::get('/flights', function () {
 ```
 
 <a name="redirecting-unauthenticated-users"></a>
-#### Redirecting Unauthenticated Users
+#### Redirigir a usuarios no autenticados
 
-When the `auth` middleware detects an unauthenticated user, it will redirect the user to the `login` [named route](/docs/{{version}}/routing#named-routes). You may modify this behavior using the `redirectGuestsTo` method within your application's `bootstrap/app.php` file:
+Cuando el middleware `auth` detecta un usuario no autenticado, redirigirá al usuario a la [ruta con nombre](/docs/{{version}}/routing#named-routes) `login`. Puede modificar este comportamiento utilizando el método `redirectGuestsTo` dentro del archivo `bootstrap/app.php` de su aplicación:
 
 ```php
 use Illuminate\Http\Request;
@@ -203,9 +203,9 @@ use Illuminate\Http\Request;
 ```
 
 <a name="redirecting-authenticated-users"></a>
-#### Redirecting Authenticated Users
+#### Redirigir a usuarios autenticados
 
-When the `guest` middleware detects an authenticated user, it will redirect the user to the `dashboard` or `home` named route. You may modify this behavior using the `redirectUsersTo` method within your application's `bootstrap/app.php` file:
+Cuando el middleware `guest` detecta un usuario autenticado, redirigirá al usuario a la ruta con nombre `dashboard` o `home`. Puede modificar este comportamiento utilizando el método `redirectUsersTo` dentro del archivo `bootstrap/app.php` de su aplicación:
 
 ```php
 use Illuminate\Http\Request;
@@ -219,9 +219,9 @@ use Illuminate\Http\Request;
 ```
 
 <a name="specifying-a-guard"></a>
-#### Specifying a Guard
+#### Especificar un guard
 
-When attaching the `auth` middleware to a route, you may also specify which "guard" should be used to authenticate the user. The guard specified should correspond to one of the keys in the `guards` array of your `auth.php` configuration file:
+Al adjuntar el middleware `auth` a una ruta, también puede especificar qué «guard» debe utilizarse para autenticar al usuario. El guard especificado debe corresponder a una de las claves del arreglo `guards` de su archivo de configuración `auth.php`:
 
 ```php
 Route::get('/flights', function () {
@@ -230,19 +230,19 @@ Route::get('/flights', function () {
 ```
 
 <a name="login-throttling"></a>
-### Login Throttling
+### Limitación de intentos de inicio de sesión
 
-If you are using one of our [application starter kits](/docs/{{version}}/starter-kits), rate limiting will automatically be applied to login attempts. By default, the user will not be able to login for one minute if they fail to provide the correct credentials after several attempts. The throttling is unique to the user's username / email address and their IP address.
+Si utiliza uno de nuestros [kits de inicio de aplicaciones](/docs/{{version}}/starter-kits), la limitación de velocidad se aplicará automáticamente a los intentos de inicio de sesión. De forma predeterminada, el usuario no podrá iniciar sesión durante un minuto si no proporciona las credenciales correctas tras varios intentos. La limitación es específica del nombre de usuario / dirección de correo electrónico del usuario y de su dirección IP.
 
 > [!NOTE]
-> If you would like to rate limit other routes in your application, check out the [rate limiting documentation](/docs/{{version}}/routing#rate-limiting).
+> Si desea aplicar limitación de velocidad a otras rutas de su aplicación, consulte la [documentación sobre limitación de velocidad](/docs/{{version}}/routing#rate-limiting).
 
 <a name="authenticating-users"></a>
-## Manually Authenticating Users
+## Autenticar usuarios manualmente
 
-You are not required to use the authentication scaffolding included with Laravel's [application starter kits](/docs/{{version}}/starter-kits). If you choose not to use this scaffolding, you will need to manage user authentication using the Laravel authentication classes directly. Don't worry, it's a cinch!
+No está obligado a utilizar el andamiaje de autenticación incluido con los [kits de inicio de aplicaciones](/docs/{{version}}/starter-kits) de Laravel. Si decide no utilizar este andamiaje, deberá gestionar la autenticación de usuarios utilizando directamente las clases de autenticación de Laravel. ¡No se preocupe, es muy sencillo!
 
-We will access Laravel's authentication services via the `Auth` [facade](/docs/{{version}}/facades), so we'll need to make sure to import the `Auth` facade at the top of the class. Next, let's check out the `attempt` method. The `attempt` method is normally used to handle authentication attempts from your application's "login" form. If authentication is successful, you should regenerate the user's [session](/docs/{{version}}/session) to prevent [session fixation](https://en.wikipedia.org/wiki/Session_fixation):
+Accederemos a los servicios de autenticación de Laravel mediante la [fachada](/docs/{{version}}/facades) `Auth`, por lo que deberemos asegurarnos de importar la fachada `Auth` en la parte superior de la clase. A continuación, veamos el método `attempt`. El método `attempt` se utiliza normalmente para gestionar los intentos de autenticación procedentes del formulario de «inicio de sesión» de su aplicación. Si la autenticación se realiza correctamente, debe regenerar la [sesión](/docs/{{version}}/session) del usuario para evitar la [fijación de sesión](https://en.wikipedia.org/wiki/Session_fixation):
 
 ```php
 <?php
@@ -278,18 +278,18 @@ class LoginController extends Controller
 }
 ```
 
-The `attempt` method accepts an array of key / value pairs as its first argument. The values in the array will be used to find the user in your database table. So, in the example above, the user will be retrieved by the value of the `email` column. If the user is found, the hashed password stored in the database will be compared with the `password` value passed to the method via the array. You should not hash the incoming request's `password` value, since the framework will automatically hash the value before comparing it to the hashed password in the database. An authenticated session will be started for the user if the two hashed passwords match.
+El método `attempt` acepta un arreglo de pares clave / valor como primer argumento. Los valores del arreglo se utilizarán para buscar al usuario en su tabla de la base de datos. Por lo tanto, en el ejemplo anterior, el usuario se obtendrá mediante el valor de la columna `email`. Si se encuentra al usuario, la contraseña hasheada almacenada en la base de datos se comparará con el valor de `password` pasado al método mediante el arreglo. No debe hashear el valor de `password` de la solicitud entrante, ya que el framework hasheará automáticamente el valor antes de compararlo con la contraseña hasheada de la base de datos. Se iniciará una sesión autenticada para el usuario si las dos contraseñas hasheadas coinciden.
 
-Remember, Laravel's authentication services will retrieve users from your database based on your authentication guard's "provider" configuration. In the default `config/auth.php` configuration file, the Eloquent user provider is specified and it is instructed to use the `App\Models\User` model when retrieving users. You may change these values within your configuration file based on the needs of your application.
+Recuerde que los servicios de autenticación de Laravel obtendrán usuarios de su base de datos según la configuración de «proveedor» del guard de autenticación. En el archivo de configuración predeterminado `config/auth.php`, se especifica el proveedor de usuario Eloquent y se le indica que utilice el modelo `App\Models\User` al obtener usuarios. Puede cambiar estos valores dentro de su archivo de configuración según las necesidades de su aplicación.
 
-The `attempt` method will return `true` if authentication was successful. Otherwise, `false` will be returned.
+El método `attempt` devolverá `true` si la autenticación se realizó correctamente. En caso contrario, devolverá `false`.
 
-The `intended` method provided by Laravel's redirector will redirect the user to the URL they were attempting to access before being intercepted by the authentication middleware. A fallback URI may be given to this method in case the intended destination is not available.
+El método `intended` proporcionado por el redireccionador de Laravel redirigirá al usuario a la URL que intentaba acceder antes de que el middleware de autenticación lo interceptara. Puede proporcionarse una URI de respaldo a este método en caso de que el destino previsto no esté disponible.
 
 <a name="specifying-additional-conditions"></a>
-#### Specifying Additional Conditions
+#### Especificar condiciones adicionales
 
-If you wish, you may also add extra query conditions to the authentication query in addition to the user's email and password. To accomplish this, we may simply add the query conditions to the array passed to the `attempt` method. For example, we may verify that the user is marked as "active":
+Si lo desea, también puede añadir condiciones de consulta adicionales a la consulta de autenticación además del correo electrónico y la contraseña del usuario. Para lograrlo, podemos simplemente añadir las condiciones de consulta al arreglo pasado al método `attempt`. Por ejemplo, podemos verificar que el usuario esté marcado como «activo»:
 
 ```php
 if (Auth::attempt(['email' => $email, 'password' => $password, 'active' => 1])) {
@@ -297,7 +297,7 @@ if (Auth::attempt(['email' => $email, 'password' => $password, 'active' => 1])) 
 }
 ```
 
-For complex query conditions, you may provide a closure in your array of credentials. This closure will be invoked with the query instance, allowing you to customize the query based on your application's needs:
+Para condiciones de consulta complejas, puede proporcionar un cierre en su arreglo de credenciales. Este cierre se invocará con la instancia de consulta, lo que le permite personalizar la consulta según las necesidades de su aplicación:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -312,9 +312,9 @@ if (Auth::attempt([
 ```
 
 > [!NOTE]
-> In these examples, `email` is not a required option, it is merely used as an example. You should use whatever column name corresponds to a "username" in your database table.
+> En estos ejemplos, `email` no es una opción obligatoria, solo se utiliza como ejemplo. Debe utilizar el nombre de columna que corresponda a un «nombre de usuario» en su tabla de la base de datos.
 
-The `attemptWhen` method, which receives a closure as its second argument, may be used to perform more extensive inspection of the potential user before actually authenticating the user. The closure receives the potential user and should return `true` or `false` to indicate if the user may be authenticated:
+El método `attemptWhen`, que recibe un cierre como segundo argumento, puede utilizarse para realizar una inspección más exhaustiva del usuario potencial antes de autenticar realmente al usuario. El cierre recibe al usuario potencial y debe devolver `true` o `false` para indicar si el usuario puede autenticarse:
 
 ```php
 if (Auth::attemptWhen([
@@ -328,11 +328,11 @@ if (Auth::attemptWhen([
 ```
 
 <a name="accessing-specific-guard-instances"></a>
-#### Accessing Specific Guard Instances
+#### Acceder a instancias de guard específicas
 
-Via the `Auth` facade's `guard` method, you may specify which guard instance you would like to utilize when authenticating the user. This allows you to manage authentication for separate parts of your application using entirely separate authenticatable models or user tables.
+Mediante el método `guard` de la fachada `Auth`, puede especificar qué instancia de guard desea utilizar al autenticar al usuario. Esto le permite gestionar la autenticación de partes separadas de su aplicación utilizando modelos autenticables o tablas de usuarios completamente separados.
 
-The guard name passed to the `guard` method should correspond to one of the guards configured in your `auth.php` configuration file:
+El nombre del guard pasado al método `guard` debe corresponder a uno de los guards configurados en su archivo de configuración `auth.php`:
 
 ```php
 if (Auth::guard('admin')->attempt($credentials)) {
@@ -341,11 +341,11 @@ if (Auth::guard('admin')->attempt($credentials)) {
 ```
 
 <a name="remembering-users"></a>
-### Remembering Users
+### Recordar usuarios
 
-Many web applications provide a "remember me" checkbox on their login form. If you would like to provide "remember me" functionality in your application, you may pass a boolean value as the second argument to the `attempt` method.
+Muchas aplicaciones web proporcionan una casilla de verificación «recordarme» en su formulario de inicio de sesión. Si desea proporcionar la funcionalidad «recordarme» en su aplicación, puede pasar un valor booleano como segundo argumento al método `attempt`.
 
-When this value is `true`, Laravel will keep the user authenticated indefinitely or until they manually logout. Your `users` table must include the string `remember_token` column, which will be used to store the "remember me" token. The `users` table migration included with new Laravel applications already includes this column:
+Cuando este valor es `true`, Laravel mantendrá al usuario autenticado indefinidamente o hasta que cierre sesión manualmente. Su tabla `users` debe incluir la columna de cadena `remember_token`, que se utilizará para almacenar el token «recordarme». La migración de la tabla `users` incluida con las nuevas aplicaciones de Laravel ya incluye esta columna:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -355,7 +355,7 @@ if (Auth::attempt(['email' => $email, 'password' => $password], $remember)) {
 }
 ```
 
-If your application offers "remember me" functionality, you may use the `viaRemember` method to determine if the currently authenticated user was authenticated using the "remember me" cookie:
+Si su aplicación ofrece la funcionalidad «recordarme», puede utilizar el método `viaRemember` para determinar si el usuario autenticado actualmente se autenticó utilizando la cookie «recordarme»:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -366,12 +366,12 @@ if (Auth::viaRemember()) {
 ```
 
 <a name="other-authentication-methods"></a>
-### Other Authentication Methods
+### Otros métodos de autenticación
 
 <a name="authenticate-a-user-instance"></a>
-#### Authenticate a User Instance
+#### Autenticar una instancia de usuario
 
-If you need to set an existing user instance as the currently authenticated user, you may pass the user instance to the `Auth` facade's `login` method. The given user instance must be an implementation of the `Illuminate\Contracts\Auth\Authenticatable` [contract](/docs/{{version}}/contracts). The `App\Models\User` model included with Laravel already implements this interface. This method of authentication is useful when you already have a valid user instance, such as directly after a user registers with your application:
+Si necesita establecer una instancia de usuario existente como el usuario autenticado actualmente, puede pasar la instancia de usuario al método `login` de la fachada `Auth`. La instancia de usuario proporcionada debe ser una implementación del [contrato](/docs/{{version}}/contracts) `Illuminate\Contracts\Auth\Authenticatable`. El modelo `App\Models\User` incluido con Laravel ya implementa esta interfaz. Este método de autenticación es útil cuando ya dispone de una instancia de usuario válida, como directamente después de que un usuario se registra en su aplicación:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -379,37 +379,37 @@ use Illuminate\Support\Facades\Auth;
 Auth::login($user);
 ```
 
-You may pass a boolean value as the second argument to the `login` method. This value indicates if "remember me" functionality is desired for the authenticated session. Remember, this means that the session will be authenticated indefinitely or until the user manually logs out of the application:
+Puede pasar un valor booleano como segundo argumento al método `login`. Este valor indica si se desea la funcionalidad «recordarme» para la sesión autenticada. Recuerde que esto significa que la sesión se autenticará indefinidamente o hasta que el usuario cierre sesión manualmente en la aplicación:
 
 ```php
 Auth::login($user, $remember = true);
 ```
 
-If needed, you may specify an authentication guard before calling the `login` method:
+Si es necesario, puede especificar un guard de autenticación antes de llamar al método `login`:
 
 ```php
 Auth::guard('admin')->login($user);
 ```
 
 <a name="authenticate-a-user-by-id"></a>
-#### Authenticate a User by ID
+#### Autenticar a un usuario por ID
 
-To authenticate a user using their database record's primary key, you may use the `loginUsingId` method. This method accepts the primary key of the user you wish to authenticate:
+Para autenticar a un usuario utilizando la clave principal de su registro en la base de datos, puede utilizar el método `loginUsingId`. Este método acepta la clave principal del usuario que desea autenticar:
 
 ```php
 Auth::loginUsingId(1);
 ```
 
-You may pass a boolean value to the `remember` argument of the `loginUsingId` method. This value indicates if "remember me" functionality is desired for the authenticated session. Remember, this means that the session will be authenticated indefinitely or until the user manually logs out of the application:
+Puede pasar un valor booleano al argumento `remember` del método `loginUsingId`. Este valor indica si se desea la funcionalidad «recordarme» para la sesión autenticada. Recuerde que esto significa que la sesión se autenticará indefinidamente o hasta que el usuario cierre sesión manualmente en la aplicación:
 
 ```php
 Auth::loginUsingId(1, remember: true);
 ```
 
 <a name="authenticate-a-user-once"></a>
-#### Authenticate a User Once
+#### Autenticar a un usuario una sola vez
 
-You may use the `once` method to authenticate a user with the application for a single request. No sessions or cookies will be utilized when calling this method, and the `Login` event will not be dispatched:
+Puede utilizar el método `once` para autenticar a un usuario en la aplicación para una sola solicitud. No se utilizarán sesiones ni cookies al llamar a este método, y el evento `Login` no se despachará:
 
 ```php
 if (Auth::once($credentials)) {
@@ -418,9 +418,9 @@ if (Auth::once($credentials)) {
 ```
 
 <a name="http-basic-authentication"></a>
-## HTTP Basic Authentication
+## Autenticación HTTP básica
 
-[HTTP Basic Authentication](https://en.wikipedia.org/wiki/Basic_access_authentication) provides a quick way to authenticate users of your application without setting up a dedicated "login" page. To get started, attach the `auth.basic` [middleware](/docs/{{version}}/middleware) to a route. The `auth.basic` middleware is included with the Laravel framework, so you do not need to define it:
+[Autenticación HTTP básica](https://en.wikipedia.org/wiki/Basic_access_authentication) proporciona una forma rápida de autenticar a los usuarios de su aplicación sin configurar una página de «inicio de sesión» dedicada. Para empezar, adjunte el [middleware](/docs/{{version}}/middleware) `auth.basic` a una ruta. El middleware `auth.basic` está incluido con el framework de Laravel, por lo que no necesita definirlo:
 
 ```php
 Route::get('/profile', function () {
@@ -428,12 +428,12 @@ Route::get('/profile', function () {
 })->middleware('auth.basic');
 ```
 
-Once the middleware has been attached to the route, you will automatically be prompted for credentials when accessing the route in your browser. By default, the `auth.basic` middleware will assume the `email` column on your `users` database table is the user's "username".
+Una vez que el middleware se ha adjuntado a la ruta, se le solicitarán automáticamente las credenciales al acceder a la ruta en su navegador. De forma predeterminada, el middleware `auth.basic` asumirá que la columna `email` de su tabla `users` de la base de datos es el «nombre de usuario» del usuario.
 
 <a name="a-note-on-fastcgi"></a>
-#### A Note on FastCGI
+#### Nota sobre FastCGI
 
-If you are using [PHP FastCGI](https://www.php.net/manual/en/install.fpm.php) and Apache to serve your Laravel application, HTTP Basic authentication may not work correctly. To correct these problems, the following lines may be added to your application's `.htaccess` file:
+Si utiliza [PHP FastCGI](https://www.php.net/manual/en/install.fpm.php) y Apache para servir su aplicación de Laravel, la autenticación HTTP básica puede no funcionar correctamente. Para corregir estos problemas, pueden añadirse las siguientes líneas al archivo `.htaccess` de su aplicación:
 
 ```apache
 RewriteCond %{HTTP:Authorization} ^(.+)$
@@ -441,9 +441,9 @@ RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 ```
 
 <a name="stateless-http-basic-authentication"></a>
-### Stateless HTTP Basic Authentication
+### Autenticación HTTP básica sin estado
 
-You may also use HTTP Basic Authentication without setting a user identifier cookie in the session. This is primarily helpful if you choose to use HTTP Authentication to authenticate requests to your application's API. To accomplish this, [define a middleware](/docs/{{version}}/middleware) that calls the `onceBasic` method. If no response is returned by the `onceBasic` method, the request may be passed further into the application:
+También puede utilizar la autenticación HTTP básica sin establecer una cookie de identificador de usuario en la sesión. Esto es especialmente útil si elige utilizar la autenticación HTTP para autenticar solicitudes a la API de su aplicación. Para lograrlo, [defina un middleware](/docs/{{version}}/middleware) que llame al método `onceBasic`. Si el método `onceBasic` no devuelve respuesta, la solicitud puede pasar más adelante a la aplicación:
 
 ```php
 <?php
@@ -470,7 +470,7 @@ class AuthenticateOnceWithBasicAuth
 }
 ```
 
-Next, attach the middleware to a route:
+A continuación, adjunte el middleware a una ruta:
 
 ```php
 Route::get('/api/user', function () {
@@ -479,11 +479,11 @@ Route::get('/api/user', function () {
 ```
 
 <a name="logging-out"></a>
-## Logging Out
+## Cerrar sesión
 
-To manually log users out of your application, you may use the `logout` method provided by the `Auth` facade. This will remove the authentication information from the user's session so that subsequent requests are not authenticated.
+Para cerrar la sesión de los usuarios en su aplicación manualmente, puede utilizar el método `logout` proporcionado por la fachada `Auth`. Esto eliminará la información de autenticación de la sesión del usuario para que las solicitudes posteriores no estén autenticadas.
 
-In addition to calling the `logout` method, it is recommended that you invalidate the user's session and regenerate their [CSRF token](/docs/{{version}}/csrf). After logging the user out, you would typically redirect the user to the root of your application:
+Además de llamar al método `logout`, se recomienda que invalide la sesión del usuario y regenere su [token CSRF](/docs/{{version}}/csrf). Después de cerrar la sesión del usuario, normalmente redirigiría al usuario a la raíz de su aplicación:
 
 ```php
 use Illuminate\Http\Request;
@@ -506,11 +506,11 @@ public function logout(Request $request): RedirectResponse
 ```
 
 <a name="invalidating-sessions-on-other-devices"></a>
-### Invalidating Sessions on Other Devices
+### Invalidar sesiones en otros dispositivos
 
-Laravel also provides a mechanism for invalidating and "logging out" a user's sessions that are active on other devices without invalidating the session on their current device. This feature is typically utilized when a user is changing or updating their password and you would like to invalidate sessions on other devices while keeping the current device authenticated.
+Laravel también proporciona un mecanismo para invalidar y «cerrar la sesión» de las sesiones de un usuario que están activas en otros dispositivos sin invalidar la sesión en su dispositivo actual. Esta funcionalidad se utiliza normalmente cuando un usuario está cambiando o actualizando su contraseña y usted desea invalidar las sesiones en otros dispositivos manteniendo autenticado el dispositivo actual.
 
-Before getting started, you should make sure that the `Illuminate\Session\Middleware\AuthenticateSession` middleware is included on the routes that should receive session authentication. Typically, you should place this middleware on a route group definition so that it can be applied to the majority of your application's routes. By default, the `AuthenticateSession` middleware may be attached to a route using the `auth.session` [middleware alias](/docs/{{version}}/middleware#middleware-aliases):
+Antes de empezar, debe asegurarse de que el middleware `Illuminate\Session\Middleware\AuthenticateSession` está incluido en las rutas que deben recibir autenticación de sesión. Normalmente, debe colocar este middleware en una definición de grupo de rutas para que pueda aplicarse a la mayoría de las rutas de su aplicación. De forma predeterminada, el middleware `AuthenticateSession` puede adjuntarse a una ruta utilizando el [alias de middleware](/docs/{{version}}/middleware#middleware-aliases) `auth.session`:
 
 ```php
 Route::middleware(['auth', 'auth.session'])->group(function () {
@@ -520,7 +520,7 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
 });
 ```
 
-Then, you may use the `logoutOtherDevices` method provided by the `Auth` facade. This method requires the user to confirm their current password, which your application should accept through an input form:
+A continuación, puede utilizar el método `logoutOtherDevices` proporcionado por la fachada `Auth`. Este método requiere que el usuario confirme su contraseña actual, que su aplicación debería aceptar mediante un formulario de entrada:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -528,28 +528,28 @@ use Illuminate\Support\Facades\Auth;
 Auth::logoutOtherDevices($currentPassword);
 ```
 
-When the `logoutOtherDevices` method is invoked, the user's other sessions will be invalidated entirely, meaning they will be "logged out" of all guards they were previously authenticated by.
+Cuando se invoca el método `logoutOtherDevices`, las demás sesiones del usuario se invalidarán por completo, lo que significa que su sesión se cerrará en todos los guards mediante los que se había autenticado anteriormente.
 
 <a name="password-confirmation"></a>
-## Password Confirmation
+## Confirmación de la contraseña
 
-While building your application, you may occasionally have actions that should require the user to confirm their password before the action is performed or before the user is redirected to a sensitive area of the application. Laravel includes built-in middleware to make this process a breeze. Implementing this feature will require you to define two routes: one route to display a view asking the user to confirm their password and another route to confirm that the password is valid and redirect the user to their intended destination.
+Al crear su aplicación, puede haber acciones ocasionales que deberían requerir que el usuario confirme su contraseña antes de que se realice la acción o antes de que el usuario sea redirigido a una zona sensible de la aplicación. Laravel incluye middleware integrados para hacer este proceso muy sencillo. Implementar esta funcionalidad requerirá que defina dos rutas: una ruta para mostrar una vista que solicite al usuario confirmar su contraseña y otra ruta para confirmar que la contraseña es válida y redirigir al usuario a su destino previsto.
 
 > [!NOTE]
-> The following documentation discusses how to integrate with Laravel's password confirmation features directly; however, if you would like to get started more quickly, the [Laravel application starter kits](/docs/{{version}}/starter-kits) include support for this feature!
+> La siguiente documentación explica cómo integrarse directamente con las funcionalidades de confirmación de contraseña de Laravel; sin embargo, si desea empezar más rápidamente, ¡los [kits de inicio de aplicaciones de Laravel](/docs/{{version}}/starter-kits) incluyen soporte para esta funcionalidad!
 
 <a name="password-confirmation-configuration"></a>
-### Configuration
+### Configuración
 
-After confirming their password, a user will not be asked to confirm their password again for three hours. However, you may configure the length of time before the user is re-prompted for their password by changing the value of the `password_timeout` configuration value within your application's `config/auth.php` configuration file.
+Después de confirmar su contraseña, no se volverá a pedir a un usuario que confirme su contraseña durante tres horas. Sin embargo, puede configurar el intervalo de tiempo antes de que se vuelva a solicitar la contraseña al usuario cambiando el valor del valor de configuración `password_timeout` dentro del archivo de configuración `config/auth.php` de su aplicación.
 
 <a name="password-confirmation-routing"></a>
-### Routing
+### Enrutamiento
 
 <a name="the-password-confirmation-form"></a>
-#### The Password Confirmation Form
+#### El formulario de confirmación de la contraseña
 
-First, we will define a route to display a view that requests the user to confirm their password:
+Primero, definiremos una ruta para mostrar una vista que solicite al usuario confirmar su contraseña:
 
 ```php
 Route::get('/confirm-password', function () {
@@ -557,12 +557,12 @@ Route::get('/confirm-password', function () {
 })->middleware('auth')->name('password.confirm');
 ```
 
-As you might expect, the view that is returned by this route should have a form containing a `password` field. In addition, feel free to include text within the view that explains that the user is entering a protected area of the application and must confirm their password.
+Como cabría esperar, la vista devuelta por esta ruta debe tener un formulario que contenga un campo `password`. Además, no dude en incluir en la vista un texto que explique que el usuario está entrando en una zona protegida de la aplicación y debe confirmar su contraseña.
 
 <a name="confirming-the-password"></a>
-#### Confirming the Password
+#### Confirmar la contraseña
 
-Next, we will define a route that will handle the form request from the "confirm password" view. This route will be responsible for validating the password and redirecting the user to their intended destination:
+A continuación, definiremos una ruta que gestionará la solicitud del formulario procedente de la vista de «confirmar contraseña». Esta ruta será responsable de validar la contraseña y redirigir al usuario a su destino previsto:
 
 ```php
 use Illuminate\Http\Request;
@@ -581,12 +581,12 @@ Route::post('/confirm-password', function (Request $request) {
 })->middleware(['auth', 'throttle:6,1']);
 ```
 
-Before moving on, let's examine this route in more detail. First, the request's `password` field is determined to actually match the authenticated user's password. If the password is valid, we need to inform Laravel's session that the user has confirmed their password. The `passwordConfirmed` method will set a timestamp in the user's session that Laravel can use to determine when the user last confirmed their password. Finally, we can redirect the user to their intended destination.
+Antes de continuar, examinemos esta ruta con más detalle. Primero, se determina que el campo `password` de la solicitud coincide realmente con la contraseña del usuario autenticado. Si la contraseña es válida, necesitamos informar a la sesión de Laravel de que el usuario ha confirmado su contraseña. El método `passwordConfirmed` establecerá una marca temporal en la sesión del usuario que Laravel puede utilizar para determinar cuándo confirmó el usuario su contraseña por última vez. Finalmente, podemos redirigir al usuario a su destino previsto.
 
 <a name="password-confirmation-protecting-routes"></a>
-### Protecting Routes
+### Proteger rutas
 
-You should ensure that any route that performs an action which requires recent password confirmation is assigned the `password.confirm` middleware. This middleware is included with the default installation of Laravel and will automatically store the user's intended destination in the session so that the user may be redirected to that location after confirming their password. After storing the user's intended destination in the session, the middleware will redirect the user to the `password.confirm` [named route](/docs/{{version}}/routing#named-routes):
+Debe asegurarse de que cualquier ruta que realice una acción que requiera una confirmación reciente de la contraseña tenga asignado el middleware `password.confirm`. Este middleware está incluido con la instalación predeterminada de Laravel y almacenará automáticamente el destino previsto del usuario en la sesión para que el usuario pueda ser redirigido a esa ubicación después de confirmar su contraseña. Después de almacenar el destino previsto del usuario en la sesión, el middleware redirigirá al usuario a la [ruta con nombre](/docs/{{version}}/routing#named-routes) `password.confirm`:
 
 ```php
 Route::get('/settings', function () {
@@ -599,9 +599,9 @@ Route::post('/settings', function () {
 ```
 
 <a name="adding-custom-guards"></a>
-## Adding Custom Guards
+## Añadir guards personalizados
 
-You may define your own authentication guards using the `extend` method on the `Auth` facade. You should place your call to the `extend` method within a [service provider](/docs/{{version}}/providers). Since Laravel already ships with an `AppServiceProvider`, we can place the code in that provider:
+Puede definir sus propios guards de autenticación utilizando el método `extend` de la fachada `Auth`. Debe colocar su llamada al método `extend` dentro de un [proveedor de servicios](/docs/{{version}}/providers). Dado que Laravel ya incluye un `AppServiceProvider`, podemos colocar el código en ese proveedor:
 
 ```php
 <?php
@@ -631,7 +631,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-As you can see in the example above, the callback passed to the `extend` method should return an implementation of `Illuminate\Contracts\Auth\Guard`. This interface contains a few methods you will need to implement to define a custom guard. Once your custom guard has been defined, you may reference the guard in the `guards` configuration of your `auth.php` configuration file:
+Como puede ver en el ejemplo anterior, la devolución de llamada pasada al método `extend` debe devolver una implementación de `Illuminate\Contracts\Auth\Guard`. Esta interfaz contiene algunos métodos que deberá implementar para definir un guard personalizado. Una vez que haya definido su guard personalizado, puede hacer referencia al guard en la configuración `guards` de su archivo de configuración `auth.php`:
 
 ```php
 'guards' => [
@@ -643,11 +643,11 @@ As you can see in the example above, the callback passed to the `extend` method 
 ```
 
 <a name="closure-request-guards"></a>
-### Closure Request Guards
+### Guards de solicitud por cierre
 
-The simplest way to implement a custom, HTTP request based authentication system is by using the `Auth::viaRequest` method. This method allows you to quickly define your authentication process using a single closure.
+La forma más sencilla de implementar un sistema de autenticación personalizado basado en solicitudes HTTP es utilizando el método `Auth::viaRequest`. Este método le permite definir rápidamente su proceso de autenticación utilizando un único cierre.
 
-To get started, call the `Auth::viaRequest` method within the `boot` method of your application's `AppServiceProvider`. The `viaRequest` method accepts an authentication driver name as its first argument. This name can be any string that describes your custom guard. The second argument passed to the method should be a closure that receives the incoming HTTP request and returns a user instance or, if authentication fails, `null`:
+Para empezar, llame al método `Auth::viaRequest` dentro del método `boot` del `AppServiceProvider` de su aplicación. El método `viaRequest` acepta un nombre de controlador de autenticación como primer argumento. Este nombre puede ser cualquier cadena que describa su guard personalizado. El segundo argumento pasado al método debe ser un cierre que reciba la solicitud HTTP entrante y devuelva una instancia de usuario o, si la autenticación falla, `null`:
 
 ```php
 use App\Models\User;
@@ -665,7 +665,7 @@ public function boot(): void
 }
 ```
 
-Once your custom authentication driver has been defined, you may configure it as a driver within the `guards` configuration of your `auth.php` configuration file:
+Una vez que haya definido su controlador de autenticación personalizado, puede configurarlo como controlador dentro de la configuración `guards` de su archivo de configuración `auth.php`:
 
 ```php
 'guards' => [
@@ -675,7 +675,7 @@ Once your custom authentication driver has been defined, you may configure it as
 ],
 ```
 
-Finally, you may reference the guard when assigning the authentication middleware to a route:
+Finalmente, puede hacer referencia al guard al asignar el middleware de autenticación a una ruta:
 
 ```php
 Route::middleware('auth:api')->group(function () {
@@ -684,9 +684,9 @@ Route::middleware('auth:api')->group(function () {
 ```
 
 <a name="adding-custom-user-providers"></a>
-## Adding Custom User Providers
+## Añadir proveedores de usuario personalizados
 
-If you are not using a traditional relational database to store your users, you will need to extend Laravel with your own authentication user provider. We will use the `provider` method on the `Auth` facade to define a custom user provider. The user provider resolver should return an implementation of `Illuminate\Contracts\Auth\UserProvider`:
+Si no utiliza una base de datos relacional tradicional para almacenar a sus usuarios, deberá extender Laravel con su propio proveedor de usuario de autenticación. Utilizaremos el método `provider` de la fachada `Auth` para definir un proveedor de usuario personalizado. El resolvedor del proveedor de usuario debe devolver una implementación de `Illuminate\Contracts\Auth\UserProvider`:
 
 ```php
 <?php
@@ -716,7 +716,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-After you have registered the provider using the `provider` method, you may switch to the new user provider in your `auth.php` configuration file. First, define a `provider` that uses your new driver:
+Después de registrar el proveedor utilizando el método `provider`, puede cambiar al nuevo proveedor de usuario en su archivo de configuración `auth.php`. Primero, defina un `provider` que utilice su nuevo controlador:
 
 ```php
 'providers' => [
@@ -726,7 +726,7 @@ After you have registered the provider using the `provider` method, you may swit
 ],
 ```
 
-Finally, you may reference this provider in your `guards` configuration:
+Finalmente, puede hacer referencia a este proveedor en su configuración `guards`:
 
 ```php
 'guards' => [
@@ -738,11 +738,11 @@ Finally, you may reference this provider in your `guards` configuration:
 ```
 
 <a name="the-user-provider-contract"></a>
-### The User Provider Contract
+### El contrato del proveedor de usuario
 
-`Illuminate\Contracts\Auth\UserProvider` implementations are responsible for fetching an `Illuminate\Contracts\Auth\Authenticatable` implementation out of a persistent storage system, such as MySQL, MongoDB, etc. These two interfaces allow the Laravel authentication mechanisms to continue functioning regardless of how the user data is stored or what type of class is used to represent the authenticated user:
+Las implementaciones de `Illuminate\Contracts\Auth\UserProvider` son responsables de obtener una implementación de `Illuminate\Contracts\Auth\Authenticatable` de un sistema de almacenamiento persistente, como MySQL, MongoDB, etc. Estas dos interfaces permiten que los mecanismos de autenticación de Laravel sigan funcionando independientemente de cómo se almacenen los datos del usuario o de qué tipo de clase se utilice para representar al usuario autenticado:
 
-Let's take a look at the `Illuminate\Contracts\Auth\UserProvider` contract:
+Veamos el contrato `Illuminate\Contracts\Auth\UserProvider`:
 
 ```php
 <?php
@@ -760,22 +760,22 @@ interface UserProvider
 }
 ```
 
-The `retrieveById` function typically receives a key representing the user, such as an auto-incrementing ID from a MySQL database. The `Authenticatable` implementation matching the ID should be retrieved and returned by the method.
+La función `retrieveById` suele recibir una clave que representa al usuario, como un ID autoincremental procedente de una base de datos MySQL. El método debe obtener y devolver la implementación de `Authenticatable` que coincida con el ID.
 
-The `retrieveByToken` function retrieves a user by their unique `$identifier` and "remember me" `$token`, typically stored in a database column like `remember_token`. As with the previous method, the `Authenticatable` implementation with a matching token value should be returned by this method.
+La función `retrieveByToken` obtiene un usuario mediante su `$identifier` único y el `$token` de «recordarme», almacenado normalmente en una columna de la base de datos como `remember_token`. Al igual que con el método anterior, este método debe devolver la implementación de `Authenticatable` con un valor de token coincidente.
 
-The `updateRememberToken` method updates the `$user` instance's `remember_token` with the new `$token`. A fresh token is assigned to users on a successful "remember me" authentication attempt or when the user is logging out.
+El método `updateRememberToken` actualiza el `remember_token` de la instancia `$user` con el nuevo `$token`. Se asigna un token nuevo a los usuarios tras un intento de autenticación «recordarme» correcto o cuando el usuario cierra sesión.
 
-The `retrieveByCredentials` method receives the array of credentials passed to the `Auth::attempt` method when attempting to authenticate with an application. The method should then "query" the underlying persistent storage for the user matching those credentials. Typically, this method will run a query with a "where" condition that searches for a user record with a "username" matching the value of `$credentials['username']`. The method should return an implementation of `Authenticatable`. **This method should not attempt to do any password validation or authentication.**
+El método `retrieveByCredentials` recibe el arreglo de credenciales pasado al método `Auth::attempt` al intentar autenticarse en una aplicación. El método debe entonces «consultar» el almacenamiento persistente subyacente en busca del usuario que coincida con esas credenciales. Normalmente, este método ejecutará una consulta con una condición «where» que busca un registro de usuario con un «nombre de usuario» que coincida con el valor de `$credentials['username']`. El método debe devolver una implementación de `Authenticatable`. **Este método no debe intentar realizar ninguna validación ni autenticación de contraseñas.**
 
-The `validateCredentials` method should compare the given `$user` with the `$credentials` to authenticate the user. For example, this method will typically use the `Hash::check` method to compare the value of `$user->getAuthPassword()` to the value of `$credentials['password']`. This method should return `true` or `false` indicating whether the password is valid.
+El método `validateCredentials` debe comparar el `$user` proporcionado con las `$credentials` para autenticar al usuario. Por ejemplo, este método utilizará normalmente el método `Hash::check` para comparar el valor de `$user->getAuthPassword()` con el valor de `$credentials['password']`. Este método debe devolver `true` o `false` para indicar si la contraseña es válida.
 
-The `rehashPasswordIfRequired` method should rehash the given `$user`'s password if required and supported. For example, this method will typically use the `Hash::needsRehash` method to determine if the `$credentials['password']` value needs to be rehashed. If the password needs to be rehashed, the method should use the `Hash::make` method to rehash the password and update the user's record in the underlying persistent storage.
+El método `rehashPasswordIfRequired` debe recalcular el hash de la contraseña del `$user` proporcionado si es necesario y compatible. Por ejemplo, este método utilizará normalmente el método `Hash::needsRehash` para determinar si el valor de `$credentials['password']` necesita recalcularse. Si la contraseña necesita recalcular su hash, el método debe utilizar el método `Hash::make` para recalcular el hash de la contraseña y actualizar el registro del usuario en el almacenamiento persistente subyacente.
 
 <a name="the-authenticatable-contract"></a>
-### The Authenticatable Contract
+### El contrato Authenticatable
 
-Now that we have explored each of the methods on the `UserProvider`, let's take a look at the `Authenticatable` contract. Remember, user providers should return implementations of this interface from the `retrieveById`, `retrieveByToken`, and `retrieveByCredentials` methods:
+Ahora que hemos explorado cada uno de los métodos de `UserProvider`, veamos el contrato `Authenticatable`. Recuerde que los proveedores de usuario deben devolver implementaciones de esta interfaz desde los métodos `retrieveById`, `retrieveByToken` y `retrieveByCredentials`:
 
 ```php
 <?php
@@ -794,37 +794,37 @@ interface Authenticatable
 }
 ```
 
-This interface is simple. The `getAuthIdentifierName` method should return the name of the "primary key" column for the user and the `getAuthIdentifier` method should return the "primary key" of the user. When using a MySQL back-end, this would likely be the auto-incrementing primary key assigned to the user record. The `getAuthPasswordName` method should return the name of the user's password column. The `getAuthPassword` method should return the user's hashed password.
+Esta interfaz es sencilla. El método `getAuthIdentifierName` debe devolver el nombre de la columna de «clave principal» del usuario y el método `getAuthIdentifier` debe devolver la «clave principal» del usuario. Al utilizar un backend MySQL, probablemente sería la clave principal autoincremental asignada al registro del usuario. El método `getAuthPasswordName` debe devolver el nombre de la columna de contraseña del usuario. El método `getAuthPassword` debe devolver la contraseña hasheada del usuario.
 
-This interface allows the authentication system to work with any "user" class, regardless of what ORM or storage abstraction layer you are using. By default, Laravel includes an `App\Models\User` class in the `app/Models` directory which implements this interface.
+Esta interfaz permite que el sistema de autenticación funcione con cualquier clase de «usuario», independientemente de la capa de ORM o de abstracción de almacenamiento que esté utilizando. De forma predeterminada, Laravel incluye una clase `App\Models\User` en el directorio `app/Models` que implementa esta interfaz.
 
 <a name="automatic-password-rehashing"></a>
-## Automatic Password Rehashing
+## Recálculo automático del hash de la contraseña
 
-Laravel's default password hashing algorithm is bcrypt. The "work factor" for bcrypt hashes can be adjusted via your application's `config/hashing.php` configuration file or the `BCRYPT_ROUNDS` environment variable.
+El algoritmo predeterminado de hash de contraseñas de Laravel es bcrypt. El «factor de trabajo» de los hashes bcrypt puede ajustarse mediante el archivo de configuración `config/hashing.php` de su aplicación o la variable de entorno `BCRYPT_ROUNDS`.
 
-Typically, the bcrypt work factor should be increased over time as CPU / GPU processing power increases. If you increase the bcrypt work factor for your application, Laravel will gracefully and automatically rehash user passwords as users authenticate with your application via Laravel's starter kits or when you [manually authenticate users](#authenticating-users) via the `attempt` method.
+Normalmente, el factor de trabajo de bcrypt debería aumentarse con el tiempo a medida que aumenta la potencia de procesamiento de CPU / GPU. Si aumenta el factor de trabajo de bcrypt de su aplicación, Laravel recalculará de forma elegante y automática el hash de las contraseñas de los usuarios a medida que estos se autentiquen en su aplicación mediante los kits de inicio de Laravel o cuando usted [autentique usuarios manualmente](#authenticating-users) mediante el método `attempt`.
 
-Typically, automatic password rehashing should not disrupt your application; however, you may disable this behavior by publishing the `hashing` configuration file:
+Normalmente, el recálculo automático del hash de la contraseña no debería afectar a su aplicación; sin embargo, puede desactivar este comportamiento publicando el archivo de configuración `hashing`:
 
 ```shell
 php artisan config:publish hashing
 ```
 
-Once the configuration file has been published, you may set the `rehash_on_login` configuration value to `false`:
+Una vez publicado el archivo de configuración, puede establecer el valor de configuración `rehash_on_login` en `false`:
 
 ```php
 'rehash_on_login' => false,
 ```
 
 <a name="events"></a>
-## Events
+## Eventos
 
-Laravel dispatches a variety of [events](/docs/{{version}}/events) during the authentication process. You may [define listeners](/docs/{{version}}/events) for any of the following events:
+Laravel despacha una variedad de [eventos](/docs/{{version}}/events) durante el proceso de autenticación. Puede [definir escuchadores](/docs/{{version}}/events) para cualquiera de los siguientes eventos:
 
 <div class="overflow-auto">
 
-| Event Name                                     |
+| Nombre del evento                                     |
 | ---------------------------------------------- |
 | `Illuminate\Auth\Events\Registered`            |
 | `Illuminate\Auth\Events\Attempting`            |
