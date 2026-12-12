@@ -1,53 +1,53 @@
 # Laravel Pint
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Running Pint](#running-pint)
-- [Configuring Pint](#configuring-pint)
-    - [Presets](#presets)
-    - [Rules](#rules)
-    - [Excluding Files / Folders](#excluding-files-or-folders)
-- [Continuous Integration](#continuous-integration)
+- [Introducción](#introduction)
+- [Instalación](#installation)
+- [Ejecución de Pint](#running-pint)
+- [Configuración de Pint](#configuring-pint)
+    - [Preajustes](#presets)
+    - [Reglas](#rules)
+    - [Exclusión de archivos / carpetas](#excluding-files-or-folders)
+- [Integración continua](#continuous-integration)
     - [GitHub Actions](#running-tests-on-github-actions)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-[Laravel Pint](https://github.com/laravel/pint) is an opinionated PHP code style fixer for minimalists. Pint is built on top of [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) and makes it simple to ensure that your code style stays clean and consistent.
+[Laravel Pint](https://github.com/laravel/pint) es un corrector de estilo de código PHP con opinión definida para minimalistas. Pint se basa en [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) y facilita mantener un estilo de código limpio y coherente.
 
-Pint is automatically installed with all new Laravel applications so you may start using it immediately. By default, Pint does not require any configuration and will fix code style issues in your code by following the opinionated coding style of Laravel.
+Pint se instala automáticamente con todas las aplicaciones nuevas de Laravel, por lo que puedes empezar a usarlo de inmediato. De forma predeterminada, Pint no requiere ninguna configuración y corregirá los problemas de estilo de código en tu código siguiendo el estilo de codificación con opinión definida de Laravel.
 
 <a name="installation"></a>
-## Installation
+## Instalación
 
-Pint is included in recent releases of the Laravel framework, so installation is typically unnecessary. However, for older applications, you may install Laravel Pint via Composer:
+Pint se incluye en las versiones recientes del framework Laravel, por lo que normalmente no es necesaria la instalación. Sin embargo, en aplicaciones más antiguas, puedes instalar Laravel Pint con Composer:
 
 ```shell
 composer require laravel/pint --dev
 ```
 
 <a name="running-pint"></a>
-## Running Pint
+## Ejecución de Pint
 
-You can instruct Pint to fix code style issues by invoking the `pint` binary that is available in your project's `vendor/bin` directory:
+Puedes indicar a Pint que corrija los problemas de estilo de código invocando el binario `pint` disponible en el directorio `vendor/bin` de tu proyecto:
 
 ```shell
 ./vendor/bin/pint
 ```
 
-If you would like Pint to run in parallel mode (experimental) for improved performance, you may use the `--parallel` option:
+Si deseas que Pint se ejecute en modo paralelo (experimental) para mejorar el rendimiento, puedes usar la opción `--parallel`:
 
 ```shell
 ./vendor/bin/pint --parallel
 ```
 
-Parallel mode also allows you to specify the maximum number of processes to run via the `--max-processes` option. If this option is not provided, Pint will use every available core on your machine:
+El modo paralelo también te permite especificar el número máximo de procesos que se ejecutarán mediante la opción `--max-processes`. Si no se proporciona esta opción, Pint utilizará todos los núcleos disponibles en tu máquina:
 
 ```shell
 ./vendor/bin/pint --parallel --max-processes=4
 ```
 
-You may also run Pint on specific files or directories:
+También puedes ejecutar Pint en archivos o directorios específicos:
 
 ```shell
 ./vendor/bin/pint app/Models
@@ -55,46 +55,46 @@ You may also run Pint on specific files or directories:
 ./vendor/bin/pint app/Models/User.php
 ```
 
-By default, Pint does not format Blade templates. If you would like to format your `.blade.php` files as well, you may use the `--blade` option, which enables the [`Pint/laravel_blade`](#laravel-blade) rule for the current run without modifying your `pint.json` file:
+De forma predeterminada, Pint no formatea las plantillas Blade. Si deseas formatear también tus archivos `.blade.php`, puedes usar la opción `--blade`, que activa la regla [`Pint/laravel_blade`](#laravel-blade) para la ejecución actual sin modificar tu archivo `pint.json`:
 
 ```shell
 ./vendor/bin/pint --blade
 ```
 
-Pint will display a thorough list of all of the files that it updates. You can view even more detail about Pint's changes by providing the `-v` option when invoking Pint:
+Pint mostrará una lista exhaustiva de todos los archivos que actualiza. Puedes ver aún más detalles sobre los cambios de Pint proporcionando la opción `-v` al invocarlo:
 
 ```shell
 ./vendor/bin/pint -v
 ```
 
-If you would like Pint to simply inspect your code for style errors without actually changing the files, you may use the `--test` option. Pint will return a non-zero exit code if any code style errors are found:
+Si deseas que Pint simplemente inspeccione tu código en busca de errores de estilo sin cambiar realmente los archivos, puedes usar la opción `--test`. Pint devolverá un código de salida distinto de cero si se encuentra algún error de estilo de código:
 
 ```shell
 ./vendor/bin/pint --test
 ```
 
-If you would like Pint to only modify the files that differ from the provided branch according to Git, you may use the `--diff=[branch]` option. This can be effectively used in your CI environment (like GitHub actions) to save time by only inspecting new or modified files:
+Si deseas que Pint solo modifique los archivos que, según Git, difieren de la rama proporcionada, puedes usar la opción `--diff=[branch]`. Esto puede utilizarse de manera eficaz en tu entorno de CI (como GitHub Actions) para ahorrar tiempo inspeccionando solo los archivos nuevos o modificados:
 
 ```shell
 ./vendor/bin/pint --diff=main
 ```
 
-If you would like Pint to only modify the files that have uncommitted changes according to Git, you may use the `--dirty` option:
+Si deseas que Pint solo modifique los archivos que tienen cambios no confirmados según Git, puedes usar la opción `--dirty`:
 
 ```shell
 ./vendor/bin/pint --dirty
 ```
 
-If you would like Pint to fix any files with code style errors but also exit with a non-zero exit code if any errors were fixed, you may use the `--repair` option:
+Si deseas que Pint corrija cualquier archivo con errores de estilo de código, pero que también salga con un código de salida distinto de cero si se corrigió algún error, puedes usar la opción `--repair`:
 
 ```shell
 ./vendor/bin/pint --repair
 ```
 
 <a name="configuring-pint"></a>
-## Configuring Pint
+## Configuración de Pint
 
-As previously mentioned, Pint does not require any configuration. However, if you wish to customize the presets, rules, or inspected folders, you may do so by creating a `pint.json` file in your project's root directory:
+Como se mencionó anteriormente, Pint no requiere ninguna configuración. Sin embargo, si deseas personalizar los preajustes, las reglas o las carpetas inspeccionadas, puedes hacerlo creando un archivo `pint.json` en el directorio raíz de tu proyecto:
 
 ```json
 {
@@ -102,22 +102,22 @@ As previously mentioned, Pint does not require any configuration. However, if yo
 }
 ```
 
-In addition, if you wish to use a `pint.json` from a specific directory, you may provide the `--config` option when invoking Pint:
+Además, si deseas usar un `pint.json` de un directorio específico, puedes proporcionar la opción `--config` al invocar Pint:
 
 ```shell
 ./vendor/bin/pint --config vendor/my-company/coding-style/pint.json
 ```
 
 <a name="presets"></a>
-### Presets
+### Preajustes
 
-Presets define a set of rules that can be used to fix code style issues in your code. By default, Pint uses the `laravel` preset, which fixes issues by following the opinionated coding style of Laravel. However, you may specify a different preset by providing the `--preset` option to Pint:
+Los preajustes definen un conjunto de reglas que pueden utilizarse para corregir los problemas de estilo de código en tu código. De forma predeterminada, Pint usa el preajuste `laravel`, que corrige los problemas siguiendo el estilo de codificación con opinión definida de Laravel. Sin embargo, puedes especificar un preajuste diferente proporcionando la opción `--preset` a Pint:
 
 ```shell
 ./vendor/bin/pint --preset psr12
 ```
 
-If you wish, you may also set the preset in your project's `pint.json` file:
+Si lo deseas, también puedes establecer el preajuste en el archivo `pint.json` de tu proyecto:
 
 ```json
 {
@@ -125,14 +125,14 @@ If you wish, you may also set the preset in your project's `pint.json` file:
 }
 ```
 
-Pint's currently supported presets are: `laravel`, `per`, `psr12`, `symfony`, and `empty`.
+Los preajustes que admite actualmente Pint son: `laravel`, `per`, `psr12`, `symfony` y `empty`.
 
 <a name="rules"></a>
-### Rules
+### Reglas
 
-Rules are style guidelines that Pint will use to fix code style issues in your code. As mentioned above, presets are predefined groups of rules that should be perfect for most PHP projects, so you typically will not need to worry about the individual rules they contain.
+Las reglas son directrices de estilo que Pint utilizará para corregir los problemas de estilo de código en tu código. Como se mencionó anteriormente, los preajustes son grupos predefinidos de reglas que deberían ser perfectos para la mayoría de los proyectos PHP, por lo que normalmente no necesitarás preocuparte por las reglas individuales que contienen.
 
-However, if you wish, you may enable or disable specific rules in your `pint.json` file or use the `empty` preset and define the rules from scratch:
+Sin embargo, si lo deseas, puedes activar o desactivar reglas específicas en tu archivo `pint.json` o usar el preajuste `empty` y definir las reglas desde cero:
 
 ```json
 {
@@ -148,17 +148,17 @@ However, if you wish, you may enable or disable specific rules in your `pint.jso
 }
 ```
 
-Pint is built on top of [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer). Therefore, you may use any of its rules to fix code style issues in your project: [PHP CS Fixer Configurator](https://mlocati.github.io/php-cs-fixer-configurator).
+Pint se basa en [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer). Por lo tanto, puedes usar cualquiera de sus reglas para corregir los problemas de estilo de código en tu proyecto: [PHP CS Fixer Configurator](https://mlocati.github.io/php-cs-fixer-configurator).
 
 <a name="custom-rules"></a>
-#### Custom Rules
+#### Reglas personalizadas
 
-In addition to PHP CS Fixer rules, Pint provides custom rules prefixed with `Pint/`. These rules are not enabled by default, but you may enable them in your `pint.json` file.
+Además de las reglas de PHP CS Fixer, Pint proporciona reglas personalizadas con el prefijo `Pint/`. Estas reglas no están activadas de forma predeterminada, pero puedes activarlas en tu archivo `pint.json`.
 
 <a name="laravel-blade"></a>
 ##### `Pint/laravel_blade`
 
-This rule formats your Blade templates, applying consistent indentation, spacing, and attribute formatting to your `.blade.php` files. By default, Pint does not format Blade files, so you must enable this rule in your `pint.json` file to opt in:
+Esta regla formatea tus plantillas Blade, aplicando una sangría, un espaciado y un formato de atributos coherentes a tus archivos `.blade.php`. De forma predeterminada, Pint no formatea los archivos Blade, por lo que debes activar esta regla en tu archivo `pint.json` si deseas usarla:
 
 ```json
 {
@@ -169,27 +169,27 @@ This rule formats your Blade templates, applying consistent indentation, spacing
 }
 ```
 
-Once enabled, Pint will format your Blade templates in addition to your PHP files whenever it runs:
+Una vez activada, Pint formateará tus plantillas Blade además de tus archivos PHP cada vez que se ejecute:
 
 ```shell
 ./vendor/bin/pint
 ```
 
-Alternatively, if you would like to enable this rule for a single run without modifying your `pint.json` file, you may use the `--blade` option:
+Alternativamente, si deseas activar esta regla para una sola ejecución sin modificar tu archivo `pint.json`, puedes usar la opción `--blade`:
 
 ```shell
 ./vendor/bin/pint --blade
 ```
 
-Under the hood, this rule uses [Prettier](https://prettier.io) along with the `prettier-plugin-blade` and `prettier-plugin-tailwindcss` plugins, so [Node.js](https://nodejs.org) must be installed on your machine. The first time you run Pint with this rule enabled, Pint will detect any missing Prettier dependencies and prompt you to install them.
+Internamente, esta regla utiliza [Prettier](https://prettier.io) junto con los complementos `prettier-plugin-blade` y `prettier-plugin-tailwindcss`, por lo que [Node.js](https://nodejs.org) debe estar instalado en tu máquina. La primera vez que ejecutes Pint con esta regla activada, Pint detectará cualquier dependencia de Prettier que falte y te pedirá que la instales.
 
 > [!NOTE]
-> This rule automatically skips files that typically rely on their own formatting, such as [Laravel Boost](https://github.com/laravel/boost) guidelines and email views located in the `resources/views/emails` and `resources/views/mail` directories.
+> Esta regla omite automáticamente los archivos que normalmente dependen de su propio formato, como las directrices de [Laravel Boost](https://github.com/laravel/boost) y las vistas de correo electrónico ubicadas en los directorios `resources/views/emails` y `resources/views/mail`.
 
 <a name="phpdoc-type-annotations-only"></a>
 ##### `Pint/phpdoc_type_annotations_only`
 
-This rule removes all comments and docblock prose from your code, keeping only lines that contain `@` annotations such as `@param`, `@return`, `@var`, `@phpstan-type`, etc:
+Esta regla elimina todos los comentarios y la prosa de los bloques de documentación de tu código, conservando solo las líneas que contienen anotaciones `@` como `@param`, `@return`, `@var`, `@phpstan-type`, etc:
 
 ```php
 /**
@@ -200,13 +200,13 @@ This rule removes all comments and docblock prose from your code, keeping only l
 public function posts(): HasMany
 ```
 
-Single-line comments and block comments without `@` annotations are removed entirely. If you would like to keep a specific comment, you may prefix it with `@note`, `@warning`, or `@todo`:
+Los comentarios de una línea y los comentarios de bloque sin anotaciones `@` se eliminan por completo. Si deseas conservar un comentario específico, puedes anteponerle `@note`, `@warning` o `@todo`:
 
 ```php
 // @note This comment will be preserved.
 ```
 
-To enable this rule, add it to your `pint.json` file:
+Para activar esta regla, añádela a tu archivo `pint.json`:
 
 ```json
 {
@@ -218,12 +218,12 @@ To enable this rule, add it to your `pint.json` file:
 ```
 
 > [!NOTE]
-> This rule automatically skips files in the `config` directory, as configuration files typically rely on comments for documentation.
+> Esta regla omite automáticamente los archivos del directorio `config`, ya que los archivos de configuración suelen depender de los comentarios para su documentación.
 
 <a name="excluding-files-or-folders"></a>
-### Excluding Files / Folders
+### Exclusión de archivos / carpetas
 
-By default, Pint will inspect all `.php` files in your project except those in the `vendor` directory. If you wish to exclude more folders, you may do so using the `exclude` configuration option:
+De forma predeterminada, Pint inspeccionará todos los archivos `.php` de tu proyecto excepto los del directorio `vendor`. Si deseas excluir más carpetas, puedes hacerlo con la opción de configuración `exclude`:
 
 ```json
 {
@@ -233,7 +233,7 @@ By default, Pint will inspect all `.php` files in your project except those in t
 }
 ```
 
-If you wish to exclude all files that contain a given name pattern, you may do so using the `notName` configuration option:
+Si deseas excluir todos los archivos que contengan un patrón de nombre determinado, puedes hacerlo con la opción de configuración `notName`:
 
 ```json
 {
@@ -243,7 +243,7 @@ If you wish to exclude all files that contain a given name pattern, you may do s
 }
 ```
 
-If you would like to exclude a file by providing an exact path to the file, you may do so using the `notPath` configuration option:
+Si deseas excluir un archivo proporcionando una ruta exacta al archivo, puedes hacerlo con la opción de configuración `notPath`:
 
 ```json
 {
@@ -254,12 +254,12 @@ If you would like to exclude a file by providing an exact path to the file, you 
 ```
 
 <a name="continuous-integration"></a>
-## Continuous Integration
+## Integración continua
 
 <a name="running-tests-on-github-actions"></a>
 ### GitHub Actions
 
-To automate linting your project with Laravel Pint, you can configure [GitHub Actions](https://github.com/features/actions) to run Pint whenever new code is pushed to GitHub. First, be sure to grant "Read and write permissions" to workflows within GitHub at **Settings > Actions > General > Workflow permissions**. Then, create a `.github/workflows/lint.yml` file with the following content:
+Para automatizar el linting de tu proyecto con Laravel Pint, puedes configurar [GitHub Actions](https://github.com/features/actions) para que ejecute Pint cada vez que se envíe código nuevo a GitHub. Primero, asegúrate de conceder los permisos de "Read and write permissions" a los flujos de trabajo en GitHub en **Settings > Actions > General > Workflow permissions**. Luego, crea un archivo `.github/workflows/lint.yml` con el siguiente contenido:
 
 ```yaml
 name: Fix Code Style

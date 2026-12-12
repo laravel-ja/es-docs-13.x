@@ -1,23 +1,23 @@
-# Views
+# Vistas
 
-- [Introduction](#introduction)
-    - [Writing Views in React / Svelte / Vue](#writing-views-in-react-svelte-or-vue)
-- [Creating and Rendering Views](#creating-and-rendering-views)
-    - [Nested View Directories](#nested-view-directories)
-    - [Creating the First Available View](#creating-the-first-available-view)
-    - [Determining if a View Exists](#determining-if-a-view-exists)
-- [Passing Data to Views](#passing-data-to-views)
-    - [Sharing Data With All Views](#sharing-data-with-all-views)
-- [View Composers](#view-composers)
-    - [View Creators](#view-creators)
-- [Optimizing Views](#optimizing-views)
+- [Introducción](#introduction)
+    - [Escribir vistas en React / Svelte / Vue](#writing-views-in-react-svelte-or-vue)
+- [Crear y representar vistas](#creating-and-rendering-views)
+    - [Directorios de vistas anidados](#nested-view-directories)
+    - [Crear la primera vista disponible](#creating-the-first-available-view)
+    - [Determinar si existe una vista](#determining-if-a-view-exists)
+- [Pasar datos a las vistas](#passing-data-to-views)
+    - [Compartir datos con todas las vistas](#sharing-data-with-all-views)
+- [Compositores de vistas](#view-composers)
+    - [Creadores de vistas](#view-creators)
+- [Optimizar vistas](#optimizing-views)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Of course, it's not practical to return entire HTML documents strings directly from your routes and controllers. Thankfully, views provide a convenient way to place all of our HTML in separate files.
+Por supuesto, no es práctico devolver cadenas de documentos HTML completos directamente desde sus rutas y controladores. Afortunadamente, las vistas proporcionan una forma conveniente de ubicar todo nuestro HTML en archivos separados.
 
-Views separate your controller / application logic from your presentation logic and are stored in the `resources/views` directory. When using Laravel, view templates are usually written using the [Blade templating language](/docs/{{version}}/blade). A simple view might look something like this:
+Las vistas separan la lógica de su controlador / aplicación de la lógica de presentación y se almacenan en el directorio `resources/views`. Al utilizar Laravel, las plantillas de vista suelen escribirse con el [lenguaje de plantillas Blade](/docs/{{version}}/blade). Una vista sencilla podría verse así:
 
 ```blade
 <!-- View stored in resources/views/greeting.blade.php -->
@@ -29,7 +29,7 @@ Views separate your controller / application logic from your presentation logic 
 </html>
 ```
 
-Since this view is stored at `resources/views/greeting.blade.php`, we may return it using the global `view` helper like so:
+Como esta vista se almacena en `resources/views/greeting.blade.php`, podemos devolverla utilizando el helper global `view` de la siguiente manera:
 
 ```php
 Route::get('/', function () {
@@ -38,27 +38,27 @@ Route::get('/', function () {
 ```
 
 > [!NOTE]
-> Looking for more information on how to write Blade templates? Check out the full [Blade documentation](/docs/{{version}}/blade) to get started.
+> ¿Busca más información sobre cómo escribir plantillas Blade? Consulte la [documentación completa de Blade](/docs/{{version}}/blade) para comenzar.
 
 <a name="writing-views-in-react-svelte-or-vue"></a>
-### Writing Views in React / Svelte / Vue
+### Escribir vistas en React / Svelte / Vue
 
-Instead of writing their frontend templates in PHP via Blade, many developers have begun to prefer to write their templates using React, Svelte, or Vue. Laravel makes this painless thanks to [Inertia](https://inertiajs.com/), a library that makes it a cinch to tie your React / Svelte / Vue frontend to your Laravel backend without the typical complexities of building an SPA.
+En lugar de escribir sus plantillas de frontend en PHP mediante Blade, muchos desarrolladores han comenzado a preferir escribir sus plantillas utilizando React, Svelte o Vue. Laravel hace que esto sea indoloro gracias a [Inertia](https://inertiajs.com/), una biblioteca que facilita enormemente vincular su frontend de React / Svelte / Vue con su backend de Laravel sin las complejidades habituales de construir una SPA.
 
-Our [React, Svelte, and Vue application starter kits](/docs/{{version}}/starter-kits) give you a great starting point for your next Laravel application powered by Inertia.
+Nuestros [kits de inicio de aplicaciones de React, Svelte y Vue](/docs/{{version}}/starter-kits) le ofrecen un excelente punto de partida para su próxima aplicación de Laravel impulsada por Inertia.
 
 <a name="creating-and-rendering-views"></a>
-## Creating and Rendering Views
+## Crear y representar vistas
 
-You may create a view by placing a file with the `.blade.php` extension in your application's `resources/views` directory or by using the `make:view` Artisan command:
+Puede crear una vista colocando un archivo con la extensión `.blade.php` en el directorio `resources/views` de su aplicación o utilizando el comando Artisan `make:view`:
 
 ```shell
 php artisan make:view greeting
 ```
 
-The `.blade.php` extension informs the framework that the file contains a [Blade template](/docs/{{version}}/blade). Blade templates contain HTML as well as Blade directives that allow you to easily echo values, create "if" statements, iterate over data, and more.
+La extensión `.blade.php` informa al framework de que el archivo contiene una [plantilla Blade](/docs/{{version}}/blade). Las plantillas Blade contienen HTML, así como directivas de Blade que le permiten imprimir valores fácilmente, crear sentencias "if", iterar sobre datos y mucho más.
 
-Once you have created a view, you may return it from one of your application's routes or controllers using the global `view` helper:
+Una vez que haya creado una vista, puede devolverla desde una de las rutas o controladores de su aplicación utilizando el helper global `view`:
 
 ```php
 Route::get('/', function () {
@@ -66,7 +66,7 @@ Route::get('/', function () {
 });
 ```
 
-Views may also be returned using the `View` facade:
+Las vistas también pueden devolverse utilizando la fachada `View`:
 
 ```php
 use Illuminate\Support\Facades\View;
@@ -74,24 +74,24 @@ use Illuminate\Support\Facades\View;
 return View::make('greeting', ['name' => 'James']);
 ```
 
-As you can see, the first argument passed to the `view` helper corresponds to the name of the view file in the `resources/views` directory. The second argument is an array of data that should be made available to the view. In this case, we are passing the `name` variable, which is displayed in the view using [Blade syntax](/docs/{{version}}/blade).
+Como puede ver, el primer argumento pasado al helper `view` corresponde al nombre del archivo de vista en el directorio `resources/views`. El segundo argumento es un array de datos que debe ponerse a disposición de la vista. En este caso, estamos pasando la variable `name`, que se muestra en la vista utilizando la [sintaxis de Blade](/docs/{{version}}/blade).
 
 <a name="nested-view-directories"></a>
-### Nested View Directories
+### Directorios de vistas anidados
 
-Views may also be nested within subdirectories of the `resources/views` directory. "Dot" notation may be used to reference nested views. For example, if your view is stored at `resources/views/admin/profile.blade.php`, you may return it from one of your application's routes / controllers like so:
+Las vistas también pueden anidarse dentro de subdirectorios del directorio `resources/views`. Se puede utilizar la notación de "puntos" para hacer referencia a vistas anidadas. Por ejemplo, si su vista está almacenada en `resources/views/admin/profile.blade.php`, puede devolverla desde una de las rutas / controladores de su aplicación de la siguiente manera:
 
 ```php
 return view('admin.profile', $data);
 ```
 
 > [!WARNING]
-> View directory names should not contain the `.` character.
+> Los nombres de los directorios de vistas no deben contener el carácter `.`.
 
 <a name="creating-the-first-available-view"></a>
-### Creating the First Available View
+### Crear la primera vista disponible
 
-Using the `View` facade's `first` method, you may create the first view that exists in a given array of views. This may be useful if your application or package allows views to be customized or overwritten:
+Utilizando el método `first` de la fachada `View`, puede crear la primera vista que exista en un array dado de vistas. Esto puede ser útil si su aplicación o paquete permite personalizar o sobrescribir vistas:
 
 ```php
 use Illuminate\Support\Facades\View;
@@ -100,9 +100,9 @@ return View::first(['custom.admin', 'admin'], $data);
 ```
 
 <a name="determining-if-a-view-exists"></a>
-### Determining if a View Exists
+### Determinar si existe una vista
 
-If you need to determine if a view exists, you may use the `View` facade. The `exists` method will return `true` if the view exists:
+Si necesita determinar si existe una vista, puede utilizar la fachada `View`. El método `exists` devolverá `true` si la vista existe:
 
 ```php
 use Illuminate\Support\Facades\View;
@@ -113,17 +113,17 @@ if (View::exists('admin.profile')) {
 ```
 
 <a name="passing-data-to-views"></a>
-## Passing Data to Views
+## Pasar datos a las vistas
 
-As you saw in the previous examples, you may pass an array of data to views to make that data available to the view:
+Como vio en los ejemplos anteriores, puede pasar un array de datos a las vistas para poner esos datos a disposición de la vista:
 
 ```php
 return view('greetings', ['name' => 'Victoria']);
 ```
 
-When passing information in this manner, the data should be an array with key / value pairs. After providing data to a view, you can then access each value within your view using the data's keys, such as `<?php echo $name; ?>`.
+Al pasar información de esta manera, los datos deben ser un array con pares clave / valor. Después de proporcionar datos a una vista, puede acceder a cada valor dentro de su vista utilizando las claves de los datos, como `<?php echo $name; ?>`.
 
-As an alternative to passing a complete array of data to the `view` helper function, you may use the `with` method to add individual pieces of data to the view. The `with` method returns an instance of the view object so that you can continue chaining methods before returning the view:
+Como alternativa a pasar un array completo de datos a la función helper `view`, puede utilizar el método `with` para agregar piezas individuales de datos a la vista. El método `with` devuelve una instancia del objeto de vista para que pueda seguir encadenando métodos antes de devolver la vista:
 
 ```php
 return view('greeting')
@@ -132,9 +132,9 @@ return view('greeting')
 ```
 
 <a name="sharing-data-with-all-views"></a>
-### Sharing Data With All Views
+### Compartir datos con todas las vistas
 
-Occasionally, you may need to share data with all views that are rendered by your application. You may do so using the `View` facade's `share` method. Typically, you should place calls to the `share` method within a service provider's `boot` method. You are free to add them to the `App\Providers\AppServiceProvider` class or generate a separate service provider to house them:
+Ocasionalmente, puede necesitar compartir datos con todas las vistas que representa su aplicación. Puede hacerlo utilizando el método `share` de la fachada `View`. Por lo general, debe colocar las llamadas al método `share` dentro del método `boot` de un proveedor de servicios. Puede agregarlas a la clase `App\Providers\AppServiceProvider` o generar un proveedor de servicios separado para alojarlas:
 
 ```php
 <?php
@@ -165,13 +165,13 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="view-composers"></a>
-## View Composers
+## Compositores de vistas
 
-View composers are callbacks or class methods that are called when a view is rendered. If you have data that you want to be bound to a view each time that view is rendered, a view composer can help you organize that logic into a single location. View composers may prove particularly useful if the same view is returned by multiple routes or controllers within your application and always needs a particular piece of data.
+Los compositores de vistas son callbacks o métodos de clase que se invocan cuando se representa una vista. Si tiene datos que desea vincular a una vista cada vez que esa vista se representa, un compositor de vistas puede ayudarle a organizar esa lógica en una única ubicación. Los compositores de vistas pueden resultar especialmente útiles si la misma vista es devuelta por múltiples rutas o controladores dentro de su aplicación y siempre necesita una determinada pieza de datos.
 
-Typically, view composers will be registered within one of your application's [service providers](/docs/{{version}}/providers). In this example, we'll assume that the `App\Providers\AppServiceProvider` will house this logic.
+Por lo general, los compositores de vistas se registrarán dentro de uno de los [proveedores de servicios](/docs/{{version}}/providers) de su aplicación. En este ejemplo, supondremos que la lógica estará alojada en `App\Providers\AppServiceProvider`.
 
-We'll use the `View` facade's `composer` method to register the view composer. Laravel does not include a default directory for class-based view composers, so you are free to organize them however you wish. For example, you could create an `app/View/Composers` directory to house all of your application's view composers:
+Utilizaremos el método `composer` de la fachada `View` para registrar el compositor de vistas. Laravel no incluye un directorio predeterminado para los compositores de vistas basados en clases, por lo que puede organizarlos como desee. Por ejemplo, podría crear un directorio `app/View/Composers` para alojar todos los compositores de vistas de su aplicación:
 
 ```php
 <?php
@@ -213,7 +213,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-Now that we have registered the composer, the `compose` method of the `App\View\Composers\ProfileComposer` class will be executed each time the `profile` view is being rendered. Let's take a look at an example of the composer class:
+Ahora que hemos registrado el compositor, el método `compose` de la clase `App\View\Composers\ProfileComposer` se ejecutará cada vez que se esté representando la vista `profile`. Veamos un ejemplo de la clase compositora:
 
 ```php
 <?php
@@ -242,12 +242,12 @@ class ProfileComposer
 }
 ```
 
-As you can see, all view composers are resolved via the [service container](/docs/{{version}}/container), so you may type-hint any dependencies you need within a composer's constructor.
+Como puede ver, todos los compositores de vistas se resuelven mediante el [contenedor de servicios](/docs/{{version}}/container), por lo que puede utilizar type-hints para cualquier dependencia que necesite dentro del constructor de un compositor.
 
 <a name="attaching-a-composer-to-multiple-views"></a>
-#### Attaching a Composer to Multiple Views
+#### Adjuntar un compositor a múltiples vistas
 
-You may attach a view composer to multiple views at once by passing an array of views as the first argument to the `composer` method:
+Puede adjuntar un compositor de vistas a múltiples vistas a la vez pasando un array de vistas como primer argumento al método `composer`:
 
 ```php
 use App\Views\Composers\MultiComposer;
@@ -259,7 +259,7 @@ View::composer(
 );
 ```
 
-The `composer` method also accepts the `*` character as a wildcard, allowing you to attach a composer to all views:
+El método `composer` también acepta el carácter `*` como comodín, lo que le permite adjuntar un compositor a todas las vistas:
 
 ```php
 use Illuminate\Support\Facades;
@@ -271,9 +271,9 @@ Facades\View::composer('*', function (View $view) {
 ```
 
 <a name="view-creators"></a>
-### View Creators
+### Creadores de vistas
 
-View "creators" are very similar to view composers; however, they are executed immediately after the view is instantiated instead of waiting until the view is about to render. To register a view creator, use the `creator` method:
+Los "creadores" de vistas son muy similares a los compositores de vistas; sin embargo, se ejecutan inmediatamente después de instanciar la vista en lugar de esperar hasta que la vista esté a punto de representarse. Para registrar un creador de vistas, utilice el método `creator`:
 
 ```php
 use App\View\Creators\ProfileCreator;
@@ -283,17 +283,17 @@ View::creator('profile', ProfileCreator::class);
 ```
 
 <a name="optimizing-views"></a>
-## Optimizing Views
+## Optimizar vistas
 
-By default, Blade template views are compiled on demand. When a request is executed that renders a view, Laravel will determine if a compiled version of the view exists. If the file exists, Laravel will then determine if the uncompiled view has been modified more recently than the compiled view. If the compiled view either does not exist, or the uncompiled view has been modified, Laravel will recompile the view.
+De forma predeterminada, las vistas de plantillas Blade se compilan bajo demanda. Cuando se ejecuta una solicitud que representa una vista, Laravel determinará si existe una versión compilada de la vista. Si el archivo existe, Laravel determinará entonces si la vista sin compilar ha sido modificada más recientemente que la vista compilada. Si la vista compilada no existe, o si la vista sin compilar ha sido modificada, Laravel recompilará la vista.
 
-Compiling views during the request may have a small negative impact on performance, so Laravel provides the `view:cache` Artisan command to precompile all of the views utilized by your application. For increased performance, you may wish to run this command as part of your deployment process:
+Compilar vistas durante la solicitud puede tener un pequeño impacto negativo en el rendimiento, por lo que Laravel proporciona el comando Artisan `view:cache` para precompilar todas las vistas utilizadas por su aplicación. Para aumentar el rendimiento, es posible que desee ejecutar este comando como parte de su proceso de despliegue:
 
 ```shell
 php artisan view:cache
 ```
 
-You may use the `view:clear` command to clear the view cache:
+Puede utilizar el comando `view:clear` para borrar la caché de vistas:
 
 ```shell
 php artisan view:clear
