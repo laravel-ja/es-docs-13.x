@@ -107,7 +107,7 @@ Head::defaults(function (HeadBuilder $head) {
 });
 ```
 
-Los valores predeterminados son la capa de metadatos de página de menor prioridad. Si ningún metadato de ruta, en tiempo de ejecución o de error define un título, `Laravel` se renderiza tal cual. Cuando una capa superior define un título de página, se aplica el sufijo heredado, por lo que `Head::title('About')` se renderiza como `About - Laravel`. Pasa `exact: true` para los títulos que deben ignorar un prefijo o sufijo heredado.
+Los valores predeterminados son la capa de metadatos de página de menor prioridad. Si ningún metadato de ruta, de tiempo de ejecución o de error define un título, `Laravel` se renderiza tal cual. Cuando una capa superior define un título de página, se aplica el sufijo heredado, por lo que `Head::title('About')` se renderiza como `About - Laravel`. Pasa `exact: true` para los títulos que deben ignorar un prefijo o sufijo heredado.
 
 Al llamar a `Head::canonical()` se renderiza una URL canónica usando la URL de la solicitud actual. Para definir una URL explícita, pasa una cadena como `Head::canonical('/about')`. Las URL canónicas se normalizan a `https` de forma predeterminada; pasa `forceHttps: false` para conservar el esquema de la solicitud.
 
@@ -157,7 +157,7 @@ Route::singleton('profile', ProfileController::class)->withHead(
 );
 ```
 
-El método `withHead` almacena arrays simples mediante la API nativa de metadatos de ruta de Laravel. Equivale a llamar al método `metadata` con los atributos anidados bajo una clave `head`, por lo que los metadatos siguen siendo compatibles con las rutas en caché.
+El método `withHead` almacena arreglos simples mediante la API nativa de metadatos de ruta de Laravel. Equivale a llamar al método `metadata` con los atributos anidados bajo una clave `head`, por lo que los metadatos siguen siendo compatibles con las rutas en caché.
 
 Los argumentos con nombre se limitan intencionalmente a las propiedades de ruta integradas de Laravel Head para que los editores y el análisis estático puedan detectar nombres mal escritos. Los atributos de ruta registrados por constructores de etiquetas personalizadas pueden pasarse mediante `extensions`:
 
@@ -291,7 +291,7 @@ Laravel detecta automáticamente el estado de la respuesta al renderizar una vis
 <a name="open-graph"></a>
 ## Open Graph
 
-Puedes definir propiedades de Open Graph usando el método `og`. Los medios repetibles pueden agregarse usando los métodos de nivel superior, que aceptan argumentos con nombre directamente:
+Puedes definir propiedades de Open Graph usando el método `og`. Los recursos multimedia repetibles pueden agregarse usando los métodos de nivel superior, que aceptan argumentos con nombre directamente:
 
 ```php
 use Laravel\Head\Enums\ImageType;
@@ -323,7 +323,7 @@ Head::og(
 );
 ```
 
-Las llamadas a `og(image: ...)` y `ogImage(...)` escriben en la misma lista de imágenes subyacente, por lo que puedes usar la que resulte más expresiva en el sitio de la llamada. Puedes usar el método [`meta`](#custom-tags) para extensiones personalizadas de Open Graph, como propiedades de producto o de artículo.
+Las llamadas a `og(image: ...)` y `ogImage(...)` escriben en la misma lista de imágenes subyacente, por lo que puedes usar la que resulte más expresiva en el punto de la llamada. Puedes usar el método [`meta`](#custom-tags) para extensiones personalizadas de Open Graph, como propiedades de producto o de artículo.
 
 > [!NOTE]
 > `title` y `description` del documento completan automáticamente los valores faltantes de `og:title` y `og:description`.
@@ -411,7 +411,7 @@ Head::themeColor('#ffffff', media: Media::Light)
     ->themeColor('#111827', media: Media::Dark);
 ```
 
-El enum `Media` también incluye `Portrait` y `Landscape`. El argumento `media` también acepta una cadena de consulta de medio personalizada.
+El enum `Media` también incluye `Portrait` y `Landscape`. El argumento `media` también acepta una consulta de medio personalizada.
 
 Los metadatos de ruta admiten un solo color del tema mediante la misma clave `camelCase`:
 
@@ -491,7 +491,7 @@ Puedes usar el método `pwa` en los valores predeterminados o en los metadatos e
 <a name="performance-and-discovery"></a>
 ## Rendimiento y descubrimiento
 
-Laravel Head renderiza sugerencias de rendimiento, enlaces de paginación, alternativas de idioma regional y descubrimiento de feeds:
+Laravel Head renderiza sugerencias de rendimiento, enlaces de paginación, alternativas por idioma y región, y descubrimiento de feeds:
 
 ```php
 Head::preload(asset('fonts/inter.woff2'), as: 'font', crossorigin: true)
@@ -508,7 +508,7 @@ Head::preload(asset('fonts/inter.woff2'), as: 'font', crossorigin: true)
     ->feed('/feed.atom', type: 'atom', title: 'Laravel Atom');
 ```
 
-Para archivos locales, `preloadAsset()` y `prefetchAsset()` resuelven la URL mediante el helper `asset()` y detectan el atributo `as` a partir de la extensión del archivo. Las precargas de fuentes incluyen automáticamente `crossorigin`, que la especificación de preload requiere incluso para fuentes del mismo origen:
+Para archivos locales, `preloadAsset()` y `prefetchAsset()` resuelven la URL mediante la función auxiliar `asset()` y detectan el atributo `as` a partir de la extensión del archivo. Las precargas de fuentes incluyen automáticamente `crossorigin`, que la especificación de preload requiere incluso para fuentes del mismo origen:
 
 ```php
 Head::preloadAsset('fonts/inter.woff2')
@@ -661,7 +661,7 @@ Head::schema(
 
 Laravel Head resuelve los metadatos de la página en etiquetas para la respuesta actual. La forma en que se renderizan estas etiquetas depende del stack de tu aplicación.
 
-El renderizador HTML impulsa la directiva `@head` y los elementos renderizados que Laravel Head comparte con Inertia mediante la propiedad `head`. El renderizador de arrays impulsa `Head::toArray()` para las aplicaciones que necesitan los metadatos resueltos como datos estructurados.
+El renderizador HTML impulsa la directiva `@head` y los elementos renderizados que Laravel Head comparte con Inertia mediante la propiedad `head`. El renderizador de arreglos impulsa `Head::toArray()` para las aplicaciones que necesitan los metadatos resueltos como datos estructurados.
 
 <a name="blade"></a>
 ### Blade
@@ -694,7 +694,7 @@ Las aplicaciones de Livewire usan la misma directiva `@head` en el diseño de su
 </body>
 ```
 
-No se requiere configuración específica de Livewire. Los metadatos de Laravel Head se resuelven por solicitud y el resolver tiene ámbito de solicitud. Por lo tanto, cada visita con `wire:navigate` obtiene un documento nuevo cuya salida de `@head` refleja los metadatos de la ruta de destino. Las páginas visitadas usando `wire:navigate` reciben los metadatos de ruta, en tiempo de ejecución y de error adecuados sin requerir código de head a nivel de componente.
+No se requiere configuración específica de Livewire. Los metadatos de Laravel Head se resuelven por solicitud y el mecanismo de resolución tiene ámbito de solicitud. Por lo tanto, cada visita con `wire:navigate` obtiene un documento nuevo cuya salida de `@head` refleja los metadatos de la ruta de destino. Las páginas visitadas usando `wire:navigate` reciben los metadatos de ruta, en tiempo de ejecución y de error adecuados sin requerir código de head a nivel de componente.
 
 <a name="inertia"></a>
 ### Inertia
@@ -780,6 +780,6 @@ Head::inertiaGlobals(function (HeadBuilder $head) {
 });
 ```
 
-Los globales de Inertia se excluyen de la propiedad `head`, se renderizan sin atributos de propiedad `data-inertia` y nunca se actualizan después de la primera respuesta. Estos globales son adecuados para sugerencias estables del navegador, como el viewport, el esquema de color, los favicon, los iconos táctiles y los manifiestos. Si una etiqueta es específica para una página, relevante para SEO o puede ser anulada más adelante, colócala en su lugar en `defaults`, los metadatos de ruta o los metadatos en tiempo de ejecución.
+Los globales de Inertia se excluyen de la propiedad `head`, se renderizan sin atributos de propiedad `data-inertia` y nunca se actualizan después de la primera respuesta. Estos globales son adecuados para sugerencias estables del navegador, como el viewport, el esquema de color, los favicons, los iconos táctiles y los manifiestos. Si una etiqueta es específica para una página, relevante para SEO o puede ser anulada más adelante, colócala en su lugar en `defaults`, los metadatos de ruta o los metadatos en tiempo de ejecución.
 
 Las aplicaciones que necesitan los metadatos resueltos como datos estructurados en lugar de etiquetas renderizadas pueden llamar a `Head::toArray()`. Los datos devueltos incluyen títulos, valores de Open Graph, esquemas JSON-LD y otros metadatos resueltos.

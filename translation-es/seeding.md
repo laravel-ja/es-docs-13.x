@@ -10,7 +10,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-Laravel incluye la capacidad de sembrar su base de datos con datos utilizando clases sembradoras (seeders). Todas las clases sembradoras se almacenan en el directorio `database/seeders`. De forma predeterminada, se define para usted una clase `DatabaseSeeder`. Desde esta clase, puede utilizar el método `call` para ejecutar otras clases sembradoras, lo que le permite controlar el orden de la siembra.
+Laravel incluye la capacidad de sembrar su base de datos con datos utilizando clases seeder. Todas las clases seeder se almacenan en el directorio `database/seeders`. De forma predeterminada, se define para usted una clase `DatabaseSeeder`. Desde esta clase, puede utilizar el método `call` para ejecutar otras clases seeder, lo que le permite controlar el orden de la siembra.
 
 > [!NOTE]
 > La [protección contra asignación masiva](/docs/{{version}}/eloquent#mass-assignment) se deshabilita automáticamente durante la siembra de la base de datos.
@@ -55,12 +55,12 @@ class DatabaseSeeder extends Seeder
 ```
 
 > [!NOTE]
-> Puede indicar por tipo (type-hint) cualquier dependencia que necesite dentro de la firma del método `run`. Estas se resolverán automáticamente mediante el [contenedor de servicios](/docs/{{version}}/container) de Laravel.
+> Puede declarar el tipo de cualquier dependencia que necesite dentro de la firma del método `run`. Estas se resolverán automáticamente mediante el [contenedor de servicios](/docs/{{version}}/container) de Laravel.
 
 <a name="using-model-factories"></a>
 ### Uso de fábricas de modelos
 
-Por supuesto, especificar manualmente los atributos de cada semilla de modelo resulta engorroso. En su lugar, puede utilizar las [fábricas de modelos](/docs/{{version}}/eloquent-factories) para generar cómodamente grandes cantidades de registros en la base de datos. Primero, revise la [documentación de fábricas de modelos](/docs/{{version}}/eloquent-factories) para aprender cómo definir sus fábricas.
+Por supuesto, especificar manualmente los atributos de cada modelo sembrado resulta engorroso. En su lugar, puede utilizar las [fábricas de modelos](/docs/{{version}}/eloquent-factories) para generar cómodamente grandes cantidades de registros en la base de datos. Primero, revise la [documentación de fábricas de modelos](/docs/{{version}}/eloquent-factories) para aprender cómo definir sus fábricas.
 
 Por ejemplo, creemos 50 usuarios, cada uno con una publicación relacionada:
 
@@ -101,7 +101,7 @@ public function run(): void
 <a name="muting-model-events"></a>
 ### Silenciar eventos de modelo
 
-Mientras ejecuta las siembras, es posible que desee evitar que los modelos envíen eventos. Puede lograrlo utilizando el trait `WithoutModelEvents`. Cuando se utiliza, el trait `WithoutModelEvents` garantiza que no se envíe ningún evento de modelo, incluso si se ejecutan clases sembradoras adicionales mediante el método `call`:
+Mientras ejecuta los seeders, es posible que desee evitar que los modelos envíen eventos. Puede lograrlo utilizando el trait `WithoutModelEvents`. Cuando se utiliza, el trait `WithoutModelEvents` garantiza que no se envíe ningún evento de modelo, incluso si se ejecutan clases seeder adicionales mediante el método `call`:
 
 ```php
 <?php
@@ -149,7 +149,7 @@ php artisan migrate:fresh --seed --seeder=UserSeeder
 <a name="forcing-seeding-production"></a>
 #### Forzar la ejecución de seeders en producción
 
-Algunas operaciones de siembra pueden provocar que altere o pierda datos. Para protegerlo de ejecutar comandos de siembra contra su base de datos de producción, se le solicitará confirmación antes de ejecutar los seeders en el entorno `production`. Para forzar la ejecución de los seeders sin que se le solicite confirmación, utilice la bandera `--force`:
+Algunas operaciones de siembra pueden modificar o hacer que pierda datos. Para evitar que ejecute comandos de siembra en la base de datos de producción sin confirmación, se le pedirá confirmación antes de ejecutar las clases sembradoras en el entorno `production`. Para forzar su ejecución sin que se le pida confirmación, use la opción `--force`:
 
 ```shell
 php artisan db:seed --force

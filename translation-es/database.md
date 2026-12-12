@@ -3,7 +3,7 @@
 - [Introducción](#introduction)
     - [Configuración](#configuration)
     - [Conexiones de lectura y escritura](#read-and-write-connections)
-    - [Conexiones PostgreSQL agrupadas](#pooled-postgresql-connections)
+    - [Conexiones PostgreSQL en pool](#pooled-postgresql-connections)
 - [Ejecución de consultas SQL](#running-queries)
     - [Uso de varias conexiones de base de datos](#using-multiple-database-connections)
     - [Ejecución de consultas analíticas en Vitess](#running-analytical-queries-on-vitess)
@@ -84,7 +84,7 @@ Por comodidad, Laravel admite estas URL como alternativa a configurar tu base de
 <a name="read-and-write-connections"></a>
 ### Conexiones de lectura y escritura
 
-A veces es posible que quieras usar una conexión de base de datos para las sentencias SELECT y otra para las sentencias INSERT, UPDATE y DELETE. Laravel hace que esto sea muy sencillo, y siempre se usarán las conexiones adecuadas, tanto si utilizas consultas sin procesar, el constructor de consultas como el ORM Eloquent.
+A veces es posible que quieras usar una conexión de base de datos para las sentencias SELECT y otra para las sentencias INSERT, UPDATE y DELETE. Laravel hace que esto sea muy sencillo, y siempre se usarán las conexiones adecuadas, ya sea que utilices consultas sin procesar, el constructor de consultas o el ORM Eloquent.
 
 Para ver cómo se deben configurar las conexiones de lectura y escritura, veamos este ejemplo:
 
@@ -122,7 +122,7 @@ Para ver cómo se deben configurar las conexiones de lectura y escritura, veamos
 ],
 ```
 
-Ten en cuenta que se han agregado tres claves al arreglo de configuración: `read`, `write` y `sticky`. Las claves `read` y `write` tienen valores de arreglo que contienen una sola clave: `host`. El resto de las opciones de base de datos para las conexiones `read` y `write` se combinarán desde el arreglo principal de configuración `mysql`.
+Ten en cuenta que se han agregado tres claves al arreglo de configuración: `read`, `write` y `sticky`. Las claves `read` y `write` tienen valores de arreglo que contienen una sola clave: `host`. El resto de las opciones de base de datos de las conexiones `read` y `write` se combinará con las del arreglo principal de configuración `mysql`.
 
 Solo necesitas colocar elementos en los arreglos `read` y `write` si quieres reemplazar los valores del arreglo principal `mysql`. Por lo tanto, en este caso, `192.168.1.1` se usará como host para la conexión de "lectura", mientras que `192.168.1.3` se usará para la conexión de "escritura". Las credenciales de la base de datos, el prefijo, el juego de caracteres y todas las demás opciones del arreglo principal `mysql` se compartirán entre ambas conexiones. Cuando existan varios valores en el arreglo de configuración `host`, se elegirá aleatoriamente un host de base de datos para cada solicitud.
 
@@ -131,7 +131,7 @@ Solo necesitas colocar elementos en los arreglos `read` y `write` si quieres ree
 
 La opción `sticky` es un valor *opcional* que se puede usar para permitir la lectura inmediata de los registros que se han escrito en la base de datos durante el ciclo de la solicitud actual. Si la opción `sticky` está habilitada y se ha realizado una operación de "escritura" en la base de datos durante el ciclo de la solicitud actual, cualquier operación adicional de "lectura" usará la conexión de "escritura". Esto garantiza que cualquier dato escrito durante el ciclo de la solicitud pueda leerse de inmediato desde la base de datos durante esa misma solicitud. Tú decides si este es el comportamiento deseado para tu aplicación.
 
-Si necesitas realizar operaciones de escritura sin activar la adherencia para las lecturas posteriores (por ejemplo, actualizar el progreso de un trabajo o registrar marcas de tiempo de auditoría), puedes ejecutar las operaciones dentro del método `withoutAffectingStickiness`:
+Si necesitas realizar operaciones de escritura sin activar la persistencia (sticky) para las lecturas posteriores (por ejemplo, actualizar el progreso de un trabajo o registrar marcas de tiempo de auditoría), puedes ejecutar las operaciones dentro del método `withoutAffectingStickiness`:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -185,7 +185,7 @@ $users = DB::connection()->usingWritePdo(fn ($connection) => $connection->table(
 Esto también se aplica a las consultas de Eloquent y a las consultas de relaciones ejecutadas dentro del callback con la misma conexión. El método devuelve el resultado del callback y restaura la preferencia de lectura anterior de la conexión cuando el callback finaliza, incluso si se produce una excepción.
 
 <a name="pooled-postgresql-connections"></a>
-### Conexiones PostgreSQL agrupadas
+### Conexiones PostgreSQL en pool
 
 Muchos proveedores administrados de PostgreSQL ofrecen agrupación de conexiones en modo de transacción mediante servicios como PgBouncer o mediante proxy de conexiones. Estos agrupadores son ideales para las consultas de la aplicación, pero algunas operaciones de esquema, migraciones y comandos de mantenimiento requieren una conexión directa a la base de datos.
 
@@ -206,7 +206,7 @@ Para usar un agrupador de transacciones con PostgreSQL, configura la conexión a
 ],
 ```
 
-Cuando una conexión de PostgreSQL está configurada como agrupada, Laravel habilita automáticamente las preparaciones emuladas para la conexión agrupada. La conexión directa hereda cualquier opción no definida explícitamente en la configuración `direct` y utiliza preparaciones nativas de forma predeterminada.
+Cuando una conexión de PostgreSQL está configurada como agrupada, Laravel habilita automáticamente las sentencias preparadas emuladas para la conexión agrupada. La conexión directa hereda cualquier opción no definida explícitamente en la configuración `direct` y utiliza sentencias preparadas nativas de forma predeterminada.
 
 Laravel utiliza automáticamente la conexión directa para las migraciones, volcados y restauraciones de esquema, `db:wipe`, `db:show` y `db:table`. El comando `db` también utiliza la conexión directa de forma predeterminada cuando el modo agrupado está habilitado y hay una conexión directa configurada; puedes pasar la opción `--pooled` para conectarte en su lugar a la conexión agrupada:
 
@@ -254,7 +254,7 @@ class UserController extends Controller
 
 El primer argumento pasado al método `select` es la consulta SQL, mientras que el segundo argumento son las vinculaciones de parámetros que deben vincularse a la consulta. Normalmente, estos son los valores de las restricciones de la cláusula `where`. La vinculación de parámetros ofrece protección contra la inyección de SQL.
 
-El método `select` siempre devolverá un `array` de resultados. Cada resultado dentro del arreglo será un objeto PHP `stdClass` que representa un registro de la base de datos:
+El método `select` siempre devolverá un `arreglo` de resultados. Cada resultado dentro del arreglo será un objeto PHP `stdClass` que representa un registro de la base de datos:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -357,7 +357,7 @@ DB::unprepared('update users set votes = 100 where name = "Dries"');
 <a name="implicit-commits-in-transactions"></a>
 #### Confirmaciones implícitas
 
-Al usar los métodos `statement` y `unprepared` de la fachada `DB` dentro de transacciones debes tener cuidado de evitar sentencias que provoquen [confirmaciones implícitas](https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html). Estas sentencias harán que el motor de la base de datos confirme indirectamente toda la transacción, dejando a Laravel sin conocer el nivel de transacción de la base de datos. Un ejemplo de tal sentencia es crear una tabla de base de datos:
+Al usar los métodos `statement` y `unprepared` de la fachada `DB` dentro de transacciones debes tener cuidado de evitar sentencias que provoquen [confirmaciones implícitas](https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html). Estas sentencias harán que el motor de la base de datos confirme indirectamente toda la transacción, haciendo que Laravel desconozca el nivel de transacción de la base de datos. Un ejemplo de tal sentencia es crear una tabla de base de datos:
 
 ```php
 DB::unprepared('create table a (col varchar(1) null)');
@@ -368,7 +368,7 @@ Consulta el manual de MySQL para obtener [una lista de todas las sentencias](htt
 <a name="using-multiple-database-connections"></a>
 ### Uso de varias conexiones de base de datos
 
-Si tu aplicación define varias conexiones en tu archivo de configuración `config/database.php`, puedes acceder a cada conexión mediante el método `connection` proporcionado por la fachada `DB`. El nombre de conexión pasado al método `connection` debe corresponder a una de las conexiones enumeradas en tu archivo de configuración `config/database.php` o configuradas en tiempo de ejecución con el helper `config`:
+Si tu aplicación define varias conexiones en tu archivo de configuración `config/database.php`, puedes acceder a cada conexión mediante el método `connection` proporcionado por la fachada `DB`. El nombre de conexión pasado al método `connection` debe corresponder a una de las conexiones enumeradas en tu archivo de configuración `config/database.php` o configuradas en tiempo de ejecución con la función auxiliar `config`:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -408,7 +408,7 @@ $isVitess = DB::connection('mysql')->isVitess();
 <a name="listening-for-query-events"></a>
 ### Escucha de eventos de consulta
 
-Si quieres especificar una clausura que se invoque para cada consulta SQL ejecutada por tu aplicación, puedes usar el método `listen` de la fachada `DB`. Este método puede ser útil para registrar consultas o depurar. Puedes registrar tu clausura de escucha de consultas en el método `boot` de un [proveedor de servicios](/docs/{{version}}/providers):
+Si quieres especificar un closure que se invoque para cada consulta SQL ejecutada por tu aplicación, puedes usar el método `listen` de la fachada `DB`. Este método puede ser útil para registrar consultas o depurar. Puedes registrar tu closure de escucha de consultas en el método `boot` de un [proveedor de servicios](/docs/{{version}}/providers):
 
 ```php
 <?php
@@ -447,7 +447,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="monitoring-cumulative-query-time"></a>
 ### Supervisión del tiempo acumulado de consulta
 
-Un cuello de botella habitual del rendimiento en las aplicaciones web modernas es el tiempo que dedican a consultar bases de datos. Por suerte, Laravel puede invocar una clausura o un callback de tu elección cuando dedica demasiado tiempo a consultar la base de datos durante una sola solicitud. Para empezar, proporciona un umbral de tiempo de consulta (en milisegundos) y la clausura al método `whenQueryingForLongerThan`. Puedes invocar este método en el método `boot` de un [proveedor de servicios](/docs/{{version}}/providers):
+Un cuello de botella habitual del rendimiento en las aplicaciones web modernas es el tiempo que dedican a consultar bases de datos. Por suerte, Laravel puede invocar un closure o un callback de tu elección cuando dedica demasiado tiempo a consultar la base de datos durante una sola solicitud. Para empezar, proporciona un umbral de tiempo de consulta (en milisegundos) y el closure al método `whenQueryingForLongerThan`. Puedes invocar este método en el método `boot` de un [proveedor de servicios](/docs/{{version}}/providers):
 
 ```php
 <?php
@@ -594,7 +594,7 @@ $columns = Schema::connection('sqlite')->getColumns('users');
 <a name="table-overview"></a>
 #### Descripción general de la tabla
 
-Si quieres obtener una descripción general de una tabla individual dentro de tu base de datos, puedes ejecutar el comando de Artisan `db:table`. Este comando ofrece una descripción general de una tabla de base de datos, incluido sus columnas, tipos, atributos, claves e índices:
+Si quieres obtener una descripción general de una tabla individual dentro de tu base de datos, puedes ejecutar el comando de Artisan `db:table`. Este comando ofrece una descripción general de una tabla de base de datos, incluidas sus columnas, tipos, atributos, claves e índices:
 
 ```shell
 php artisan db:table users

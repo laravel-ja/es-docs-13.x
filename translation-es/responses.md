@@ -28,7 +28,7 @@
 <a name="strings-arrays"></a>
 #### Cadenas y arreglos
 
-Todas las rutas y los controladores deben devolver una respuesta que se enviará de vuelta al navegador del usuario. Laravel ofrece varias formas distintas de devolver respuestas. La respuesta más básica consiste en devolver una cadena desde una ruta o un controlador. El framework convertirá automáticamente la cadena en una respuesta HTTP completa:
+Todas las rutas y los controladores deben devolver una respuesta que se enviará al navegador del usuario. Laravel ofrece varias formas de devolver respuestas. La más básica consiste en devolver una cadena desde una ruta o un controlador. El framework convertirá automáticamente esa cadena en una respuesta HTTP completa:
 
 ```php
 Route::get('/', function () {
@@ -152,7 +152,7 @@ Cookie::queue('name', 'value', $minutes);
 <a name="generating-cookie-instances"></a>
 #### Generación de instancias de cookie
 
-Si deseas generar una instancia de `Symfony\Component\HttpFoundation\Cookie` que pueda adjuntarse a una instancia de respuesta más adelante, puedes usar el helper global `cookie`. Esta cookie no se enviará de vuelta al cliente a menos que se adjunte a una instancia de respuesta:
+Si deseas generar una instancia de `Symfony\Component\HttpFoundation\Cookie` que pueda adjuntarse a una instancia de respuesta más adelante, puedes usar la función auxiliar global `cookie`. Esta cookie no se enviará de vuelta al cliente a menos que se adjunte a una instancia de respuesta:
 
 ```php
 $cookie = cookie('name', 'value', $minutes);
@@ -195,7 +195,7 @@ De forma predeterminada, gracias al middleware `Illuminate\Cookie\Middleware\Enc
 ```
 
 > [!NOTE]
-> En general, el cifrado de cookies nunca debe deshabilitarse, ya que esto expone tus cookies a una posible exposición de datos y manipulación del lado del cliente.
+> En general, el cifrado de cookies nunca debe deshabilitarse, ya que esto expone tus cookies a posibles filtraciones de datos y a la manipulación por parte del cliente.
 
 <a name="redirects"></a>
 ## Redirecciones
@@ -208,7 +208,7 @@ Route::get('/dashboard', function () {
 });
 ```
 
-A veces puede que desees redirigir al usuario a su ubicación anterior, por ejemplo, cuando un formulario enviado no es válido. Puedes hacerlo usando la función helper global `back`. Como esta funcionalidad utiliza la [sesión](/docs/{{version}}/session), asegúrate de que la ruta que llama a la función `back` esté usando el grupo de middleware `web`:
+A veces puede que desees redirigir al usuario a su ubicación anterior, por ejemplo, cuando un formulario enviado no es válido. Puedes hacerlo usando la función auxiliar global `back`. Como esta funcionalidad utiliza la [sesión](/docs/{{version}}/session), asegúrate de que la ruta que llama a la función `back` esté usando el grupo de middleware `web`:
 
 ```php
 Route::post('/user/profile', function () {
@@ -289,7 +289,7 @@ return redirect()->away('https://www.google.com');
 <a name="redirecting-with-flashed-session-data"></a>
 ### Redirección con datos flash de la sesión
 
-Redirigir a una nueva URL y [enviar datos flash a la sesión](/docs/{{version}}/session#flash-data) suelen hacerse al mismo tiempo. Normalmente, esto se hace después de realizar correctamente una acción, cuando guardas un mensaje de éxito en la sesión mediante flash. Por comodidad, puedes crear una instancia de `RedirectResponse` y guardar datos flash en la sesión en una única cadena fluida de métodos:
+La redirección a una URL nueva y el almacenamiento temporal de datos en la [sesión](/docs/{{version}}/session#flash-data) suelen realizarse al mismo tiempo. Normalmente, esto se hace después de completar correctamente una acción, cuando guardas temporalmente un mensaje de éxito en la sesión. Por comodidad, puedes crear una instancia de `RedirectResponse` y guardar datos temporales en la sesión mediante una sola cadena de métodos:
 
 ```php
 Route::post('/user/profile', function () {
@@ -312,7 +312,7 @@ Después de redirigir al usuario, puedes mostrar el mensaje flash desde la [sesi
 <a name="redirecting-with-input"></a>
 #### Redirección con entrada
 
-Puedes usar el método `withInput` proporcionado por la instancia de `RedirectResponse` para guardar los datos de entrada de la solicitud actual en la sesión mediante flash antes de redirigir al usuario a una nueva ubicación. Esto suele hacerse si el usuario ha encontrado un error de validación. Una vez que la entrada se ha guardado en la sesión mediante flash, puedes [recuperarla](/docs/{{version}}/requests#retrieving-old-input) fácilmente durante la siguiente solicitud para volver a rellenar el formulario:
+Puedes usar el método `withInput` de la instancia de `RedirectResponse` para guardar temporalmente en la sesión los datos de entrada de la solicitud actual antes de redirigir al usuario a otra ubicación. Esto suele hacerse cuando el usuario encuentra un error de validación. Una vez guardados temporalmente en la sesión, puedes [recuperarlos](/docs/{{version}}/requests#retrieving-old-input) fácilmente durante la siguiente solicitud para volver a rellenar el formulario:
 
 ```php
 return back()->withInput();
@@ -414,7 +414,7 @@ Route::get('/stream', function () {
 });
 ```
 
-Por comodidad, si la clausura que proporcionas al método `stream` devuelve un [Generator](https://www.php.net/manual/en/language.generators.overview.php), Laravel vaciará automáticamente el búfer de salida entre las cadenas devueltas por el generador, además de deshabilitar el búfer de salida de Nginx:
+Por comodidad, si el closure que proporcionas al método `stream` devuelve un [Generator](https://www.php.net/manual/en/language.generators.overview.php), Laravel vaciará automáticamente el búfer de salida entre las cadenas devueltas por el generador, además de deshabilitar el búfer de salida de Nginx:
 
 ```php
 Route::post('/chat', function () {
@@ -445,7 +445,7 @@ npm install @laravel/stream-vue
 npm install @laravel/stream-svelte
 ```
 
-Luego, `useStream` puede usarse para consumir el flujo de eventos. Después de proporcionar la URL de tu flujo, el hook actualizará automáticamente los `data` con la respuesta concatenada a medida que el contenido se devuelva desde tu aplicación de Laravel:
+Luego, `useStream` puede usarse para consumir el flujo de eventos. Después de proporcionar la URL de tu flujo, el hook actualizará automáticamente el valor de `data` con la respuesta concatenada a medida que el contenido se devuelva desde tu aplicación de Laravel:
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -589,7 +589,7 @@ const stream = useStream("chat", {
 
 `onResponse` se activa después de una respuesta inicial correcta desde el flujo y la [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) sin procesar se pasa a la devolución de llamada. `onData` se llama a medida que se recibe cada fragmento: el fragmento actual se pasa a la devolución de llamada. `onFinish` se llama cuando un flujo ha terminado y cuando se produce un error durante el ciclo de obtención y lectura.
 
-De forma predeterminada, no se realiza ninguna solicitud al flujo al inicializarse. Puedes pasar una carga inicial al flujo usando la opción `initialInput`:
+De forma predeterminada, no se realiza ninguna solicitud al flujo al inicializarse. Puedes pasar una carga útil inicial al flujo usando la opción `initialInput`:
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -1060,7 +1060,7 @@ return response()->eventStream(function () {
 <a name="streamed-downloads"></a>
 ### Descargas transmitidas
 
-A veces puede que desees convertir la respuesta en forma de cadena de una operación determinada en una respuesta descargable sin tener que escribir el contenido de la operación en disco. Puedes usar el método `streamDownload` en este escenario. Este método acepta una devolución de llamada, un nombre de archivo y un arreglo opcional de encabezados como argumentos:
+A veces puede que desees convertir la respuesta de cadena de una operación determinada en una respuesta descargable sin tener que escribir el contenido de la operación en disco. Puedes usar el método `streamDownload` en este escenario. Este método acepta una devolución de llamada, un nombre de archivo y un arreglo opcional de encabezados como argumentos:
 
 ```php
 use App\Services\GitHub;

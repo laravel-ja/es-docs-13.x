@@ -23,7 +23,7 @@ Se proporciona un archivo `ExampleTest.php` en los directorios de pruebas `Featu
 <a name="environment"></a>
 ## Entorno
 
-Al ejecutar pruebas, Laravel configurará automáticamente el [entorno de configuración](/docs/{{version}}/configuration#environment-configuration) como `testing` debido a las variables de entorno definidas en el archivo `phpunit.xml`. Laravel también configura automáticamente la sesión y la caché con el driver `array` para que no se persistan datos de sesión ni de caché durante las pruebas.
+Al ejecutar pruebas, Laravel configurará automáticamente el [entorno de configuración](/docs/{{version}}/configuration#environment-configuration) como `testing` debido a las variables de entorno definidas en el archivo `phpunit.xml`. Laravel también configura automáticamente la sesión y la caché con el controlador `array` para que no se persistan datos de sesión ni de caché durante las pruebas.
 
 Puedes definir otros valores de configuración del entorno de pruebas según sea necesario. Las variables de entorno `testing` pueden configurarse en el archivo `phpunit.xml` de tu aplicación, pero asegúrate de borrar la caché de configuración con el comando de Artisan `config:clear` antes de ejecutar tus pruebas!
 
@@ -168,7 +168,7 @@ php artisan test --parallel --recreate-databases
 
 Ocasionalmente, es posible que necesites preparar ciertos recursos utilizados por las pruebas de tu aplicación para que varios procesos de prueba puedan usarlos de forma segura.
 
-Usando la facade `ParallelTesting`, puedes especificar el código que se ejecutará en el `setUp` y el `tearDown` de un proceso o caso de prueba. Las closures proporcionadas reciben las variables `$token` y `$testCase`, que contienen el token del proceso y el caso de prueba actual, respectivamente:
+Usando la fachada `ParallelTesting`, puedes especificar el código que se ejecutará en el `setUp` y el `tearDown` de un proceso o caso de prueba. Las closures proporcionadas reciben las variables `$token` y `$testCase`, que contienen el token del proceso y el caso de prueba actual, respectivamente:
 
 ```php
 <?php
@@ -242,7 +242,7 @@ php artisan test --coverage --min=80.3
 <a name="profiling-tests"></a>
 ### Elaboración de perfiles de las pruebas
 
-El ejecutor de pruebas de Artisan también incluye un mecanismo práctico para enumerar las pruebas más lentas de tu aplicación. Invoca el comando `test` con la opción `--profile` para que se te presente una lista de tus diez pruebas más lentas, lo que te permitirá investigar fácilmente qué pruebas pueden mejorarse para acelerar tu conjunto de pruebas:
+El ejecutor de pruebas de Artisan también incluye un mecanismo práctico para enumerar las pruebas más lentas de tu aplicación. Invoca el comando `test` con la opción `--profile` para ver una lista de tus diez pruebas más lentas, lo que te permitirá investigar fácilmente qué pruebas pueden mejorarse para acelerar tu conjunto de pruebas:
 
 ```shell
 php artisan test --profile

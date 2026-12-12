@@ -15,9 +15,9 @@
 <a name="introduction"></a>
 ## Introducción
 
-Por supuesto, no es práctico devolver cadenas de documentos HTML completos directamente desde sus rutas y controladores. Afortunadamente, las vistas proporcionan una forma conveniente de ubicar todo nuestro HTML en archivos separados.
+Por supuesto, no es práctico devolver directamente desde sus rutas y controladores documentos HTML completos como cadenas. Afortunadamente, las vistas proporcionan una forma conveniente de ubicar todo nuestro HTML en archivos separados.
 
-Las vistas separan la lógica de su controlador / aplicación de la lógica de presentación y se almacenan en el directorio `resources/views`. Al utilizar Laravel, las plantillas de vista suelen escribirse con el [lenguaje de plantillas Blade](/docs/{{version}}/blade). Una vista sencilla podría verse así:
+Las vistas separan la lógica de su controlador o aplicación de la lógica de presentación y se almacenan en el directorio `resources/views`. Al utilizar Laravel, las plantillas de vista suelen escribirse con el [lenguaje de plantillas Blade](/docs/{{version}}/blade). Una vista sencilla podría verse así:
 
 ```blade
 <!-- View stored in resources/views/greeting.blade.php -->
@@ -29,7 +29,7 @@ Las vistas separan la lógica de su controlador / aplicación de la lógica de p
 </html>
 ```
 
-Como esta vista se almacena en `resources/views/greeting.blade.php`, podemos devolverla utilizando el helper global `view` de la siguiente manera:
+Como esta vista se almacena en `resources/views/greeting.blade.php`, podemos devolverla utilizando la función auxiliar global `view` de la siguiente manera:
 
 ```php
 Route::get('/', function () {
@@ -74,7 +74,7 @@ use Illuminate\Support\Facades\View;
 return View::make('greeting', ['name' => 'James']);
 ```
 
-Como puede ver, el primer argumento pasado al helper `view` corresponde al nombre del archivo de vista en el directorio `resources/views`. El segundo argumento es un array de datos que debe ponerse a disposición de la vista. En este caso, estamos pasando la variable `name`, que se muestra en la vista utilizando la [sintaxis de Blade](/docs/{{version}}/blade).
+Como puede ver, el primer argumento pasado al helper `view` corresponde al nombre del archivo de vista en el directorio `resources/views`. El segundo argumento es un arreglo de datos que debe ponerse a disposición de la vista. En este caso, estamos pasando la variable `name`, que se muestra en la vista utilizando la [sintaxis de Blade](/docs/{{version}}/blade).
 
 <a name="nested-view-directories"></a>
 ### Directorios de vistas anidados
@@ -242,7 +242,7 @@ class ProfileComposer
 }
 ```
 
-Como puede ver, todos los compositores de vistas se resuelven mediante el [contenedor de servicios](/docs/{{version}}/container), por lo que puede utilizar type-hints para cualquier dependencia que necesite dentro del constructor de un compositor.
+Como puede ver, todos los compositores de vistas se resuelven mediante el [contenedor de servicios](/docs/{{version}}/container), por lo que puede declarar el tipo de cualquier dependencia que necesite en el constructor de un compositor.
 
 <a name="attaching-a-composer-to-multiple-views"></a>
 #### Adjuntar un compositor a múltiples vistas

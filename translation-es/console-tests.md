@@ -11,7 +11,7 @@
 Además de simplificar las pruebas HTTP, Laravel proporciona una API sencilla para probar los [comandos de consola personalizados](/docs/{{version}}/artisan) de tu aplicación.
 
 <a name="success-failure-expectations"></a>
-## Expectativas de éxito / fracaso
+## Expectativas de éxito / fallo
 
 Para empezar, exploremos cómo hacer aserciones sobre el código de salida de un comando Artisan. Para lograrlo, usaremos el método `artisan` para invocar un comando Artisan desde nuestra prueba. Luego, usaremos el método `assertExitCode` para afirmar que el comando finalizó con un código de salida determinado:
 
@@ -37,7 +37,7 @@ Puedes usar el método `assertNotExitCode` para afirmar que el comando no finali
 $this->artisan('inspire')->assertNotExitCode(1);
 ```
 
-Por supuesto, todos los comandos de terminal suelen finalizar con un código de estado `0` cuando tienen éxito y con un código de salida distinto de cero cuando no tienen éxito. Por lo tanto, por comodidad, puedes utilizar las aserciones `assertSuccessful` y `assertFailed` para afirmar que un comando dado finalizó con un código de salida exitoso o no:
+Por supuesto, los comandos de terminal suelen finalizar con un código de estado `0` cuando se ejecutan correctamente y con uno distinto de cero cuando fallan. Por comodidad, puedes usar las aserciones `assertSuccessful` y `assertFailed` para comprobar si un comando finalizó correctamente o no:
 
 ```php
 $this->artisan('inspire')->assertSuccessful();
@@ -180,7 +180,7 @@ $this->artisan('module:import')
 <a name="table-expectations"></a>
 #### Expectativas de tabla
 
-Si tu comando muestra una tabla de información usando el método `table` de Artisan, puede resultar engorroso escribir expectativas de salida para toda la tabla. En su lugar, puedes usar el método `expectsTable`. Este método acepta los encabezados de la tabla como su primer argumento y los datos de la tabla como su segundo argumento:
+Si tu comando muestra una tabla de información usando el método `table` de Artisan, puede resultar engorroso escribir expectativas de salida para toda la tabla. En su lugar, puedes usar el método `expectsTable`. Este método acepta los encabezados de la tabla como primer argumento y los datos de la tabla como segundo argumento:
 
 ```php
 $this->artisan('users:all')
@@ -196,7 +196,7 @@ $this->artisan('users:all')
 <a name="console-events"></a>
 ## Eventos de consola
 
-De forma predeterminada, los eventos `Illuminate\Console\Events\CommandStarting` y `Illuminate\Console\Events\CommandFinished` no se envían mientras se ejecutan las pruebas de tu aplicación. Sin embargo, puedes habilitar estos eventos para una clase de prueba dada agregando el trait `Illuminate\Foundation\Testing\WithConsoleEvents` a la clase:
+De forma predeterminada, los eventos `Illuminate\Console\Events\CommandStarting` y `Illuminate\Console\Events\CommandFinished` no se despachan mientras se ejecutan las pruebas de tu aplicación. Sin embargo, puedes habilitar estos eventos para una clase de prueba dada agregando el trait `Illuminate\Foundation\Testing\WithConsoleEvents` a la clase:
 
 ```php tab=Pest
 <?php

@@ -20,7 +20,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-[Laravel Envoy](https://github.com/laravel/envoy) es una herramienta para ejecutar las tareas comunes que ejecuta en sus servidores remotos. Usando la sintaxis estilo [Blade](/docs/{{version}}/blade), puede configurar fácilmente tareas para la implementación, comandos de Artisan y mucho más. Actualmente, Envoy solo es compatible con los sistemas operativos Mac y Linux. Sin embargo, la compatibilidad con Windows puede lograrse usando [WSL2](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
+[Laravel Envoy](https://github.com/laravel/envoy) es una herramienta que le permite ejecutar las tareas habituales en sus servidores remotos. Usando la sintaxis estilo [Blade](/docs/{{version}}/blade), puede configurar fácilmente tareas para la implementación, comandos de Artisan y mucho más. Actualmente, Envoy solo es compatible con los sistemas operativos Mac y Linux. Sin embargo, la compatibilidad con Windows puede lograrse usando [WSL2](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
 
 <a name="installation"></a>
 ## Instalación
@@ -43,7 +43,7 @@ php vendor/bin/envoy
 <a name="defining-tasks"></a>
 ### Definir tareas
 
-Las tareas son el bloque básico de construcción de Envoy. Las tareas definen los comandos de shell que deben ejecutarse en sus servidores remotos cuando se invoca la tarea. Por ejemplo, puede definir una tarea que ejecute el comando `php artisan queue:restart` en todos los servidores de trabajadores de cola de su aplicación.
+Las tareas son el bloque básico de construcción de Envoy. Las tareas definen los comandos de shell que deben ejecutarse en sus servidores remotos cuando se invoca la tarea. Por ejemplo, puede definir una tarea que ejecute el comando `php artisan queue:restart` en todos los servidores de trabajadores de la cola de su aplicación.
 
 Todas sus tareas de Envoy deben definirse en un archivo `Envoy.blade.php` en la raíz de su aplicación. Este es un ejemplo para empezar:
 
@@ -56,7 +56,7 @@ Todas sus tareas de Envoy deben definirse en un archivo `Envoy.blade.php` en la 
 @endtask
 ```
 
-Como puede ver, se define una matriz de `@servers` en la parte superior del archivo, lo que le permite hacer referencia a estos servidores mediante la opción `on` de sus declaraciones de tareas. La declaración `@servers` siempre debe colocarse en una sola línea. Dentro de sus declaraciones `@task`, debe colocar los comandos de shell que deben ejecutarse en sus servidores cuando se invoca la tarea.
+Como puede ver, se define un arreglo de `@servers` en la parte superior del archivo, lo que le permite hacer referencia a estos servidores mediante la opción `on` de sus declaraciones de tareas. La declaración `@servers` siempre debe colocarse en una sola línea. Dentro de sus declaraciones `@task`, debe colocar los comandos de shell que deben ejecutarse en sus servidores cuando se invoca la tarea.
 
 <a name="local-tasks"></a>
 #### Tareas locales
@@ -79,7 +79,7 @@ Usando la directiva `@import`, puede importar otros archivos de Envoy para que s
 <a name="multiple-servers"></a>
 ### Varios servidores
 
-Envoy le permite ejecutar fácilmente una tarea en varios servidores. Primero, agregue servidores adicionales a su declaración `@servers`. A cada servidor se le debe asignar un nombre único. Una vez definidos los servidores adicionales, puede enumerar cada uno de los servidores en la matriz `on` de la tarea:
+Envoy le permite ejecutar fácilmente una tarea en varios servidores. Primero, agregue servidores adicionales a su declaración `@servers`. A cada servidor se le debe asignar un nombre único. Una vez definidos los servidores adicionales, puede enumerar cada uno de los servidores en el arreglo `on` de la tarea:
 
 ```blade
 @servers(['web-1' => '192.168.1.1', 'web-2' => '192.168.1.2'])
@@ -136,7 +136,7 @@ Si es necesario, puede pasar argumentos a las tareas de Envoy especificándolos 
 php vendor/bin/envoy run deploy --branch=master
 ```
 
-Puede acceder a las opciones dentro de sus tareas usando la sintaxis "echo" de Blade. También puede definir sentencias `if` de Blade y bucles dentro de sus tareas. Por ejemplo, verifiquemos la presencia de la variable `$branch` antes de ejecutar el comando `git pull`:
+Puede acceder a las opciones dentro de sus tareas usando la sintaxis "echo" de Blade. También puede definir sentencias `if` de Blade y bucles dentro de sus tareas. Por ejemplo, verifique la presencia de la variable `$branch` antes de ejecutar el comando `git pull`:
 
 ```blade
 @servers(['web' => ['user@192.168.1.1']])
@@ -280,7 +280,7 @@ Si desea que se le solicite confirmación antes de ejecutar una tarea determinad
 <a name="slack"></a>
 ### Slack
 
-Envoy admite el envío de notificaciones a [Slack](https://slack.com) después de ejecutar cada tarea. La directiva `@slack` acepta una URL de gancho de Slack y un nombre de canal / usuario. Puede obtener su URL de webhook creando una integración "Incoming WebHooks" en su panel de control de Slack.
+Envoy admite el envío de notificaciones a [Slack](https://slack.com) después de ejecutar cada tarea. La directiva `@slack` acepta una URL de webhook de Slack y un nombre de canal/usuario. Puede obtener su URL de webhook creando una integración "Incoming WebHooks" en su panel de control de Slack.
 
 Debe pasar la URL completa del webhook como primer argumento dado a la directiva `@slack`. El segundo argumento dado a la directiva `@slack` debe ser un nombre de canal (`#channel`) o un nombre de usuario (`@user`):
 
@@ -323,7 +323,7 @@ Envoy también admite el envío de notificaciones a [Telegram](https://telegram.
 <a name="microsoft-teams"></a>
 ### Microsoft Teams
 
-Envoy también admite el envío de notificaciones a [Microsoft Teams](https://www.microsoft.com/en-us/microsoft-teams) después de ejecutar cada tarea. La directiva `@microsoftTeams` acepta un Webhook de Teams (obligatorio), un mensaje, un color de tema (success, info, warning, error), y una matriz de opciones. Puede obtener su Webhook de Teams creando un nuevo [webhook entrante](https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook). La API de Teams tiene muchos otros atributos para personalizar su cuadro de mensaje, como el título, el resumen y las secciones. Puede encontrar más información en la [documentación de Microsoft Teams](https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/connectors-using?tabs=cURL#example-of-connector-message). Debe pasar la URL completa del Webhook a la directiva `@microsoftTeams`:
+Envoy también admite el envío de notificaciones a [Microsoft Teams](https://www.microsoft.com/en-us/microsoft-teams) después de ejecutar cada tarea. La directiva `@microsoftTeams` acepta un Webhook de Teams (obligatorio), un mensaje, un color de tema (success, info, warning, error) y un arreglo de opciones. Puede obtener su Webhook de Teams creando un nuevo [webhook entrante](https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook). La API de Teams tiene muchos otros atributos para personalizar su cuadro de mensaje, como el título, el resumen y las secciones. Puede encontrar más información en la [documentación de Microsoft Teams](https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/connectors-using?tabs=cURL#example-of-connector-message). Debe pasar la URL completa del Webhook a la directiva `@microsoftTeams`:
 
 ```blade
 @finished

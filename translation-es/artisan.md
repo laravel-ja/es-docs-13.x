@@ -219,9 +219,9 @@ Artisan::command('mail:send {user}', function (string $user) {
 ### Comandos aislables
 
 > [!WARNING]
-> Para utilizar esta funcionalidad, su aplicación debe estar usando el controlador de caché `memcached`, `redis`, `dynamodb`, `database`, `file` o `array` como controlador de caché predeterminado de su aplicación. Además, todos los servidores deben comunicarse con el mismo servidor central de caché.
+> Para utilizar esta funcionalidad, su aplicación debe usar el controlador de caché `memcached`, `redis`, `dynamodb`, `database`, `file` o `array` como controlador de caché predeterminado de su aplicación. Además, todos los servidores deben comunicarse con el mismo servidor central de caché.
 
-Sí desea asegurarse de que solo una instancia de un comando pueda ejecutarse a la vez, puede implementar la interfaz `Illuminate\Contracts\Console\Isolatable` en su clase de comando:
+Si desea asegurarse de que solo una instancia de un comando pueda ejecutarse a la vez, puede implementar la interfaz `Illuminate\Contracts\Console\Isolatable` en su clase de comando:
 
 ```php
 <?php
@@ -334,7 +334,7 @@ php artisan mail:send 1 --queue
 <a name="options-with-values"></a>
 #### Opciones con valores
 
-A continuación, veamos una opción que espera un valor. Si el usuario debe especificar un valor para una opción, debe agregar un signo `=` como sufijo al nombre de la opción:
+A continuación, veamos una opción que espera un valor. Si el usuario debe especificar un valor para una opción, debe añadir un signo `=` al final del nombre de la opción:
 
 ```php
 /**
@@ -381,7 +381,7 @@ Si desea definir argumentos u opciones que esperan múltiples valores de entrada
 'mail:send {user*}'
 ```
 
-Al ejecutar este comando, los argumentos `user` se pueden pasar en orden a la línea de comandos. Por ejemplo, el siguiente comando establecerá el valor de `user` en un arreglo con `1` y `2` como sus valores:
+Al ejecutar este comando, los argumentos `user` se pueden pasar a la línea de comandos en orden. Por ejemplo, el siguiente comando establecerá el valor de `user` en un arreglo con `1` y `2` como sus valores:
 
 ```shell
 php artisan mail:send 1 2
@@ -450,7 +450,7 @@ class SendEmails extends Command implements PromptsForMissingInput
 }
 ```
 
-Si Laravel necesita recopilar un argumento requerido del usuario, le pedirá automáticamente el argumento al usuario formulando la pregunta de manera inteligente utilizando el nombre del argumento o su descripción. Si desea personalizar la pregunta utilizada para recopilar el argumento requerido, puede implementar el método `promptForMissingArgumentsUsing`, devolviendo un arreglo de preguntas claveadas por los nombres de los argumentos:
+Si Laravel necesita recopilar un argumento requerido del usuario, le pedirá automáticamente el argumento al usuario formulando la pregunta de manera inteligente utilizando el nombre del argumento o su descripción. Si desea personalizar la pregunta utilizada para recopilar el argumento requerido, puede implementar el método `promptForMissingArgumentsUsing`, devolviendo un arreglo de preguntas indexado por los nombres de los argumentos:
 
 ```php
 /**
@@ -496,7 +496,7 @@ return [
 > [!NOTE]
 La documentación completa de [Laravel Prompts](/docs/{{version}}/prompts) incluye información adicional sobre los prompts disponibles y su uso.
 
-Si desea solicitar al usuario que seleccione o introduzca [opciones](#options), puede incluir prompts en el método `handle` de su comando. Sin embargo, si solo desea solicitar la entrada al usuario cuando también se le haya solicitado automáticamente la entrada faltante de los argumentos, puede implementar el método `afterPromptingForMissingArguments`:
+Si desea solicitar al usuario que seleccione o introduzca [opciones](#options), puede incluir prompts en el método `handle` de su comando. Sin embargo, si solo desea solicitar la entrada al usuario cuando también se le hayan solicitado automáticamente los argumentos faltantes, puede implementar el método `afterPromptingForMissingArguments`:
 
 ```php
 use Symfony\Component\Console\Input\InputInterface;
@@ -579,7 +579,7 @@ $queue = $this->input('queue', 'default');
 > [!NOTE]
 > [Laravel Prompts](/docs/{{version}}/prompts) es un paquete PHP para agregar formularios atractivos y fáciles de usar a sus aplicaciones de línea de comandos, con características similares a las del navegador, como texto de marcador de posición y validación.
 
-Además de mostrar la salida, también puede pedir al usuario que proporcione entrada durante la ejecución de su comando. El método `ask` solicitará al usuario con la pregunta indicada, aceptará su entrada y luego devolverá la entrada del usuario a su comando:
+Además de mostrar la salida, también puede pedir al usuario que proporcione entrada durante la ejecución de su comando. El método `ask` le mostrará al usuario la pregunta indicada, aceptará su entrada y luego devolverá la entrada del usuario a su comando:
 
 ```php
 /**
@@ -888,7 +888,7 @@ $this->callSilently('mail:send', [
 <a name="signal-handling"></a>
 ## Manejo de señales
 
-Como quizás ya sabe, los sistemas operativos permiten enviar señales a los procesos en ejecución. Por ejemplo, la señal `SIGTERM` es la forma en que los sistemas operativos solicitan a un programa que termine de manera elegante. Si desea escuchar señales en sus comandos de consola Artisan y ejecutar código cuando ocurren, puede utilizar el método `trap`:
+Como quizás ya sabe, los sistemas operativos permiten enviar señales a los procesos en ejecución. Por ejemplo, la señal `SIGTERM` es la forma en que los sistemas operativos solicitan a un programa que finalice de forma ordenada. Si desea escuchar señales en sus comandos de consola Artisan y ejecutar código cuando ocurren, puede utilizar el método `trap`:
 
 ```php
 /**
@@ -923,7 +923,7 @@ El comando Artisan `dev` inicia todos los procesos necesarios para el desarrollo
 php artisan dev
 ```
 
-Internamente, el comando `dev` utiliza el paquete npm `@laravel/multiplex` para administrar los procesos, dando a cada proceso su propia pestaña con salida que se puede buscar y desplazar. Cada proceso está etiquetado y codificado por colores para que pueda distinguirlos fácilmente. Si un proceso se bloquea, se reiniciará automáticamente y, cuando salga, toda la salida se escribirá de nuevo en su terminal para que no se pierda nada.
+Internamente, el comando `dev` utiliza el paquete npm `@laravel/multiplex` para administrar los procesos, dando a cada proceso su propia pestaña con salida que se puede buscar y desplazar. Cada proceso está etiquetado y codificado por colores para que pueda distinguirlos fácilmente. Si un proceso se cierra inesperadamente, se reiniciará automáticamente y, cuando usted salga, toda la salida se escribirá de nuevo en su terminal para que no se pierda nada.
 
 > [!NOTE]
 > El comando `dev` requiere Node 22.13 o una versión posterior. En Windows, recurre al paquete npm `concurrently` y la interfaz con pestañas no está disponible.
@@ -963,7 +963,7 @@ Al registrar un comando Artisan, puede utilizar el método `artisan`, que antepo
 DevCommands::artisan('horizon', 'horizon');
 ```
 
-De la misma manera, el método `node` antepone al comando el comando de ejecución del administrador de paquetes detectado (por ejemplo, `npm run`), y el método `nodeExec` antepone el comando exec del administrador de paquetes (por ejemplo, `npx`):
+De la misma manera, el método `node` añade al principio del comando el comando de ejecución del administrador de paquetes detectado (por ejemplo, `npm run`), y el método `nodeExec` añade al principio del comando el comando exec del administrador de paquetes (por ejemplo, `npx`):
 
 ```php
 DevCommands::node('storybook', 'storybook');
@@ -994,7 +994,7 @@ php artisan dev:list
 <a name="restarting-failed-processes"></a>
 #### Reinicio de procesos fallidos
 
-Si un proceso se bloquea, Laravel lo reiniciará después de un breve retraso, hasta cinco veces, antes de marcarlo como fallido. Un proceso que termina dentro de un segundo de iniciarse no se reinicia, ya que probablemente nunca se inició correctamente en primer lugar. Reiniciar un proceso manualmente con `r` restablece el contador.
+Si un proceso se cierra inesperadamente, Laravel lo reiniciará después de un breve retraso, hasta cinco veces, antes de marcarlo como fallido. Un proceso que termina dentro de un segundo de iniciarse no se reinicia, ya que probablemente nunca se inició correctamente en primer lugar. Reiniciar un proceso manualmente con `r` restablece el contador.
 
 Puede deshabilitar este comportamiento para una sola ejecución utilizando la opción `--no-restart`:
 

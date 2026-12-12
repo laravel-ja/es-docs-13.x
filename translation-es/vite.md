@@ -126,7 +126,7 @@ El plugin de Laravel también admite múltiples puntos de entrada y opciones de 
 
 Si tu servidor web de desarrollo local sirve tu aplicación mediante HTTPS, es posible que tengas problemas para conectarte al servidor de desarrollo de Vite.
 
-Si estás usando [Laravel Herd](https://herd.laravel.com) y has asegurado el sitio o estás usando [Laravel Valet](/docs/{{version}}/valet) y has ejecutado el [comando secure](/docs/{{version}}/valet#securing-sites) en tu aplicación, el plugin de Laravel para Vite detectará y usará automáticamente el certificado TLS generado por ti.
+Si estás usando [Laravel Herd](https://herd.laravel.com) y has asegurado el sitio o estás usando [Laravel Valet](/docs/{{version}}/valet) y has ejecutado el [comando secure](/docs/{{version}}/valet#securing-sites) en tu aplicación, el plugin de Laravel para Vite detectará y usará automáticamente el certificado TLS generado para ti.
 
 Si aseguraste el sitio usando un host que no coincide con el nombre del directorio de la aplicación, puedes especificar manualmente el host en el archivo `vite.config.js` de tu aplicación:
 
@@ -411,7 +411,7 @@ export default defineConfig({
 <a name="inertia"></a>
 ### Inertia
 
-El plugin de Laravel para Vite proporciona una función conveniente `resolvePageComponent` para ayudarte a resolver los componentes de página de Inertia. A continuación se muestra un ejemplo del helper en uso con Vue 3; sin embargo, también puedes utilizar la función en otros frameworks como React o Svelte:
+El plugin de Laravel para Vite proporciona una función conveniente `resolvePageComponent` para ayudarte a resolver los componentes de página de Inertia. A continuación se muestra un ejemplo de la función auxiliar en uso con Vue 3; sin embargo, también puedes utilizar la función en otros frameworks como React o Svelte:
 
 ```js
 import { createApp, h } from 'vue';
@@ -428,7 +428,7 @@ createInertiaApp({
 });
 ```
 
-Si estás usando la función de división de código de Vite con Inertia, recomendamos configurar la [precarga anticipada de recursos](#asset-prefetching).
+Si estás usando la función de división de código de Vite con Inertia, te recomendamos configurar la [precarga anticipada de recursos](#asset-prefetching).
 
 > [!NOTE]
 > Los [kits de inicio](/docs/{{version}}/starter-kits) de Laravel ya incluyen la configuración adecuada de Laravel, Inertia y Vite. Estos kits de inicio ofrecen la forma más rápida de comenzar con Laravel, Inertia y Vite.
@@ -482,7 +482,7 @@ El CSS de tu aplicación puede ubicarse dentro del archivo `resources/css/app.cs
 
 El plugin de Laravel para Vite puede servir fuentes optimizadas y autohospedadas para tu aplicación. Cuando las fuentes están configuradas, el plugin resuelve los archivos de fuente solicitados, los emite como recursos de Vite, genera el CSS de las fuentes y escribe un manifiesto de fuentes que Blade puede consumir mediante la [directiva `@fonts`](/docs/{{version}}/blade#fonts).
 
-Para configurar las fuentes, importa uno o más helpers de proveedores desde `laravel-vite-plugin/fonts` y agrégalos a la opción `fonts` del plugin de Laravel:
+Para configurar las fuentes, importa una o más funciones auxiliares de proveedores desde `laravel-vite-plugin/fonts` y agrégalos a la opción `fonts` del plugin de Laravel:
 
 ```js
 import { defineConfig } from 'vite';
@@ -584,7 +584,7 @@ Según el proveedor, las definiciones de fuentes pueden aceptar varias opciones 
 - `display` define el valor de `font-display` y de forma predeterminada es `swap`.
 - `preload` controla qué variantes de fuente WOFF2 deben precargarse. Esta opción puede ser `true`, `false` o un arreglo de selectores `{ weight, style }`.
 - `fallbacks` define fuentes alternativas adicionales que deben agregarse a la pila de fuentes generada.
-- `optimizedFallbacks` intenta generar caras de fuente alternativas ajustadas en métricas usando el paquete opcional `fontaine` y de forma predeterminada es `true`.
+- `optimizedFallbacks` intenta generar fuentes alternativas con métricas ajustadas usando el paquete opcional `fontaine` y de forma predeterminada es `true`.
 
 </div>
 
@@ -606,7 +606,7 @@ Las fuentes locales se resuelven desde las opciones `src` o `variants` descritas
 
 Al hacer referencia a recursos en tu JavaScript o CSS, Vite los procesa y versiona automáticamente. Además, al crear aplicaciones basadas en Blade, Vite también puede procesar y versionar recursos estáticos a los que hagas referencia únicamente en plantillas Blade.
 
-Sin embargo, para lograrlo, debes hacer que Vite conozca tus recursos especificándolos en la opción `assets` del plugin. Esta opción está pensada para archivos estáticos que quieras referenciar directamente con `Vite::asset`. Si quieres que Laravel genere el CSS de las fuentes y los enlaces de precarga, usa en su lugar la [opción `fonts`](#working-with-fonts).
+Sin embargo, para ello debes registrar los recursos en Vite especificándolos en la opción `assets` del plugin. Esta opción está pensada para archivos estáticos a los que quieras hacer referencia directamente con `Vite::asset`. Si quieres que Laravel genere el CSS de las fuentes y los enlaces de precarga, utiliza la [opción `fonts`](#working-with-fonts).
 
 Por ejemplo, si quieres procesar y versionar todas las imágenes almacenadas en `resources/images` y todas las fuentes almacenadas en `resources/fonts`, debes agregar lo siguiente a tu configuración de Vite:
 
@@ -629,7 +629,7 @@ Estos recursos ahora serán procesados por Vite al ejecutar `npm run build`. Lue
 <a name="blade-refreshing-on-save"></a>
 ### Actualización al guardar
 
-Cuando tu aplicación se crea usando renderización tradicional del lado del servidor con Blade, Vite puede mejorar tu flujo de trabajo de desarrollo actualizando automáticamente el navegador cuando hagas cambios en los archivos de vista de tu aplicación. Para empezar, simplemente puedes especificar la opción `refresh` como `true`.
+Cuando la aplicación utiliza la renderización tradicional del lado del servidor con Blade, Vite puede mejorar el flujo de desarrollo al actualizar automáticamente el navegador cuando se modifican los archivos de vista. Para empezar, basta con establecer la opción `refresh` en `true`.
 
 ```js
 import { defineConfig } from 'vite';
@@ -645,7 +645,7 @@ export default defineConfig({
 });
 ```
 
-Cuando la opción `refresh` es `true`, guardar archivos en los siguientes directorios activará que el navegador realice una actualización completa de la página mientras ejecutas `npm run dev`:
+Cuando la opción `refresh` es `true`, guardar archivos en los siguientes directorios hará que el navegador realice una actualización completa de la página mientras ejecutas `npm run dev`:
 
 - `app/Livewire/**`
 - `app/View/Components/**`
@@ -706,7 +706,7 @@ public function boot(): void
 }
 ```
 
-Una vez definida una macro, se puede invocar dentro de tus plantillas. Por ejemplo, podemos usar la macro `image` definida anteriormente para referenciar un recurso ubicado en `resources/images/logo.png`:
+Una vez definida una macro, se puede invocar dentro de tus plantillas. Por ejemplo, puedes usar la macro `image` definida anteriormente para referenciar un recurso ubicado en `resources/images/logo.png`:
 
 ```blade
 <img src="{{ Vite::image('logo.png') }}" alt="Laravel Logo">
@@ -715,7 +715,7 @@ Una vez definida una macro, se puede invocar dentro de tus plantillas. Por ejemp
 <a name="asset-prefetching"></a>
 ## Precarga anticipada de recursos
 
-Al crear una SPA usando la función de división de código de Vite, los recursos requeridos se obtienen en cada navegación de página. Este comportamiento puede provocar un retraso en la renderización de la interfaz de usuario. Si esto es un problema para el framework de frontend de tu elección, Laravel ofrece la posibilidad de precargar anticipadamente los recursos JavaScript y CSS de tu aplicación al cargar la página inicial.
+Al crear una SPA con la función de división de código de Vite, los recursos necesarios se obtienen cada vez que se navega a una página. Esto puede retrasar la representación de la interfaz de usuario. Si esto supone un problema para el framework de frontend que utilices, Laravel permite precargar los recursos JavaScript y CSS de tu aplicación al cargar la página por primera vez.
 
 Puedes instruir a Laravel para que precargue anticipadamente tus recursos invocando el método `Vite::prefetch` en el método `boot` de un [proveedor de servicios](/docs/{{version}}/providers):
 
@@ -747,7 +747,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-En el ejemplo anterior, los recursos se precargarán anticipadamente con un máximo de `3` descargas simultáneas en cada carga de página. Puedes modificar la concurrencia para adaptarla a las necesidades de tu aplicación o especificar ningún límite de concurrencia si la aplicación debería descargar todos los recursos a la vez:
+En el ejemplo anterior, los recursos se precargarán anticipadamente con un máximo de `3` descargas simultáneas en cada carga de página. Puedes modificar la concurrencia para adaptarla a las necesidades de tu aplicación o no especificar ningún límite de concurrencia si la aplicación debería descargar todos los recursos a la vez:
 
 ```php
 /**
@@ -759,7 +759,7 @@ public function boot(): void
 }
 ```
 
-De forma predeterminada, la precarga anticipada comenzará cuando se dispare el [evento _load_ de la página](https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event). Si te gustaría personalizar cuándo comienza la precarga anticipada, puedes especificar un evento para el que Vite escuchará:
+De forma predeterminada, la precarga anticipada comenzará cuando se dispare el [evento _load_ de la página](https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event). Si te gustaría personalizar cuándo comienza la precarga anticipada, puedes especificar un evento que Vite escuchará:
 
 ```php
 /**
@@ -790,13 +790,13 @@ Si tus recursos compilados por Vite se despliegan en un dominio separado de tu a
 ASSET_URL=https://cdn.example.com
 ```
 
-Después de configurar la URL del recurso, todas las URL reescritas a tus recursos tendrán como prefijo el valor configurado:
+Después de configurar la URL del recurso, todas las URL de tus recursos reescritas tendrán como prefijo el valor configurado:
 
 ```text
 https://cdn.example.com/build/assets/app.9dce8d17.js
 ```
 
-Recuerda que [las URL absolutas no son reescritas por Vite](#url-processing), por lo que no tendrán prefijo.
+Recuerda que Vite no reescribe las [URL absolutas](#url-processing), por lo que no les antepondrá el prefijo.
 
 <a name="environment-variables"></a>
 ## Variables de entorno
@@ -881,7 +881,7 @@ export default defineConfig({
 });
 ```
 
-Para asegurarte de no olvidar recompilar el punto de entrada SSR, recomendamos ampliar el script "build" en el `package.json` de tu aplicación para crear tu compilación SSR:
+Para asegurarte de no olvidar recompilar el punto de entrada SSR, te recomendamos ampliar el script "build" en el `package.json` de tu aplicación para crear tu compilación SSR:
 
 ```json
 "scripts": {
@@ -1078,7 +1078,7 @@ export default defineConfig({
 <a name="cors"></a>
 ### Uso compartido de recursos de origen cruzado (CORS) del servidor de desarrollo
 
-Si estás experimentando problemas de Cross-Origin Resource Sharing (CORS) en el navegador al obtener recursos desde el servidor de desarrollo de Vite, es posible que necesites conceder acceso a tu origen personalizado al servidor de desarrollo. Vite combinado con el plugin de Laravel permite los siguientes orígenes sin ninguna configuración adicional:
+Si estás experimentando problemas de Cross-Origin Resource Sharing (CORS) en el navegador al obtener recursos desde el servidor de desarrollo de Vite, es posible que necesites conceder al servidor de desarrollo acceso a tu origen personalizado. Vite combinado con el plugin de Laravel permite los siguientes orígenes sin ninguna configuración adicional:
 
 - `::1`
 - `127.0.0.1`
@@ -1144,7 +1144,7 @@ export default defineConfig({
 <a name="correcting-dev-server-urls"></a>
 ### Corrección de las URL del servidor de desarrollo
 
-Algunos plugins dentro del ecosistema de Vite suponen que las URL que comienzan con una barra diagonal siempre apuntarán al servidor de desarrollo de Vite. Sin embargo, debido a la naturaleza de la integración con Laravel, este no es el caso.
+Algunos plugins dentro del ecosistema de Vite suponen que las URL que comienzan con una barra diagonal siempre apuntarán al servidor de desarrollo de Vite. Sin embargo, debido a la naturaleza de la integración con Laravel, no es así.
 
 Por ejemplo, el plugin `vite-imagetools` genera URL como las siguientes mientras Vite sirve tus recursos:
 
@@ -1154,7 +1154,7 @@ Por ejemplo, el plugin `vite-imagetools` genera URL como las siguientes mientras
 
 El plugin `vite-imagetools` espera que Vite intercepte la URL de salida y que el plugin pueda entonces manejar todas las URL que comienzan con `/@imagetools`. Si estás usando plugins que esperan este comportamiento, deberás corregir las URL manualmente. Puedes hacerlo en tu archivo `vite.config.js` usando la opción `transformOnServe`.
 
-En este ejemplo en particular, antepondremos la URL del servidor de desarrollo a todas las apariciones de `/@imagetools` dentro del código generado:
+En este ejemplo en particular, antepondrás la URL del servidor de desarrollo a todas las apariciones de `/@imagetools` dentro del código generado:
 
 ```js
 import { defineConfig } from 'vite';

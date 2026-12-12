@@ -76,7 +76,7 @@ El archivo `console.php` es donde puedes definir todos tus comandos de consola b
 
 Opcionalmente, puedes instalar archivos de rutas adicionales para las rutas de API (`api.php`) y los canales de difusión (`channels.php`) mediante los comandos de Artisan `install:api` e `install:broadcasting`.
 
-El archivo `api.php` contiene rutas que están pensadas para no mantener estado, por lo que se espera que las solicitudes que entran en la aplicación a través de estas rutas se autentiquen [mediante tokens](/docs/{{version}}/sanctum) y no tendrán acceso al estado de la sesión.
+El archivo `api.php` contiene rutas que están pensadas para no mantener estado, por lo que se espera que las solicitudes que entran en la aplicación a través de estas rutas se autentiquen [mediante tokens](/docs/{{version}}/sanctum) y no tengan acceso al estado de la sesión.
 
 El archivo `channels.php` es donde puedes registrar todos los canales de [difusión de eventos](/docs/{{version}}/broadcasting) que tu aplicación admite.
 
@@ -90,7 +90,7 @@ El directorio `storage/app/public` puede utilizarse para guardar archivos genera
 <a name="the-tests-directory"></a>
 ### El directorio de pruebas
 
-El directorio `tests` contiene tus pruebas automatizadas. Se proporcionan de forma predeterminada pruebas unitarias y pruebas de funcionalidad de ejemplo con [Pest](https://pestphp.com) o [PHPUnit](https://phpunit.de/). Cada clase de prueba debe llevar el sufijo `Test`. Puedes ejecutar tus pruebas mediante los comandos `/vendor/bin/pest` o `/vendor/bin/phpunit`. O, si deseas una representación más detallada y atractiva de los resultados de tus pruebas, puedes ejecutarlas mediante el comando de Artisan `php artisan test`.
+El directorio `tests` contiene tus pruebas automatizadas. Se proporcionan de forma predeterminada ejemplos de pruebas unitarias y de funcionalidad con [Pest](https://pestphp.com) o [PHPUnit](https://phpunit.de/). Cada clase de prueba debe llevar el sufijo `Test`. Puedes ejecutar tus pruebas mediante los comandos `/vendor/bin/pest` o `/vendor/bin/phpunit`. O, si deseas una representación más detallada y atractiva de los resultados de tus pruebas, puedes ejecutarlas mediante el comando de Artisan `php artisan test`.
 
 <a name="the-vendor-directory"></a>
 ### El directorio vendor
@@ -157,7 +157,7 @@ El directorio `Models` contiene todas tus [clases de modelos de Eloquent](/docs/
 <a name="the-notifications-directory"></a>
 ### El directorio Notifications
 
-Este directorio no existe de forma predeterminada, pero se creará para ti si ejecutas el comando de Artisan `make:notification`. El directorio `Notifications` contiene todas las [notificaciones](/docs/{{version}}/notifications) "transaccionales" que envía tu aplicación, como las notificaciones sencillas sobre eventos que ocurren dentro de tu aplicación. La función de notificaciones de Laravel abstrae el envío de notificaciones mediante diversos drivers, como el correo electrónico, Slack, SMS, o almacenadas en una base de datos.
+Este directorio no existe de forma predeterminada, pero se creará para ti si ejecutas el comando de Artisan `make:notification`. El directorio `Notifications` contiene todas las [notificaciones](/docs/{{version}}/notifications) "transaccionales" que envía tu aplicación, como las notificaciones sencillas sobre eventos que ocurren dentro de tu aplicación. La función de notificaciones de Laravel abstrae el envío de notificaciones mediante diversos drivers, como el correo electrónico, Slack, SMS o el almacenamiento en una base de datos.
 
 <a name="the-policies-directory"></a>
 ### El directorio Policies

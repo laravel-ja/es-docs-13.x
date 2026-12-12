@@ -15,7 +15,7 @@
     - [Definición de atributos](#defining-jsonapi-attributes)
     - [Definición de relaciones](#defining-jsonapi-relationships)
     - [Tipo e ID del recurso](#jsonapi-resource-type-and-id)
-    - [Fieldsets dispersos e inclusiones](#jsonapi-sparse-fieldsets-and-includes)
+    - [Conjuntos de campos escasos e inclusiones](#jsonapi-sparse-fieldsets-and-includes)
     - [Enlaces y metadatos](#jsonapi-links-and-meta)
 - [Respuestas de recursos](#resource-responses)
 
@@ -84,9 +84,9 @@ class UserResource extends JsonResource
 }
 ```
 
-Cada clase de recurso define un método `toArray` que devuelve la matriz de atributos que debe convertirse a JSON cuando el recurso se devuelve como respuesta desde una ruta o un método de controlador.
+Cada clase de recurso define un método `toArray` que devuelve el arreglo de atributos que debe convertirse a JSON cuando el recurso se devuelve como respuesta desde una ruta o un método de controlador.
 
-Tenga en cuenta que podemos acceder directamente a las propiedades del modelo desde la variable `$this`. Esto se debe a que una clase de recurso delegará automáticamente el acceso a propiedades y métodos al modelo subyacente para facilitar el acceso. Una vez definido el recurso, puede devolverse desde una ruta o un controlador. El recurso acepta la instancia del modelo subyacente a través de su constructor:
+Tenga en cuenta que puede acceder directamente a las propiedades del modelo desde la variable `$this`. Esto se debe a que una clase de recurso delegará automáticamente el acceso a propiedades y métodos al modelo subyacente para facilitar el acceso. Una vez definido el recurso, puede devolverse desde una ruta o un controlador. El recurso acepta la instancia del modelo subyacente a través de su constructor:
 
 ```php
 use App\Http\Resources\UserResource;
@@ -291,7 +291,7 @@ class UserCollection extends ResourceCollection
 > [!NOTE]
 > Si no ha leído la [descripción general del concepto](#concept-overview), se recomienda encarecidamente hacerlo antes de continuar con esta documentación.
 
-Los recursos solo necesitan transformar un modelo determinado en una matriz. Por lo tanto, cada recurso contiene un método `toArray` que traduce los atributos de su modelo en una matriz compatible con la API que puede devolverse desde las rutas o controladores de su aplicación:
+Los recursos solo necesitan transformar un modelo determinado en un arreglo. Por lo tanto, cada recurso contiene un método `toArray` que convierte los atributos de su modelo en un arreglo compatible con la API que puede devolverse desde las rutas o controladores de su aplicación:
 
 ```php
 <?php
@@ -599,7 +599,7 @@ Las respuestas paginadas siempre contienen claves `meta` y `links` con informaci
 <a name="customizing-the-pagination-information"></a>
 #### Personalización de la información de paginación
 
-Si desea personalizar la información incluida en las claves `links` o `meta` de la respuesta de paginación, puede definir un método `paginationInformation` en el recurso. Este método recibirá los datos `$paginated` y la matriz de información `$default`, que es una matriz que contiene las claves `links` y `meta`:
+Si desea personalizar la información incluida en las claves `links` o `meta` de la respuesta de paginación, puede definir un método `paginationInformation` en el recurso. Este método recibirá los datos `$paginated` y el arreglo de información `$default`, que es un arreglo que contiene las claves `links` y `meta`:
 
 ```php
 /**
@@ -644,7 +644,7 @@ public function toArray(Request $request): array
 
 En este ejemplo, la clave `secret` solo se devolverá en la respuesta final del recurso si el método `isAdmin` del usuario autenticado devuelve `true`. Si el método devuelve `false`, la clave `secret` se eliminará de la respuesta del recurso antes de enviarla al cliente. El método `when` le permite definir sus recursos de forma expresiva sin recurrir a instrucciones condicionales al crear la matriz.
 
-El método `when` también acepta un cierre como segundo argumento, lo que le permite calcular el valor resultante solo si la condición determinada es `true`:
+El método `when` también acepta un closure como segundo argumento, lo que le permite calcular el valor resultante solo si la condición determinada es `true`:
 
 ```php
 'secret' => $this->when($request->user()->isAdmin(), function () {
@@ -845,7 +845,7 @@ Al devolver metadatos adicionales desde sus recursos, nunca tendrá que preocupa
 <a name="top-level-meta-data"></a>
 #### Metadatos de nivel superior
 
-A veces es posible que desee incluir solo ciertos metadatos con una respuesta de recurso si el recurso es el recurso más externo que se está devolviendo. Normalmente, esto incluye metainformación sobre la respuesta en su conjunto. Para definir estos metadatos, agregue un método `with` a su clase de recurso. Este método debe devolver una matriz de metadatos que debe incluirse con la respuesta del recurso solo cuando el recurso es el recurso más externo que se está transformando:
+A veces es posible que desee incluir solo ciertos metadatos con una respuesta de recurso si el recurso es el recurso más externo que se está devolviendo. Normalmente, esto incluye metadatos sobre la respuesta en su conjunto. Para definir estos metadatos, agregue un método `with` a su clase de recurso. Este método debe devolver un arreglo de metadatos que debe incluirse con la respuesta del recurso solo cuando el recurso es el recurso más externo que se está transformando:
 
 ```php
 <?php
@@ -899,7 +899,7 @@ return User::all()
 <a name="jsonapi-resources"></a>
 ## Recursos JSON:API
 
-Laravel incluye `JsonApiResource`, una clase de recurso que produce respuestas compatibles con la [especificación JSON:API](https://jsonapi.org/). Extiende la clase estándar `JsonResource` y gestiona automáticamente la estructura de objetos de recursos, las relaciones, los fieldsets dispersos, las inclusiones, la evaluación diferida de atributos, y establece el encabezado `Content-Type` en `application/vnd.api+json`.
+Laravel incluye `JsonApiResource`, una clase de recurso que produce respuestas compatibles con la [especificación JSON:API](https://jsonapi.org/). Extiende la clase estándar `JsonResource` y gestiona automáticamente la estructura de objetos de recursos, las relaciones, los fieldsets dispersos, las inclusiones, la evaluación diferida de atributos y establece el encabezado `Content-Type` en `application/vnd.api+json`.
 
 > [!NOTE]
 > Los recursos JSON:API de Laravel gestionan la serialización de sus respuestas. Si también necesita analizar los parámetros de consulta JSON:API entrantes, como filtros y ordenaciones, [Laravel Query Builder de Spatie](https://spatie.be/docs/laravel-query-builder) es un paquete complementario excelente.
@@ -975,7 +975,7 @@ Esto producirá una respuesta compatible con JSON:API:
 }
 ```
 
-Para devolver una colección de recursos JSON:API, utilice el método `collection` o el método de comodidad `toResourceCollection`:
+Para devolver una colección de recursos JSON:API, utilice el método `collection` o el método de conveniencia `toResourceCollection`:
 
 ```php
 return PostResource::collection(Post::all());
@@ -1036,7 +1036,7 @@ public $relationships = [
 ];
 ```
 
-Al enumerar el nombre de una relación como valor, Laravel resolverá la relación de Eloquent correspondiente y descubrirá automáticamente la clase de recurso adecuada. Si necesita especificar la clase de recurso explícitamente, puede definir la relación como un par clave / clase:
+Al enumerar el nombre de una relación como valor, Laravel resolverá la relación de Eloquent correspondiente y descubrirá automáticamente la clase de recurso adecuada. Si necesita especificar la clase de recurso explícitamente, puede definir la relación como un par clave/clase:
 
 ```php
 use App\Http\Resources\UserResource;
@@ -1169,7 +1169,7 @@ Esto es especialmente útil cuando el tipo de un recurso debe diferir del nombre
 <a name="jsonapi-sparse-fieldsets-and-includes"></a>
 ### Fieldsets dispersos e inclusiones
 
-Los recursos JSON:API admiten [fieldsets dispersos](https://jsonapi.org/format/#fetching-sparse-fieldsets), lo que permite a los clientes solicitar solo atributos específicos para cada tipo de recurso utilizando el parámetro de consulta `fields`:
+Los recursos JSON:API admiten [conjuntos de campos escasos](https://jsonapi.org/format/#fetching-sparse-fieldsets), lo que permite a los clientes solicitar solo atributos específicos para cada tipo de recurso utilizando el parámetro de consulta `fields`:
 
 ```
 GET /api/posts?fields[posts]=title,created_at&fields[users]=name
@@ -1180,7 +1180,7 @@ Esto solo incluirá los atributos `title` y `created_at` para los recursos `post
 <a name="jsonapi-ignoring-query-string"></a>
 #### Ignorar la cadena de consulta
 
-Si desea deshabilitar el filtrado de fieldsets dispersos para una respuesta de recurso determinada, puede llamar al método `ignoreFieldsAndIncludesInQueryString`:
+Si desea deshabilitar el filtrado de conjuntos de campos escasos para una respuesta de recurso determinada, puede llamar al método `ignoreFieldsAndIncludesInQueryString`:
 
 ```php
 return $post->toResource()
@@ -1190,7 +1190,7 @@ return $post->toResource()
 <a name="jsonapi-including-previously-loaded-relationships"></a>
 #### Inclusión de relaciones cargadas previamente
 
-De forma predeterminada, las relaciones solo se incluyen en la respuesta cuando se solicitan a través del parámetro de consulta `include`. Si desea incluir todas las relaciones cargadas previamente de forma anticipada (eager-loaded) independientemente de la cadena de consulta, puede llamar al método `includePreviouslyLoadedRelationships`:
+De forma predeterminada, las relaciones solo se incluyen en la respuesta cuando se solicitan a través del parámetro de consulta `include`. Si desea incluir todas las relaciones que ya se hayan cargado de forma anticipada, independientemente de la cadena de consulta, puede llamar al método `includePreviouslyLoadedRelationships`:
 
 ```php
 return $post->load('author', 'comments')

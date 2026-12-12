@@ -70,7 +70,7 @@ Sin embargo, puede ampliar Valet con sus propios [controladores personalizados](
 ## Instalación
 
 > [!WARNING]
-> Valet requiere macOS y [Homebrew](https://brew.sh/). Antes de la instalación, debe asegurarse de que ningún otro programa, como Apache o Nginx, esté enlazando el puerto 80 de su máquina local.
+> Valet requiere macOS y [Homebrew](https://brew.sh/). Antes de la instalación, debe asegurarse de que ningún otro programa, como Apache o Nginx, esté usando el puerto 80 de su máquina local.
 
 Para empezar, primero debe asegurarse de que Homebrew esté actualizado utilizando el comando `update`:
 
@@ -148,7 +148,7 @@ Si está actualizando de Valet 3 a Valet 4, siga los siguientes pasos para actua
 <div class="content-list" markdown="1">
 
 - Si ha agregado archivos `.valetphprc` para personalizar la versión de PHP de su sitio, renombre cada archivo `.valetphprc` a `.valetrc`. Luego, agregue `php=` al principio del contenido existente del archivo `.valetrc`.
-- Actualice cualquier controlador personalizado para que coincida con el espacio de nombres, la extensión, las indicaciones de tipo y las indicaciones de tipo de retorno del nuevo sistema de controladores. Puede consultar [SampleValetDriver](https://github.com/laravel/valet/blob/d7787c025e60abc24a5195dc7d4c5c6f2d984339/cli/stubs/SampleValetDriver.php) de Valet como ejemplo.
+- Actualice cualquier controlador personalizado para que coincida con el espacio de nombres, la extensión, las declaraciones de tipo y las declaraciones de tipo de retorno del nuevo sistema de controladores. Puede consultar [SampleValetDriver](https://github.com/laravel/valet/blob/d7787c025e60abc24a5195dc7d4c5c6f2d984339/cli/stubs/SampleValetDriver.php) de Valet como ejemplo.
 - Si utiliza PHP 7.1 - 7.4 para servir sus sitios, asegúrese de seguir utilizando Homebrew para instalar una versión de PHP 8.0 o superior, ya que Valet utilizará esta versión, incluso si no es su versión principal enlazada, para ejecutar algunos de sus scripts.
 
 </div>
@@ -251,7 +251,7 @@ Si el nombre de su sitio no coincide con el nombre del directorio que lo contien
 valet isolate php@8.0 --site="site-name"
 ```
 
-Por conveniencia, puede utilizar los comandos `valet php`, `composer` y `which-php` para redirigir las llamadas a la CLI de PHP o herramienta adecuada según la versión de PHP configurada del sitio:
+Por comodidad, puede utilizar los comandos `valet php`, `composer` y `which-php` para redirigir las llamadas a la CLI de PHP o a la herramienta adecuada según la versión de PHP configurada para el sitio:
 
 ```shell
 valet php
@@ -330,7 +330,7 @@ Una vez que haya actualizado su configuración de Nginx, ejecute el comando `val
 <a name="site-specific-environment-variables"></a>
 ## Variables de entorno específicas del sitio
 
-Algunas aplicaciones que utilizan otros marcos pueden depender de variables de entorno del servidor, pero no proporcionan una forma de configurar esas variables dentro de su proyecto. Valet le permite configurar variables de entorno específicas del sitio agregando un archivo `.valet-env.php` dentro de la raíz de su proyecto. Este archivo debe devolver una matriz de pares de sitio / variable de entorno que se agregarán a la matriz global `$_SERVER` para cada sitio especificado en la matriz:
+Algunas aplicaciones que utilizan otros frameworks pueden depender de variables de entorno del servidor, pero no proporcionan una forma de configurar esas variables dentro de su proyecto. Valet le permite configurar variables de entorno específicas del sitio agregando un archivo `.valet-env.php` dentro de la raíz de su proyecto. Este archivo debe devolver un arreglo de pares de sitio/variable de entorno que se agregarán al arreglo global `$_SERVER` para cada sitio especificado en el arreglo:
 
 ```php
 <?php
@@ -369,7 +369,7 @@ Puede eliminar un proxy utilizando el comando `unproxy`:
 valet unproxy elasticsearch
 ```
 
-Puede utilizar el comando `proxies` para enumerar todas las configuraciones de sitios que tienen proxy:
+Puede utilizar el comando `proxies` para enumerar todas las configuraciones de sitios que utilizan un proxy:
 
 ```shell
 valet proxies
@@ -378,9 +378,9 @@ valet proxies
 <a name="custom-valet-drivers"></a>
 ## Controladores de Valet personalizados
 
-Puede escribir su propio "controlador" de Valet para servir aplicaciones PHP que se ejecutan en un marco o CMS que Valet no admite de forma nativa. Cuando instala Valet, se crea un directorio `~/.config/valet/Drivers` que contiene un archivo `SampleValetDriver.php`. Este archivo contiene una implementación de controlador de ejemplo para demostrar cómo escribir un controlador personalizado. Escribir un controlador solo requiere que implemente tres métodos: `serves`, `isStaticFile` y `frontControllerPath`.
+Puede escribir su propio "controlador" de Valet para servir aplicaciones PHP que se ejecutan en un framework o CMS que Valet no admite de forma nativa. Cuando instala Valet, se crea un directorio `~/.config/valet/Drivers` que contiene un archivo `SampleValetDriver.php`. Este archivo contiene una implementación de controlador de ejemplo para demostrar cómo escribir un controlador personalizado. Escribir un controlador solo requiere que implemente tres métodos: `serves`, `isStaticFile` y `frontControllerPath`.
 
-Los tres métodos reciben los valores `$sitePath`, `$siteName` y `$uri` como argumentos. `$sitePath` es la ruta completa al sitio que se está sirviendo en su máquina, como `/Users/Lisa/Sites/my-project`. `$siteName` es la parte de "host" / "nombre del sitio" del dominio (`my-project`). `$uri` es la URI de la solicitud entrante (`/foo/bar`).
+Los tres métodos reciben los valores `$sitePath`, `$siteName` y `$uri` como argumentos. `$sitePath` es la ruta completa al sitio que se está sirviendo en su máquina, como `/Users/Lisa/Sites/my-project`. `$siteName` es la parte de "host"/"nombre del sitio" del dominio (`my-project`). `$uri` es la URI de la solicitud entrante (`/foo/bar`).
 
 Una vez que haya completado su controlador personalizado de Valet, colóquelo en el directorio `~/.config/valet/Drivers` utilizando la convención de nombres `FrameworkValetDriver.php`. Por ejemplo, si está escribiendo un controlador personalizado de Valet para WordPress, su nombre de archivo debe ser `WordPressValetDriver.php`.
 
@@ -391,7 +391,7 @@ Veamos una implementación de ejemplo de cada método que su controlador persona
 
 El método `serves` debe devolver `true` si su controlador debe gestionar la solicitud entrante. De lo contrario, el método debe devolver `false`. Por lo tanto, dentro de este método, debe intentar determinar si el `$sitePath` dado contiene un proyecto del tipo que está intentando servir.
 
-Por ejemplo, imaginemos que estamos escribiendo un `WordPressValetDriver`. Nuestro método `serves` podría verse así:
+Por ejemplo, imagine que está escribiendo un `WordPressValetDriver`. Su método `serves` podría verse así:
 
 ```php
 /**
@@ -487,7 +487,7 @@ class LocalValetDriver extends LaravelValetDriver
 | `valet start` | Inicie los demonios de Valet. |
 | `valet stop` | Detenga los demonios de Valet. |
 | `valet trust` | Agregue archivos sudoers para Brew y Valet para permitir que los comandos de Valet se ejecuten sin solicitar su contraseña. |
-| `valet uninstall` | Desinstale Valet: muestra instrucciones para la desinstalación manual. Pase la opción `--force` para eliminar agresivamente todos los recursos de Valet. |
+| `valet uninstall` | Desinstale Valet; se muestran instrucciones para la desinstalación manual. Pase la opción `--force` para eliminar agresivamente todos los recursos de Valet. |
 
 </div>
 
@@ -506,7 +506,7 @@ Este directorio contiene la configuración de DNSMasq.
 
 #### `~/.config/valet/Drivers/`
 
-Este directorio contiene los controladores de Valet. Los controladores determinan cómo se sirve un marco / CMS en particular.
+Este directorio contiene los controladores de Valet. Los controladores determinan cómo se sirve un framework o CMS en particular.
 
 #### `~/.config/valet/Nginx/`
 
@@ -518,7 +518,7 @@ Este directorio contiene todos los enlaces simbólicos para sus [proyectos enlaz
 
 #### `~/.config/valet/config.json`
 
-Este archivo es el archivo de configuración principal de Valet.
+Este es el archivo de configuración principal de Valet.
 
 #### `~/.config/valet/valet.sock`
 

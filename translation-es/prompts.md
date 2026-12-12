@@ -59,7 +59,7 @@ composer require laravel/prompts
 <a name="text"></a>
 ### Texto
 
-La función `text` solicitará al usuario la pregunta indicada, aceptará su entrada y luego la devolverá:
+La función `text` mostrará al usuario la pregunta indicada, aceptará su entrada y luego la devolverá:
 
 ```php
 use function Laravel\Prompts\text;
@@ -102,7 +102,7 @@ $name = text(
 <a name="text-validation"></a>
 #### Validación adicional
 
-Por último, si desea realizar una lógica de validación adicional, puede pasar una clausura al argumento `validate`:
+Por último, si desea aplicar lógica de validación adicional, puede pasar una clausura al argumento `validate`:
 
 ```php
 $name = text(
@@ -129,7 +129,7 @@ $name = text(
 <a name="textarea"></a>
 ### Área de texto
 
-La función `textarea` solicitará al usuario la pregunta indicada, aceptará su entrada mediante un área de texto de varias líneas y luego la devolverá:
+La función `textarea` presentará al usuario la pregunta indicada, aceptará su entrada mediante un área de texto de varias líneas y luego la devolverá:
 
 ```php
 use function Laravel\Prompts\textarea;
@@ -171,7 +171,7 @@ $story = textarea(
 <a name="textarea-validation"></a>
 #### Validación adicional
 
-Por último, si desea realizar una lógica de validación adicional, puede pasar una clausura al argumento `validate`:
+Por último, si desea aplicar lógica de validación adicional, puede pasar una clausura al argumento `validate`:
 
 ```php
 $story = textarea(
@@ -198,7 +198,7 @@ $story = textarea(
 <a name="number"></a>
 ### Número
 
-La función `number` solicitará al usuario la pregunta indicada, aceptará su entrada numérica y luego la devolverá. La función `number` permite al usuario utilizar las teclas de flecha hacia arriba y hacia abajo para modificar el número:
+La función `number` presentará al usuario la pregunta indicada, aceptará su entrada numérica y luego la devolverá. La función `number` permite al usuario utilizar las teclas de flecha hacia arriba y hacia abajo para modificar el número:
 
 ```php
 use function Laravel\Prompts\number;
@@ -241,7 +241,7 @@ $copies = number(
 <a name="number-validation"></a>
 #### Validación adicional
 
-Por último, si desea realizar una lógica de validación adicional, puede pasar una clausura al argumento `validate`:
+Por último, si desea aplicar lógica de validación adicional, puede pasar una clausura al argumento `validate`:
 
 ```php
 $copies = number(
@@ -310,7 +310,7 @@ $password = password(
 <a name="password-validation"></a>
 #### Validación adicional
 
-Por último, si desea realizar una lógica de validación adicional, puede pasar una clausura al argumento `validate`:
+Por último, si desea aplicar lógica de validación adicional, puede pasar una clausura al argumento `validate`:
 
 ```php
 $password = password(
@@ -677,7 +677,7 @@ $name = suggest(
 <a name="suggest-validation"></a>
 #### Validación adicional
 
-Por último, si desea realizar una lógica de validación adicional, puede pasar una clausura al argumento `validate`:
+Por último, si desea aplicar lógica de validación adicional, puede pasar una clausura al argumento `validate`:
 
 ```php
 $name = suggest(
@@ -778,7 +778,7 @@ $id = search(
 <a name="search-validation"></a>
 #### Validación adicional
 
-Si desea realizar una lógica de validación adicional, puede pasar una clausura al argumento `validate`:
+Si desea aplicar lógica de validación adicional, puede pasar una clausura al argumento `validate`:
 
 ```php
 $id = search(
@@ -900,7 +900,7 @@ $ids = multisearch(
 <a name="multisearch-validation"></a>
 #### Validación adicional
 
-Si desea realizar una lógica de validación adicional, puede pasar una clausura al argumento `validate`:
+Si desea aplicar lógica de validación adicional, puede pasar una clausura al argumento `validate`:
 
 ```php
 $ids = multisearch(
@@ -998,7 +998,7 @@ $name = autocomplete(
 <a name="autocomplete-validation"></a>
 #### Validación adicional
 
-Por último, si desea realizar una lógica de validación adicional, puede pasar una clausura al argumento `validate`:
+Por último, si desea aplicar lógica de validación adicional, puede pasar una clausura al argumento `validate`:
 
 ```php
 $name = autocomplete(
@@ -1046,7 +1046,7 @@ $responses = form()
     ->submit();
 ```
 
-El método `submit` devolverá un arreglo indexado numéricamente que contiene todas las respuestas de los indicadores interactivos del formulario. Sin embargo, puede proporcionar un nombre para cada indicador interactivo mediante el argumento `name`. Cuando se proporciona un nombre, podrá accederse a la respuesta del indicador interactivo con ese nombre mediante dicho nombre:
+El método `submit` devolverá un arreglo indexado numéricamente que contiene todas las respuestas de los indicadores interactivos del formulario. Sin embargo, puede proporcionar un nombre para cada indicador interactivo mediante el argumento `name`. Cuando se proporciona un nombre, podrá accederse a la respuesta de ese indicador mediante dicho nombre:
 
 ```php
 use App\Models\User;
@@ -1238,7 +1238,7 @@ $users = progress(
 );
 ```
 
-La función `progress` actúa como una función de asignación y devolverá un arreglo que contiene el valor devuelto de cada iteración de su clausura.
+La función `progress` actúa como una función de mapeo y devolverá un arreglo que contiene el valor devuelto de cada iteración de su clausura.
 
 La clausura también puede aceptar la instancia de `Laravel\Prompts\Progress`, lo que permite modificar la etiqueta y la sugerencia en cada iteración:
 
@@ -1500,9 +1500,9 @@ Para cualquier indicador interactivo que acepte el argumento `scroll`, el valor 
 <a name="fallbacks"></a>
 ## Entornos no compatibles y alternativas de reserva
 
-Laravel Prompts es compatible con macOS, Linux, y Windows con WSL. Debido a las limitaciones de la versión de PHP para Windows, actualmente no es posible utilizar Laravel Prompts en Windows fuera de WSL.
+Laravel Prompts es compatible con macOS, Linux y Windows con WSL. Debido a las limitaciones de la versión de PHP para Windows, actualmente no es posible utilizar Laravel Prompts en Windows fuera de WSL.
 
-Por este motivo, Laravel Prompts admite recurrir a una implementación alternativa, como el [Symfony Console Question Helper](https://symfony.com/doc/current/components/console/helpers/questionhelper.html).
+Por este motivo, Laravel Prompts permite recurrir a una implementación alternativa, como el [Symfony Console Question Helper](https://symfony.com/doc/current/components/console/helpers/questionhelper.html).
 
 > [!NOTE]
 > Cuando se utiliza Laravel Prompts con el framework de Laravel, las alternativas de reserva para cada indicador interactivo se han configurado por usted y se habilitarán automáticamente en entornos no compatibles.

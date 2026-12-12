@@ -88,9 +88,9 @@ Por ejemplo, es posible que quieras mantener una única aplicación Laravel que,
 <a name="ssl"></a>
 ### SSL
 
-En la mayoría de los casos, las conexiones WebSocket seguras las gestiona el servidor web ascendente (Nginx, etc.) antes de que la solicitud se redirija (proxy) a tu servidor Reverb.
+En la mayoría de los casos, las conexiones WebSocket seguras las gestiona el servidor web ascendente (Nginx, etc.) antes de que la solicitud se envíe a través de un proxy a tu servidor Reverb.
 
-Sin embargo, a veces puede ser útil, por ejemplo durante el desarrollo local, que el servidor Reverb gestione las conexiones seguras directamente. Si usas la función de sitio seguro de [Laravel Herd](https://herd.laravel.com) o si usas [Laravel Valet](/docs/{{version}}/valet) y has ejecutado el [comando secure](/docs/{{version}}/valet#securing-sites) en tu aplicación, puedes usar el certificado de Herd / Valet generado para tu sitio para proteger tus conexiones de Reverb. Para hacerlo, establece la variable de entorno `REVERB_HOST` con el nombre de host de tu sitio o pasa explícitamente la opción hostname al iniciar el servidor Reverb:
+Sin embargo, a veces puede ser útil, por ejemplo durante el desarrollo local, que el servidor Reverb gestione las conexiones seguras directamente. Si usas la función de sitio seguro de [Laravel Herd](https://herd.laravel.com) o si usas [Laravel Valet](/docs/{{version}}/valet) y has ejecutado el [comando secure](/docs/{{version}}/valet#securing-sites) en tu aplicación, puedes usar el certificado de Herd/Valet generado para tu sitio para proteger tus conexiones de Reverb. Para hacerlo, establece la variable de entorno `REVERB_HOST` con el nombre de host de tu sitio o pasa explícitamente la opción hostname al iniciar el servidor Reverb:
 
 ```shell
 php artisan reverb:start --host="0.0.0.0" --port=8080 --hostname="laravel.test"
@@ -151,7 +151,7 @@ php artisan reverb:start --debug
 
 Como Reverb es un proceso de larga duración, los cambios en tu código no se reflejarán sin reiniciar el servidor mediante el comando Artisan `reverb:restart`.
 
-El comando `reverb:restart` garantiza que todas las conexiones terminen de forma segura antes de detener el servidor. Si ejecutas Reverb con un administrador de procesos como Supervisor, el servidor se reiniciará automáticamente por el administrador de procesos después de terminar todas las conexiones:
+El comando `reverb:restart` garantiza que todas las conexiones terminen de forma ordenada antes de detener el servidor. Si ejecutas Reverb con un administrador de procesos como Supervisor, el servidor se reiniciará automáticamente por el administrador de procesos después de terminar todas las conexiones:
 
 ```shell
 php artisan reverb:restart
@@ -215,7 +215,7 @@ En un sistema operativo basado en Unix, puedes determinar la cantidad permitida 
 ulimit -n
 ```
 
-Este comando mostrará los límites de archivos abiertos permitidos para diferentes usuarios. Puedes actualizar estos valores editando el archivo `/etc/security/limits.conf`. Por ejemplo, actualizar la cantidad máxima de archivos abiertos a 10,000 para el usuario `forge` se vería así:
+Este comando mostrará los límites de archivos abiertos permitidos para diferentes usuarios. Puedes actualizar estos valores editando el archivo `/etc/security/limits.conf`. Por ejemplo, actualizar la cantidad máxima de archivos abiertos a 10.000 para el usuario `forge` se vería así:
 
 ```ini
 # /etc/security/limits.conf
@@ -226,9 +226,9 @@ forge        hard  nofile  10000
 <a name="event-loop"></a>
 ### Bucle de eventos
 
-Internamente, Reverb usa un bucle de eventos de ReactPHP para gestionar las conexiones WebSocket en el servidor. Por defecto, este bucle de eventos está impulsado por `stream_select`, que no requiere ninguna extensión adicional. Sin embargo, `stream_select` normalmente está limitado a 1,024 archivos abiertos. Por lo tanto, si planeas manejar más de 1,000 conexiones simultáneas, necesitarás usar un bucle de eventos alternativo no sujeto a las mismas restricciones.
+Internamente, Reverb usa un bucle de eventos de ReactPHP para gestionar las conexiones WebSocket en el servidor. Por defecto, este bucle de eventos se basa en `stream_select`, que no requiere ninguna extensión adicional. Sin embargo, `stream_select` normalmente está limitado a 1,024 archivos abiertos. Por lo tanto, si planeas manejar más de 1,000 conexiones simultáneas, necesitarás usar un bucle de eventos alternativo no sujeto a las mismas restricciones.
 
-Reverb cambiará automáticamente a un bucle impulsado por `ext-uv` cuando esté disponible. Esta extensión de PHP está disponible para instalarse mediante PECL:
+Reverb cambiará automáticamente a un bucle basado en `ext-uv` cuando esté disponible. Esta extensión de PHP se puede instalar mediante PECL:
 
 ```shell
 pecl install uv
@@ -263,7 +263,7 @@ server {
 > [!WARNING]
 > Reverb escucha conexiones WebSocket en `/app` y gestiona solicitudes de API en `/apps`. Debes asegurarte de que el servidor web que gestiona las solicitudes de Reverb puede atender ambos URI. Si usas [Laravel Forge](https://forge.laravel.com) para gestionar tus servidores, tu servidor Reverb se configurará correctamente por defecto.
 
-Normalmente, los servidores web están configurados para limitar la cantidad de conexiones permitidas con el fin de evitar sobrecargar el servidor. Para aumentar la cantidad de conexiones permitidas en un servidor web Nginx a 10,000, los valores `worker_rlimit_nofile` y `worker_connections` del archivo `nginx.conf` deben actualizarse:
+Normalmente, los servidores web están configurados para limitar la cantidad de conexiones permitidas con el fin de evitar sobrecargar el servidor. Para aumentar la cantidad de conexiones permitidas en un servidor web Nginx a 10.000, los valores `worker_rlimit_nofile` y `worker_connections` del archivo `nginx.conf` deben actualizarse:
 
 ```nginx
 user forge;
@@ -278,7 +278,7 @@ events {
 }
 ```
 
-La configuración anterior permitirá generar hasta 10,000 workers de Nginx por proceso. Además, esta configuración establece el límite de archivos abiertos de Nginx en 10,000.
+La configuración anterior permitirá iniciar hasta 10.000 procesos de trabajo de Nginx por proceso. Además, esta configuración establece el límite de archivos abiertos de Nginx en 10.000.
 
 <a name="ports"></a>
 ### Puertos
@@ -290,7 +290,7 @@ cat /proc/sys/net/ipv4/ip_local_port_range
 # 32768	60999
 ```
 
-El resultado anterior muestra que el servidor puede manejar un máximo de 28,231 (60,999 - 32,768) conexiones, ya que cada conexión requiere un puerto libre. Aunque recomendamos el [escalado horizontal](#scaling) para aumentar la cantidad de conexiones permitidas, puedes aumentar la cantidad de puertos abiertos disponibles actualizando el rango de puertos permitido en el archivo de configuración `/etc/sysctl.conf` de tu servidor.
+El resultado anterior muestra que el servidor puede manejar un máximo de 28.231 (60.999 - 32.768) conexiones, ya que cada conexión requiere un puerto libre. Aunque recomendamos el [escalado horizontal](#scaling) para aumentar la cantidad de conexiones permitidas, puedes aumentar la cantidad de puertos abiertos disponibles actualizando el rango de puertos permitido en el archivo de configuración `/etc/sysctl.conf` de tu servidor.
 
 <a name="process-management"></a>
 ### Gestión de procesos
@@ -306,7 +306,7 @@ minfds=10000
 <a name="scaling"></a>
 ### Escalado
 
-Si necesitas manejar más conexiones de las que permite un solo servidor, puedes escalar tu servidor Reverb horizontalmente. Utilizando las capacidades de publicación / suscripción de Redis, Reverb puede gestionar conexiones en múltiples servidores. Cuando uno de los servidores Reverb de tu aplicación recibe un mensaje, el servidor usará Redis para publicar el mensaje entrante en todos los demás servidores.
+Si necesitas manejar más conexiones de las que permite un solo servidor, puedes escalar tu servidor Reverb horizontalmente. Utilizando las capacidades de publicación/suscripción de Redis, Reverb puede gestionar conexiones en múltiples servidores. Cuando uno de los servidores Reverb de tu aplicación recibe un mensaje, el servidor usará Redis para publicar el mensaje entrante en todos los demás servidores.
 
 Para habilitar el escalado horizontal, debes establecer la variable de entorno `REVERB_SCALING_ENABLED` a `true` en el archivo de configuración `.env` de tu aplicación:
 

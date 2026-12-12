@@ -54,7 +54,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-El método `get` realiza una solicitud `GET` a la aplicación, mientras que el método `assertStatus` afirma que la respuesta devuelta debe tener el código de estado HTTP indicado. Además de esta afirmación sencilla, Laravel también incluye una variedad de afirmaciones para inspeccionar los encabezados, el contenido, la estructura JSON de la respuesta, y más.
+El método `get` realiza una solicitud `GET` a la aplicación, mientras que el método `assertStatus` afirma que la respuesta devuelta debe tener el código de estado HTTP indicado. Además de esta afirmación sencilla, Laravel también incluye una variedad de afirmaciones para inspeccionar los encabezados, el contenido, la estructura JSON de la respuesta y más.
 
 <a name="making-requests"></a>
 ## Realizar solicitudes
@@ -142,7 +142,7 @@ class ExampleTest extends TestCase
 <a name="cookies"></a>
 ### Cookies
 
-Puedes usar los métodos `withCookie` o `withCookies` para establecer valores de cookies antes de realizar una solicitud. El método `withCookie` acepta un nombre y un valor de cookie como sus dos argumentos, mientras que el método `withCookies` acepta un arreglo de pares nombre / valor:
+Puedes usar los métodos `withCookie` o `withCookies` para establecer valores de cookies antes de realizar una solicitud. El método `withCookie` acepta un nombre y un valor de cookie como sus dos argumentos, mientras que el método `withCookies` acepta un arreglo de pares nombre/valor:
 
 ```php tab=Pest
 <?php
@@ -183,9 +183,9 @@ class ExampleTest extends TestCase
 ```
 
 <a name="session-and-authentication"></a>
-### Sesión / Autenticación
+### Sesión/Autenticación
 
-Laravel proporciona varios auxiliares para interactuar con la sesión durante las pruebas HTTP. Primero, puedes establecer los datos de la sesión en un arreglo dado usando el método `withSession`. Esto es útil para cargar la sesión con datos antes de emitir una solicitud a tu aplicación:
+Laravel proporciona varias funciones auxiliares para interactuar con la sesión durante las pruebas HTTP. Primero, puedes establecer los datos de la sesión en un arreglo dado usando el método `withSession`. Esto es útil para cargar la sesión con datos antes de emitir una solicitud a tu aplicación:
 
 ```php tab=Pest
 <?php
@@ -215,7 +215,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-La sesión de Laravel normalmente se usa para mantener el estado del usuario autenticado actualmente. Por lo tanto, el método auxiliar `actingAs` proporciona una forma sencilla de autenticar a un usuario dado como el usuario actual. Por ejemplo, podemos usar una [factoría de modelos](/docs/{{version}}/eloquent-factories) para generar y autenticar a un usuario:
+La sesión de Laravel normalmente se usa para mantener el estado del usuario autenticado actualmente. Por lo tanto, el método auxiliar `actingAs` proporciona una forma sencilla de autenticar a un usuario dado como el usuario actual. Por ejemplo, podemos usar una [fábrica de modelos](/docs/{{version}}/eloquent-factories) para generar y autenticar a un usuario:
 
 ```php tab=Pest
 <?php
@@ -352,7 +352,7 @@ class ExampleTest extends TestCase
 <a name="exception-handling"></a>
 ### Manejo de excepciones
 
-A veces es posible que necesites comprobar que tu aplicación está lanzando una excepción específica. Para lograrlo, puedes "falsificar" el manejador de excepciones a través de la fachada `Exceptions`. Una vez falsificado el manejador de excepciones, puedes utilizar los métodos `assertReported` y `assertNotReported` para hacer afirmaciones sobre las excepciones que se lanzaron durante la solicitud:
+A veces es posible que necesites comprobar que tu aplicación está lanzando una excepción específica. Para lograrlo, puedes «simular» el manejador de excepciones a través de la fachada `Exceptions`. Una vez simulado el manejador de excepciones, puedes utilizar los métodos `assertReported` y `assertNotReported` para hacer afirmaciones sobre las excepciones que se lanzaron durante la solicitud:
 
 ```php tab=Pest
 <?php
@@ -453,7 +453,7 @@ $this->assertDoesntThrow(fn () => (new ProcessOrder)->execute());
 <a name="testing-json-apis"></a>
 ## Probar APIs JSON
 
-Laravel también proporciona varios auxiliares para probar APIs JSON y sus respuestas. Por ejemplo, los métodos `json`, `getJson`, `postJson`, `putJson`, `patchJson`, `deleteJson` y `optionsJson` se pueden usar para emitir solicitudes JSON con varios verbos HTTP. También puedes pasar datos y encabezados fácilmente a estos métodos. Para empezar, escribamos una prueba para realizar una solicitud `POST` a `/api/user` y afirmar que se devolvieron los datos JSON esperados:
+Laravel también proporciona varias funciones auxiliares para probar APIs JSON y sus respuestas. Por ejemplo, los métodos `json`, `getJson`, `postJson`, `putJson`, `patchJson`, `deleteJson` y `optionsJson` se pueden usar para emitir solicitudes JSON con varios verbos HTTP. También puedes pasar datos y encabezados fácilmente a estos métodos. Para empezar, escribamos una prueba para realizar una solicitud `POST` a `/api/user` y afirmar que se devolvieron los datos JSON esperados:
 
 ```php tab=Pest
 <?php
@@ -591,7 +591,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-El método `assertJsonPath` también acepta una clausura, que se puede usar para determinar dinámicamente si la afirmación debe pasar:
+El método `assertJsonPath` también acepta un closure, que se puede usar para determinar dinámicamente si la afirmación debe pasar:
 
 ```php
 $response->assertJsonPath('team.owner.name', fn (string $name) => strlen($name) >= 3);
@@ -670,7 +670,7 @@ La intención detrás de este comportamiento es protegerte de exponer involuntar
 Sin embargo, debes ser consciente de que no incluir el método `etc` en tu cadena de afirmaciones no garantiza que no se estén agregando atributos adicionales a los arreglos anidados dentro de tu objeto JSON. El método `etc` solo garantiza que no existan atributos adicionales en el nivel de anidamiento en el que se invoca el método `etc`.
 
 <a name="asserting-json-attribute-presence-and-absence"></a>
-#### Confirmar la presencia / ausencia de atributos
+#### Confirmar la presencia/ausencia de atributos
 
 Para afirmar que un atributo está presente o ausente, puedes usar los métodos `has` y `missing`:
 
@@ -710,7 +710,7 @@ Route::get('/users', function () {
 });
 ```
 
-En estas situaciones, podemos usar el método `has` del objeto JSON fluido para hacer afirmaciones sobre los usuarios incluidos en la respuesta. Por ejemplo, afirmemos que la respuesta JSON contiene tres usuarios. A continuación, haremos algunas afirmaciones sobre el primer usuario de la colección usando el método `first`. El método `first` acepta una clausura que recibe otra cadena JSON afirmable que podemos usar para hacer afirmaciones sobre el primer objeto de la colección JSON:
+En estas situaciones, podemos usar el método `has` del objeto JSON fluido para hacer afirmaciones sobre los usuarios incluidos en la respuesta. Por ejemplo, afirmemos que la respuesta JSON contiene tres usuarios. A continuación, haremos algunas afirmaciones sobre el primer usuario de la colección usando el método `first`. El método `first` acepta un closure que recibe otra instancia de JSON afirmable que podemos usar para hacer afirmaciones sobre el primer objeto de la colección JSON:
 
 ```php
 $response
@@ -773,7 +773,7 @@ $response
     );
 ```
 
-Sin embargo, en lugar de hacer dos llamadas separadas al método `has` para afirmar sobre la colección `users`, puedes hacer una sola llamada que proporcione una clausura como tercer parámetro. Al hacerlo, la clausura se invocará automáticamente y se delimitará al primer elemento de la colección:
+Sin embargo, en lugar de hacer dos llamadas separadas al método `has` para afirmar sobre la colección `users`, puedes hacer una sola llamada que proporcione un closure como tercer parámetro. Al hacerlo, el closure se invocará automáticamente y se aplicará al primer elemento de la colección:
 
 ```php
 $response
@@ -901,7 +901,7 @@ UploadedFile::fake()->create(
 <a name="testing-views"></a>
 ## Probar vistas
 
-Laravel también te permite representar una vista sin realizar una solicitud HTTP simulada a la aplicación. Para lograrlo, puedes llamar al método `view` dentro de tu prueba. El método `view` acepta el nombre de la vista y un arreglo opcional de datos. El método devuelve una instancia de `Illuminate\Testing\TestView`, que ofrece varios métodos para hacer afirmaciones convenientes sobre el contenido de la vista:
+Laravel también te permite representar una vista sin realizar una solicitud HTTP simulada a la aplicación. Para lograrlo, puedes llamar al método `view` dentro de tu prueba. El método `view` acepta el nombre de la vista y un arreglo opcional de datos. El método devuelve una instancia de `Illuminate\Testing\TestView`, que ofrece varios métodos para hacer cómodamente afirmaciones sobre el contenido de la vista:
 
 ```php tab=Pest
 <?php
@@ -977,7 +977,7 @@ $view->assertSee('Taylor');
 <a name="caching-routes"></a>
 ## Caché de rutas
 
-Antes de que se ejecute una prueba, Laravel arranca una instancia nueva de la aplicación, lo que incluye recopilar todas las rutas definidas. Si tus aplicaciones tienen muchos archivos de rutas, es posible que desees agregar el trait `Illuminate\Foundation\Testing\WithCachedRoutes` a tus casos de prueba. En las pruebas que usan este trait, las rutas se construyen una vez y se almacenan en memoria, lo que significa que el proceso de recopilación de rutas solo se ejecuta una vez para todas las pruebas de tu conjunto:
+Antes de que se ejecute una prueba, Laravel arranca una instancia nueva de la aplicación, lo que incluye recopilar todas las rutas definidas. Si tus aplicaciones tienen muchos archivos de rutas, es posible que desees agregar el trait `Illuminate\Foundation\Testing\WithCachedRoutes` a tus casos de prueba. En las pruebas que usan este trait, las rutas se construyen una vez y se almacenan en memoria, lo que significa que el proceso de recopilación de rutas solo se ejecuta una vez para todo el conjunto de pruebas:
 
 ```php tab=Pest
 <?php
@@ -1431,7 +1431,7 @@ $response->assertJsonMissingValidationErrors($keys);
 ```
 
 > [!NOTE]
-> El método más genérico [assertValid](#assert-valid) se puede usar para afirmar que una respuesta no tiene errores de validación devueltos como JSON **y** que ningún error se almacenó en el almacenamiento de la sesión.
+> El método más genérico [assertValid](#assert-valid) se puede usar para afirmar que una respuesta no tiene errores de validación devueltos como JSON **y** que no se almacenó ningún error en la sesión.
 
 <a name="assert-json-path"></a>
 #### assertJsonPath
@@ -1854,7 +1854,7 @@ Afirma que la sesión contiene un dato dado:
 $response->assertSessionHas($key, $value = null);
 ```
 
-Si es necesario, se puede proporcionar una clausura como segundo argumento al método `assertSessionHas`. La afirmación pasará si la clausura devuelve `true`:
+Si es necesario, se puede proporcionar un closure como segundo argumento al método `assertSessionHas`. La afirmación pasará si el closure devuelve `true`:
 
 ```php
 $response->assertSessionHas($key, function (User $value) {
@@ -1884,7 +1884,7 @@ $response->assertSessionHasInput($key, function (string $value) {
 <a name="assert-session-has-all"></a>
 #### assertSessionHasAll
 
-Afirma que la sesión contiene un arreglo dado de pares clave / valor:
+Afirma que la sesión contiene un arreglo dado de pares clave/valor:
 
 ```php
 $response->assertSessionHasAll(array $data);

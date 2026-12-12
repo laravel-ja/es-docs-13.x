@@ -73,7 +73,7 @@ $user->posts()->where('active', 1)->get();
 Pero, antes de profundizar demasiado en el uso de las relaciones, conviene aprender cómo definir cada tipo de relación admitido por Eloquent.
 
 <a name="one-to-one"></a>
-### Uno a uno / Has One
+### Uno a uno/Has One
 
 Una relación uno a uno es un tipo muy básico de relación de base de datos. Por ejemplo, un modelo `User` puede estar asociado a un modelo `Phone`. Para definir esta relación, se colocará un método `phone` en el modelo `User`. El método `phone` debe llamar al método `hasOne` y devolver su resultado. El método `hasOne` está disponible para el modelo a través de la clase base `Illuminate\Database\Eloquent\Model` del modelo:
 
@@ -348,7 +348,7 @@ public function user(): BelongsTo
 }
 ```
 
-Para rellenar el modelo predeterminado con atributos, se puede pasar un array o una clausura al método `withDefault`:
+Para rellenar el modelo predeterminado con atributos, se puede pasar un arreglo o un closure al método `withDefault`:
 
 ```php
 /**
@@ -448,7 +448,7 @@ public function largestOrder(): HasOne
 > Como PostgreSQL no admite ejecutar la función `MAX` en columnas UUID, actualmente no es posible utilizar las relaciones uno de muchos en combinación con columnas UUID de PostgreSQL.
 
 <a name="converting-many-relationships-to-has-one-relationships"></a>
-#### Conversión de relaciones "muchos" en relaciones Has One
+#### Conversión de relaciones "de muchos" en relaciones Has One
 
 Con frecuencia, al recuperar un único modelo mediante los métodos `latestOfMany`, `oldestOfMany` o `ofMany`, ya se tiene definida una relación "has many" para el mismo modelo. Para mayor comodidad, Laravel permite convertir fácilmente esta relación en una relación "has one" invocando el método `one` en la relación:
 
@@ -792,7 +792,7 @@ class User extends Model
 }
 ```
 
-Una vez definida la relación, se pueden acceder a los roles del usuario mediante la propiedad dinámica de relación `roles`:
+Una vez definida la relación, se puede acceder a los roles del usuario mediante la propiedad dinámica de relación `roles`:
 
 ```php
 use App\Models\User;
@@ -810,7 +810,7 @@ Como todas las relaciones también sirven como constructores de consultas, se pu
 $roles = User::find(1)->roles()->orderBy('name')->get();
 ```
 
-Para determinar el nombre de la tabla de la tabla intermedia de la relación, Eloquent unirá los dos nombres de los modelos relacionados en orden alfabético. Sin embargo, se puede anular esta convención libremente. Para ello, se puede pasar un segundo argumento al método `belongsToMany`:
+Para determinar el nombre de la tabla intermedia de la relación, Eloquent unirá los dos nombres de los modelos relacionados en orden alfabético. Sin embargo, se puede anular esta convención libremente. Para ello, se puede pasar un segundo argumento al método `belongsToMany`:
 
 ```php
 return $this->belongsToMany(Role::class, 'role_user');
@@ -1018,7 +1018,7 @@ class RoleUser extends Pivot
 <a name="automatically-hydrating-pivot-relationships"></a>
 #### Hidratación automática de relaciones pivot
 
-Cuando un modelo pivot personalizado define relaciones `belongsTo` para los modelos declarante y relacionado, se puede invocar `chaperone` para hidratar automáticamente esas relaciones en cada modelo pivot. Esto evita consultas adicionales al acceder a los modelos a través del pivot:
+Cuando un modelo pivot personalizado define relaciones `belongsTo` con el modelo que declara la relación y con el modelo relacionado, se puede invocar `chaperone` para hidratar automáticamente esas relaciones en cada modelo pivot. Esto evita consultas adicionales al acceder a los modelos a través del pivot:
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -1050,7 +1050,7 @@ class Role extends Model
 }
 ```
 
-Eloquent intentará inferir los nombres de las relaciones pivot. Si el modelo pivot utiliza nombres no estándar, pase los nombres de las relaciones declarante y relacionada a `chaperone`:
+Eloquent intentará inferir los nombres de las relaciones pivot. Si el modelo pivot utiliza nombres no estándar, pase a `chaperone` los nombres de las relaciones del modelo que declara la relación y del modelo relacionado:
 
 ```php
 return $this->belongsToMany(User::class)
@@ -1069,7 +1069,7 @@ Una relación polimórfica permite que el modelo hijo pertenezca a más de un ti
 <a name="one-to-one-polymorphic-table-structure"></a>
 #### Estructura de la tabla
 
-Una relación polimórfica uno a uno es similar a una relación uno a uno típica; sin embargo, el modelo hijo puede pertenecer a más de un tipo de modelo utilizando una única asociación. Por ejemplo, una publicación de blog `Post` y un `User` pueden compartir una relación polimórfica con un modelo `Image`. Utilizar una relación polimórfica uno a uno permite tener una única tabla de imágenes únicas que pueden asociarse con publicaciones y usuarios. Primero, examinemos la estructura de la tabla:
+Una relación polimórfica uno a uno es similar a una relación uno a uno típica; sin embargo, el modelo hijo puede pertenecer a más de un tipo de modelo utilizando una única asociación. Por ejemplo, una publicación de blog `Post` y un `User` pueden compartir una relación polimórfica con un modelo `Image`. Utilizar una relación polimórfica uno a uno permite tener una única tabla de imágenes que pueden asociarse con publicaciones y usuarios. Primero, examinemos la estructura de la tabla:
 
 ```text
 posts
@@ -1380,7 +1380,7 @@ public function bestImage(): MorphOne
 <a name="many-to-many-polymorphic-table-structure"></a>
 #### Estructura de la tabla
 
-Las relaciones polimórficas muchos a muchos son ligeramente más complicadas que las relaciones "morph one" y "morph many". Por ejemplo, un modelo `Post` y un modelo `Video` podrían compartir una relación polimórfica con un modelo `Tag`. Utilizar una relación polimórfica muchos a muchos en esta situación permitiría que la aplicación tenga una única tabla de etiquetas únicas que pueden asociarse con publicaciones o videos. Primero, examinemos la estructura de la tabla necesaria para construir esta relación:
+Las relaciones polimórficas muchos a muchos son ligeramente más complicadas que las relaciones "morph one" y "morph many". Por ejemplo, un modelo `Post` y un modelo `Video` podrían compartir una relación polimórfica con un modelo `Tag`. Utilizar una relación polimórfica muchos a muchos en esta situación permitiría almacenar en una sola tabla las etiquetas que pueden asociarse con publicaciones o videos. Primero, examinemos la estructura de la tabla necesaria para construir esta relación:
 
 ```text
 posts
@@ -1409,7 +1409,7 @@ taggables
 
 A continuación, ya se puede definir las relaciones en los modelos. Los modelos `Post` y `Video` contendrán ambos un método `tags` que llama al método `morphToMany` proporcionado por la clase base del modelo de Eloquent.
 
-El método `morphToMany` acepta el nombre del modelo relacionado, así como el "nombre de la relación". Según el nombre que asignamos a nuestra tabla intermedia y las claves que contiene, nos referiremos a la relación como "taggable":
+El método `morphToMany` acepta el nombre del modelo relacionado, así como el "nombre de la relación". Según el nombre asignado a la tabla intermedia y las claves que contiene, se hará referencia a la relación como "taggable":
 
 ```php
 <?php
@@ -1526,7 +1526,7 @@ $class = Relation::getMorphedModel($alias);
 ```
 
 > [!WARNING]
-> Al añadir un "morph map" a la aplicación existente, cada valor de columna `*_type` morfable de la base de datos que siga conteniendo una clase completamente cualificada deberá convertirse a su nombre del "map".
+> Al añadir un "morph map" a la aplicación existente, cada valor de columna `*_type` morfable de la base de datos que siga conteniendo una clase completamente cualificada deberá convertirse en su nombre del "map".
 
 <a name="dynamic-relationships"></a>
 ### Relaciones dinámicas
@@ -1663,7 +1663,7 @@ También se puede especificar un operador y un valor de conteo para personalizar
 $posts = Post::has('comments', '>=', 3)->get();
 ```
 
-Pueden construirse sentencias `has` anidadas utilizando notación de "punto". Por ejemplo, se pueden recuperar todas las publicaciones que tengan al menos un comentario que tenga al menos una imagen:
+Pueden construirse sentencias `has` anidadas utilizando la notación de puntos. Por ejemplo, se pueden recuperar todas las publicaciones que tengan al menos un comentario que tenga al menos una imagen:
 
 ```php
 // Retrieve posts that have at least one comment with images...
@@ -1746,7 +1746,7 @@ $posts = Post::whereDoesntHave('comments', function (Builder $query) {
 })->get();
 ```
 
-Se puede utilizar notación de "punto" para ejecutar una consulta sobre una relación anidada. Por ejemplo, la siguiente consulta recuperará todas las publicaciones sin comentarios, así como las publicaciones cuyos comentarios no provengan de usuarios bloqueados:
+Se puede utilizar la notación de puntos para ejecutar una consulta sobre una relación anidada. Por ejemplo, la siguiente consulta recuperará todas las publicaciones sin comentarios, así como las publicaciones cuyos comentarios no provengan de usuarios bloqueados:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1871,7 +1871,7 @@ echo $posts[0]->pending_comments_count;
 ```
 
 <a name="deferred-count-loading"></a>
-#### Carga diferida del conteo
+#### Carga diferida de conteos
 
 Utilizando el método `loadCount`, se puede cargar el conteo de una relación después de que el modelo padre ya se haya recuperado:
 
@@ -1881,7 +1881,7 @@ $book = Book::first();
 $book->loadCount('genres');
 ```
 
-Si es necesario establecer restricciones de consulta adicionales en la consulta de conteo, se puede pasar un array indexado por las relaciones que se desea contar. Los valores del array deben ser clausuras que reciban la instancia del constructor de consultas:
+Si es necesario establecer restricciones de consulta adicionales en la consulta de conteo, se puede pasar un array indexado por las relaciones que se desean contar. Los valores del array deben ser clausuras que reciban la instancia del constructor de consultas:
 
 ```php
 $book->loadCount(['reviews' => function (Builder $query) {
@@ -2105,7 +2105,7 @@ $activities = ActivityFeed::query()
 <a name="eager-loading-specific-columns"></a>
 #### Carga anticipada de columnas concretas
 
-No siempre puede ser necesario obtener todas las columnas de las relaciones que se recuperan. Por este motivo, Eloquent permite especificar qué columnas de la relación se desea recuperar:
+No siempre es necesario obtener todas las columnas de las relaciones que se recuperan. Por este motivo, Eloquent permite especificar qué columnas de la relación se desea recuperar:
 
 ```php
 $books = Book::with('author:id,name,book_id')->get();
@@ -2237,7 +2237,7 @@ if ($condition) {
 }
 ```
 
-Si es necesario establecer restricciones de consulta adicionales en la consulta de carga anticipada, se puede pasar un array indexado por las relaciones que se desea cargar. Los valores del array deben ser instancias de clausuras que reciban la instancia de la consulta:
+Si es necesario establecer restricciones de consulta adicionales en la consulta de carga anticipada, se puede pasar un array indexado por las relaciones que se desea cargar. Los valores del array deben ser closures que reciban la instancia de la consulta:
 
 ```php
 $author->load(['books' => function ($query) {
@@ -2256,7 +2256,7 @@ $book->loadMissing('author');
 
 Si se desea cargar de forma anticipada una relación `morphTo`, así como las relaciones anidadas en las distintas entidades que esa relación puede devolver, se puede utilizar el método `loadMorph`.
 
-Este método acepta el nombre de la relación `morphTo` como primer argumento, y un array de pares modelo / relación como segundo argumento. Para ayudar a ilustrar este método, considere el siguiente modelo:
+Este método acepta el nombre de la relación `morphTo` como primer argumento, y un array de pares modelo/relación como segundo argumento. Para ayudar a ilustrar este método, considere el siguiente modelo:
 
 ```php
 <?php
@@ -2383,7 +2383,7 @@ $post = Post::find(1);
 $post->comments()->save($comment);
 ```
 
-Observe que no accedimos a la relación `comments` como propiedad dinámica. En su lugar, llamamos al método `comments` para obtener una instancia de la relación. El método `save` añadirá automáticamente el valor `post_id` adecuado al nuevo modelo `Comment`.
+Observe que no se accedió a la relación `comments` como propiedad dinámica. En su lugar, se llamó al método `comments` para obtener una instancia de la relación. El método `save` añadirá automáticamente el valor `post_id` adecuado al nuevo modelo `Comment`.
 
 Si es necesario guardar múltiples modelos relacionados, se puede utilizar el método `saveMany`:
 
@@ -2500,7 +2500,7 @@ $user->save();
 ### Relaciones de muchos a muchos
 
 <a name="attaching-detaching"></a>
-#### Vincular / desvincular
+#### Vincular/desvincular
 
 Eloquent también proporciona métodos para trabajar con relaciones muchos a muchos de forma más cómoda. Por ejemplo, imaginemos que un usuario puede tener muchos roles y un rol puede tener muchos usuarios. Se puede utilizar el método `attach` para vincular un rol a un usuario insertando un registro en la tabla intermedia de la relación:
 
@@ -2589,7 +2589,7 @@ $user->roles()->toggle([
 <a name="transactional-pivot-operations"></a>
 #### Operaciones pivot transaccionales
 
-Cada una de las operaciones pivot comentadas anteriormente también tiene una variante `OrFail` (`attachOrFail`, `detachOrFail`, `syncOrFail`, `syncWithoutDetachingOrFail` y `toggleOrFail`) que envuelve la operación dentro de una transacción de base de datos, de modo que todos los cambios se reviertan automáticamente si se lanza una excepción:
+Cada una de las operaciones pivot comentadas anteriormente también tiene una variante `OrFail` (`attachOrFail`, `detachOrFail`, `syncOrFail`, `syncWithoutDetachingOrFail` y `toggleOrFail`) que envuelve la operación en una transacción de base de datos, de modo que todos los cambios se reviertan automáticamente si se lanza una excepción:
 
 ```php
 $user->roles()->attachOrFail([1, 2, 3]);

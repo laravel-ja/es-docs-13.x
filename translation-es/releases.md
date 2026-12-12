@@ -48,14 +48,14 @@ Para todas las versiones de Laravel, se proporcionan correcciones de errores dur
 <a name="laravel-13"></a>
 ## Laravel 13
 
-Laravel 13 continúa con la cadencia anual de versiones de Laravel, con un enfoque en los flujos de trabajo nativos de IA, valores predeterminados más sólidos y API de desarrollador más expresivas. Esta versión incluye primitivas de IA first-party, recursos JSON:API, capacidades de búsqueda semántica / vectorial y mejoras incrementales en colas, caché y seguridad.
+Laravel 13 continúa con la cadencia anual de versiones de Laravel, con un enfoque en los flujos de trabajo nativos de IA, valores predeterminados más sólidos y API de desarrollador más expresivas. Esta versión incluye primitivas de IA first-party, recursos JSON:API, capacidades de búsqueda semántica y vectorial, y mejoras incrementales en colas, caché y seguridad.
 
 <a name="minimal-breaking-changes"></a>
 ### Cambios incompatibles mínimos
 
 Gran parte de nuestro enfoque durante este ciclo de versión se ha centrado en minimizar los cambios incompatibles. En su lugar, nos hemos dedicado a publicar de forma continua mejoras de calidad de vida a lo largo del año que no rompen las aplicaciones existentes.
 
-Por lo tanto, la versión de Laravel 13 es una actualización relativamente menor en cuanto al esfuerzo, aunque sigue ofreciendo nuevas capacidades sustanciales. A la luz de esto, la mayoría de las aplicaciones de Laravel pueden actualizarse a Laravel 13 sin cambiar mucho el código de la aplicación.
+Por lo tanto, la versión de Laravel 13 es una actualización relativamente sencilla en cuanto al esfuerzo, aunque sigue ofreciendo nuevas capacidades sustanciales. A la luz de esto, la mayoría de las aplicaciones de Laravel pueden actualizarse a Laravel 13 sin cambiar mucho el código de la aplicación.
 
 <a name="php-8"></a>
 ### PHP 8.3
@@ -65,7 +65,7 @@ Laravel 13.x requiere una versión mínima de PHP de 8.3.
 <a name="ai-sdk"></a>
 ### Laravel AI SDK
 
-Laravel 13 introduce el [Laravel AI SDK](https://laravel.com/ai) first-party, que proporciona una API unificada para la generación de texto, agentes con llamada a herramientas, embeddings, audio, imágenes e integraciones con almacenes vectoriales.
+Laravel 13 introduce el [Laravel AI SDK](https://laravel.com/ai) propio de Laravel, que proporciona una API unificada para la generación de texto, agentes con llamada a herramientas, embeddings, audio, imágenes e integraciones con almacenes vectoriales.
 
 Con el AI SDK, puede crear funcionalidades de IA agnósticas respecto al proveedor manteniendo una experiencia de desarrollador coherente y nativa de Laravel.
 
@@ -114,12 +114,12 @@ $embeddings = Str::of('Napa Valley has great wine.')->toEmbeddings();
 
 Laravel ahora incluye [recursos JSON:API](/docs/{{version}}/eloquent-resources#jsonapi-resources) first-party, lo que facilita devolver respuestas conformes a la especificación JSON:API.
 
-Los recursos JSON:API gestionan la serialización de objetos de recurso, la inclusión de relaciones, los conjuntos de campos escasos, los enlaces y los encabezados de respuesta conformes a JSON:API.
+Los recursos JSON:API gestionan la serialización de objetos de recurso, la inclusión de relaciones, los conjuntos de campos dispersos, los enlaces y los encabezados de respuesta conformes a JSON:API.
 
 <a name="request-forgery-protection"></a>
 ### Protección contra la falsificación de solicitudes
 
-Por seguridad, el middleware de [protección contra la falsificación de solicitudes](/docs/{{version}}/csrf#preventing-csrf-requests) de Laravel se ha reforzado y formalizado como `PreventRequestForgery`, lo que añade una verificación de solicitudes consciente del origen manteniendo la compatibilidad con la protección CSRF basada en tokens.
+Por seguridad, el middleware de [protección contra la falsificación de solicitudes](/docs/{{version}}/csrf#preventing-csrf-requests) de Laravel se ha reforzado y formalizado como `PreventRequestForgery`, lo que añade una verificación de solicitudes que tiene en cuenta el origen manteniendo la compatibilidad con la protección CSRF basada en tokens.
 
 <a name="queue-routing"></a>
 ### Enrutamiento de colas

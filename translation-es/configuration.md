@@ -15,7 +15,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-Todos los archivos de configuración del framework Laravel se almacenan en el directorio `config`. Cada opción está documentada, así que siéntase libre de revisar los archivos y familiarizarse con las opciones disponibles.
+Todos los archivos de configuración del framework Laravel se almacenan en el directorio `config`. Cada opción está documentada, así que no dude en revisar los archivos y familiarizarse con las opciones disponibles.
 
 Estos archivos de configuración le permiten configurar aspectos como la información de conexión a la base de datos, la información del servidor de correo y otros valores centrales de configuración, como la URL de la aplicación y la clave de cifrado.
 
@@ -43,7 +43,7 @@ php artisan config:show database
 <a name="environment-configuration"></a>
 ## Configuración del entorno
 
-A menudo es útil tener valores de configuración diferentes según el entorno en el que se ejecuta la aplicación. Por ejemplo, es posible que desee usar un controlador de caché diferente en el entorno local que en el servidor de producción.
+A menudo es útil tener valores de configuración diferentes según el entorno en el que se ejecuta la aplicación. Por ejemplo, es posible que desee usar un controlador de caché diferente en el entorno local del que usa en el servidor de producción.
 
 Para facilitarlo, Laravel utiliza la biblioteca PHP [DotEnv](https://github.com/vlucas/phpdotenv). En una instalación nueva de Laravel, el directorio raíz de su aplicación contendrá un archivo `.env.example` que define muchas variables de entorno comunes. Durante el proceso de instalación de Laravel, este archivo se copiará automáticamente a `.env`.
 
@@ -57,7 +57,7 @@ Si está desarrollando con un equipo, es posible que desee seguir incluyendo y a
 <a name="environment-file-security"></a>
 #### Seguridad de los archivos de entorno
 
-Su archivo `.env` no debe agregarse al sistema de control de versiones de su aplicación, ya que cada desarrollador o servidor que utilice su aplicación podría requerir una configuración de entorno diferente. Además, esto supondría un riesgo de seguridad si un intruso obtiene acceso a su repositorio de control de versiones, ya que se expondrían todas las credenciales confidenciales.
+Su archivo `.env` no debe incluirse en el control de versiones de su aplicación, ya que cada desarrollador o servidor que utilice su aplicación podría requerir una configuración de entorno diferente. Además, esto supondría un riesgo de seguridad si un intruso obtiene acceso a su repositorio de control de versiones, ya que se expondrían todas las credenciales confidenciales.
 
 Sin embargo, es posible cifrar su archivo de entorno mediante el [cifrado de entorno](#encrypting-environment-files) integrado de Laravel. Los archivos de entorno cifrados pueden colocarse de forma segura en el control de versiones.
 
@@ -143,7 +143,7 @@ Para cifrar un archivo de entorno, puede usar el comando `env:encrypt`:
 php artisan env:encrypt
 ```
 
-La ejecución del comando `env:encrypt` cifrará su archivo `.env` y colocará el contenido cifrado en un archivo `.env.encrypted`. La clave de descifrado se presenta en la salida del comando y debe almacenarse en un administrador de contraseñas seguro. Si desea proporcionar su propia clave de cifrado, puede usar la opción `--key` al invocar el comando:
+La ejecución del comando `env:encrypt` cifrará su archivo `.env` y colocará el contenido cifrado en un archivo `.env.encrypted`. La clave de descifrado se muestra en la salida del comando y debe almacenarse en un administrador de contraseñas seguro. Si desea proporcionar su propia clave de cifrado, puede usar la opción `--key` al invocar el comando:
 
 ```shell
 php artisan env:encrypt --key=3UVsEgGVK36XN82KKeyLFMhvosbZN1aF
@@ -218,7 +218,7 @@ php artisan env:decrypt --key=3UVsEgGVK36XN82KKeyLFMhvosbZN1aF
 
 Cuando se invoca el comando `env:decrypt`, Laravel descifrará el contenido del archivo `.env.encrypted` y colocará el contenido descifrado en el archivo `.env`.
 
-La opción `--cipher` puede proporcionarse al comando `env:decrypt` para utilizar un cifrado de cifrado personalizado:
+La opción `--cipher` puede proporcionarse al comando `env:decrypt` para utilizar un cifrado personalizado:
 
 ```shell
 php artisan env:decrypt --key=qUWuNRdfuImXcKxZ --cipher=AES-128-CBC
@@ -274,7 +274,7 @@ Config::collection('config-key');
 <a name="configuration-caching"></a>
 ## Almacenamiento en caché de la configuración
 
-Para dar a su aplicación un impulso de velocidad, debe almacenar en caché todos sus archivos de configuración en un solo archivo mediante el comando Artisan `config:cache`. Esto combinará todas las opciones de configuración de su aplicación en un solo archivo que el framework podrá cargar rápidamente.
+Para acelerar su aplicación, debe almacenar en caché todos sus archivos de configuración en un solo archivo mediante el comando Artisan `config:cache`. Esto combinará todas las opciones de configuración de su aplicación en un solo archivo que el framework podrá cargar rápidamente.
 
 Normalmente, debe ejecutar el comando `php artisan config:cache` como parte de su proceso de implementación en producción. El comando no debe ejecutarse durante el desarrollo local, ya que las opciones de configuración deberán modificarse con frecuencia durante el desarrollo de su aplicación.
 
@@ -376,7 +376,7 @@ APP_MAINTENANCE_STORE=database
 <a name="pre-rendering-the-maintenance-mode-view"></a>
 #### Representación previa de la vista del modo de mantenimiento
 
-Si utiliza el comando `php artisan down` durante la implementación, sus usuarios aún pueden encontrar errores ocasionalmente si acceden a la aplicación mientras se actualizan sus dependencias de Composer u otros componentes de infraestructura. Esto ocurre porque una parte importante del framework Laravel debe iniciarse para determinar que su aplicación está en modo de mantenimiento y representar la vista del modo de mantenimiento mediante el motor de plantillas.
+Si utiliza el comando `php artisan down` durante la implementación, sus usuarios aún pueden encontrar errores ocasionalmente si acceden a la aplicación mientras se actualizan sus dependencias de Composer u otros componentes de infraestructura. Esto ocurre porque una parte importante del framework Laravel debe iniciarse para determinar si su aplicación está en modo de mantenimiento y representar la vista del modo de mantenimiento mediante el motor de plantillas.
 
 Por esta razón, Laravel le permite representar previamente una vista del modo de mantenimiento que se devolverá al comienzo mismo del ciclo de solicitud. Esta vista se representa antes de que se haya cargado cualquiera de las dependencias de su aplicación. Puede representar previamente una plantilla de su elección usando la opción `render` del comando `down`:
 

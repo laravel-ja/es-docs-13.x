@@ -28,7 +28,7 @@
 > [!NOTE]
 > Antes de profundizar en Laravel Horizon, deberías familiarizarte con los [servicios de cola](/docs/{{version}}/queues) básicos de Laravel. Horizon amplía la cola de Laravel con funciones adicionales que pueden resultar confusas si aún no estás familiarizado con las funciones básicas de cola que ofrece Laravel.
 
-[Laravel Horizon](https://github.com/laravel/horizon) proporciona un panel hermoso y una configuración basada en código para tus [colas de Redis](/docs/{{version}}/queues) impulsadas por Laravel. Horizon te permite supervisar fácilmente métricas clave de tu sistema de colas, como el rendimiento de los trabajos, el tiempo de ejecución y los fallos de los trabajos.
+[Laravel Horizon](https://github.com/laravel/horizon) proporciona un panel atractivo y una configuración basada en código para tus [colas de Redis](/docs/{{version}}/queues) impulsadas por Laravel. Horizon te permite supervisar fácilmente métricas clave de tu sistema de colas, como el rendimiento de los trabajos, el tiempo de ejecución y los fallos de los trabajos.
 
 Al utilizar Horizon, toda la configuración de tus trabajadores de cola se almacena en un único archivo de configuración sencillo. Al definir la configuración de los trabajadores de tu aplicación en un archivo controlado por versiones, puedes escalar o modificar fácilmente los trabajadores de cola de tu aplicación al desplegarla.
 
@@ -38,7 +38,7 @@ Al utilizar Horizon, toda la configuración de tus trabajadores de cola se almac
 ## Instalación
 
 > [!WARNING]
-> Laravel Horizon requiere que uses [Redis](https://redis.io) para impulsar tu cola. Por lo tanto, debes asegurarte de que tu conexión de cola esté configurada como `redis` en el archivo de configuración `config/queue.php` de tu aplicación. Actualmente, Horizon no es compatible con Redis Cluster.
+> Laravel Horizon requiere que uses [Redis](https://redis.io) para hacer funcionar tu cola. Por lo tanto, debes asegurarte de que tu conexión de cola esté configurada como `redis` en el archivo de configuración `config/queue.php` de tu aplicación. Actualmente, Horizon no es compatible con Redis Cluster.
 
 Puedes instalar Horizon en tu proyecto utilizando el gestor de paquetes de Composer:
 
@@ -140,7 +140,7 @@ Puedes agregar supervisores adicionales a un entorno determinado si deseas defin
 <a name="maintenance-mode"></a>
 #### Modo de mantenimiento
 
-Mientras tu aplicación está en [modo de mantenimiento](/docs/{{version}}/configuration#maintenance-mode), los trabajos en cola no serán procesados por Horizon, a menos que la opción `force` del supervisor esté definida como `true` en el archivo de configuración de Horizon:
+Mientras tu aplicación esté en [modo de mantenimiento](/docs/{{version}}/configuration#maintenance-mode), los trabajos en cola no serán procesados por Horizon, a menos que la opción `force` del supervisor esté definida como `true` en el archivo de configuración de Horizon:
 
 ```php
 'environments' => [
@@ -182,7 +182,7 @@ protected function gate(): void
 <a name="alternative-authentication-strategies"></a>
 #### Estrategias de autenticación alternativas
 
-Recuerda que Laravel inyecta automáticamente el usuario autenticado en el cierre de la puerta. Si tu aplicación proporciona la seguridad de Horizon mediante otro método, como restricciones de IP, entonces es posible que tus usuarios de Horizon no necesiten "iniciar sesión". Por lo tanto, deberás cambiar la firma del cierre `function (User $user)` anterior a `function (User $user = null)` para obligar a Laravel a no requerir autenticación.
+Recuerda que Laravel inyecta automáticamente el usuario autenticado en el closure de la puerta. Si tu aplicación proporciona la seguridad de Horizon mediante otro método, como restricciones de IP, entonces es posible que tus usuarios de Horizon no necesiten "iniciar sesión". Por lo tanto, deberás cambiar la firma del closure `function (User $user)` anterior a `function (User $user = null)` para obligar a Laravel a no requerir autenticación.
 
 <a name="max-job-attempts"></a>
 ### Intentos máximos por trabajo
@@ -215,7 +215,7 @@ Establecer `tries` o `$tries` en 0 permite intentos ilimitados, lo cual es ideal
 <a name="job-timeout"></a>
 ### Tiempo de espera del trabajo
 
-De manera similar, puedes establecer un valor de `timeout` a nivel del supervisor, que especifica cuántos segundos puede ejecutarse un trabajo en un proceso trabajador antes de ser terminado por la fuerza. Una vez terminado, el trabajo se reintentará o se marcará como fallido, según la configuración de tu cola:
+De manera similar, puedes establecer un valor de `timeout` a nivel del supervisor, que especifica cuántos segundos puede permanecer un proceso trabajador ejecutando un trabajo antes de que se fuerce su detención. Una vez detenido el proceso, el trabajo se reintentará o se marcará como fallido, según la configuración de la cola:
 
 ```php
 'environments' => [
@@ -229,7 +229,7 @@ De manera similar, puedes establecer un valor de `timeout` a nivel del superviso
 ```
 
 > [!WARNING]
-> Al utilizar la estrategia de balanceo `auto`, Horizon considerará que los trabajadores en progreso están "colgados" y los terminará por la fuerza después del tiempo de espera de Horizon durante la reducción de escala. Asegúrate siempre de que el tiempo de espera de Horizon sea mayor que cualquier tiempo de espera a nivel de trabajo; de lo contrario, los trabajos pueden terminar en mitad de la ejecución. Además, el valor de `timeout` siempre debe ser al menos unos segundos menor que el valor de `retry_after` definido en tu archivo de configuración `config/queue.php`. De lo contrario, tus trabajos pueden procesarse dos veces.
+> Al utilizar la estrategia de balanceo `auto`, Horizon considerará que los trabajadores que están procesando trabajos se han quedado bloqueados y los terminará por la fuerza al reducir la escala, una vez transcurrido el tiempo de espera de Horizon. Asegúrate siempre de que el tiempo de espera de Horizon sea mayor que cualquier tiempo de espera configurado para un trabajo; de lo contrario, los trabajos podrían interrumpirse a mitad de su ejecución. Además, el valor de `timeout` siempre debe ser al menos unos segundos menor que el valor de `retry_after` definido en el archivo de configuración `config/queue.php`. De lo contrario, los trabajos podrían procesarse dos veces.
 
 <a name="job-backoff"></a>
 ### Backoff del trabajo
@@ -263,7 +263,7 @@ También puedes configurar backoffs "exponenciales" utilizando un arreglo para e
 <a name="other-worker-options"></a>
 ### Otras opciones de los trabajadores
 
-Además de `tries`, `timeout` y `backoff`, cada supervisor acepta varias otras opciones que controlan cómo se comportan sus procesos trabajadores y cuándo se reinician automáticamente. Reiniciar periódicamente los trabajadores es una buena práctica para procesos de larga ejecución, ya que ayuda a protegerse contra fugas de memoria:
+Además de `tries`, `timeout` y `backoff`, cada supervisor acepta varias otras opciones que controlan cómo se comportan sus procesos trabajadores y cuándo se reinician automáticamente. Reiniciar periódicamente los trabajadores es una buena práctica para procesos de larga duración, ya que ayuda a protegerse contra fugas de memoria:
 
 ```php
 'environments' => [
@@ -303,7 +303,7 @@ A veces, es posible que no te interese ver ciertos trabajos enviados por tu apli
 ],
 ```
 
-Además de silenciar clases de trabajos individuales, Horizon también admite silenciar trabajos en función de [etiquetas](#tags). Esto puede ser útil si deseas ocultar varios trabajos que comparten una etiqueta común:
+Además de silenciar trabajos de clases concretas, Horizon también permite silenciar trabajos según sus [etiquetas](#tags). Esto puede ser útil si deseas ocultar varios trabajos que comparten una misma etiqueta:
 
 ```php
 'silenced_tags' => [
@@ -332,7 +332,7 @@ Cada supervisor puede procesar una o más colas, pero a diferencia del sistema d
 <a name="auto-balancing"></a>
 ### Balanceo automático
 
-La estrategia `auto`, que es la estrategia predeterminada, ajusta el número de procesos trabajadores por cola en función de la carga de trabajo actual de la cola. Por ejemplo, si tu cola `notifications` tiene 1,000 trabajos pendientes mientras tu cola `default` está vacía, Horizon asignará más trabajadores a tu cola `notifications` hasta que la cola esté vacía.
+La estrategia `auto`, que es la estrategia predeterminada, ajusta el número de procesos trabajadores por cola en función de la carga de trabajo actual de la cola. Por ejemplo, si tu cola `notifications` tiene 1.000 trabajos pendientes mientras tu cola `default` está vacía, Horizon asignará más trabajadores a tu cola `notifications` hasta que la cola esté vacía.
 
 Al utilizar la estrategia `auto`, también puedes configurar las opciones de configuración `minProcesses` y `maxProcesses`:
 
@@ -366,7 +366,7 @@ La opción de configuración `autoScalingStrategy` determina cómo Horizon asign
 
 <div class="content-list" markdown="1">
 
-- La estrategia `time` asignará trabajadores en función del tiempo total estimado que tomará vaciar la cola.
+- La estrategia `time` asignará trabajadores en función del tiempo total estimado que se tardará en vaciar la cola.
 - La estrategia `size` asignará trabajadores en función del número total de trabajos en la cola.
 - La estrategia `log` asignará trabajadores en función del logaritmo del número de trabajos en la cola. Esto evita que una cola significativamente más grande reciba una proporción desproporcionadamente grande de trabajadores.
 
@@ -418,7 +418,7 @@ Si necesitas imponer una prioridad relativa entre las colas, puedes definir vari
 En este ejemplo, la `queue` predeterminada puede escalar hasta 10 procesos, mientras que la cola `images` está limitada a un proceso. Esta configuración garantiza que tus colas puedan escalar de forma independiente.
 
 > [!NOTE]
-> Al enviar trabajos que consumen muchos recursos, a veces es mejor asignarlos a una cola dedicada con un valor limitado de `maxProcesses`. De lo contrario, estos trabajos podrían consumir recursos excesivos de CPU y sobrecargar tu sistema.
+> Al enviar trabajos que consumen muchos recursos, a veces es mejor asignarlos a una cola dedicada con un valor limitado de `maxProcesses`. De lo contrario, estos trabajos podrían consumir demasiados recursos de CPU y sobrecargar tu sistema.
 
 <a name="simple-balancing"></a>
 ### Balanceo simple
@@ -438,7 +438,7 @@ La estrategia `simple` distribuye los procesos trabajadores de manera uniforme e
 ],
 ```
 
-En el ejemplo anterior, Horizon asignará 5 procesos a cada cola, dividiendo el total de 10 de manera uniforme.
+En el ejemplo anterior, Horizon asignará 5 procesos a cada cola y repartirá equitativamente los 10 procesos entre todas ellas.
 
 Si deseas controlar el número de procesos trabajadores asignados a cada cola de forma individual, puedes definir varios supervisores:
 
@@ -482,7 +482,7 @@ Cuando la opción `balance` se establece en `false`, Horizon procesa las colas e
 ],
 ```
 
-En el ejemplo anterior, los trabajos de la cola `default` siempre tienen prioridad sobre los trabajos de la cola `notifications`. Por ejemplo, si hay 1,000 trabajos en `default` y solo 10 en `notifications`, Horizon procesará por completo todos los trabajos de `default` antes de procesar cualquiera de `notifications`.
+En el ejemplo anterior, los trabajos de la cola `default` siempre tienen prioridad sobre los trabajos de la cola `notifications`. Por ejemplo, si hay 1.000 trabajos en `default` y solo 10 en `notifications`, Horizon procesará por completo todos los trabajos de `default` antes de atender cualquier trabajo de `notifications`.
 
 Puedes controlar la capacidad de Horizon para escalar los procesos trabajadores utilizando las opciones `minProcesses` y `maxProcesses`:
 
@@ -535,7 +535,7 @@ Puedes comprobar el estado actual de un [supervisor](#supervisors) específico d
 php artisan horizon:supervisor-status supervisor-1
 ```
 
-Puedes terminar el proceso de Horizon de forma elegante utilizando el comando de Artisan `horizon:terminate`. Cualquier trabajo que se esté procesando actualmente se completará y luego Horizon dejará de ejecutarse:
+Puedes terminar el proceso de Horizon de forma ordenada utilizando el comando de Artisan `horizon:terminate`. Cualquier trabajo que se esté procesando actualmente se completará y luego Horizon dejará de ejecutarse:
 
 ```shell
 php artisan horizon:terminate
@@ -583,7 +583,7 @@ Puedes configurar los directorios y archivos que deben vigilarse utilizando la o
 
 Cuando estés listo para desplegar Horizon en el servidor real de tu aplicación, debes configurar un monitor de procesos que supervise el comando `php artisan horizon` y lo reinicie si termina de forma inesperada. No te preocupes, más adelante explicaremos cómo instalar un monitor de procesos.
 
-Durante el proceso de despliegue de tu aplicación, debes indicar al proceso de Horizon que termine para que tu monitor de procesos lo reinicie y reciba tus cambios de código:
+Durante el despliegue de tu aplicación, debes indicar al proceso de Horizon que termine para que el monitor de procesos lo reinicie y Horizon cargue los cambios de código:
 
 ```shell
 php artisan horizon:terminate
@@ -765,7 +765,7 @@ Establecer el umbral de una cola en `0` desactivará las notificaciones de esper
 <a name="metrics"></a>
 ## Métricas
 
-Horizon incluye un panel de métricas que proporciona información sobre los tiempos de espera y el rendimiento de tus trabajos y colas. Para poblar este panel, debes configurar el comando de Artisan `snapshot` de Horizon para que se ejecute cada cinco minutos en el archivo `routes/console.php` de tu aplicación:
+Horizon incluye un panel de métricas que proporciona información sobre los tiempos de espera y el rendimiento de tus trabajos y colas. Para completar este panel, debes configurar el comando de Artisan `snapshot` de Horizon para que se ejecute cada cinco minutos en el archivo `routes/console.php` de tu aplicación:
 
 ```php
 use Illuminate\Support\Facades\Schedule;

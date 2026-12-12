@@ -10,9 +10,9 @@
 <a name="introduction"></a>
 ## Introducción
 
-Los proveedores de servicios son el lugar central de todo el arranque de las aplicaciones de Laravel. Tu propia aplicación, así como todos los servicios principales de Laravel, se arrancan mediante proveedores de servicios.
+Los proveedores de servicios son el mecanismo central de inicialización de las aplicaciones Laravel. Tanto tu aplicación como los servicios principales de Laravel se inicializan mediante estos proveedores.
 
-Pero, ¿qué queremos decir con "arrancados"? En general, queremos decir **registrar** cosas, incluido el registro de vinculaciones del contenedor de servicios, escuchadores de eventos, middleware e incluso rutas. Los proveedores de servicios son el lugar central para configurar tu aplicación.
+Pero, ¿a qué nos referimos con «inicializadas»? En general, se trata de **registrar** elementos, como las vinculaciones del contenedor de servicios, los escuchadores de eventos, el middleware e incluso las rutas. Los proveedores de servicios son el mecanismo central para configurar tu aplicación.
 
 Laravel utiliza internamente decenas de proveedores de servicios para arrancar sus servicios principales, como el servicio de correo, la cola, la caché y otros. Muchos de estos proveedores son proveedores "diferidos", lo que significa que no se cargarán en cada solicitud, sino solo cuando los servicios que proporcionan sean realmente necesarios.
 
@@ -134,7 +134,7 @@ class ComposerServiceProvider extends ServiceProvider
 <a name="boot-method-dependency-injection"></a>
 #### Inyección de dependencias en el método Boot
 
-Puedes especificar los tipos de las dependencias para el método `boot` de tu proveedor de servicios. El [contenedor de servicios](/docs/{{version}}/container) inyectará automáticamente cualquier dependencia que necesites:
+Puedes declarar los tipos de las dependencias para el método `boot` de tu proveedor de servicios. El [contenedor de servicios](/docs/{{version}}/container) inyectará automáticamente cualquier dependencia que necesites:
 
 ```php
 use Illuminate\Contracts\Routing\ResponseFactory;
@@ -153,7 +153,7 @@ public function boot(ResponseFactory $response): void
 <a name="registering-providers"></a>
 ## Registro de proveedores
 
-Todos los proveedores de servicios se registran en el archivo de configuración `bootstrap/providers.php`. Este archivo devuelve un array que contiene los nombres de clase de los proveedores de servicios de tu aplicación:
+Todos los proveedores de servicios se registran en el archivo de configuración `bootstrap/providers.php`. Este archivo devuelve un arreglo que contiene los nombres de clase de los proveedores de servicios de tu aplicación:
 
 ```php
 <?php
@@ -163,7 +163,7 @@ return [
 ];
 ```
 
-Cuando ejecutas el comando de Artisan `make:provider`, Laravel agregará automáticamente el proveedor generado al archivo `bootstrap/providers.php`. Sin embargo, si has creado manualmente la clase del proveedor, debes agregar manualmente la clase del proveedor al array:
+Cuando ejecutas el comando de Artisan `make:provider`, Laravel agregará automáticamente el proveedor generado al archivo `bootstrap/providers.php`. Sin embargo, si has creado manualmente la clase del proveedor, debes agregar manualmente la clase del proveedor al arreglo:
 
 ```php
 <?php

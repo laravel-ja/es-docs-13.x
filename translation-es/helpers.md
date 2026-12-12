@@ -15,7 +15,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-Laravel incluye una variedad de funciones globales de PHP de "ayuda" (helpers). Muchas de estas funciones son utilizadas por el propio framework; sin embargo, puede utilizarlas libremente en sus propias aplicaciones si le resultan convenientes.
+Laravel incluye una variedad de funciones auxiliares globales de PHP. Muchas de estas funciones son utilizadas por el propio framework; sin embargo, puede utilizarlas libremente en sus propias aplicaciones si le resultan útiles.
 
 <a name="available-methods"></a>
 ## Métodos disponibles
@@ -264,7 +264,7 @@ $isAccessible = Arr::accessible(new stdClass);
 <a name="method-array-add"></a>
 #### `Arr::add()` {.collection-method}
 
-El método `Arr::add` agrega un par clave / valor dado a un arreglo si la clave dada aún no existe en el arreglo o está establecida en `null`:
+El método `Arr::add` agrega un par clave/valor dado a un arreglo si la clave dada aún no existe en el arreglo o está establecida en `null`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -320,7 +320,7 @@ $value = Arr::boolean($array, 'name');
 <a name="method-array-collapse"></a>
 #### `Arr::collapse()` {.collection-method}
 
-El método `Arr::collapse` colapsa un arreglo de arreglos o colecciones en un solo arreglo:
+El método `Arr::collapse` combina un arreglo de arreglos o colecciones en un solo arreglo:
 
 ```php
 use Illuminate\Support\Arr;
@@ -398,7 +398,7 @@ $flattened = Arr::dot($array);
 <a name="method-array-every"></a>
 #### `Arr::every()` {.collection-method}
 
-El método `Arr::every` asegura que todos los valores del arreglo superen una prueba de verdad dada:
+El método `Arr::every` asegura que todos los valores del arreglo superen una prueba de veracidad dada:
 
 ```php
 use Illuminate\Support\Arr;
@@ -478,7 +478,7 @@ $exists = Arr::exists($array, 'salary');
 <a name="method-array-first"></a>
 #### `Arr::first()` {.collection-method}
 
-El método `Arr::first` devuelve el primer elemento de un arreglo que supera una prueba de verdad dada:
+El método `Arr::first` devuelve el primer elemento de un arreglo que cumple una prueba de veracidad:
 
 ```php
 use Illuminate\Support\Arr;
@@ -492,7 +492,7 @@ $first = Arr::first($array, function (int $value, int $key) {
 // 200
 ```
 
-También se puede pasar un valor predeterminado como tercer parámetro del método. Este valor se devolverá si ningún valor supera la prueba de verdad:
+También se puede pasar un valor predeterminado como tercer parámetro del método. Este valor se devolverá si ningún elemento cumple la prueba de veracidad:
 
 ```php
 use Illuminate\Support\Arr;
@@ -750,7 +750,7 @@ $keyed = Arr::keyBy($array, 'product_id');
 <a name="method-array-last"></a>
 #### `Arr::last()` {.collection-method}
 
-El método `Arr::last` devuelve el último elemento de un arreglo que supera una prueba de verdad dada:
+El método `Arr::last` devuelve el último elemento de un arreglo que cumple una prueba de veracidad:
 
 ```php
 use Illuminate\Support\Arr;
@@ -764,7 +764,7 @@ $last = Arr::last($array, function (int $value, int $key) {
 // 300
 ```
 
-Se puede pasar un valor predeterminado como tercer argumento del método. Este valor se devolverá si ningún valor supera la prueba de verdad:
+Se puede pasar un valor predeterminado como tercer argumento del método. Este valor se devolverá si ningún elemento cumple la prueba de veracidad:
 
 ```php
 use Illuminate\Support\Arr;
@@ -792,7 +792,7 @@ $mapped = Arr::map($array, function (string $value, string $key) {
 <a name="method-array-map-spread"></a>
 #### `Arr::mapSpread()` {.collection-method}
 
-El método `Arr::mapSpread` itera sobre el arreglo, pasando cada valor de elemento anidado a la clausura dada. La clausura puede modificar el elemento y devolverlo, formando así un nuevo arreglo de elementos modificados:
+El método `Arr::mapSpread` itera sobre el arreglo, pasando cada valor de elemento anidado al closure dado. El closure puede modificar el elemento y devolverlo, formando así un nuevo arreglo de elementos modificados:
 
 ```php
 use Illuminate\Support\Arr;
@@ -892,7 +892,7 @@ $filtered = Arr::onlyValues($array, [1, 2], strict: true);
 <a name="method-array-partition"></a>
 #### `Arr::partition()` {.collection-method}
 
-El método `Arr::partition` se puede combinar con la desestructuración de arreglos de PHP para separar los elementos que superan una prueba de verdad dada de los que no la superan:
+El método `Arr::partition` se puede combinar con la desestructuración de arreglos de PHP para separar los elementos que cumplen una prueba de veracidad de los que no:
 
 ```php
 <?php
@@ -1098,7 +1098,7 @@ $filtered = Arr::reject($array, function (string|int $value, int $key) {
 <a name="method-array-select"></a>
 #### `Arr::select()` {.collection-method}
 
-El método `Arr::select` selecciona un arreglo de valores de un arreglo:
+El método `Arr::select` selecciona un arreglo de valores a partir de un arreglo:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1145,7 +1145,7 @@ $array = Arr::shuffle([1, 2, 3, 4, 5]);
 <a name="method-array-sole"></a>
 #### `Arr::sole()` {.collection-method}
 
-El método `Arr::sole` obtiene un solo valor de un arreglo utilizando la clausura dada. Si más de un valor dentro del arreglo coincide con la prueba de verdad dada, se lanzará una excepción `Illuminate\Support\MultipleItemsFoundException`. Si ningún valor coincide con la prueba de verdad, se lanzará una excepción `Illuminate\Support\ItemNotFoundException`:
+El método `Arr::sole` obtiene un solo valor de un arreglo mediante la clausura dada. Si más de un valor del arreglo cumple la prueba de veracidad, se lanzará una excepción `Illuminate\Support\MultipleItemsFoundException`. Si ningún valor la cumple, se lanzará una excepción `Illuminate\Support\ItemNotFoundException`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1160,7 +1160,7 @@ $value = Arr::sole($array, fn (string $value) => $value === 'Desk');
 <a name="method-array-some"></a>
 #### `Arr::some()` {.collection-method}
 
-El método `Arr::some` asegura que al menos uno de los valores del arreglo supere una prueba de verdad dada:
+El método `Arr::some` comprueba que al menos uno de los valores del arreglo cumpla una prueba de veracidad:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1275,7 +1275,7 @@ $sorted = Arr::sortRecursive($array);
 */
 ```
 
-Si desea que los resultados se ordenen en orden descendente, puede utilizar el método `Arr::sortRecursiveDesc`.
+Si desea que los resultados se ordenen de forma descendente, puede utilizar el método `Arr::sortRecursiveDesc`.
 
 ```php
 $sorted = Arr::sortRecursiveDesc($array);
@@ -1364,7 +1364,7 @@ $classes = Arr::toCssStyles($array);
 */
 ```
 
-Este método fundamenta la funcionalidad de Laravel que permite [combinar clases con el paquete de atributos de un componente Blade](/docs/{{version}}/blade#conditionally-merge-classes) así como la [directiva Blade](/docs/{{version}}/blade#conditional-classes) `@class`.
+Este método sustenta la funcionalidad de Laravel que permite [combinar clases con el paquete de atributos de un componente Blade](/docs/{{version}}/blade#conditionally-merge-classes) así como la [directiva Blade](/docs/{{version}}/blade#conditional-classes) `@class`.
 
 <a name="method-array-undot"></a>
 #### `Arr::undot()` {.collection-method}
@@ -1458,7 +1458,7 @@ data_fill($data, 'products.desk.discount', 10);
 // ['products' => ['desk' => ['price' => 100, 'discount' => 10]]]
 ```
 
-Esta función también acepta asteriscos como comodines y completará el destino en consecuencia:
+Esta función también acepta asteriscos como comodines y rellenará el destino en consecuencia:
 
 ```php
 $data = [
@@ -1542,7 +1542,7 @@ data_set($data, 'products.desk.price', 200);
 // ['products' => ['desk' => ['price' => 200]]]
 ```
 
-Esta función también acepta comodines utilizando asteriscos y establecerá valores en el destino en consecuencia:
+Esta función también acepta comodines mediante asteriscos y establecerá los valores correspondientes en la estructura de destino:
 
 ```php
 $data = [
@@ -1587,7 +1587,7 @@ data_forget($data, 'products.desk.price');
 // ['products' => ['desk' => []]]
 ```
 
-Esta función también acepta comodines utilizando asteriscos y eliminará valores del destino en consecuencia:
+Esta función también acepta comodines mediante asteriscos y eliminará los valores correspondientes de la estructura de destino:
 
 ```php
 $data = [
@@ -1641,7 +1641,7 @@ $last = last($array);
 <a name="method-number-abbreviate"></a>
 #### `Number::abbreviate()` {.collection-method}
 
-El método `Number::abbreviate` devuelve el formato legible para humanos del valor numérico proporcionado, con una abreviatura para las unidades:
+El método `Number::abbreviate` devuelve una representación legible del valor numérico proporcionado, con las unidades abreviadas:
 
 ```php
 use Illuminate\Support\Number;
@@ -1738,7 +1738,7 @@ $locale = Number::defaultLocale();
 <a name="method-number-file-size"></a>
 #### `Number::fileSize()` {.collection-method}
 
-El método `Number::fileSize` devuelve la representación del tamaño de archivo del valor en bytes dado como una cadena:
+El método `Number::fileSize` devuelve, como cadena, la representación del tamaño de archivo del valor en bytes indicado:
 
 ```php
 use Illuminate\Support\Number;
@@ -1759,7 +1759,7 @@ $size = Number::fileSize(1024, precision: 2);
 <a name="method-number-for-humans"></a>
 #### `Number::forHumans()` {.collection-method}
 
-El método `Number::forHumans` devuelve el formato legible para humanos del valor numérico proporcionado:
+El método `Number::forHumans` devuelve una representación legible del valor numérico proporcionado:
 
 ```php
 use Illuminate\Support\Number;
@@ -1826,7 +1826,7 @@ $number = Number::ordinal(21);
 <a name="method-number-pairs"></a>
 #### `Number::pairs()` {.collection-method}
 
-El método `Number::pairs` genera un arreglo de pares de números (subrangos) según un rango y un valor de paso especificados. Este método puede ser útil para dividir un rango más amplio de números en subrangos más pequeños y manejables para tareas como la paginación o el procesamiento por lotes. El método `pairs` devuelve un arreglo de arreglos, donde cada arreglo interno representa un par (subrango) de números:
+El método `Number::pairs` genera un arreglo de pares de números (subrangos) a partir de un rango y un incremento especificados. Este método puede ser útil para dividir un rango amplio de números en subrangos más pequeños y manejables para tareas como la paginación o el procesamiento por lotes. El método `pairs` devuelve un arreglo de arreglos, donde cada arreglo interno representa un par (subrango) de números:
 
 ```php
 use Illuminate\Support\Number;
@@ -1981,7 +1981,7 @@ $number = Number::spellOrdinal(21);
 <a name="method-number-trim"></a>
 #### `Number::trim()` {.collection-method}
 
-El método `Number::trim` elimina cualquier dígito cero final después del punto decimal del número dado:
+El método `Number::trim` elimina los ceros finales de la parte decimal del número dado:
 
 ```php
 use Illuminate\Support\Number;
@@ -1998,7 +1998,7 @@ $number = Number::trim(12.30);
 <a name="method-number-use-locale"></a>
 #### `Number::useLocale()` {.collection-method}
 
-El método `Number::useLocale` establece globalmente la configuración regional numérica predeterminada, lo que afecta cómo los números y la moneda se formatean en invocaciones posteriores a los métodos de la clase `Number`:
+El método `Number::useLocale` establece globalmente la configuración regional numérica predeterminada, lo que afecta la forma en que las invocaciones posteriores a los métodos de la clase `Number` formatean los números y la moneda:
 
 ```php
 use Illuminate\Support\Number;
@@ -2028,7 +2028,7 @@ $number = Number::withLocale('de', function () {
 <a name="method-number-use-currency"></a>
 #### `Number::useCurrency()` {.collection-method}
 
-El método `Number::useCurrency` establece globalmente la moneda numérica predeterminada, lo que afecta cómo se formatea la moneda en invocaciones posteriores a los métodos de la clase `Number`:
+El método `Number::useCurrency` establece globalmente la moneda predeterminada, lo que afecta al formato de la moneda en las llamadas posteriores a los métodos de la clase `Number`:
 
 ```php
 use Illuminate\Support\Number;
@@ -2291,7 +2291,7 @@ use App\Http\Controllers\UserIndexController;
 $uri = uri(UserIndexController::class);
 ```
 
-Si el valor dado a la función `uri` coincide con el nombre de una [ruta con nombre](/docs/{{version}}/routing#named-routes), se generará una instancia de `Uri` para la ruta de esa ruta:
+Si el valor dado a la función `uri` coincide con el nombre de una [ruta con nombre](/docs/{{version}}/routing#named-routes), se generará una instancia de `Uri` para la ruta que corresponde a ese nombre:
 
 ```php
 $uri = uri('users.show', ['user' => $user]);
@@ -2384,7 +2384,7 @@ La función `auth` devuelve una instancia de [autenticador](/docs/{{version}}/au
 $user = auth()->user();
 ```
 
-Si es necesario, puede especificar qué instancia de guardián desea acceder:
+Si es necesario, puede especificar a qué instancia de guardián desea acceder:
 
 ```php
 $user = auth('admin')->user();
@@ -2404,7 +2404,7 @@ return back();
 <a name="method-bcrypt"></a>
 #### `bcrypt()` {.collection-method}
 
-La función `bcrypt` [codifica con hash](/docs/{{version}}/hashing) el valor dado utilizando Bcrypt. Puede utilizar esta función como alternativa a la fachada `Hash`:
+La función `bcrypt` [genera un hash](/docs/{{version}}/hashing) del valor dado utilizando Bcrypt. Puede utilizar esta función como alternativa a la fachada `Hash`:
 
 ```php
 $password = bcrypt('my-secret-password');
@@ -2435,7 +2435,7 @@ Para conocer el inverso de `blank`, consulte la función [filled](#method-filled
 <a name="method-broadcast"></a>
 #### `broadcast()` {.collection-method}
 
-La función `broadcast` [difunde](/docs/{{version}}/broadcasting) el [evento](/docs/{{version}}/events) dado a sus escuchas:
+La función `broadcast` [difunde](/docs/{{version}}/broadcasting) el [evento](/docs/{{version}}/events) dado a sus oyentes:
 
 ```php
 broadcast(new UserRegistered($user));
@@ -2487,7 +2487,7 @@ cache(['key' => 'value'], now()->plus(seconds: 10));
 <a name="method-class-uses-recursive"></a>
 #### `class_uses_recursive()` {.collection-method}
 
-La función `class_uses_recursive` devuelve todos los rasgos utilizados por una clase, incluidos los rasgos utilizados por todas sus clases padre:
+La función `class_uses_recursive` devuelve todos los traits utilizados por una clase, incluidos los traits utilizados por todas sus clases padre:
 
 ```php
 $traits = class_uses_recursive(App\Models\User::class);
@@ -2505,7 +2505,7 @@ $collection = collect(['Taylor', 'Abigail']);
 <a name="method-config"></a>
 #### `config()` {.collection-method}
 
-La función `config` obtiene el valor de una variable de [configuración](/docs/{{version}}/configuration). Los valores de configuración se pueden acceder utilizando la sintaxis de "puntos", que incluye el nombre del archivo y la opción a la que desea acceder. También puede proporcionar un valor predeterminado que se devolverá si la opción de configuración no existe:
+La función `config` obtiene el valor de una variable de [configuración](/docs/{{version}}/configuration). Se puede acceder a los valores de configuración utilizando la sintaxis de "puntos", que incluye el nombre del archivo y la opción a la que desea acceder. También puede proporcionar un valor predeterminado que se devolverá si la opción de configuración no existe:
 
 ```php
 $value = config('app.timezone');
@@ -2671,7 +2671,7 @@ La función `fake` resuelve un singleton de [Faker](https://github.com/FakerPHP/
 @endfor
 ```
 
-De forma predeterminada, la función `fake` utilizará la opción de configuración `app.faker_locale` en su configuración `config/app.php`. Por lo general, esta opción de configuración se establece mediante la variable de entorno `APP_FAKER_LOCALE`. También puede especificar la configuración regional pasándola a la función `fake`. Cada configuración regional resolverá un singleton individual:
+De forma predeterminada, la función `fake` utilizará la opción de configuración `app.faker_locale` de `config/app.php`. Por lo general, esta opción se establece mediante la variable de entorno `APP_FAKER_LOCALE`. También puede especificar la configuración regional pasándola a la función `fake`. Se resolverá un singleton distinto para cada configuración regional:
 
 ```php
 fake('nl_NL')->name();
@@ -2809,7 +2809,7 @@ random(); // 123 (cached result)
 random(); // 123 (cached result)
 ```
 
-Cuando la función `once` se ejecuta desde dentro de una instancia de objeto, el resultado en caché será único para esa instancia de objeto:
+Cuando la función `once` se ejecuta desde dentro de una instancia de objeto, el resultado en caché será exclusivo de esa instancia de objeto:
 
 ```php
 <?php
@@ -3166,7 +3166,7 @@ $validator = validator($data, $rules, $messages);
 <a name="method-value"></a>
 #### `value()` {.collection-method}
 
-La función `value` devuelve el valor que recibe. Sin embargo, si pasa una clausura a la función, la clausura se ejecutará y se devolverá su valor devuelto:
+La función `value` devuelve el valor que recibe. Sin embargo, si pasa un closure a la función, el closure se ejecutará y se devolverá su valor de retorno:
 
 ```php
 $result = value(true);
@@ -3202,7 +3202,7 @@ return view('auth.login');
 <a name="method-with"></a>
 #### `with()` {.collection-method}
 
-La función `with` devuelve el valor que recibe. Si se pasa una clausura como segundo argumento a la función, la clausura se ejecutará y se devolverá su valor devuelto:
+La función `with` devuelve el valor que recibe. Si se pasa una clausura como segundo argumento, esta se ejecutará y se devolverá el resultado:
 
 ```php
 $callback = function (mixed $value) {
@@ -3225,7 +3225,7 @@ $result = with(5, null);
 <a name="method-when"></a>
 #### `when()` {.collection-method}
 
-La función `when` devuelve el valor que recibe si una condición dada se evalúa como `true`. En caso contrario, se devuelve `null`. Si se pasa una clausura como segundo argumento a la función, la clausura se ejecutará y se devolverá su valor devuelto:
+La función `when` devuelve el valor que recibe si una condición dada se evalúa como `true`; de lo contrario, devuelve `null`. Si se pasa una clausura como segundo argumento, esta se ejecutará y se devolverá el resultado:
 
 ```php
 $value = when(true, 'Hello World');
@@ -3263,15 +3263,15 @@ Benchmark::dd([
 ]);
 ```
 
-De forma predeterminada, las devoluciones de llamada dadas se ejecutarán una vez (una iteración) y su duración se mostrará en el navegador / la consola.
+De forma predeterminada, las devoluciones de llamada dadas se ejecutarán una vez (una iteración) y su duración se mostrará en el navegador o en la consola.
 
-Para invocar una devolución de llamada más de una vez, puede especificar el número de iteraciones que se debe invocar la devolución de llamada como segundo argumento del método. Al ejecutar una devolución de llamada más de una vez, la clase `Benchmark` devolverá el número promedio de milisegundos que tardó en ejecutar la devolución de llamada en todas las iteraciones:
+Para ejecutar una devolución de llamada más de una vez, puede especificar el número de iteraciones como segundo argumento del método. Si se ejecuta varias veces, la clase `Benchmark` devolverá el tiempo medio, en milisegundos, que tardó la devolución de llamada en todas las iteraciones:
 
 ```php
 Benchmark::dd(fn () => User::count(), iterations: 10); // 0.5 ms
 ```
 
-A veces, puede desear medir el rendimiento de la ejecución de una devolución de llamada y al mismo tiempo obtener el valor devuelto por la devolución de llamada. El método `value` devolverá una tupla que contiene el valor devuelto por la devolución de llamada y el número de milisegundos que tardó en ejecutar la devolución de llamada:
+A veces, puede desear medir el tiempo de ejecución de una devolución de llamada y, al mismo tiempo, obtener el valor que devuelve. El método `value` devolverá una tupla con ese valor y el tiempo, en milisegundos, que tardó en ejecutarse la devolución de llamada:
 
 ```php
 [$count, $duration] = Benchmark::value(fn () => User::count());
@@ -3324,9 +3324,9 @@ Cache::put('metrics', $metrics, minutes(10));
 <a name="deferred-functions"></a>
 ### Funciones diferidas
 
-Si bien los [trabajos en cola](/docs/{{version}}/queues) de Laravel le permiten poner tareas en cola para su procesamiento en segundo plano, a veces puede tener tareas simples que desee diferir sin configurar ni mantener un trabajador de cola de larga ejecución.
+Si bien los [trabajos en cola](/docs/{{version}}/queues) de Laravel le permiten poner tareas en cola para su procesamiento en segundo plano, a veces puede tener tareas simples que desee diferir sin configurar ni mantener un trabajador de cola de larga duración.
 
-Las funciones diferidas le permiten diferir la ejecución de una clausura hasta después de que la respuesta HTTP se haya enviado al usuario, manteniendo su aplicación con una sensación rápida y receptiva. Para diferir la ejecución de una clausura, simplemente pase la clausura a la función `Illuminate\Support\defer`:
+Las funciones diferidas le permiten diferir la ejecución de un closure hasta después de que la respuesta HTTP se haya enviado al usuario, haciendo que su aplicación se perciba rápida y ágil. Para diferir la ejecución de un closure, simplemente pase el closure a la función `Illuminate\Support\defer`:
 
 ```php
 use App\Services\Metrics;
@@ -3350,7 +3350,7 @@ defer(fn () => Metrics::reportOrder($order))->always();
 ```
 
 > [!WARNING]
-> Si tiene instalada la [extensión PHP de Swoole](https://www.php.net/manual/en/book.swoole.php), la función `defer` de Laravel puede entrar en conflicto con la función global `defer` propia de Swoole, lo que provoca errores en el servidor web. Asegúrese de llamar al ayudante `defer` de Laravel especificándolo explícitamente con su espacio de nombres: `use function Illuminate\Support\defer;`
+> Si tiene instalada la [extensión PHP de Swoole](https://www.php.net/manual/en/book.swoole.php), la función `defer` de Laravel puede entrar en conflicto con la función global `defer` propia de Swoole, lo que provoca errores en el servidor web. Asegúrese de llamar a la función auxiliar `defer` de Laravel especificándola explícitamente con su espacio de nombres: `use function Illuminate\Support\defer;`
 
 <a name="cancelling-deferred-functions"></a>
 #### Cancelación de funciones diferidas
@@ -3424,7 +3424,7 @@ Lottery::odds(1, 20)
     ->choose();
 ```
 
-Puede combinar la clase de lotería de Laravel con otras características de Laravel. Por ejemplo, puede desear informar solo un pequeño porcentaje de las consultas lentas a su controlador de excepciones. Y, dado que la clase de lotería es invocable, podemos pasar una instancia de la clase a cualquier método que acepte invocables:
+Puede combinar la clase de lotería de Laravel con otras características de Laravel. Por ejemplo, puede desear informar solo un pequeño porcentaje de las consultas lentas a su controlador de excepciones. Además, dado que la clase de lotería es invocable, podemos pasar una instancia de la clase a cualquier método que acepte invocables:
 
 ```php
 use Carbon\CarbonInterval;
@@ -3459,7 +3459,7 @@ Lottery::determineResultsNormally();
 <a name="pipeline"></a>
 ### Pipeline
 
-La fachada `Pipeline` de Laravel proporciona una manera conveniente de "canalizar" una entrada dada a través de una serie de clases invocables, clausuras o invocables, dando a cada clase la oportunidad de inspeccionar o modificar la entrada e invocar el siguiente invocable en el pipeline:
+La fachada `Pipeline` de Laravel proporciona una manera conveniente de "canalizar" una entrada dada a través de una serie de clases invocables, closures o cualquier otro elemento invocable, dando a cada clase la oportunidad de inspeccionar o modificar la entrada e invocar el siguiente invocable en el pipeline:
 
 ```php
 use Closure;
@@ -3498,7 +3498,7 @@ $user = Pipeline::send($user)
     ->thenReturn();
 ```
 
-El método `withinTransaction` se puede invocar en el pipeline para envolver automáticamente todos los pasos del pipeline dentro de una sola transacción de base de datos:
+El método `withinTransaction` se puede invocar en el pipeline para incluir automáticamente todos los pasos del pipeline en una sola transacción de base de datos:
 
 ```php
 $user = Pipeline::send($user)
@@ -3514,7 +3514,7 @@ $user = Pipeline::send($user)
 <a name="sleep"></a>
 ### Sleep
 
-La clase `Sleep` de Laravel es un envoltorio ligero alrededor de las funciones nativas `sleep` y `usleep` de PHP, que ofrece una mayor capacidad de prueba y además expone una API amigable para desarrolladores para trabajar con el tiempo:
+La clase `Sleep` de Laravel es un envoltorio ligero de las funciones nativas `sleep` y `usleep` de PHP, que ofrece una mayor capacidad de prueba y además expone una API amigable para desarrolladores para trabajar con el tiempo:
 
 ```php
 use Illuminate\Support\Sleep;
@@ -3582,7 +3582,7 @@ while ($waiting) {
 }
 ```
 
-Por lo general, probar este código llevaría _al menos_ un segundo. Afortunadamente, la clase `Sleep` nos permite "fingir" la suspensión para que nuestra suite de pruebas se mantenga rápida:
+Por lo general, probar este código llevaría _al menos_ un segundo. Afortunadamente, la clase `Sleep` le permite "fingir" la suspensión para que su suite de pruebas se mantenga rápida:
 
 ```php tab=Pest
 it('waits until ready', function () {
@@ -3655,7 +3655,7 @@ Sleep::assertNeverSlept();
 Sleep::assertInsomniac();
 ```
 
-A veces puede ser útil realizar una acción cada vez que ocurre una suspensión fingida. Para lograrlo, puede proporcionar una devolución de llamada al método `whenFakingSleep`. En el siguiente ejemplo, utilizamos los [ayudantes de manipulación de tiempo](/docs/{{version}}/mocking#interacting-with-time) de Laravel para avanzar instantáneamente el tiempo en la duración de cada suspensión:
+A veces puede ser útil realizar una acción cada vez que ocurre una suspensión fingida. Para lograrlo, puede proporcionar una devolución de llamada al método `whenFakingSleep`. En el siguiente ejemplo, utilizamos las [funciones auxiliares de manipulación de tiempo](/docs/{{version}}/mocking#interacting-with-time) de Laravel para avanzar instantáneamente el tiempo en la duración de cada suspensión:
 
 ```php
 use Carbon\CarbonInterval as Duration;
@@ -3682,14 +3682,14 @@ Sleep::for(1)->second();
 $start->diffForHumans(); // 1 second ago
 ```
 
-Laravel utiliza la clase `Sleep` internamente siempre que pausa la ejecución. Por ejemplo, el ayudante [retry](#method-retry) utiliza la clase `Sleep` al suspender, lo que permite una mejor capacidad de prueba al utilizar ese ayudante.
+Laravel utiliza la clase `Sleep` internamente siempre que pausa la ejecución. Por ejemplo, la función auxiliar [retry](#method-retry) utiliza la clase `Sleep` al suspender, lo que permite una mejor capacidad de prueba al utilizar esa función auxiliar.
 
 <a name="timebox"></a>
 ### Timebox
 
 La clase `Timebox` de Laravel asegura que la devolución de llamada dada tarde siempre una cantidad fija de tiempo en ejecutarse, incluso si su ejecución real se completa antes. Esto es especialmente útil para operaciones criptográficas y comprobaciones de autenticación de usuario, donde los atacantes podrían explotar las variaciones en el tiempo de ejecución para inferir información confidencial.
 
-Si la ejecución supera la duración fija, `Timebox` no tiene efecto. Corresponde al desarrollador elegir una duración suficientemente larga como duración fija para contemplar los escenarios de caso más desfavorable.
+Si la ejecución supera la duración fija, `Timebox` no tiene efecto. Corresponde al desarrollador elegir una duración suficientemente larga como duración fija para contemplar los casos más desfavorables.
 
 El método call acepta una clausura y un límite de tiempo en microsegundos, y luego ejecuta la clausura y espera hasta que se alcanza el límite de tiempo:
 
@@ -3706,7 +3706,7 @@ Si se lanza una excepción dentro de la clausura, esta clase respetará el retra
 <a name="uri"></a>
 ### URI
 
-La clase `Uri` de Laravel proporciona una interfaz conveniente y fluida para crear y manipular URI. Esta clase envuelve la funcionalidad proporcionada por el paquete League URI subyacente y se integra perfectamente con el sistema de enrutamiento de Laravel.
+La clase `Uri` de Laravel proporciona una interfaz conveniente y fluida para crear y manipular URI. Esta clase encapsula la funcionalidad proporcionada por el paquete League URI subyacente y se integra perfectamente con el sistema de enrutamiento de Laravel.
 
 Puede crear una instancia de `Uri` fácilmente utilizando métodos estáticos:
 
@@ -3795,7 +3795,7 @@ $uri = $uri->withoutQuery(['page']);
 <a name="generating-responses-from-uris"></a>
 #### Generación de respuestas a partir de URI
 
-El método `redirect` se puede utilizar para generar una instancia de `RedirectResponse` a la URI dada:
+El método `redirect` se puede utilizar para generar una instancia de `RedirectResponse` para la URI dada:
 
 ```php
 $uri = Uri::of('https://example.com');

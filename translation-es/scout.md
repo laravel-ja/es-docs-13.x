@@ -41,7 +41,7 @@
 
 Scout incluye un motor `database` integrado que usa índices de texto completo de MySQL / PostgreSQL y cláusulas `LIKE` para buscar en su base de datos existente, sin necesidad de un servicio externo. Para la mayoría de las aplicaciones, esto es todo lo que necesita. Para obtener una visión general de todas las opciones de búsqueda disponibles en Laravel, consulte la [documentación de búsqueda](/docs/{{version}}/search).
 
-Scout también incluye controladores para [Algolia](https://www.algolia.com/), [Meilisearch](https://www.meilisearch.com), [Typesense](https://typesense.org) y [Turbopuffer](https://turbopuffer.com) cuando necesita funciones como tolerancia a errores tipográficos, filtrado facetado, búsqueda vectorial o búsqueda geográfica a gran escala. También hay disponible un controlador "collection" para el desarrollo local, y también puede escribir [motores personalizados](#custom-engines).
+Scout también incluye controladores para [Algolia](https://www.algolia.com/), [Meilisearch](https://www.meilisearch.com), [Typesense](https://typesense.org) y [Turbopuffer](https://turbopuffer.com) cuando necesita funciones como tolerancia a errores tipográficos, filtrado facetado, búsqueda vectorial o búsqueda geográfica a gran escala. También hay disponible un controlador "collection" para el desarrollo local, y además puede escribir [motores personalizados](#custom-engines).
 
 <a name="installation"></a>
 ## Instalación
@@ -201,7 +201,7 @@ La variable de entorno `TURBOPUFFER_REGION` es opcional y usa `gcp-us-central1` 
 <a name="configuring-searchable-data"></a>
 ### Configuración de datos buscables
 
-De forma predeterminada, toda la forma `toArray` de un modelo determinado se almacenará en su índice de búsqueda. Si desea personalizar los datos que se sincronizan con el índice de búsqueda, puede sobrescribir el método `toSearchableArray` en el modelo:
+De forma predeterminada, la representación `toArray` completa de un modelo determinado se almacenará en su índice de búsqueda. Si desea personalizar los datos que se sincronizan con el índice de búsqueda, puede sobrescribir el método `toSearchableArray` en el modelo:
 
 ```php
 <?php
@@ -267,7 +267,7 @@ class User extends Model
 ### Motor de base de datos
 
 > [!WARNING]
-> El motor de base de datos actualmente admite MySQL y PostgreSQL, ambos proporcionan compatibilidad con indexación de columnas de texto completo rápida.
+> El motor de base de datos actualmente admite MySQL y PostgreSQL, que proporcionan compatibilidad con la indexación rápida de columnas de texto completo.
 
 El motor `database` usa índices de texto completo de MySQL / PostgreSQL y cláusulas `LIKE` para buscar directamente en su base de datos existente. Para muchas aplicaciones, esta es la forma más sencilla y práctica de agregar búsqueda, sin necesidad de un servicio externo ni infraestructura adicional.
 
@@ -296,7 +296,7 @@ Schema::table('articles', function (Blueprint $table) {
 });
 ```
 
-A continuación, defina un método `toSearchableEmbedding` en el modelo. Este método puede devolver el texto de origen que Scout debe incrustar o un arreglo de embeddings precalculado. Scout almacena los embeddings en la columna `embedding` de forma predeterminada; para usar otra columna, defina un método `searchableEmbeddingColumn` en el modelo.
+A continuación, defina un método `toSearchableEmbedding` en el modelo. Este método puede devolver el texto de origen del que Scout debe generar el embedding o un arreglo de embeddings precalculado. Scout almacena los embeddings en la columna `embedding` de forma predeterminada; para usar otra columna, defina un método `searchableEmbeddingColumn` en el modelo.
 
 #### Personalización de estrategias de búsqueda en base de datos
 
@@ -393,7 +393,7 @@ Puede personalizar la búsqueda de texto completo en PostgreSQL usando el segund
 | `language` | La configuración de búsqueda de texto, como `english` o `public.english_unaccent`. | `english` |
 | `mode` | La sintaxis de consulta: `plain`, `phrase`, `websearch` o `raw`. | `plain` |
 | `rank` | La función de clasificación: `ts_rank` o `ts_rank_cd`. | `ts_rank` |
-| `trigram` | Un nombre de columna o un arreglo de columnas para la coincidencia tolerante a errores tipográficos. | None |
+| `trigram` | Un nombre de columna o un arreglo de columnas para la coincidencia tolerante a errores tipográficos. | Ninguno |
 | `trigram_mode` | Si la coincidencia por trigramas se usa como `fallback` o se combina con las coincidencias de texto completo usando `blend`. | `fallback` |
 
 El modo `plain` busca todos los términos de la consulta, mientras que `phrase` coincide con los términos en orden. El modo `websearch` admite la sintaxis de búsqueda web, como frases entrecomilladas y términos excluidos, y `raw` acepta la sintaxis `tsquery` de PostgreSQL. Al buscar en una columna vectorial almacenada, el `language` debe coincidir con la configuración de búsqueda de texto usada para generar la columna.
@@ -422,7 +422,7 @@ $posts = Post::search('"laravel scout"')->options(['mode' => 'websearch'])->get(
 <a name="collection-engine"></a>
 ### Motor de colección
 
-El motor "collection" está pensado para prototipos rápidos, conjuntos de datos extremadamente pequeños (unos pocos cientos de registros) o para ejecutar pruebas. Recupera todos los registros posibles de su base de datos y usa el helper `Str::is` de Laravel para filtrarlos en PHP, por lo que no requiere indexación ni funciones específicas de la base de datos. Para cualquier cosa más allá de casos de uso triviales, debe usar en su lugar el [motor de base de datos](#database-engine).
+El motor "collection" está pensado para prototipos rápidos, conjuntos de datos extremadamente pequeños (unos pocos cientos de registros) o para ejecutar pruebas. Recupera todos los registros posibles de su base de datos y usa la función auxiliar `Str::is` de Laravel para filtrarlos en PHP, por lo que no requiere indexación ni funciones específicas de la base de datos. Para cualquier cosa más allá de casos de uso triviales, debe usar en su lugar el [motor de base de datos](#database-engine).
 
 Para usar el motor de colección, puede simplemente establecer el valor de la variable de entorno `SCOUT_DRIVER` en `collection`, o especificar directamente el controlador `collection` en el archivo de configuración `scout` de su aplicación:
 
@@ -487,12 +487,12 @@ class Post extends Model
 ```
 
 > [!NOTE]
-> El método `searchableAs` y el atributo `SearchableAs` no tienen efecto cuando se usa el motor de base de datos, que siempre busca directamente en la tabla de base de datos del modelo.
+> El método `searchableAs` y el atributo `SearchableAs` no tienen efecto cuando se usa el motor de base de datos, que siempre busca directamente en la tabla de la base de datos del modelo.
 
 <a name="configuring-the-model-id"></a>
 #### Configuración del ID del modelo
 
-De forma predeterminada, Scout usará la clave primaria del modelo como el ID / clave único del modelo que se almacena en el índice de búsqueda. Si necesita personalizar este comportamiento cuando se usa un motor de terceros, puede sobrescribir los métodos `getScoutKey`, `getScoutKeyName` y `getScoutKeyType` en el modelo. El método `getScoutKeyType` indica a Scout cómo consultar los modelos que coinciden con sus resultados de búsqueda, por lo que debe devolver `string` cuando su clave personalizada no es un entero:
+De forma predeterminada, Scout usará la clave primaria del modelo como el ID/clave único del modelo que se almacena en el índice de búsqueda. Si necesita personalizar este comportamiento cuando se usa un motor de terceros, puede sobrescribir los métodos `getScoutKey`, `getScoutKeyName` y `getScoutKeyType` en el modelo. El método `getScoutKeyType` indica a Scout cómo consultar los modelos que coinciden con sus resultados de búsqueda, por lo que debe devolver `string` cuando su clave personalizada no es un entero:
 
 ```php
 <?php
@@ -572,7 +572,7 @@ Si el modelo subyacente en un índice dado se puede eliminar de forma suave y es
 ],
 ```
 
-Después de configurar los ajustes de índice de su aplicación, debe invocar el comando Artisan `scout:sync-index-settings`. Este comando informará a Algolia de sus ajustes de índice configurados actualmente. Por comodidad, puede desear que este comando forme parte de su proceso de despliegue:
+Después de configurar los ajustes de índice de su aplicación, debe invocar el comando Artisan `scout:sync-index-settings`. Este comando informará a Algolia de los ajustes de índice configurados actualmente. Por comodidad, puede incluir este comando en su proceso de despliegue:
 
 ```shell
 php artisan scout:sync-index-settings
@@ -597,7 +597,7 @@ Habilitar esta función también pasará la dirección IP de la solicitud y el i
 
 Meilisearch requiere que predefina los ajustes de búsqueda de índice, como los atributos filtrables, los atributos ordenables y [otros campos de ajustes compatibles](https://docs.meilisearch.com/reference/api/settings.html).
 
-Los atributos filtrables son los atributos en los que planea filtrar cuando invoca el método `where` de Scout, mientras que los atributos ordenables son los atributos por los que planea ordenar cuando invoca el método `orderBy` de Scout. Para definir sus ajustes de índice, ajuste la parte `index-settings` de la entrada de configuración `meilisearch` en el archivo de configuración `scout` de su aplicación:
+Los atributos filtrables son los atributos en los que planea filtrar cuando invoca el método `where` de Scout, mientras que los atributos ordenables son los atributos por los que planea ordenar cuando invoca el método `orderBy` de Scout. Para definir sus ajustes de índice, modifique la sección `index-settings` de la entrada de configuración `meilisearch` en el archivo de configuración `scout` de su aplicación:
 
 ```php
 use App\Models\User;
@@ -628,7 +628,7 @@ Si el modelo subyacente en un índice dado se puede eliminar de forma suave y es
 ],
 ```
 
-Después de configurar los ajustes de índice de su aplicación, debe invocar el comando Artisan `scout:sync-index-settings`. Este comando informará a Meilisearch de sus ajustes de índice configurados actualmente. Por comodidad, puede desear que este comando forme parte de su proceso de despliegue:
+Después de configurar los ajustes de índice de su aplicación, debe invocar el comando Artisan `scout:sync-index-settings`. Este comando informará a Meilisearch de los ajustes de índice configurados actualmente. Por comodidad, puede incluir este comando en su proceso de despliegue:
 
 ```shell
 php artisan scout:sync-index-settings
@@ -946,7 +946,7 @@ $order->save();
 <a name="adding-records-via-query"></a>
 #### Agregar registros mediante consulta
 
-Si desea agregar una colección de modelos a su índice de búsqueda mediante una consulta de Eloquent, puede encadenar el método `searchable` a la consulta de Eloquent. El método `searchable` [dividirá los resultados en fragmentos](/docs/{{version}}/eloquent#chunking-results) de la consulta y agregará los registros a su índice de búsqueda. Nuevamente, si ha configurado Scout para usar colas, todos los fragmentos se importarán en segundo plano mediante sus trabajadores de la cola:
+Si desea agregar una colección de modelos a su índice de búsqueda mediante una consulta de Eloquent, puede encadenar el método `searchable` a la consulta de Eloquent. El método `searchable` [dividirá en fragmentos los resultados](/docs/{{version}}/eloquent#chunking-results) de la consulta y agregará los registros a su índice de búsqueda. Nuevamente, si ha configurado Scout para usar colas, todos los fragmentos se importarán en segundo plano mediante sus trabajadores de la cola:
 
 ```php
 use App\Models\Order;
@@ -1074,7 +1074,7 @@ Order::removeAllFromSearch();
 <a name="pausing-indexing"></a>
 ### Pausar la indexación
 
-A veces puede necesitar realizar un lote de operaciones de Eloquent sobre un modelo sin sincronizar los datos del modelo con su índice de búsqueda. Puede hacerlo usando el método `withoutSyncingToSearch`. Este método acepta una sola clausura que se ejecutará inmediatamente. Cualquier operación sobre el modelo que ocurra dentro de la clausura no se sincronizará con el índice del modelo:
+A veces puede necesitar realizar un lote de operaciones de Eloquent sobre un modelo sin sincronizar los datos del modelo con su índice de búsqueda. Puede hacerlo usando el método `withoutSyncingToSearch`. Este método acepta un solo closure que se ejecutará inmediatamente. Cualquier operación sobre el modelo que ocurra dentro del closure no se sincronizará con el índice del modelo:
 
 ```php
 use App\Models\Order;

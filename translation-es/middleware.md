@@ -21,13 +21,13 @@ Se pueden escribir middleware adicionales para realizar diversas tareas además 
 <a name="defining-middleware"></a>
 ## Definición de middleware
 
-Para crear un nuevo middleware, usa el comando de Artisan `make:middleware`:
+Para crear un nuevo middleware, usa el comando Artisan `make:middleware`:
 
 ```shell
 php artisan make:middleware EnsureTokenIsValid
 ```
 
-Este comando colocará una nueva clase `EnsureTokenIsValid` dentro del directorio `app/Http/Middleware` de tu aplicación. En este middleware, solo permitiremos el acceso a la ruta si la entrada `token` proporcionada coincide con un valor especificado. De lo contrario, redirigiremos a los usuarios de vuelta a la URI `/home`:
+Este comando colocará una nueva clase `EnsureTokenIsValid` dentro del directorio `app/Http/Middleware` de tu aplicación. En este middleware, solo se permitirá el acceso a la ruta si la entrada `token` proporcionada coincide con un valor especificado. De lo contrario, se redirigirá a los usuarios de vuelta a la URI `/home`:
 
 ```php
 <?php
@@ -61,7 +61,7 @@ Como puedes ver, si el `token` dado no coincide con nuestro token secreto, el mi
 Es mejor imaginar el middleware como una serie de "capas" por las que deben pasar las solicitudes HTTP antes de llegar a tu aplicación. Cada capa puede examinar la solicitud e incluso rechazarla por completo.
 
 > [!NOTE]
-> Todos los middleware se resuelven a través del [contenedor de servicios](/docs/{{version}}/container), por lo que puedes indicar con tipos cualquier dependencia que necesites dentro del constructor de un middleware.
+> Todos los middleware se resuelven a través del [contenedor de servicios](/docs/{{version}}/container), por lo que puedes declarar el tipo de cualquier dependencia que necesites dentro del constructor de un middleware.
 
 <a name="middleware-and-responses"></a>
 #### Middleware y respuestas
@@ -130,7 +130,7 @@ use App\Http\Middleware\EnsureTokenIsValid;
 
 El objeto `$middleware` proporcionado a la clausura `withMiddleware` es una instancia de `Illuminate\Foundation\Configuration\Middleware` y es responsable de administrar el middleware asignado a las rutas de tu aplicación. El método `append` agrega el middleware al final de la lista de middleware global. Si quieres agregar un middleware al principio de la lista, debes usar el método `prepend`.
 
-Si un middleware necesita ejecutarse en un punto específico de la pila de middleware global predeterminada de Laravel, puedes usar los métodos `insertBefore` e `insertAfter`. Ambos métodos aceptan el middleware que ya está en la pila con respecto al cual quieres posicionarlo, seguido del middleware que quieres insertar:
+Si un middleware necesita ejecutarse en un punto específico de la pila de middleware global predeterminada de Laravel, puedes usar los métodos `insertBefore` e `insertAfter`. Ambos métodos aceptan el middleware que ya está en la pila respecto al cual quieres posicionar el nuevo, seguido del middleware que quieres insertar:
 
 ```php
 use App\Http\Middleware\SanitizeInput;
@@ -262,7 +262,7 @@ Route::middleware(['group-name'])->group(function () {
 <a name="laravels-default-middleware-groups"></a>
 #### Grupos de middleware predeterminados de Laravel
 
-Laravel incluye grupos de middleware `web` y `api` predefinidos que contienen middleware común que puedes querer aplicar a tus rutas web y de API. Recuerda que Laravel aplica automáticamente estos grupos de middleware a los archivos correspondientes `routes/web.php` y `routes/api.php`:
+Laravel incluye grupos de middleware `web` y `api` predefinidos que contienen middleware común que quizá quieras aplicar a tus rutas web y de API. Recuerda que Laravel aplica automáticamente estos grupos de middleware a los archivos correspondientes `routes/web.php` y `routes/api.php`:
 
 <div class="overflow-auto">
 

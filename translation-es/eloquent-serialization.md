@@ -22,7 +22,7 @@ Al crear API con Laravel, a menudo necesitará convertir sus modelos y relacione
 <a name="serializing-to-arrays"></a>
 ### Serialización a arreglos
 
-Para convertir un modelo y sus [relaciones](/docs/{{version}}/eloquent-relationships) cargadas a un arreglo, debe utilizar el método `toArray`. Este método es recursivo, por lo que todos los atributos y todas las relaciones (incluidas las relaciones de las relaciones) se convertirán a arreglos:
+Para convertir un modelo y sus [relaciones](/docs/{{version}}/eloquent-relationships) cargadas a un arreglo, debe utilizar el método `toArray`. Este método es recursivo, por lo que todos los atributos y todas las relaciones (incluidas las relaciones anidadas) se convertirán a arreglos:
 
 ```php
 use App\Models\User;
@@ -51,7 +51,7 @@ return $users->toArray();
 <a name="serializing-to-json"></a>
 ### Serialización a JSON
 
-Para convertir un modelo a JSON, debe utilizar el método `toJson`. Al igual que `toArray`, el método `toJson` es recursivo, por lo que todos los atributos y relaciones se convertirán a JSON. También puede especificar cualquier opción de codificación JSON que sea [compatible con PHP](https://secure.php.net/manual/en/function.json-encode.php):
+Para convertir un modelo a JSON, debe utilizar el método `toJson`. Al igual que `toArray`, el método `toJson` es recursivo, por lo que todos los atributos y relaciones se convertirán a JSON. También puede especificar cualquier opción de codificación JSON que [admita PHP](https://secure.php.net/manual/en/function.json-encode.php):
 
 ```php
 use App\Models\User;
@@ -126,7 +126,7 @@ class User extends Model
 <a name="temporarily-modifying-attribute-visibility"></a>
 #### Modificación temporal de la visibilidad de atributos
 
-Si desea hacer visibles en una instancia de modelo dada algunos atributos que normalmente están ocultos, puede utilizar los métodos `makeVisible` o `mergeVisible`. El método `makeVisible` devuelve la instancia del modelo:
+Si desea hacer visibles algunos atributos que normalmente están ocultos en una instancia de modelo dada, puede utilizar los métodos `makeVisible` o `mergeVisible`. El método `makeVisible` devuelve la instancia del modelo:
 
 ```php
 return $user->makeVisible('attribute')->toArray();

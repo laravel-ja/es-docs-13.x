@@ -17,7 +17,7 @@ mix.js('resources/js/app.js', 'public/js')
     .postCss('resources/css/app.css', 'public/css');
 ```
 
-Si alguna vez te ha resultado confuso y abrumador empezar con webpack y la compilación de activos, te encantará Laravel Mix. Sin embargo, no es obligatorio utilizarlo al desarrollar tu aplicación; puedes usar libremente cualquier herramienta de pipeline de activos que desees, o incluso ninguna.
+Si alguna vez te ha resultado confuso y abrumador empezar con webpack y la compilación de recursos, te encantará Laravel Mix. Sin embargo, no es obligatorio utilizarlo al desarrollar tu aplicación; puedes usar libremente cualquier herramienta de canalización de recursos que desees, o incluso ninguna.
 
 > [!NOTE]
 > Vite ha reemplazado a Laravel Mix en las nuevas instalaciones de Laravel. Para ver la documentación de Mix, visita el sitio web oficial de [Laravel Mix](https://laravel-mix.com/). Si deseas cambiar a Vite, consulta nuestra [guía de migración a Vite](https://github.com/laravel/vite-plugin/blob/main/UPGRADE.md#migrating-from-laravel-mix-to-vite).

@@ -101,7 +101,7 @@ Si su aplicación utiliza [Horizon](/docs/{{version}}/horizon), Horizon almacena
 <a name="configuring-the-connection-scheme"></a>
 #### Configuración del esquema de conexión
 
-De forma predeterminada, los clientes de Redis utilizarán el esquema `tcp` al conectarse a sus servidores de Redis; sin embargo, puede usar cifrado TLS / SSL especificando una opción de configuración `scheme` en el arreglo de configuración del servidor de Redis:
+De forma predeterminada, los clientes de Redis utilizarán el esquema `tcp` al conectarse a sus servidores de Redis; sin embargo, puede usar cifrado TLS/SSL especificando una opción de configuración `scheme` en el arreglo de configuración del servidor de Redis:
 
 ```php
 'default' => [
@@ -147,7 +147,7 @@ Si su aplicación utiliza un clúster de servidores de Redis, debe definir estos
 ],
 ```
 
-De forma predeterminada, Laravel utilizará la agrupación nativa de Redis en clúster, ya que el valor de configuración `options.cluster` está establecido en `redis`. La agrupación de Redis en clúster es una excelente opción predeterminada, ya que gestiona la conmutación por error de forma elegante.
+De forma predeterminada, Laravel utilizará la agrupación nativa de Redis en clúster, ya que el valor de configuración `options.cluster` está establecido en `redis`. La agrupación de Redis en clúster es una excelente opción predeterminada, ya que gestiona la conmutación por error sin interrupción.
 
 Laravel también admite la fragmentación en el lado del cliente cuando se utiliza Predis. Sin embargo, la fragmentación en el lado del cliente no gestiona la conmutación por error; por lo tanto, es adecuada principalmente para datos en caché transitorios que están disponibles en otro almacén de datos principal.
 
@@ -255,7 +255,7 @@ Laravel reintenta automáticamente una vez los comandos seguros de lectura despu
 ],
 ```
 
-Predis 3.4.0 y versiones posteriores admite la configuración integrada de reintentos y backoff mediante la clase `Retry`. Puede configurar los reintentos mediante la opción `max_retries` y configurar la estrategia de backoff mediante la opción `retry`. La opción `retry` debe ser un arreglo indexado por una de las siguientes clases de estrategia: `NoBackoff`, `EqualBackoff` o `ExponentialBackoff`:
+Predis 3.4.0 y las versiones posteriores admiten la configuración integrada de reintentos y backoff mediante la clase `Retry`. Puede configurar los reintentos mediante la opción `max_retries` y la estrategia de backoff mediante la opción `retry`. La opción `retry` debe ser un arreglo indexado por una de las siguientes clases de estrategia: `NoBackoff`, `EqualBackoff` o `ExponentialBackoff`:
 
 ```php
 use Predis\Retry\Strategy\ExponentialBackoff;
@@ -334,7 +334,7 @@ Los algoritmos de compresión compatibles incluyen: `Redis::COMPRESSION_NONE` (p
 <a name="interacting-with-redis"></a>
 ## Interacción con Redis
 
-Puede interactuar con Redis llamando a varios métodos en la [fachada](/docs/{{version}}/facades) `Redis`. La fachada `Redis` admite métodos dinámicos, lo que significa que puede llamar a cualquier [comando de Redis](https://redis.io/commands) en la fachada y el comando se pasará directamente a Redis. En este ejemplo, llamaremos al comando `GET` de Redis llamando al método `get` en la fachada `Redis`:
+Puede interactuar con Redis mediante distintos métodos de la [fachada](/docs/{{version}}/facades) `Redis`. La fachada `Redis` admite métodos dinámicos, por lo que puede llamar a cualquier [comando de Redis](https://redis.io/commands) y este se enviará directamente a Redis. En este ejemplo, ejecutaremos el comando `GET` de Redis mediante el método `get` de la fachada `Redis`:
 
 ```php
 <?php
@@ -368,7 +368,7 @@ Redis::set('name', 'Taylor');
 $values = Redis::lrange('names', 5, 10);
 ```
 
-Como alternativa, puede pasar comandos al servidor mediante el método `command` de la fachada `Redis`, que acepta el nombre del comando como su primer argumento y un arreglo de valores como su segundo argumento:
+Como alternativa, puede pasar comandos al servidor mediante el método `command` de la fachada `Redis`, que acepta el nombre del comando como primer argumento y un arreglo de valores como segundo argumento:
 
 ```php
 $values = Redis::command('lrange', ['name', 5, 10]);
@@ -377,7 +377,7 @@ $values = Redis::command('lrange', ['name', 5, 10]);
 <a name="using-multiple-redis-connections"></a>
 #### Uso de múltiples conexiones de Redis
 
-El archivo de configuración `config/database.php` de su aplicación le permite definir múltiples conexiones / servidores de Redis. Puede obtener una conexión a una conexión de Redis específica mediante el método `connection` de la fachada `Redis`:
+El archivo de configuración `config/database.php` de tu aplicación permite definir varias conexiones o servidores Redis. Puedes obtener una conexión específica de Redis mediante el método `connection` de la fachada `Redis`:
 
 ```php
 $redis = Redis::connection('connection-name');
@@ -405,7 +405,7 @@ Facades\Redis::transaction(function (Redis $redis) {
 ```
 
 > [!WARNING]
-> Al definir una transacción de Redis, no puede recuperar ningún valor de la conexión de Redis. Recuerde que su transacción se ejecuta como una sola operación atómica y esa operación no se ejecuta hasta que todo su closure haya terminado de ejecutar sus comandos.
+> Al definir una transacción de Redis, no puede recuperar ningún valor de la conexión de Redis. Recuerde que la transacción se ejecuta como una sola operación atómica y no se ejecuta hasta que el closure haya terminado de ejecutar todos sus comandos.
 
 #### Scripts Lua
 
@@ -433,7 +433,7 @@ LUA, 2, 'first-counter', 'second-counter');
 <a name="pipelining-commands"></a>
 ### Canalización de comandos
 
-A veces es posible que necesite ejecutar decenas de comandos de Redis. En lugar de hacer un viaje por la red a su servidor de Redis por cada comando, puede utilizar el método `pipeline`. El método `pipeline` acepta un argumento: un closure que recibe una instancia de Redis. Puede emitir todos sus comandos a esta instancia de Redis y todos se enviarán al servidor de Redis al mismo tiempo para reducir los viajes por la red al servidor. Los comandos seguirán ejecutándose en el orden en que fueron emitidos:
+A veces es posible que necesite ejecutar decenas de comandos de Redis. En lugar de realizar un viaje de ida y vuelta a su servidor de Redis por cada comando, puede utilizar el método `pipeline`. El método `pipeline` acepta un argumento: un closure que recibe una instancia de Redis. Puede emitir todos sus comandos a esta instancia de Redis y todos se enviarán al servidor de Redis al mismo tiempo para reducir los viajes por la red al servidor. Los comandos seguirán ejecutándose en el orden en que fueron emitidos:
 
 ```php
 use Redis;
@@ -451,7 +451,7 @@ Facades\Redis::pipeline(function (Redis $pipe) {
 
 Laravel proporciona una interfaz conveniente para los comandos `publish` y `subscribe` de Redis. Estos comandos de Redis le permiten escuchar mensajes en un "canal" determinado. Puede publicar mensajes en el canal desde otra aplicación, o incluso utilizando otro lenguaje de programación, lo que permite una comunicación sencilla entre aplicaciones y procesos.
 
-Primero, configuremos un listener de canal mediante el método `subscribe`. Colocaremos esta llamada al método dentro de un [comando de Artisan](/docs/{{version}}/artisan), ya que llamar al método `subscribe` inicia un proceso de larga duración:
+Primero, configuremos un escuchador de canal mediante el método `subscribe`. Colocaremos esta llamada al método dentro de un [comando de Artisan](/docs/{{version}}/artisan), ya que llamar al método `subscribe` inicia un proceso de larga duración:
 
 ```php
 <?php

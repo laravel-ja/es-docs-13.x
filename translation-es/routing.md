@@ -33,7 +33,7 @@
 <a name="basic-routing"></a>
 ## Enrutamiento básico
 
-Las rutas más básicas de Laravel aceptan una URI y una clausura, lo que ofrece una forma muy simple y expresiva de definir rutas y comportamiento sin archivos de configuración de enrutamiento complicados:
+Las rutas más básicas de Laravel aceptan una URI y un closure, lo que ofrece una forma muy simple y expresiva de definir rutas y comportamiento sin archivos de configuración de enrutamiento complicados:
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -65,7 +65,7 @@ Si su aplicación también ofrecerá una API sin estado, puede habilitar el enru
 php artisan install:api
 ```
 
-El comando `install:api` instala [Laravel Sanctum](/docs/{{version}}/sanctum), que proporciona un protector de autenticación con token de API sólido y sencillo que se puede utilizar para autenticar a consumidores de API de terceros, SPA o aplicaciones para teléfonos inteligentes. Además, el comando `install:api` crea el archivo `routes/api.php`:
+El comando `install:api` instala [Laravel Sanctum](/docs/{{version}}/sanctum), que proporciona un protector de autenticación con token de API sólido y sencillo que se puede utilizar para autenticar a consumidores de API de terceros, SPA o aplicaciones para dispositivos móviles. Además, el comando `install:api` crea el archivo `routes/api.php`:
 
 ```php
 Route::get('/user', function (Request $request) {
@@ -120,7 +120,7 @@ Route::any('/', function () {
 <a name="dependency-injection"></a>
 #### Inyección de dependencias
 
-Puede indicar mediante tipo cualquier dependencia que su ruta requiera en la firma de la función de devolución de llamada de su ruta. Laravel [contenedor de servicios](/docs/{{version}}/container) resolverá e inyectará automáticamente las dependencias declaradas en la función de devolución de llamada. Por ejemplo, puede indicar mediante tipo la clase `Illuminate\Http\Request` para que la solicitud HTTP actual se inyecte automáticamente en la función de devolución de llamada de su ruta:
+Puede declarar el tipo de cualquier dependencia que su ruta requiera en la firma de la función de devolución de llamada de su ruta. El [contenedor de servicios](/docs/{{version}}/container) de Laravel resolverá e inyectará automáticamente las dependencias declaradas en la función de devolución de llamada. Por ejemplo, puede indicar mediante tipo la clase `Illuminate\Http\Request` para que la solicitud HTTP actual se inyecte automáticamente en la función de devolución de llamada de su ruta:
 
 ```php
 use Illuminate\Http\Request;
@@ -399,7 +399,7 @@ Route::get('/user/{id}', function (string $id) {
 <a name="parameters-encoded-forward-slashes"></a>
 #### Barras inclinadas codificadas
 
-El componente de enrutamiento de Laravel permite que todos los caracteres excepto `/` estén presentes dentro de los valores de los parámetros de ruta. Debe permitir explícitamente que `/` sea parte de su marcador de posición utilizando una expresión regular de condición `where`:
+El componente de enrutamiento de Laravel permite que todos los caracteres excepto `/` estén presentes dentro de los valores de los parámetros de ruta. Debe permitir explícitamente que `/` sea parte de su marcador de posición utilizando una expresión regular en una condición `where`:
 
 ```php
 Route::get('/search/{search}', function (string $search) {
@@ -525,7 +525,7 @@ Route::middleware(['first', 'second'])->group(function () {
 <a name="route-group-controllers"></a>
 ### Controladores
 
-Si un grupo de rutas utiliza todas el mismo [controlador](/docs/{{version}}/controllers), puede utilizar el método `controller` para definir el controlador común para todas las rutas dentro del grupo. Luego, al definir las rutas, solo necesita proporcionar el método del controlador que invocan:
+Si todas las rutas de un grupo utilizan el mismo [controlador](/docs/{{version}}/controllers), puede utilizar el método `controller` para definir el controlador común para todas las rutas dentro del grupo. Luego, al definir las rutas, solo necesita proporcionar el método del controlador que invocan:
 
 ```php
 use App\Http\Controllers\OrderController;
@@ -715,7 +715,7 @@ Route::get('/locations/{location:slug}', [LocationsController::class, 'show'])
 <a name="implicit-enum-binding"></a>
 ### Vinculación implícita de Enum
 
-PHP 8.1 introdujo compatibilidad con los [Enum](https://www.php.net/manual/en/language.enumerations.backed.php). Para complementar esta función, Laravel le permite indicar mediante tipo un [Enum con respaldo de cadena](https://www.php.net/manual/en/language.enumerations.backed.php) en la definición de su ruta y Laravel solo invocará la ruta si ese segmento de ruta corresponde a un valor de Enum válido. De lo contrario, se devolverá automáticamente una respuesta HTTP 404. Por ejemplo, dado el siguiente Enum:
+PHP 8.1 introdujo compatibilidad con los [Enum](https://www.php.net/manual/en/language.enumerations.backed.php). Para complementar esta función, Laravel le permite declarar el tipo de un [Enum respaldado por una cadena](https://www.php.net/manual/en/language.enumerations.backed.php) en la definición de su ruta y Laravel solo invocará la ruta si ese segmento de ruta corresponde a un valor de Enum válido. De lo contrario, se devolverá automáticamente una respuesta HTTP 404. Por ejemplo, dado el siguiente Enum:
 
 ```php
 <?php
@@ -880,7 +880,7 @@ public function boot(): void
 }
 ```
 
-Si la solicitud entrante supera el límite de tasa especificado, Laravel devolverá automáticamente una respuesta con un código de estado HTTP 429. Si desea definir su propia respuesta que debe devolver un límite de tasa, puede utilizar el método `response`:
+Si la solicitud entrante supera el límite de tasa especificado, Laravel devolverá automáticamente una respuesta con un código de estado HTTP 429. Si desea definir una respuesta personalizada que se devuelva cuando se supere un límite de tasa, puede utilizar el método `response`:
 
 ```php
 RateLimiter::for('global', function (Request $request) {
@@ -951,9 +951,9 @@ RateLimiter::for('uploads', function (Request $request) {
 <a name="response-base-rate-limiting"></a>
 #### Limitación de tasa basada en la respuesta
 
-Además de limitar la tasa de las solicitudes entrantes, Laravel le permite limitar la tasa según la respuesta utilizando el método `after`. Esto es útil cuando solo desea contar determinadas respuestas hacia el límite de tasa, como errores de validación, respuestas 404 u otros códigos de estado HTTP específicos.
+Además de limitar la tasa de las solicitudes entrantes, Laravel le permite limitar la tasa según la respuesta utilizando el método `after`. Esto es útil cuando solo desea incluir determinadas respuestas en el cómputo del límite de tasa, como errores de validación, respuestas 404 u otros códigos de estado HTTP específicos.
 
-El método `after` acepta una clausura que recibe la respuesta y debe devolver `true` si la respuesta se debe contar hacia el límite de tasa, o `false` si se debe ignorar. Esto es especialmente útil para prevenir ataques de enumeración limitando las respuestas 404 consecutivas, o permitir que los usuarios reintenten solicitudes que fallan la validación sin agotar su límite de tasa en un endpoint que solo debe limitar las operaciones exitosas:
+El método `after` acepta una clausura que recibe la respuesta y debe devolver `true` si la respuesta debe incluirse en el cómputo del límite de tasa, o `false` si debe ignorarse. Esto es especialmente útil para prevenir ataques de enumeración limitando las respuestas 404 consecutivas, o para permitir que los usuarios reintenten solicitudes que no superan la validación sin agotar su límite de tasa en un endpoint que solo debe limitar las operaciones exitosas:
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;

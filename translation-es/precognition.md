@@ -41,7 +41,7 @@ Route::post('/users', function (StoreUserRequest $request) {
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
-A continuación, debes instalar los helpers de frontend de Laravel Precognition para Vue mediante NPM:
+A continuación, debes instalar las funciones auxiliares de frontend de Laravel Precognition para Vue mediante NPM:
 
 ```shell
 npm install laravel-precognition-vue
@@ -493,7 +493,7 @@ Puedes determinar si una solicitud de envío de formulario está en curso inspec
 <a name="repopulating-old-form-data"></a>
 #### Repoblación de datos anteriores del formulario
 
-En el ejemplo de creación de usuarios comentado anteriormente, estamos usando Precognition para realizar la validación en vivo; sin embargo, estamos realizando un envío tradicional del formulario en el servidor. Por lo tanto, el formulario debe completarse con cualquier entrada "old" y los errores de validación devueltos desde el envío del formulario en el servidor:
+En el ejemplo de creación de usuarios analizado anteriormente, estamos usando Precognition para realizar la validación en vivo; sin embargo, estamos realizando un envío tradicional del formulario en el servidor. Por lo tanto, el formulario debe completarse con cualquier entrada "old" y los errores de validación devueltos desde el envío del formulario en el servidor:
 
 ```html
 <form x-data="{
@@ -643,7 +643,7 @@ form.validateFiles();
 
 Al agregar el middleware `HandlePrecognitiveRequests` a una ruta, debes considerar si hay efectos secundarios en _otros_ middleware que deban omitirse durante una solicitud precognitiva.
 
-Por ejemplo, es posible que tengas un middleware que incremente el número total de "interacciones" que cada usuario tiene con tu aplicación, pero es posible que no quieras que las solicitudes precognitivas se cuenten como una interacción. Para lograrlo, podemos comprobar el método `isPrecognitive` de la solicitud antes de incrementar el contador de interacciones:
+Por ejemplo, es posible que tengas un middleware que incremente el número total de "interacciones" que cada usuario tiene con tu aplicación, pero es posible que no quieras que las solicitudes precognitivas se cuenten como una interacción. Para lograrlo, puedes comprobar el método `isPrecognitive` de la solicitud antes de incrementar el contador de interacciones:
 
 ```php
 <?php
@@ -673,7 +673,7 @@ class InteractionMiddleware
 <a name="testing"></a>
 ## Pruebas
 
-Si deseas realizar solicitudes precognitivas en tus pruebas, `TestCase` de Laravel incluye un helper `withPrecognition` que agregará el encabezado de solicitud `Precognition`.
+Si deseas realizar solicitudes precognitivas en tus pruebas, `TestCase` de Laravel incluye una función auxiliar `withPrecognition` que agregará el encabezado de solicitud `Precognition`.
 
 Además, si deseas afirmar que una solicitud precognitiva fue correcta, por ejemplo, que no devolvió ningún error de validación, puedes usar el método `assertSuccessfulPrecognition` en la respuesta:
 

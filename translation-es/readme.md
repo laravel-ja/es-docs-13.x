@@ -4,4 +4,4 @@ Puedes encontrar la versión en línea de la documentación de Laravel en [https
 
 ## Directrices para contribuciones
 
-Si envía documentación para la **versión estable actual**, envíela a la rama correspondiente. Por ejemplo, la documentación de Laravel 12 debe enviarse a la rama `12.x`. La documentación destinada a la próxima versión de Laravel debe enviarse a la rama `master`.
+Si envías documentación para la **versión estable actual**, envíala a la rama correspondiente. Por ejemplo, la documentación de Laravel 12 debe enviarse a la rama `12.x`. La documentación destinada a la próxima versión de Laravel debe enviarse a la rama `master`.

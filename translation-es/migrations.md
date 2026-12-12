@@ -45,12 +45,12 @@ Laravel usará el nombre de la migración para intentar adivinar el nombre de la
 Si desea especificar una ruta personalizada para la migración generada, puede usar la opción `--path` al ejecutar el comando `make:migration`. La ruta indicada debe ser relativa a la ruta base de su aplicación.
 
 > [!NOTE]
-> Los stub de migración se pueden personalizar mediante la [publicación de stub](/docs/{{version}}/artisan#stub-customization).
+> Los stubs de migración se pueden personalizar mediante la [publicación de stub](/docs/{{version}}/artisan#stub-customization).
 
 <a name="squashing-migrations"></a>
 ### Compactación de migraciones
 
-A medida que construye su aplicación, puede acumular cada vez más migraciones con el tiempo. Esto puede hacer que el directorio `database/migrations` se llene en exceso, con cientos de migraciones potenciales. Si lo desea, puede «comprimir» sus migraciones en un solo archivo SQL. Para comenzar, ejecute el comando `schema:dump`:
+A medida que construye su aplicación, puede acumular cada vez más migraciones con el tiempo. Esto puede hacer que el directorio `database/migrations` se llene en exceso, con cientos de migraciones potenciales. Si lo desea, puede «compactar» sus migraciones en un solo archivo SQL. Para comenzar, ejecute el comando `schema:dump`:
 
 ```shell
 php artisan schema:dump
@@ -59,7 +59,7 @@ php artisan schema:dump
 php artisan schema:dump --prune
 ```
 
-Cuando ejecuta este comando, Laravel escribirá un archivo «schema» en el directorio `database/schema` de su aplicación. El nombre del archivo de esquema corresponderá a la conexión de la base de datos. Ahora, cuando intente migrar su base de datos y no se haya ejecutado ninguna otra migración, Laravel ejecutará primero las sentencias SQL del archivo de esquema de la conexión de base de datos que esté usando. Después de ejecutar las sentencias SQL del archivo de esquema, Laravel ejecutará todas las migraciones restantes que no formaban parte del volcado del esquema.
+Cuando ejecuta este comando, Laravel escribirá un archivo de esquema en el directorio `database/schema` de su aplicación. El nombre del archivo de esquema corresponderá a la conexión de la base de datos. Ahora, cuando intente migrar su base de datos y no se haya ejecutado ninguna otra migración, Laravel ejecutará primero las sentencias SQL del archivo de esquema de la conexión de base de datos que esté usando. Después de ejecutar las sentencias SQL del archivo de esquema, Laravel ejecutará todas las migraciones restantes que no formaban parte del volcado del esquema.
 
 Si las pruebas de su aplicación usan una conexión de base de datos diferente a la que suele usar durante el desarrollo local, debe asegurarse de haber volcado un archivo de esquema usando esa conexión de base de datos para que sus pruebas puedan construir su base de datos. Puede hacerlo después de volcar la conexión de base de datos que suele usar durante el desarrollo local:
 
@@ -68,7 +68,7 @@ php artisan schema:dump
 php artisan schema:dump --database=testing --prune
 ```
 
-Debe confirmar su archivo de esquema de la base de datos en el control de código fuente para que otros desarrolladores nuevos de su equipo puedan crear rápidamente la estructura inicial de la base de datos de su aplicación.
+Debe registrar su archivo de esquema de la base de datos en el control de código fuente para que otros desarrolladores nuevos de su equipo puedan crear rápidamente la estructura inicial de la base de datos de su aplicación.
 
 > [!WARNING]
 > La compactación de migraciones solo está disponible para las bases de datos MariaDB, MySQL, PostgreSQL y SQLite, y utiliza el cliente de línea de comandos de la base de datos.
@@ -137,7 +137,7 @@ public function up(): void
 <a name="skipping-migrations"></a>
 #### Omitir migraciones
 
-A veces, una migración puede estar destinada a admitir una función que aún no está activa y usted no desea que se ejecute todavía. En ese caso, puede definir un método `shouldRun` en la migración. Si el método `shouldRun` devuelve `false`, la migración se omitirá:
+A veces, una migración puede estar destinada a admitir una característica que aún no está activa y usted no desea que se ejecute todavía. En ese caso, puede definir un método `shouldRun` en la migración. Si el método `shouldRun` devuelve `false`, la migración se omitirá:
 
 ```php
 use App\Models\Flight;
@@ -184,7 +184,7 @@ php artisan migrate --pretend
 
 Si está desplegando su aplicación en varios servidores y ejecutando migraciones como parte del proceso de despliegue, probablemente no desee que dos servidores intenten migrar la base de datos al mismo tiempo. Para evitarlo, puede usar la opción `isolated` al invocar el comando `migrate`.
 
-Cuando se proporciona la opción `isolated`, Laravel adquirirá un bloqueo atómico usando el controlador de caché de su aplicación antes de intentar ejecutar sus migraciones. Todos los demás intentos de ejecutar el comando `migrate` mientras se mantenga ese bloqueo no se ejecutarán; sin embargo, el comando terminará con un código de estado de salida correcto:
+Cuando se proporciona la opción `isolated`, Laravel adquirirá un bloqueo atómico usando el controlador de caché de su aplicación antes de intentar ejecutar sus migraciones. Todos los demás intentos de ejecutar el comando `migrate` mientras se mantenga ese bloqueo no se ejecutarán; sin embargo, el comando terminará igualmente con un código de salida correcto:
 
 ```shell
 php artisan migrate --isolated
@@ -238,7 +238,7 @@ php artisan migrate:reset
 <a name="roll-back-migrate-using-a-single-command"></a>
 #### Revertir y migrar con un solo comando
 
-El comando `migrate:refresh` revertirá todas sus migraciones y luego ejecutará el comando `migrate`. Este comando recrea efectivamente toda su base de datos:
+El comando `migrate:refresh` revertirá todas sus migraciones y luego ejecutará el comando `migrate`. Este comando recrea en la práctica toda su base de datos:
 
 ```shell
 php artisan migrate:refresh
@@ -356,7 +356,7 @@ Schema::create('calculations', function (Blueprint $table) {
 });
 ```
 
-Si desea agregar un «comment» a una tabla de la base de datos, puede invocar el método `comment` en la instancia de la tabla. Los comentarios de tabla actualmente solo son compatibles con MariaDB, MySQL y PostgreSQL:
+Si desea agregar un «comentario» a una tabla de la base de datos, puede invocar el método `comment` en la instancia de la tabla. Los comentarios de tabla actualmente solo son compatibles con MariaDB, MySQL y PostgreSQL:
 
 ```php
 Schema::create('calculations', function (Blueprint $table) {
@@ -424,7 +424,7 @@ Schema::table('users', function (Blueprint $table) {
 <a name="available-column-types"></a>
 ### Tipos de columna disponibles
 
-El blueprint del constructor de esquema ofrece una variedad de métodos que corresponden a los diferentes tipos de columnas que puede agregar a las tablas de su base de datos. Cada uno de los métodos disponibles se enumera en la tabla siguiente:
+El objeto Blueprint del constructor de esquema ofrece una variedad de métodos que corresponden a los diferentes tipos de columnas que puede agregar a las tablas de su base de datos. Cada uno de los métodos disponibles se enumera en la tabla siguiente:
 
 <style>
     .collection-method-list > p {
@@ -695,7 +695,7 @@ El método `enum` crea una columna equivalente a `ENUM` con los valores válidos
 $table->enum('difficulty', ['easy', 'hard']);
 ```
 
-Por supuesto, puede usar el método `Enum::cases()` en lugar de definir manualmente una matriz de valores permitidos:
+Por supuesto, puede usar el método `Enum::cases()` en lugar de definir manualmente un arreglo de valores permitidos:
 
 ```php
 use App\Enums\Difficulty;
@@ -901,7 +901,7 @@ $table->mediumText('data')->charset('binary'); // MEDIUMBLOB
 <a name="column-method-morphs"></a>
 #### `morphs()` {.collection-method}
 
-El método `morphs` es un método de conveniencia que agrega una columna equivalente a `{column}_type` de tipo `VARCHAR` y una columna equivalente a `{column}_id`. El tipo de columna de `{column}_id` será `UNSIGNED BIGINT`, `CHAR(36)` o `CHAR(26)` según el tipo de clave del modelo.
+El método `morphs` es un método auxiliar que agrega una columna equivalente a `{column}_type` de tipo `VARCHAR` y una columna equivalente a `{column}_id`. El tipo de columna de `{column}_id` será `UNSIGNED BIGINT`, `CHAR(36)` o `CHAR(26)` según el tipo de clave del modelo.
 
 Este método está pensado para usarse al definir las columnas necesarias para una [relación polimórfica de Eloquent](/docs/{{version}}/eloquent-relationships). En el ejemplo siguiente se crearían las columnas `taggable_type` y `taggable_id`:
 
@@ -1149,7 +1149,7 @@ $table->unsignedTinyInteger('votes');
 <a name="column-method-ulidMorphs"></a>
 #### `ulidMorphs()` {.collection-method}
 
-El método `ulidMorphs` es un método de conveniencia que agrega una columna equivalente a `{column}_type` de tipo `VARCHAR` y una columna equivalente a `{column}_id` `CHAR(26)`.
+El método `ulidMorphs` es un método auxiliar que agrega una columna equivalente a `{column}_type` de tipo `VARCHAR` y una columna equivalente a `{column}_id` de tipo `CHAR(26)`.
 
 Este método está pensado para usarse al definir las columnas necesarias para una [relación polimórfica de Eloquent](/docs/{{version}}/eloquent-relationships) que usan identificadores ULID. En el ejemplo siguiente se crearían las columnas `taggable_type` y `taggable_id`:
 
@@ -1241,7 +1241,7 @@ La tabla siguiente contiene todos los modificadores de columna disponibles. Esta
 | `->charset('utf8mb4')`              | Especificar un conjunto de caracteres para la columna (MariaDB / MySQL). |
 | `->collation('utf8mb4_unicode_ci')` | Especificar una intercalación para la columna. |
 | `->comment('my comment')`           | Agregar un comentario a una columna (MariaDB / MySQL / PostgreSQL). |
-| `->default($value)`                 | Especificar un valor «default» para la columna. |
+| `->default($value)`                 | Especificar un valor predeterminado para la columna. |
 | `->first()`                         | Colocar la columna al principio de la tabla (MariaDB / MySQL). |
 | `->from($integer)`                  | Establecer el valor inicial de un campo autoincrementable (MariaDB / MySQL / PostgreSQL). |
 | `->instant()`                       | Agregar o modificar la columna mediante una operación instantánea (MySQL). |
@@ -1337,7 +1337,7 @@ $table->string('name')->instant()->lock('none');
 <a name="modifying-columns"></a>
 ### Modificación de columnas
 
-El método `change` le permite modificar el tipo y los atributos de las columnas existentes. Por ejemplo, es posible que desee aumentar el tamaño de una columna `string`. Para ver el método `change` en acción, aumentemos el tamaño de la columna `name` de 25 a 50. Para lograrlo, solo tenemos que definir el nuevo estado de la columna y luego llamar al método `change`:
+El método `change` le permite modificar el tipo y los atributos de las columnas existentes. Por ejemplo, es posible que desee aumentar el tamaño de una columna `string`. Para ver el método `change` en acción, aumente el tamaño de la columna `name` de 25 a 50. Para lograrlo, solo debe definir el nuevo estado de la columna y luego llamar al método `change`:
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1428,7 +1428,7 @@ Laravel proporciona varios métodos cómodos relacionados con la eliminación de
 <a name="creating-indexes"></a>
 ### Creación de índices
 
-El constructor de esquema de Laravel admite varios tipos de índices. El ejemplo siguiente crea una nueva columna `email` y especifica que sus valores deben ser únicos. Para crear el índice, podemos encadenar el método `unique` a la definición de la columna:
+El constructor de esquema de Laravel admite varios tipos de índices. El ejemplo siguiente crea una nueva columna `email` y especifica que sus valores deben ser únicos. Para crear el índice, puede encadenar el método `unique` a la definición de la columna:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -1590,7 +1590,7 @@ También se proporciona una sintaxis alternativa y expresiva para estas acciones
 
 | Método | Descripción |
 | ----------------------------- | ------------------------------------------------- |
-| `$table->cascadeOnUpdate();`  | Las actualizaciones deben aplicar la cascada. |
+| `$table->cascadeOnUpdate();`  | Las actualizaciones deben propagarse en cascada. |
 | `$table->restrictOnUpdate();` | Las actualizaciones deben estar restringidas. |
 | `$table->nullOnUpdate();`     | Las actualizaciones deben establecer el valor de la clave foránea en null. |
 | `$table->noActionOnUpdate();` | Sin acción en las actualizaciones. |

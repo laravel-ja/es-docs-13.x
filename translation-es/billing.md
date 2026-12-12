@@ -93,7 +93,7 @@ Primero, instala el paquete de Cashier para Stripe usando el gestor de paquetes 
 composer require laravel/cashier
 ```
 
-Después de instalar el paquete, publica las migraciones de Cashier usando el comando de Artisan `vendor:publish`:
+Después de instalar el paquete, publica las migraciones de Cashier usando el comando Artisan `vendor:publish`:
 
 ```shell
 php artisan vendor:publish --tag="cashier-migrations"
@@ -309,7 +309,7 @@ Route::get('/cart/{cart}/checkout', function (Request $request, Cart $cart) {
 })->name('checkout');
 ```
 
-Como puedes ver en el ejemplo anterior, cuando un usuario inicia el proceso de checkout, proporcionaremos todos los identificadores de precio de Stripe asociados al carrito / pedido al método `checkout`. Por supuesto, tu aplicación es responsable de asociar estos elementos con el "carrito de compras" o el pedido a medida que un cliente los agrega. También proporcionamos el ID del pedido a la sesión de Stripe Checkout mediante el arreglo `metadata`. Por último, hemos agregado la variable de plantilla `CHECKOUT_SESSION_ID` a la ruta de éxito de Checkout. Cuando Stripe redirija a los clientes de nuevo a tu aplicación, esta variable de plantilla se completará automáticamente con el ID de la sesión de Checkout.
+Como puedes ver en el ejemplo anterior, cuando un usuario inicia el proceso de checkout, proporcionaremos todos los identificadores de precio de Stripe asociados al carrito/pedido al método `checkout`. Por supuesto, tu aplicación es responsable de asociar estos elementos con el "carrito de compras" o el pedido a medida que un cliente los agrega. También proporcionamos el ID del pedido a la sesión de Stripe Checkout mediante el arreglo `metadata`. Por último, hemos agregado la variable de plantilla `CHECKOUT_SESSION_ID` a la ruta de éxito de Checkout. Cuando Stripe redirija a los clientes de nuevo a tu aplicación, esta variable de plantilla se completará automáticamente con el ID de la sesión de Checkout.
 
 A continuación, construiremos la ruta de éxito de Checkout. Esta es la ruta a la que se redirigirá a los usuarios después de que su compra se haya completado mediante Stripe Checkout. Dentro de esta ruta, podemos recuperar el ID de la sesión de Stripe Checkout y la instancia asociada de Stripe Checkout para acceder a los metadatos que proporcionamos y actualizar el pedido de nuestro cliente en consecuencia:
 
@@ -370,7 +370,7 @@ Route::get('/subscription-checkout', function (Request $request) {
 });
 ```
 
-Como puedes ver en el ejemplo anterior, redirigiremos al cliente a una sesión de Stripe Checkout que le permitirá suscribirse a nuestro plan Basic. Después de un checkout correcto o una cancelación, el cliente será redirigido de nuevo a la URL que proporcionamos al método `checkout`. Para saber cuándo ha comenzado realmente su suscripción (dado que algunos métodos de pago tardan unos segundos en procesarse), también necesitaremos [configurar la gestión de webhooks de Cashier](#handling-stripe-webhooks).
+Como puedes ver en el ejemplo anterior, redirigiremos al cliente a una sesión de Stripe Checkout que le permitirá suscribirse a nuestro plan Basic. Después de completar el checkout o de una cancelación, el cliente será redirigido de nuevo a la URL que proporcionamos al método `checkout`. Para saber cuándo ha comenzado realmente su suscripción (dado que algunos métodos de pago tardan unos segundos en procesarse), también necesitaremos [configurar la gestión de webhooks de Cashier](#handling-stripe-webhooks).
 
 Ahora que los clientes pueden iniciar suscripciones, necesitamos restringir ciertas partes de nuestra aplicación para que solo puedan acceder a ellas los usuarios suscritos. Por supuesto, siempre podemos determinar el estado actual de suscripción de un usuario mediante el método `subscribed` proporcionado por el trait `Billable` de Cashier:
 
@@ -512,13 +512,13 @@ $stripeCustomer = $user->updateStripeCustomer($options);
 <a name="balances"></a>
 ### Saldos
 
-Stripe te permite acreditar o debitar el "saldo" de un cliente. Más adelante, este saldo se acreditará o debitará en las nuevas facturas. Para consultar el saldo total del cliente, puedes usar el método `balance` disponible en tu modelo facturable. El método `balance` devolverá una representación en cadena con formato del saldo en la moneda del cliente:
+Stripe te permite acreditar o debitar el "saldo" de un cliente. Más adelante, este saldo se acreditará o debitará en las nuevas facturas. Para consultar el saldo total del cliente, puedes usar el método `balance` disponible en tu modelo facturable. El método `balance` devolverá el saldo formateado como cadena en la moneda del cliente:
 
 ```php
 $balance = $user->balance();
 ```
 
-Para acreditar el saldo de un cliente, puedes proporcionar un valor al método `creditBalance`. Si lo deseas, también puedes proporcionar una descripción:
+Para abonar el saldo de un cliente, puedes proporcionar un valor al método `creditBalance`. Si lo deseas, también puedes proporcionar una descripción:
 
 ```php
 $user->creditBalance(500, 'Premium customer top-up.');
@@ -579,7 +579,7 @@ $user->deleteTaxId('txi_belgium');
 
 Normalmente, cuando los usuarios de tu aplicación actualizan su nombre, dirección de correo electrónico u otra información que Stripe también almacena, debes informar a Stripe de las actualizaciones. Al hacerlo, la copia de la información en Stripe quedará sincronizada con la de tu aplicación.
 
-Para automatizar esto, puedes definir un listener de eventos en tu modelo facturable que reaccione al evento `updated` del modelo. A continuación, dentro de tu listener de eventos, puedes invocar el método `syncStripeCustomerDetails` en el modelo:
+Para automatizar esto, puedes definir un escuchador de eventos en tu modelo facturable que reaccione al evento `updated` del modelo. A continuación, dentro de tu escuchador de eventos, puedes invocar el método `syncStripeCustomerDetails` en el modelo:
 
 ```php
 use App\Models\User;
@@ -598,7 +598,7 @@ protected static function booted(): void
 }
 ```
 
-Ahora, cada vez que se actualice tu modelo de cliente, su información se sincronizará con Stripe. Por comodidad, Cashier sincronizará automáticamente la información de tu cliente con Stripe en el momento inicial de creación del cliente.
+Ahora, cada vez que se actualice tu modelo de cliente, su información se sincronizará con Stripe. Por comodidad, Cashier sincronizará automáticamente la información de tu cliente con Stripe cuando el cliente se crea por primera vez.
 
 Puedes personalizar las columnas usadas para sincronizar la información del cliente con Stripe sobrescribiendo varios métodos proporcionados por Cashier. Por ejemplo, puedes sobrescribir el método `stripeName` para personalizar el atributo que debe considerarse el "nombre" del cliente cuando Cashier sincroniza la información del cliente con Stripe:
 
@@ -780,7 +780,7 @@ A continuación, monta el Payment Element y confirma el pago:
 </script>
 ```
 
-Después de la redirección, puedes usar el parámetro de cadena de consulta `payment_intent` para recuperar el pedido correspondiente y el Payment Intent. Antes de procesar el pedido, debes verificar que el pedido pertenece al cliente autenticado y que el Payment Intent pertenece al cliente autenticado y ha tenido éxito:
+Después de la redirección, puedes usar el parámetro de cadena de consulta `payment_intent` para recuperar el pedido correspondiente y el Payment Intent. Antes de procesar el pedido, debes verificar que el pedido pertenece al cliente autenticado y que el Payment Intent pertenece al cliente autenticado y se ha completado correctamente:
 
 ```php
 use App\Models\Order;
@@ -959,7 +959,7 @@ En lugar de cobrar automáticamente los pagos recurrentes de un cliente, puedes 
 $user->newSubscription('default', 'price_monthly')->createAndSendInvoice();
 ```
 
-El tiempo que un cliente tiene para pagar su factura antes de que se cancele su suscripción lo determina la opción `days_until_due`. De forma predeterminada, es de 30 días; sin embargo, puedes proporcionar un valor específico para esta opción si lo deseas:
+El plazo que un cliente tiene para pagar su factura antes de que se cancele su suscripción se determina con la opción `days_until_due`. De forma predeterminada, es de 30 días; sin embargo, puedes proporcionar un valor específico para esta opción si lo deseas:
 
 ```php
 $user->newSubscription('default', 'price_monthly')->createAndSendInvoice([], [
@@ -1089,7 +1089,7 @@ Por último, siempre debes asegurarte de agregar solo una suscripción activa po
 <a name="checking-subscription-status"></a>
 ### Comprobación del estado de la suscripción
 
-Una vez que un cliente está suscrito a tu aplicación, puedes comprobar fácilmente el estado de su suscripción usando varios métodos cómodos. Primero, el método `subscribed` devuelve `true` si el cliente tiene una suscripción activa, incluso si la suscripción se encuentra actualmente dentro de su período de prueba. El método `subscribed` acepta el tipo de la suscripción como su primer argumento:
+Una vez que un cliente está suscrito a tu aplicación, puedes comprobar fácilmente el estado de su suscripción usando varios métodos prácticos. Primero, el método `subscribed` devuelve `true` si el cliente tiene una suscripción activa, incluso si la suscripción se encuentra actualmente dentro de su período de prueba. El método `subscribed` acepta el tipo de la suscripción como su primer argumento:
 
 ```php
 if ($user->subscribed('default')) {
@@ -1200,7 +1200,7 @@ if ($user->subscription('default')->ended()) {
 <a name="incomplete-and-past-due-status"></a>
 #### Estado incompleto y vencido
 
-Si una suscripción requiere una acción de pago secundaria después de su creación, la suscripción se marcará como `incomplete`. Los estados de suscripción se almacenan en la columna `stripe_status` de la tabla de base de datos `subscriptions` de Cashier.
+Si una suscripción requiere una acción de pago secundaria después de su creación, la suscripción se marcará como `incomplete`. Los estados de suscripción se almacenan en la columna `stripe_status` de la tabla de la base de datos `subscriptions` de Cashier.
 
 Del mismo modo, si se requiere una acción de pago secundaria al cambiar precios, la suscripción se marcará como `past_due`. Cuando tu suscripción se encuentra en cualquiera de estos estados, no estará activa hasta que el cliente haya confirmado su pago. Determinar si una suscripción tiene un pago incompleto puede lograrse usando el método `hasIncompletePayment` en el modelo facturable o en una instancia de suscripción:
 
@@ -1352,7 +1352,7 @@ Para obtener más información sobre las cantidades de suscripción, consulta la
 <a name="quantities-for-subscription-with-multiple-products"></a>
 #### Cantidades para suscripciones con varios productos
 
-Si tu suscripción es una [suscripción con varios productos](#subscriptions-with-multiple-products), debes pasar el ID del precio cuya cantidad deseas incrementar o decrementar como el segundo argumento a los métodos de incremento / decremento:
+Si tu suscripción es una [suscripción con varios productos](#subscriptions-with-multiple-products), debes pasar el ID del precio cuya cantidad deseas incrementar o decrementar como el segundo argumento a los métodos de incremento/decremento:
 
 ```php
 $user->subscription('default')->incrementQuantity(1, 'price_chat');
@@ -1434,7 +1434,7 @@ $user->subscription('default')->swap(['price_pro', 'price_chat']);
 
 Al ejecutar el ejemplo anterior, el elemento de suscripción subyacente con el `price_basic` se elimina y el que tiene el `price_chat` se conserva. Además, se crea un nuevo elemento de suscripción para el `price_pro`.
 
-También puedes especificar opciones de elementos de suscripción pasando un arreglo de pares clave / valor al método `swap`. Por ejemplo, es posible que necesites especificar las cantidades de los precios de la suscripción:
+También puedes especificar opciones de elementos de suscripción pasando un arreglo de pares clave/valor al método `swap`. Por ejemplo, es posible que necesites especificar las cantidades de los precios de la suscripción:
 
 ```php
 $user = User::find(1);
@@ -1458,7 +1458,7 @@ $user->subscription('default')
 <a name="proration"></a>
 #### Prorrateo
 
-De forma predeterminada, Stripe prorrateará los cargos al agregar o eliminar precios de una suscripción con varios productos. Si deseas hacer un ajuste de precio sin prorrateo, debes encadenar el método `noProrate` a tu operación de precio:
+De forma predeterminada, Stripe prorrateará los cargos al agregar o eliminar precios de una suscripción con varios productos. Si deseas hacer un ajuste de precio sin prorrateo, debes añadir el método `noProrate` a tu operación de precio:
 
 ```php
 $user->subscription('default')->noProrate()->removePrice('price_chat');
@@ -1653,13 +1653,13 @@ public function priceTaxRates(): array
 <a name="syncing-tax-rates"></a>
 #### Sincronización de tasas impositivas
 
-Al cambiar los ID de tasas impositivas codificados que devuelve el método `taxRates`, las configuraciones impositivas de cualquier suscripción existente del usuario permanecerán iguales. Si deseas actualizar el valor impositivo de las suscripciones existentes con los nuevos valores de `taxRates`, debes llamar al método `syncTaxRates` en la instancia de suscripción del usuario:
+Al cambiar los ID de tasas impositivas definidos en el código que devuelve el método `taxRates`, las configuraciones impositivas de cualquier suscripción existente del usuario permanecerán iguales. Si deseas actualizar el valor impositivo de las suscripciones existentes con los nuevos valores de `taxRates`, debes llamar al método `syncTaxRates` en la instancia de suscripción del usuario:
 
 ```php
 $user->subscription('default')->syncTaxRates();
 ```
 
-Esto también sincronizará cualquier tasa impositiva de elementos para una suscripción con varios productos. Si tu aplicación está ofreciendo suscripciones con varios productos, debes asegurarte de que tu modelo facturable implemente el método `priceTaxRates` [discutido anteriormente](#subscription-taxes).
+Esto también sincronizará cualquier tasa impositiva de elementos para una suscripción con varios productos. Si tu aplicación está ofreciendo suscripciones con varios productos, debes asegurarte de que tu modelo facturable implemente el método `priceTaxRates` [analizado anteriormente](#subscription-taxes).
 
 <a name="tax-exemption"></a>
 #### Exención fiscal
@@ -1727,7 +1727,7 @@ Si deseas cancelar una suscripción inmediatamente, llama al método `cancelNow`
 $user->subscription('default')->cancelNow();
 ```
 
-Si deseas cancelar una suscripción inmediatamente y facturar cualquier uso medido restante no facturado o nuevos elementos de factura de prorrateo pendientes, llama al método `cancelNowAndInvoice` en la suscripción del usuario:
+Si deseas cancelar una suscripción inmediatamente y facturar el uso medido restante que no se haya facturado o los nuevos elementos de factura de prorrateo pendientes, llama al método `cancelNowAndInvoice` en la suscripción del usuario:
 
 ```php
 $user->subscription('default')->cancelNowAndInvoice();
@@ -1863,7 +1863,7 @@ $user = User::find(1);
 $user->newSubscription('default', 'price_monthly')->create($paymentMethod);
 ```
 
-Para recuperar la fecha de finalización de la prueba del usuario, puedes usar el método `trialEndsAt`. Este método devolverá una instancia de fecha de Carbon si un usuario está en prueba o `null` si no lo está. También puedes pasar un parámetro opcional de tipo de suscripción si deseas obtener la fecha de finalización de la prueba para una suscripción específica distinta de la predeterminada:
+Para recuperar la fecha de finalización de la prueba del usuario, puedes usar el método `trialEndsAt`. Este método devolverá una instancia de Carbon si un usuario está en prueba o `null` si no lo está. También puedes pasar un parámetro opcional de tipo de suscripción si deseas obtener la fecha de finalización de la prueba para una suscripción específica distinta de la predeterminada:
 
 ```php
 if ($user->onTrial()) {
@@ -1969,7 +1969,7 @@ Cashier gestiona automáticamente las cancelaciones de suscripciones por cargos 
 - `Laravel\Cashier\Events\WebhookReceived`
 - `Laravel\Cashier\Events\WebhookHandled`
 
-Ambos eventos contienen la carga completa del webhook de Stripe. Por ejemplo, si deseas gestionar el webhook `invoice.payment_succeeded`, puedes registrar un [listener](/docs/{{version}}/events#defining-listeners) que gestionará el evento:
+Ambos eventos contienen la carga completa del webhook de Stripe. Por ejemplo, si deseas gestionar el webhook `invoice.payment_succeeded`, puedes registrar un [escuchador](/docs/{{version}}/events#defining-listeners) que gestionará el evento:
 
 ```php
 <?php
@@ -2019,7 +2019,7 @@ Route::post('/purchase', function (Request $request) {
 });
 ```
 
-El método `charge` acepta un arreglo como su tercer argumento, lo que te permite pasar cualquier opción deseada a la creación subyacente del Payment Intent de Stripe. Puedes encontrar más información sobre las opciones disponibles al crear Payment Intents en la [documentación de Stripe](https://stripe.com/docs/api/payment_intents/create):
+El método `charge` acepta un arreglo como su tercer argumento, lo que te permite pasar las opciones que desees a la creación subyacente del Payment Intent de Stripe. Puedes encontrar más información sobre las opciones disponibles al crear Payment Intents en la [documentación de Stripe](https://stripe.com/docs/api/payment_intents/create):
 
 ```php
 $user->charge(100, $paymentMethod, [
@@ -2057,7 +2057,7 @@ En ocasiones, es posible que necesites hacer un cargo único y ofrecer una factu
 $user->invoicePrice('price_tshirt', 5);
 ```
 
-La factura se cobrará inmediatamente contra el método de pago predeterminado del usuario. El método `invoicePrice` también acepta un arreglo como su tercer argumento. Este arreglo contiene las opciones de facturación del elemento de factura. El cuarto argumento aceptado por el método también es un arreglo que debe contener las opciones de facturación de la factura en sí:
+La factura se cargará inmediatamente al método de pago predeterminado del usuario. El método `invoicePrice` también acepta un arreglo como su tercer argumento. Este arreglo contiene las opciones de facturación del elemento de factura. El cuarto argumento aceptado por el método también es un arreglo que debe contener las opciones de facturación de la factura en sí:
 
 ```php
 $user->invoicePrice('price_tshirt', 5, [
@@ -2086,12 +2086,12 @@ $user->invoiceFor('One Time Fee', 500);
 Aunque el método `invoiceFor` está disponible para que lo uses, se recomienda que uses los métodos `invoicePrice` y `tabPrice` con precios predefinidos. Al hacerlo, tendrás acceso a mejores análisis y datos dentro de tu panel de Stripe sobre tus ventas por producto.
 
 > [!WARNING]
-> Los métodos `invoice`, `invoicePrice` e `invoiceFor` crearán una factura de Stripe que reintentará los intentos de facturación fallidos. Si no deseas que las facturas reintenten cargos fallidos, deberás cerrarlas usando la API de Stripe después del primer cargo fallido.
+> Los métodos `invoice`, `invoicePrice` e `invoiceFor` crearán una factura de Stripe que reintentará los cobros fallidos. Si no deseas que las facturas reintenten cargos fallidos, deberás cerrarlas usando la API de Stripe después del primer cargo fallido.
 
 <a name="creating-payment-intents"></a>
 ### Creación de Payment Intents
 
-Puedes crear un nuevo Payment Intent de Stripe invocando el método `pay` en una instancia de modelo facturable. Llamar a este método creará un Payment Intent envuelto en una instancia de `Laravel\Cashier\Payment`:
+Puedes crear un nuevo Payment Intent de Stripe invocando el método `pay` en una instancia de modelo facturable. Llamar a este método creará un Payment Intent encapsulado en una instancia de `Laravel\Cashier\Payment`:
 
 ```php
 use Illuminate\Http\Request;
@@ -2105,7 +2105,7 @@ Route::post('/pay', function (Request $request) {
 });
 ```
 
-Después de crear el Payment Intent, puedes devolver el secreto del cliente al frontend de tu aplicación para que el usuario pueda completar el pago en su navegador. Para leer más sobre la creación de flujos de pago completos usando Payment Intents de Stripe, consulta la [documentación de Stripe](https://stripe.com/docs/payments/accept-a-payment?platform=web).
+Después de crear el Payment Intent, puedes devolver el secreto de cliente al frontend de tu aplicación para que el usuario pueda completar el pago en su navegador. Para leer más sobre la creación de flujos de pago completos usando Payment Intents de Stripe, consulta la [documentación de Stripe](https://stripe.com/docs/payments/accept-a-payment?platform=web).
 
 Al usar el método `pay`, los métodos de pago predeterminados activados en tu panel de Stripe estarán disponibles para el cliente. Alternativamente, si solo deseas permitir que se usen algunos métodos de pago específicos, puedes usar el método `payWith`:
 
@@ -2275,7 +2275,7 @@ Una vez que hayas implementado el contrato del renderizador de facturas, debes a
 <a name="checkout"></a>
 ## Checkout
 
-Cashier Stripe también ofrece compatibilidad con [Stripe Checkout](https://stripe.com/payments/checkout). Stripe Checkout elimina las complicaciones de implementar páginas personalizadas para aceptar pagos proporcionando una página de pago alojada y pre construida.
+Cashier Stripe también ofrece compatibilidad con [Stripe Checkout](https://stripe.com/payments/checkout). Stripe Checkout elimina las complicaciones de implementar páginas personalizadas para aceptar pagos proporcionando una página de pago alojada y preconstruida.
 
 La siguiente documentación contiene información sobre cómo empezar a usar Stripe Checkout con Cashier. Para obtener más información sobre Stripe Checkout, también deberías considerar revisar [la documentación propia de Stripe sobre Checkout](https://stripe.com/docs/payments/checkout).
 
@@ -2571,7 +2571,7 @@ Puedes consultar la [documentación de la API de Stripe](https://stripe.com/docs
 <a name="strong-customer-authentication"></a>
 ## Autenticación reforzada del cliente
 
-Si tu negocio o uno de tus clientes tiene su sede en Europa, deberás cumplir las regulaciones de Autenticación Reforzada del Cliente (SCA) de la UE. Estas regulaciones fueron impuestas en septiembre de 2019 por la Unión Europea para prevenir el fraude en los pagos. Afortunadamente, Stripe y Cashier están preparados para crear aplicaciones compatibles con SCA.
+Si tu negocio o uno de tus clientes tiene su sede en Europa, deberás cumplir con las regulaciones de Autenticación Reforzada del Cliente (SCA) de la UE. Estas regulaciones fueron impuestas en septiembre de 2019 por la Unión Europea para prevenir el fraude en los pagos. Afortunadamente, Stripe y Cashier están preparados para crear aplicaciones compatibles con SCA.
 
 > [!NOTE]
 > Antes de empezar, revisa [la guía de Stripe sobre PSD2 y SCA](https://stripe.com/guides/strong-customer-authentication) así como su [documentación sobre las nuevas API de SCA](https://stripe.com/docs/strong-customer-authentication).
@@ -2586,7 +2586,7 @@ Las pantallas de confirmación de pago presentadas por Stripe o Cashier pueden a
 <a name="incomplete-and-past-due-state"></a>
 #### Estado incompleto y vencido
 
-Cuando un pago necesita una confirmación adicional, la suscripción permanecerá en estado `incomplete` o `past_due` según lo indicado por su columna de base de datos `stripe_status`. Cashier activará automáticamente la suscripción del cliente tan pronto como se complete la confirmación del pago y tu aplicación sea notificada por Stripe mediante webhook de su finalización.
+Cuando un pago necesita una confirmación adicional, la suscripción permanecerá en estado `incomplete` o `past_due` según lo indicado por su columna de la base de datos `stripe_status`. Cashier activará automáticamente la suscripción del cliente tan pronto como se complete la confirmación del pago y tu aplicación sea notificada por Stripe mediante webhook de su finalización.
 
 Para obtener más información sobre los estados `incomplete` y `past_due`, consulta [nuestra documentación adicional sobre estos estados](#incomplete-and-past-due-status).
 
@@ -2602,12 +2602,12 @@ CASHIER_PAYMENT_NOTIFICATION=Laravel\Cashier\Notifications\ConfirmPayment
 Para asegurarte de que las notificaciones de confirmación de pago fuera de sesión se entreguen, verifica que [los webhooks de Stripe estén configurados](#handling-stripe-webhooks) para tu aplicación y que el webhook `invoice.payment_action_required` esté activado en tu panel de Stripe. Además, tu modelo `Billable` también debería usar el trait `Illuminate\Notifications\Notifiable` de Laravel.
 
 > [!WARNING]
-> Las notificaciones se enviarán incluso cuando los clientes estén realizando manualmente un pago que requiere confirmación adicional. Lamentablemente, Stripe no tiene forma de saber que el pago se hizo manualmente o "fuera de sesión". Pero, un cliente simplemente verá un mensaje de "Pago correcto" si visita la página de pago después de haber confirmado ya su pago. No se permitirá que un cliente confirme accidentalmente el mismo pago dos veces e incurra en un segundo cargo accidental.
+> Las notificaciones se enviarán incluso cuando los clientes estén realizando manualmente un pago que requiere confirmación adicional. Lamentablemente, Stripe no tiene forma de saber que el pago se hizo manualmente o "fuera de sesión". Pero, un cliente simplemente verá un mensaje de "Pago correcto" si visita la página de pago después de haber confirmado ya su pago. No se permitirá que un cliente confirme accidentalmente el mismo pago dos veces y sufra un segundo cargo accidental.
 
 <a name="stripe-sdk"></a>
 ## SDK de Stripe
 
-Muchos de los objetos de Cashier son envoltorios alrededor de objetos del SDK de Stripe. Si deseas interactuar directamente con los objetos de Stripe, puedes recuperarlos cómodamente usando el método `asStripe`:
+Muchos de los objetos de Cashier encapsulan objetos del SDK de Stripe. Si deseas interactuar directamente con los objetos de Stripe, puedes recuperarlos cómodamente usando el método `asStripe`:
 
 ```php
 $stripeSubscription = $subscription->asStripeSubscription();
@@ -2634,7 +2634,7 @@ $prices = Cashier::stripe()->prices->all();
 <a name="testing"></a>
 ## Pruebas
 
-Al probar una aplicación que usa Cashier, puedes simular las solicitudes HTTP reales a la API de Stripe; sin embargo, esto requiere que reimplementes parcialmente el comportamiento propio de Cashier. Por lo tanto, recomendamos permitir que tus pruebas accedan a la API real de Stripe. Aunque esto es más lento, proporciona más confianza de que tu aplicación funciona como se espera y cualquier prueba lenta puede colocarse dentro de su propio grupo de pruebas de Pest / PHPUnit.
+Al probar una aplicación que usa Cashier, puedes simular las solicitudes HTTP reales a la API de Stripe; sin embargo, esto requiere que reimplementes parcialmente el comportamiento propio de Cashier. Por lo tanto, recomendamos permitir que tus pruebas accedan a la API real de Stripe. Aunque esto es más lento, proporciona más confianza de que tu aplicación funciona como se espera y cualquier prueba lenta puede colocarse dentro de su propio grupo de pruebas de Pest/PHPUnit.
 
 Al realizar pruebas, recuerda que el propio Cashier ya tiene una excelente suite de pruebas, por lo que solo debes centrarte en probar el flujo de suscripción y pago de tu propia aplicación y no cada comportamiento subyacente de Cashier.
 
@@ -2644,7 +2644,7 @@ Para empezar, agrega la versión de **prueba** de tu secreto de Stripe a tu arch
 <env name="STRIPE_SECRET" value="sk_test_<your-key>"/>
 ```
 
-Ahora, cada vez que interactúes con Cashier durante las pruebas, enviará solicitudes reales a la API a tu entorno de pruebas de Stripe. Por comodidad, debes completar previamente tu cuenta de pruebas de Stripe con suscripciones / precios que puedas usar durante las pruebas.
+Ahora, cada vez que interactúes con Cashier durante las pruebas, enviará solicitudes reales a la API a tu entorno de pruebas de Stripe. Por comodidad, debes completar previamente tu cuenta de pruebas de Stripe con suscripciones/precios que puedas usar durante las pruebas.
 
 > [!NOTE]
 > Para probar una variedad de escenarios de facturación, como denegaciones y fallos de tarjetas de crédito, puedes usar la amplia gama de [números y tokens de tarjeta de prueba](https://stripe.com/docs/testing) proporcionados por Stripe.

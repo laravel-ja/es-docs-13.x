@@ -35,7 +35,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-[Laravel Pennant](https://github.com/laravel/pennant) es un paquete sencillo y ligero de indicadores de funcionalidad, sin extras innecesarios. Los indicadores de funcionalidad permiten lanzar gradualmente nuevas funcionalidades de la aplicación con confianza, probar diseños de interfaz A/B, complementar una estrategia de desarrollo basada en trunk y mucho más.
+[Laravel Pennant](https://github.com/laravel/pennant) es un paquete sencillo y ligero de marcas de funcionalidades, sin extras innecesarios. Las marcas de funcionalidades permiten lanzar gradualmente nuevas funcionalidades de la aplicación con confianza, probar diseños de interfaz A/B, complementar una estrategia de desarrollo basada en trunk y mucho más.
 
 <a name="installation"></a>
 ## Instalación
@@ -52,7 +52,7 @@ A continuación, debe publicar los archivos de configuración y migración de Pe
 php artisan vendor:publish --provider="Laravel\Pennant\PennantServiceProvider"
 ```
 
-Finalmente, debe ejecutar las migraciones de la base de datos de su aplicación. Esto creará una tabla `features` que Pennant utiliza para alimentar su driver `database`:
+Finalmente, debe ejecutar las migraciones de la base de datos de su aplicación. Esto creará una tabla `features` que Pennant utiliza como base de su controlador `database`:
 
 ```shell
 php artisan migrate
@@ -70,7 +70,7 @@ Pennant incluye compatibilidad para guardar los valores resueltos de los indicad
 
 Para definir una funcionalidad, puede usar el método `define` que ofrece la fachada `Feature`. Deberá indicar un nombre para la funcionalidad, así como una clausura que se invocará para resolver su valor inicial.
 
-Normalmente, las funcionalidades se definen en un proveedor de servicios con la fachada `Feature`. La clausura recibirá el "ámbito" de la comprobación de la funcionalidad. Por lo general, el ámbito es el usuario autenticado actualmente. En este ejemplo, definiremos una funcionalidad para lanzar gradualmente una nueva API a los usuarios de nuestra aplicación:
+Normalmente, las funcionalidades se definen en un proveedor de servicios con la fachada `Feature`. La clausura recibirá el "ámbito" de la comprobación de la funcionalidad. Por lo general, el ámbito es el usuario autenticado actualmente. En este ejemplo, definirá una funcionalidad para lanzar gradualmente una nueva API a los usuarios de su aplicación:
 
 ```php
 <?php
@@ -102,9 +102,9 @@ Como se puede observar, tenemos las siguientes reglas para nuestra funcionalidad
 
 - Todos los miembros del equipo interno deberían estar usando la nueva API.
 - Ningún cliente de alto tráfico debería estar usando la nueva API.
-- En caso contrario, la funcionalidad debería asignarse aleatoriamente a los usuarios con una probabilidad de 1 entre 100 de estar activa.
+- De lo contrario, la funcionalidad se asignará aleatoriamente a los usuarios, con una probabilidad de 1 entre 100 de que esté activa.
 
-La primera vez que se compruebe la funcionalidad `new-api` para un usuario determinado, el driver de almacenamiento guardará el resultado de la clausura. La siguiente vez que se compruebe la funcionalidad para el mismo usuario, el valor se obtendrá del almacenamiento y la clausura no se invocará.
+La primera vez que se compruebe la funcionalidad `new-api` para un usuario determinado, el driver de almacenamiento guardará el resultado del closure. La siguiente vez que se compruebe la funcionalidad para el mismo usuario, el valor se obtendrá del almacenamiento y el closure no se invocará.
 
 Por comodidad, si la definición de una funcionalidad solo devuelve una lotería, puede omitir por completo la clausura:
 
@@ -113,7 +113,7 @@ Por comodidad, si la definición de una funcionalidad solo devuelve una lotería
 <a name="class-based-features"></a>
 ### Funcionalidades basadas en clases
 
-Pennant también permite definir funcionalidades basadas en clases. A diferencia de las definiciones basadas en clausuras, no es necesario registrar una funcionalidad basada en clases en un proveedor de servicios. Para crear una funcionalidad basada en clases, puede invocar el comando de Artisan `pennant:feature`. De forma predeterminada, la clase de la funcionalidad se colocará en el directorio `app/Features` de su aplicación:
+Pennant también permite definir funcionalidades basadas en clases. A diferencia de las definiciones basadas en clausuras, no es necesario registrar una funcionalidad basada en clases en un proveedor de servicios. Para crear una funcionalidad basada en clases, puede invocar el comando Artisan `pennant:feature`. De forma predeterminada, la clase de la funcionalidad se colocará en el directorio `app/Features` de su aplicación:
 
 ```shell
 php artisan pennant:feature NewApi
@@ -178,7 +178,7 @@ class NewApi
 <a name="checking-features"></a>
 ## Comprobación de funcionalidades
 
-Para determinar si una funcionalidad está activa, puede usar el método `active` de la fachada `Feature`. De forma predeterminada, las funcionalidades se comprueban con el usuario autenticado actualmente:
+Para determinar si una funcionalidad está activa, puede usar el método `active` de la fachada `Feature`. De forma predeterminada, las funcionalidades se comprueban para el usuario autenticado actualmente:
 
 ```php
 <?php
@@ -269,7 +269,7 @@ class PodcastController
 <a name="conditional-execution"></a>
 ### Ejecución condicional
 
-El método `when` puede usarse para ejecutar con fluidez una clausura determinada si una funcionalidad está activa. Además, puede indicarse una segunda clausura, que se ejecutará si la funcionalidad está inactiva:
+El método `when` puede usarse para ejecutar de forma fluida un closure determinado si una funcionalidad está activa. Además, puede indicarse un segundo closure, que se ejecutará si la funcionalidad está inactiva:
 
 ```php
 <?php
@@ -425,7 +425,7 @@ public function boot(): void
 
 A veces puede ser útil realizar algunas comprobaciones en memoria antes de obtener el valor almacenado de una funcionalidad determinada. Suponga que está desarrollando una nueva API detrás de un indicador de funcionalidad y desea poder deshabilitar la nueva API sin perder ninguno de los valores resueltos de la funcionalidad en el almacenamiento. Si detecta un error en la nueva API, podría deshabilitarla fácilmente para todos excepto para los miembros del equipo interno, corregir el error y luego volver a habilitar la nueva API para los usuarios que anteriormente tenían acceso a la funcionalidad.
 
-Puede lograrlo con el método `before` de una [funcionalidad basada en clases](#class-based-features). Cuando está presente, el método `before` siempre se ejecuta en memoria antes de obtener el valor del almacenamiento. Si el método devuelve un valor distinto de `null`, ese valor se utilizará en lugar del valor almacenado de la funcionalidad durante el resto de la solicitud:
+Puede lograrlo con el método `before` de una [funcionalidad basada en clases](#class-based-features). Cuando está presente, el método `before` siempre se ejecuta en memoria antes de obtener el valor del almacenamiento. Si el método devuelve un valor distinto de `null`, ese valor se utilizará en lugar del valor almacenado de la funcionalidad durante toda la solicitud:
 
 ```php
 <?php
@@ -551,7 +551,7 @@ if (Feature::for($user->team)->active('billing-v2')) {
 <a name="global-scope"></a>
 ### Ámbito global
 
-Para comprobar o interactuar con una funcionalidad usando un ámbito global, independientemente del resolver de ámbito predeterminado configurado, use el método `globally`. Esto es útil para indicadores de funcionalidad de toda la aplicación, como habilitar temporalmente el comportamiento de mantenimiento o lanzar una funcionalidad a todos los usuarios:
+Para comprobar o interactuar con una funcionalidad usando un ámbito global, independientemente del mecanismo de resolución de ámbito predeterminado configurado, use el método `globally`. Esto es útil para indicadores de funcionalidad de toda la aplicación, como habilitar temporalmente el comportamiento de mantenimiento o lanzar una funcionalidad a todos los usuarios:
 
 ```php
 Feature::globally()->active('new-api');
@@ -562,7 +562,7 @@ Feature::globally()->activate('new-api');
 <a name="default-scope"></a>
 ### Ámbito predeterminado
 
-También es posible personalizar el ámbito predeterminado que Pennant utiliza para comprobar las funcionalidades. Por ejemplo, tal vez todas sus funcionalidades se comprueben con el equipo del usuario autenticado actualmente en lugar de con el usuario. En lugar de tener que llamar a `Feature::for($user->team)` cada vez que comprueba una funcionalidad, puede especificar el equipo como ámbito predeterminado. Normalmente, esto debe hacerse en uno de los proveedores de servicios de su aplicación:
+También es posible personalizar el ámbito predeterminado que Pennant utiliza para comprobar las funcionalidades. Por ejemplo, tal vez todas sus funcionalidades se comprueben con el equipo del usuario autenticado actualmente y no con el usuario. En lugar de tener que llamar a `Feature::for($user->team)` cada vez que comprueba una funcionalidad, puede especificar el equipo como ámbito predeterminado. Normalmente, esto debe hacerse en uno de los proveedores de servicios de su aplicación:
 
 ```php
 <?php
@@ -623,11 +623,11 @@ Feature::define('new-api', fn (User|null $user) => match (true) {// [tl! add]
 <a name="identifying-scope"></a>
 ### Identificación del ámbito
 
-Los drivers de almacenamiento integrados de Pennant `array` y `database` saben cómo guardar correctamente los identificadores de ámbito para todos los tipos de datos de PHP, así como para los modelos de Eloquent. Sin embargo, si su aplicación utiliza un driver de Pennant de terceros, ese driver podría no saber cómo guardar correctamente un identificador para un modelo de Eloquent u otros tipos personalizados de su aplicación.
+Los controladores de almacenamiento integrados `array` y `database` de Pennant saben cómo guardar correctamente los identificadores de ámbito para todos los tipos de datos de PHP, así como para los modelos de Eloquent. Sin embargo, si su aplicación utiliza un controlador de Pennant de terceros, ese controlador podría no saber cómo guardar correctamente un identificador para un modelo de Eloquent u otros tipos personalizados de su aplicación.
 
 En vista de esto, Pennant permite dar formato a los valores de ámbito para su almacenamiento implementando el contrato `FeatureScopeable` en los objetos de su aplicación que se utilizan como ámbitos de Pennant.
 
-Por ejemplo, suponga que está usando dos drivers de funcionalidades diferentes en una sola aplicación: el driver integrado `database` y un driver de terceros "Flag Rocket". El driver "Flag Rocket" no sabe cómo guardar correctamente un modelo de Eloquent. En su lugar, requiere una instancia de `FlagRocketUser`. Al implementar el método `toFeatureIdentifier` definido por el contrato `FeatureScopeable`, podemos personalizar el valor de ámbito almacenable que se proporciona a cada driver utilizado por nuestra aplicación:
+Por ejemplo, suponga que está usando dos drivers de funcionalidades diferentes en una sola aplicación: el driver integrado `database` y un driver de terceros "Flag Rocket". El driver "Flag Rocket" no sabe cómo guardar correctamente un modelo de Eloquent. En su lugar, requiere una instancia de `FlagRocketUser`. Al implementar el método `toFeatureIdentifier` definido por el contrato `FeatureScopeable`, puede personalizar el valor de ámbito almacenable que se proporciona a cada driver utilizado por su aplicación:
 
 ```php
 <?php
@@ -696,7 +696,7 @@ Puede obtener el valor de la funcionalidad `purchase-button` mediante el método
 $color = Feature::value('purchase-button');
 ```
 
-La directiva de Blade incluida en Pennant también facilita representar contenido condicionalmente según el valor actual de la funcionalidad:
+La directiva de Blade incluida en Pennant también facilita renderizar contenido de forma condicional según el valor actual de la funcionalidad:
 
 ```blade
 @feature('purchase-button', 'blue-sapphire')
@@ -709,7 +709,7 @@ La directiva de Blade incluida en Pennant también facilita representar contenid
 ```
 
 > [!NOTE]
-> Al usar valores enriquecidos, es importante saber que una funcionalidad se considera "activa" cuando tiene cualquier valor distinto de `false`.
+> Al usar valores enriquecidos, es importante saber que una funcionalidad se considera "activa" cuando su valor es distinto de `false`.
 
 Al llamar al método [condicional `when`](#conditional-execution), el valor enriquecido de la funcionalidad se proporcionará a la primera clausura:
 
@@ -856,7 +856,7 @@ Feature::activate('new-api');
 Feature::for($user->team)->deactivate('billing-v2');
 ```
 
-También es posible establecer manualmente un valor enriquecido para una funcionalidad indicando un segundo argumento en el método `activate`:
+También es posible establecer manualmente un valor enriquecido para una funcionalidad indicando un segundo argumento al método `activate`:
 
 ```php
 Feature::activate('purchase-button', 'seafoam-green');
@@ -873,7 +873,7 @@ Feature::forget('purchase-button');
 
 Para actualizar en bloque los valores almacenados de las funcionalidades, puede usar los métodos `activateForEveryone` y `deactivateForEveryone`.
 
-Por ejemplo, suponga que ahora confía en la estabilidad de la funcionalidad `new-api` y ha elegido el mejor color `'purchase-button'` para su flujo de pago: puede actualizar el valor almacenado para todos los usuarios en consecuencia:
+Por ejemplo, suponga que ahora confía en la estabilidad de la funcionalidad `new-api` y ha elegido el mejor color para el botón `'purchase-button'` de su flujo de pago; puede actualizar en consecuencia el valor almacenado para todos los usuarios:
 
 ```php
 use Laravel\Pennant\Feature;
@@ -921,7 +921,7 @@ php artisan pennant:purge new-api
 php artisan pennant:purge new-api purchase-button
 ```
 
-También es posible purgar todas las funcionalidades _excepto_ las de una lista determinada de funcionalidades. Por ejemplo, suponga que desea purgar todas las funcionalidades pero conservar en el almacenamiento los valores de las funcionalidades "new-api" y "purchase-button". Para lograrlo, puede pasar esos nombres de funcionalidad a la opción `--except`:
+También es posible purgar todas las funcionalidades _excepto_ las incluidas en una lista determinada. Por ejemplo, suponga que desea purgarlas todas, pero conservar en el almacenamiento los valores de las funcionalidades "new-api" y "purchase-button". Para ello, puede pasar esos nombres de funcionalidad a la opción `--except`:
 
 ```shell
 php artisan pennant:purge --except=new-api --except=purchase-button
@@ -996,7 +996,7 @@ public function test_it_can_control_feature_values()
 }
 ```
 
-Si su funcionalidad devuelve una instancia de `Lottery`, hay algunos [auxiliares de prueba útiles disponibles](/docs/{{version}}/helpers#testing-lotteries).
+Si su funcionalidad devuelve una instancia de `Lottery`, hay algunas [funciones auxiliares de prueba útiles](/docs/{{version}}/helpers#testing-lotteries).
 
 <a name="store-configuration"></a>
 #### Configuración del almacén
@@ -1045,7 +1045,7 @@ class RedisFeatureDriver implements Driver
 Ahora solo falta implementar cada uno de estos métodos con una conexión a Redis. Para ver un ejemplo de cómo implementar cada uno de estos métodos, consulte `Laravel\Pennant\Drivers\DatabaseDriver` en el [código fuente de Pennant](https://github.com/laravel/pennant/blob/1.x/src/Drivers/DatabaseDriver.php)
 
 > [!NOTE]
-> Laravel no incluye un directorio para contener sus extensiones. Puede colocarlas donde desee. En este ejemplo, hemos creado un directorio `Extensions` para alojar `RedisFeatureDriver`.
+> Laravel no incluye un directorio que contenga sus extensiones. Puede colocarlas donde desee. En este ejemplo, hemos creado un directorio `Extensions` para alojar `RedisFeatureDriver`.
 
 <a name="registering-the-driver"></a>
 #### Registro del driver
@@ -1102,7 +1102,7 @@ Una vez registrado el driver, puede usar el driver `redis` en el archivo de conf
 <a name="defining-features-externally"></a>
 ### Definición externa de funcionalidades
 
-Si su driver envuelve una plataforma de indicadores de funcionalidad de terceros, probablemente definirá las funcionalidades en la plataforma en lugar de usar el método `Feature::define` de Pennant. Si ese es el caso, su driver personalizado también debe implementar la interfaz `Laravel\Pennant\Contracts\DefinesFeaturesExternally`:
+Si su controlador es un envoltorio de una plataforma de marcas de funcionalidades de terceros, probablemente definirá las funcionalidades en la plataforma en lugar de usar el método `Feature::define` de Pennant. Si ese es el caso, su controlador personalizado también debe implementar la interfaz `Laravel\Pennant\Contracts\DefinesFeaturesExternally`:
 
 ```php
 <?php
@@ -1140,7 +1140,7 @@ Este evento se envía la primera vez que se resuelve el valor de una funcionalid
 
 ### `Laravel\Pennant\Events\UnknownFeatureResolved`
 
-Este evento se envía la primera vez que se resuelve una funcionalidad desconocida para un ámbito específico. Escuchar este evento puede ser útil si tenía previsto eliminar un indicador de funcionalidad pero ha dejado referencias sueltas al mismo por error en su aplicación:
+Este evento se envía la primera vez que se resuelve una funcionalidad desconocida para un ámbito específico. Escuchar este evento puede ser útil si pretendía eliminar un indicador de funcionalidad, pero dejó por error referencias residuales a este en la aplicación:
 
 ```php
 <?php
@@ -1174,7 +1174,7 @@ Este evento se envía cuando una [funcionalidad basada en clases](#class-based-f
 
 Este evento se envía cuando se pasa un ámbito `null` a una definición de funcionalidad que [no admite null](#nullable-scope).
 
-Esta situación se gestiona de forma controlada y la funcionalidad devolverá `false`. Sin embargo, si desea prescindir de este comportamiento controlado predeterminado de la funcionalidad, puede registrar un oyente para este evento en el método `boot` del `AppServiceProvider` de su aplicación:
+Esta situación se gestiona de forma ordenada y la funcionalidad devolverá `false`. Sin embargo, si desea prescindir de este comportamiento ordenado predeterminado de la funcionalidad, puede registrar un oyente para este evento en el método `boot` del `AppServiceProvider` de su aplicación:
 
 ```php
 use Illuminate\Support\Facades\Log;

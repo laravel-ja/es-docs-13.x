@@ -68,7 +68,7 @@ composer require laravel/dusk --dev
 ```
 
 > [!WARNING]
-> Si está registrando manualmente el proveedor de servicios de Dusk, **nunca** debe registrarlo en su entorno de producción, ya que hacerlo podría permitir que usuarios arbitrarios se autentiquen en su aplicación.
+> Si está registrando manualmente el proveedor de servicios de Dusk, **nunca** debe registrarlo en su entorno de producción, ya que hacerlo podría permitir que cualquier usuario se autentique en su aplicación.
 
 Después de instalar el paquete Dusk, ejecute el comando de Artisan `dusk:install`. El comando `dusk:install` creará un directorio `tests/Browser`, una prueba de Dusk de ejemplo e instalará el binario de Chrome Driver para su sistema operativo:
 
@@ -294,7 +294,7 @@ Si tuvo fallas en las pruebas la última vez que ejecutó el comando `dusk`, pue
 php artisan dusk:fails
 ```
 
-El comando `dusk` acepta cualquier argumento que normalmente acepte el ejecutor de pruebas de Pest / PHPUnit, como permitirle ejecutar solo las pruebas de un [grupo](https://docs.phpunit.de/en/10.5/annotations.html#group) determinado:
+El comando `dusk` acepta cualquier argumento que normalmente acepte el ejecutor de pruebas de Pest/PHPUnit, como permitirle ejecutar solo las pruebas de un [grupo](https://docs.phpunit.de/en/10.5/annotations.html#group) determinado:
 
 ```shell
 php artisan dusk --group=foo
@@ -339,9 +339,9 @@ protected function driver(): RemoteWebDriver
 <a name="environment-handling"></a>
 ### Gestión del entorno
 
-Para obligar a Dusk a utilizar su propio archivo de entorno al ejecutar pruebas, cree un archivo `.env.dusk.{environment}` en la raíz de su proyecto. Por ejemplo, si iniciará el comando `dusk` desde su entorno `local`, debe crear un archivo `.env.dusk.local`.
+Para hacer que Dusk utilice su propio archivo de entorno al ejecutar pruebas, cree un archivo `.env.dusk.{environment}` en la raíz de su proyecto. Por ejemplo, si va a ejecutar el comando `dusk` desde el entorno `local`, debe crear un archivo `.env.dusk.local`.
 
-Al ejecutar pruebas, Dusk hará una copia de seguridad de su archivo `.env` y renombrará su entorno de Dusk a `.env`. Una vez que las pruebas hayan finalizado, su archivo `.env` se restaurará.
+Al ejecutar las pruebas, Dusk hará una copia de seguridad de su archivo `.env` y cambiará el nombre de su archivo de entorno de Dusk a `.env`. Una vez finalizadas las pruebas, restaurará el archivo `.env`.
 
 <a name="browser-basics"></a>
 ## Conceptos básicos del navegador
@@ -349,7 +349,7 @@ Al ejecutar pruebas, Dusk hará una copia de seguridad de su archivo `.env` y re
 <a name="creating-browsers"></a>
 ### Creación de navegadores
 
-Para empezar, escribamos una prueba que verifique que podemos iniciar sesión en nuestra aplicación. Después de generar una prueba, podemos modificarla para navegar a la página de inicio de sesión, ingresar algunas credenciales y hacer clic en el botón "Login". Para crear una instancia del navegador, puede llamar al método `browse` dentro de su prueba de Dusk:
+Para empezar, escriba una prueba que verifique que puede iniciar sesión en su aplicación. Después de generar una prueba, puede modificarla para navegar a la página de inicio de sesión, ingresar algunas credenciales y hacer clic en el botón "Login". Para crear una instancia del navegador, puede llamar al método `browse` dentro de su prueba de Dusk:
 
 ```php tab=Pest
 <?php
@@ -408,12 +408,12 @@ class ExampleTest extends DuskTestCase
 }
 ```
 
-Como puede ver en el ejemplo anterior, el método `browse` acepta una clausura. Dusk pasará automáticamente una instancia del navegador a esta clausura, y es el objeto principal utilizado para interactuar con su aplicación y hacer aserciones sobre ella.
+Como puede ver en el ejemplo anterior, el método `browse` acepta un closure. Dusk pasará automáticamente una instancia del navegador a este closure, y es el objeto principal utilizado para interactuar con su aplicación y hacer aserciones sobre ella.
 
 <a name="creating-multiple-browsers"></a>
 #### Creación de varios navegadores
 
-En ocasiones puede necesitar varios navegadores para llevar a cabo correctamente una prueba. Por ejemplo, puede necesitar varios navegadores para probar una pantalla de chat que interactúa con websockets. Para crear varios navegadores, simplemente agregue más argumentos de navegador a la firma de la clausura proporcionada al método `browse`:
+En ocasiones puede necesitar varios navegadores para realizar correctamente una prueba. Por ejemplo, puede necesitar varios navegadores para probar una pantalla de chat que interactúa con websockets. Para crear varios navegadores, simplemente agregue más parámetros de navegador a la firma de la clausura que se pasa al método `browse`:
 
 ```php
 $this->browse(function (Browser $first, Browser $second) {
@@ -482,7 +482,7 @@ El método `fitContent` redimensionará la ventana del navegador para que coinci
 $browser->fitContent();
 ```
 
-Cuando una prueba falla, Dusk redimensionará automáticamente el navegador para que se ajuste al contenido antes de tomar una captura de pantalla. Puede deshabilitar esta función llamando al método `disableFitOnFailure` dentro de su prueba:
+Cuando una prueba falla, Dusk redimensionará automáticamente el navegador para que se ajuste al contenido antes de tomar una captura de pantalla. Puede deshabilitar esta característica llamando al método `disableFitOnFailure` dentro de su prueba:
 
 ```php
 $browser->disableFitOnFailure();
@@ -601,7 +601,7 @@ Puede utilizar el método `screenshot` para tomar una captura de pantalla y alma
 $browser->screenshot('filename');
 ```
 
-El método `responsiveScreenshots` puede utilizarse para tomar una serie de capturas de pantalla en diversos puntos de interrupción:
+El método `responsiveScreenshots` puede utilizarse para tomar una serie de capturas de pantalla en diversos anchos de pantalla:
 
 ```php
 $browser->responsiveScreenshots('filename');
@@ -725,7 +725,7 @@ Dusk proporciona diversos métodos para interactuar con formularios y elementos 
 $browser->type('email', 'taylor@laravel.com');
 ```
 
-Tenga en cuenta que, aunque el método acepta un selector si es necesario, no estamos obligados a pasar un selector CSS al método `type`. Si no se proporciona un selector CSS, Dusk buscará un campo `input` o `textarea` con el atributo `name` indicado:
+Tenga en cuenta que, aunque el método acepta un selector si es necesario, no es obligatorio pasar un selector CSS al método `type`. Si no se proporciona un selector CSS, Dusk buscará un campo `input` o `textarea` con el atributo `name` indicado:
 
 Para agregar texto a un campo sin borrar su contenido, puede utilizar el método `append`:
 
@@ -770,7 +770,7 @@ Puede seleccionar una opción aleatoria omitiendo el segundo argumento:
 $browser->select('size');
 ```
 
-Al proporcionar una matriz como segundo argumento al método `select`, puede indicar al método que seleccione varias opciones:
+Al proporcionar un arreglo como segundo argumento al método `select`, puede indicar al método que seleccione varias opciones:
 
 ```php
 $browser->select('categories', ['Art', 'Music']);
@@ -1067,7 +1067,7 @@ $browser->dismissDialog();
 ```
 
 <a name="interacting-with-iframes"></a>
-### Interacción con marcos en línea
+### Interacción con iframes
 
 Si necesita interactuar con elementos dentro de un iframe, puede utilizar el método `withinFrame`. Todas las interacciones con elementos que tengan lugar dentro de la clausura proporcionada al método `withinFrame` tendrán como ámbito el contexto del iframe especificado:
 
@@ -1083,7 +1083,7 @@ $browser->withinFrame('#credit-card-details', function ($browser) {
 <a name="scoping-selectors"></a>
 ### Delimitación de selectores
 
-En ocasiones puede desear realizar varias operaciones delimitando todas las operaciones dentro de un selector determinado. Por ejemplo, puede desear afirmar que algún texto existe solo dentro de una tabla y luego hacer clic en un botón dentro de esa tabla. Puede utilizar el método `with` para lograrlo. Todas las operaciones realizadas dentro de la clausura proporcionada al método `with` tendrán como ámbito el selector original:
+En ocasiones puede desear realizar varias operaciones delimitando todas ellas dentro de un selector determinado. Por ejemplo, puede desear afirmar que algún texto existe solo dentro de una tabla y luego hacer clic en un botón dentro de esa tabla. Puede utilizar el método `with` para lograrlo. Todas las operaciones realizadas dentro del closure proporcionado al método `with` tendrán como ámbito el selector original:
 
 ```php
 $browser->with('.table', function (Browser $table) {
@@ -1113,7 +1113,7 @@ $browser->with('.table', function (Browser $table) {
 <a name="waiting-for-elements"></a>
 ### Espera de elementos
 
-Al probar aplicaciones que utilizan JavaScript extensivamente, a menudo se hace necesario "esperar" a que ciertos elementos o datos estén disponibles antes de continuar con una prueba. Dusk lo hace muy sencillo. Utilizando diversos métodos, puede esperar a que los elementos se vuelvan visibles en la página o incluso esperar hasta que una expresión de JavaScript determinada se evalúe como `true`:
+Al probar aplicaciones que hacen un uso intensivo de JavaScript, a menudo se hace necesario "esperar" a que ciertos elementos o datos estén disponibles antes de continuar con una prueba. Dusk lo hace muy sencillo. Utilizando diversos métodos, puede esperar a que los elementos se vuelvan visibles en la página o incluso esperar hasta que una expresión de JavaScript determinada se evalúe como `true`:
 
 <a name="waiting"></a>
 #### Espera
@@ -1323,7 +1323,7 @@ El método `waitForEvent` puede utilizarse para pausar la ejecución de una prue
 $browser->waitForEvent('load');
 ```
 
-El agente de eventos se adjunta al ámbito actual, que de forma predeterminada es el elemento `body`. Al utilizar un selector delimitado, el agente de eventos se adjuntará al elemento coincidente:
+El escuchador de eventos se adjunta al ámbito actual, que de forma predeterminada es el elemento `body`. Al utilizar un selector delimitado, el escuchador de eventos se adjuntará al elemento coincidente:
 
 ```php
 $browser->with('iframe', function (Browser $iframe) {
@@ -1362,7 +1362,7 @@ $browser->waitUsing(10, 1, function () use ($something) {
 <a name="scrolling-an-element-into-view"></a>
 ### Desplazamiento de un elemento hasta dejarlo en vista
 
-En ocasiones puede que no pueda hacer clic en un elemento porque se encuentra fuera del área visible del navegador. El método `scrollIntoView` desplazará la ventana del navegador hasta que el elemento en el selector indicado esté en la vista:
+En ocasiones puede que no pueda hacer clic en un elemento porque se encuentra fuera del área visible del navegador. El método `scrollIntoView` desplazará la ventana del navegador hasta que el elemento del selector indicado esté a la vista:
 
 ```php
 $browser->scrollIntoView('.selector')
@@ -1904,7 +1904,7 @@ $browser->assertNotSelected($field, $value);
 <a name="assert-select-has-options"></a>
 #### assertSelectHasOptions
 
-Afirme que la matriz de valores indicados está disponible para seleccionarse:
+Afirme que los valores del arreglo indicado están disponibles para seleccionarse:
 
 ```php
 $browser->assertSelectHasOptions($field, $values);
@@ -1913,7 +1913,7 @@ $browser->assertSelectHasOptions($field, $values);
 <a name="assert-select-missing-options"></a>
 #### assertSelectMissingOptions
 
-Afirme que la matriz de valores indicados no está disponible para seleccionarse:
+Afirme que los valores del arreglo indicado no están disponibles para seleccionarse:
 
 ```php
 $browser->assertSelectMissingOptions($field, $values);
@@ -2000,7 +2000,7 @@ Afirme que el elemento que coincide con el selector indicado tiene el valor indi
 $browser->assertAriaAttribute($selector, $attribute, $value);
 ```
 
-Por ejemplo, dado el marcado `<button aria-label="Add"></button>`, puede afirmar sobre el atributo `aria-label` de la siguiente manera:
+Por ejemplo, dado el marcado `<button aria-label="Add"></button>`, puede hacer una aserción sobre el atributo `aria-label` de la siguiente manera:
 
 ```php
 $browser->assertAriaAttribute('button', 'label', 'Add');
@@ -2224,7 +2224,7 @@ $browser->assertVueIsNot($property, $value, $componentSelector = null);
 <a name="assert-vue-contains"></a>
 #### assertVueContains
 
-Afirme que una propiedad de datos determinada de un componente de Vue es una matriz y contiene el valor indicado:
+Afirme que una propiedad de datos determinada de un componente de Vue es un arreglo y contiene el valor indicado:
 
 ```php
 $browser->assertVueContains($property, $value, $componentSelector = null);
@@ -2233,7 +2233,7 @@ $browser->assertVueContains($property, $value, $componentSelector = null);
 <a name="assert-vue-doesnt-contain"></a>
 #### assertVueDoesntContain
 
-Afirme que una propiedad de datos determinada de un componente de Vue es una matriz y no contiene el valor indicado:
+Afirme que una propiedad de datos determinada de un componente de Vue es un arreglo y no contiene el valor indicado:
 
 ```php
 $browser->assertVueDoesntContain($property, $value, $componentSelector = null);
@@ -2407,7 +2407,7 @@ Para generar un componente, ejecute el comando de Artisan `dusk:component`. Los 
 php artisan dusk:component DatePicker
 ```
 
-Como se muestra arriba, un "selector de fecha" es un ejemplo de un componente que podría existir en toda su aplicación en diversas páginas. Puede resultar engorroso escribir manualmente la lógica de automatización de navegador para seleccionar una fecha en decenas de pruebas en todo su conjunto de pruebas. En su lugar, podemos definir un componente de Dusk para representar el selector de fecha, lo que nos permite encapsular esa lógica dentro del componente:
+Como se muestra arriba, un "selector de fecha" es un ejemplo de un componente que podría existir en toda su aplicación en diversas páginas. Puede resultar engorroso escribir manualmente la lógica de automatización de navegador para seleccionar una fecha en decenas de pruebas en todo su conjunto de pruebas. En su lugar, puede definir un componente de Dusk para representar el selector de fecha, lo que le permite encapsular esa lógica dentro del componente:
 
 ```php
 <?php

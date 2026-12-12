@@ -37,7 +37,7 @@ Para comenzar, instala Folio en tu proyecto utilizando el administrador de paque
 composer require laravel/folio
 ```
 
-Después de instalar Folio, puedes ejecutar el comando de Artisan `folio:install`, que instalará el proveedor de servicios de Folio en tu aplicación. Este proveedor de servicios registra el directorio donde Folio buscará rutas / páginas:
+Después de instalar Folio, puedes ejecutar el comando de Artisan `folio:install`, que instalará el proveedor de servicios de Folio en tu aplicación. Este proveedor de servicios registra el directorio donde Folio buscará rutas/páginas:
 
 ```shell
 php artisan folio:install
@@ -95,7 +95,7 @@ Folio::domain('{account}.example.com')
 
 Puedes crear una ruta de Folio colocando una plantilla Blade en cualquiera de tus directorios montados por Folio. De forma predeterminada, Folio monta el directorio `resources/views/pages`, pero puedes personalizar estos directorios en el método `boot` del proveedor de servicios de Folio.
 
-Una vez que una plantilla Blade se haya colocado en un directorio montado por Folio, puedes acceder a ella inmediatamente a través de tu navegador. Por ejemplo, se puede acceder en tu navegador a una página colocada en `pages/schedule.blade.php` en la dirección `http://example.com/schedule`.
+Una vez que una plantilla Blade se haya colocado en un directorio montado por Folio, puedes acceder a ella inmediatamente a través de tu navegador. Por ejemplo, puedes acceder desde tu navegador a una página colocada en `pages/schedule.blade.php` en la dirección `http://example.com/schedule`.
 
 Para ver rápidamente una lista de todas tus páginas / rutas de Folio, puedes invocar el comando de Artisan `folio:list`:
 
@@ -154,7 +154,7 @@ php artisan folio:page "users/[...ids]"
 # pages/users/[...ids].blade.php → /users/1/2/3
 ```
 
-Al capturar varios segmentos, los segmentos capturados se inyectarán en la página como un array:
+Al capturar varios segmentos, los segmentos capturados se inyectarán en la página como un arreglo:
 
 ```html
 <ul>
@@ -175,7 +175,7 @@ php artisan folio:page "users/[User]"
 # pages/users/[User].blade.php → /users/1
 ```
 
-Se puede acceder a los modelos capturados como variables dentro de tu plantilla Blade. El nombre de variable del modelo se convertirá a "camel case":
+Se puede acceder a los modelos capturados como variables dentro de tu plantilla Blade. El nombre de variable del modelo se convertirá en "camel case":
 
 ```html
 <div>
@@ -200,7 +200,7 @@ php artisan folio:page "users/[.App.Models.User]"
 ```
 
 <a name="soft-deleted-models"></a>
-### Modelos eliminados suavemente
+### Modelos con eliminación suave
 
 De forma predeterminada, los modelos que han sido eliminados suavemente no se recuperan al resolver los enlaces de modelos implícitos. Sin embargo, si lo deseas, puedes indicar a Folio que recupere los modelos eliminados suavemente invocando la función `withTrashed` dentro de la plantilla de la página:
 
@@ -299,7 +299,7 @@ middleware(['auth', 'verified']);
 
 O, para asignar middleware a un grupo de páginas, puedes encadenar el método `middleware` después de invocar el método `Folio::path`.
 
-Para especificar a qué páginas se debe aplicar el middleware, el array de middleware se puede indexar utilizando los patrones de URL correspondientes a las páginas a las que se debe aplicar. El carácter `*` se puede utilizar como carácter comodín:
+Para especificar a qué páginas se debe aplicar el middleware, el arreglo de middleware se puede indexar utilizando los patrones de URL correspondientes a las páginas a las que se debe aplicar. El carácter `*` se puede utilizar como carácter comodín:
 
 ```php
 use Laravel\Folio\Folio;

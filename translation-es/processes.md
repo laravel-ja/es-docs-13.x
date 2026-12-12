@@ -23,7 +23,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-Laravel proporciona una API expresiva y mínima alrededor del [componente Process de Symfony](https://symfony.com/doc/current/components/process.html), lo que te permite invocar procesos externos desde tu aplicación de Laravel de forma práctica. Las funciones de procesos de Laravel se centran en los casos de uso más comunes y en una excelente experiencia para desarrolladores.
+Laravel proporciona una API expresiva y mínima sobre el [componente Process de Symfony](https://symfony.com/doc/current/components/process.html), lo que te permite invocar procesos externos desde tu aplicación de Laravel de forma práctica. Las funciones de procesos de Laravel se centran en los casos de uso más comunes y en una excelente experiencia para desarrolladores.
 
 <a name="invoking-processes"></a>
 ## Invocación de procesos
@@ -65,7 +65,7 @@ $result = Process::run('ls -la')->throwIf($condition);
 <a name="process-options"></a>
 ### Opciones del proceso
 
-Por supuesto, es posible que necesites personalizar el comportamiento de un proceso antes de invocarlo. Afortunadamente, Laravel te permite ajustar una variedad de funciones de procesos, como el directorio de trabajo, el tiempo de espera y las variables de entorno.
+Por supuesto, es posible que necesites personalizar el comportamiento de un proceso antes de invocarlo. Afortunadamente, Laravel te permite ajustar una variedad de características de los procesos, como el directorio de trabajo, el tiempo de espera y las variables de entorno.
 
 <a name="working-directory-path"></a>
 #### Ruta del directorio de trabajo
@@ -136,7 +136,7 @@ $result = Process::forever()
 <a name="tty-mode"></a>
 #### Modo TTY
 
-El método `tty` puede utilizarse para habilitar el modo TTY para tu proceso. El modo TTY conecta la entrada y la salida del proceso con la entrada y la salida de tu programa, lo que permite que tu proceso abra un editor como Vim o Nano como un proceso:
+El método `tty` puede utilizarse para habilitar el modo TTY para tu proceso. El modo TTY conecta la entrada y la salida del proceso con la entrada y la salida de tu programa, lo que permite que tu proceso abra un editor como Vim o Nano:
 
 ```php
 Process::forever()->tty()->run('vim');
@@ -148,7 +148,7 @@ Process::forever()->tty()->run('vim');
 <a name="process-output"></a>
 ### Salida del proceso
 
-Como se explicó anteriormente, la salida del proceso puede accederse utilizando los métodos `output` (stdout) y `errorOutput` (stderr) en un resultado de proceso:
+Como se explicó anteriormente, se puede acceder a la salida del proceso utilizando los métodos `output` (stdout) y `errorOutput` (stderr) en un resultado de proceso:
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -281,7 +281,7 @@ $process->signal(SIGUSR2);
 <a name="asynchronous-process-output"></a>
 ### Salida de procesos asíncronos
 
-Mientras un proceso asíncrono se está ejecutando, puedes acceder a toda su salida actual utilizando los métodos `output` y `errorOutput`; sin embargo, puedes utilizar `latestOutput` y `latestErrorOutput` para acceder a la salida del proceso que ha ocurrido desde la última vez que se recuperó la salida:
+Mientras se ejecuta un proceso asíncrono, puedes consultar toda la salida generada hasta el momento mediante `output` y `errorOutput`; en cambio, `latestOutput` y `latestErrorOutput` permiten consultar la salida generada desde la última vez que se recuperó:
 
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
@@ -380,7 +380,7 @@ echo $first->output();
 <a name="naming-pool-processes"></a>
 ### Nombrar procesos del grupo
 
-Acceder a los resultados del grupo de procesos mediante una clave numérica no es muy expresivo; por lo tanto, Laravel te permite asignar claves de cadena a cada proceso dentro de un grupo mediante el método `as`. Esta clave también se pasará a la closure proporcionada al método `start`, lo que te permitirá determinar a qué proceso pertenece la salida:
+Acceder a los resultados del grupo de procesos mediante claves numéricas no resulta muy claro; por eso, Laravel permite asignar una clave de texto a cada proceso del grupo mediante el método `as`. Esta clave también se pasará a la función proporcionada al método `start`, lo que permitirá identificar a qué proceso pertenece la salida:
 
 ```php
 $pool = Process::pool(function (Pool $pool) {
@@ -414,7 +414,7 @@ $pool->signal(SIGUSR2);
 <a name="testing"></a>
 ## Pruebas
 
-Muchos servicios de Laravel proporcionan funcionalidad para ayudarte a escribir pruebas de forma fácil y expresiva, y el servicio de procesos de Laravel no es una excepción. El método `fake` de la fachada `Process` te permite indicar a Laravel que devuelva resultados simulados / ficticios cuando se invocan procesos.
+Muchos servicios de Laravel proporcionan funcionalidad para ayudarte a escribir pruebas de forma fácil y expresiva, y el servicio de procesos de Laravel no es una excepción. El método `fake` de la fachada `Process` te permite indicar a Laravel que devuelva resultados simulados o ficticios cuando se invocan procesos.
 
 <a name="faking-processes"></a>
 ### Simulación de procesos

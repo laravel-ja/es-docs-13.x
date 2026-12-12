@@ -13,9 +13,9 @@
 <a name="introduction"></a>
 ## Introducción
 
-[Laravel Pint](https://github.com/laravel/pint) es un corrector de estilo de código PHP con opinión definida para minimalistas. Pint se basa en [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) y facilita mantener un estilo de código limpio y coherente.
+[Laravel Pint](https://github.com/laravel/pint) es un corrector de estilo de código PHP con criterios de estilo propios, pensado para minimalistas. Pint se basa en [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) y facilita mantener un estilo de código limpio y coherente.
 
-Pint se instala automáticamente con todas las aplicaciones nuevas de Laravel, por lo que puedes empezar a usarlo de inmediato. De forma predeterminada, Pint no requiere ninguna configuración y corregirá los problemas de estilo de código en tu código siguiendo el estilo de codificación con opinión definida de Laravel.
+Pint se instala automáticamente con todas las aplicaciones nuevas de Laravel, por lo que puedes empezar a usarlo de inmediato. De forma predeterminada, Pint no requiere ninguna configuración y corregirá los problemas de estilo de código en tu código siguiendo los criterios de estilo propios de Laravel.
 
 <a name="installation"></a>
 ## Instalación
@@ -111,7 +111,7 @@ Además, si deseas usar un `pint.json` de un directorio específico, puedes prop
 <a name="presets"></a>
 ### Preajustes
 
-Los preajustes definen un conjunto de reglas que pueden utilizarse para corregir los problemas de estilo de código en tu código. De forma predeterminada, Pint usa el preajuste `laravel`, que corrige los problemas siguiendo el estilo de codificación con opinión definida de Laravel. Sin embargo, puedes especificar un preajuste diferente proporcionando la opción `--preset` a Pint:
+Los preajustes definen un conjunto de reglas que pueden utilizarse para corregir los problemas de estilo de código en tu código. De forma predeterminada, Pint usa el preajuste `laravel`, que corrige los problemas siguiendo los criterios de estilo propios de Laravel. Sin embargo, puedes especificar un preajuste diferente proporcionando la opción `--preset` a Pint:
 
 ```shell
 ./vendor/bin/pint --preset psr12

@@ -31,7 +31,7 @@
 
 Laravel Boost acelera el desarrollo asistido por IA al proporcionar las guías esenciales y las habilidades de agente que ayudan a los agentes de IA a escribir aplicaciones de Laravel de alta calidad que cumplen las prácticas recomendadas de Laravel.
 
-Boost también proporciona una potente API de documentación del ecosistema de Laravel que combina una herramienta MCP integrada con una amplia base de conocimiento con más de 17,000 fragmentos de información específica de Laravel, todo ello mejorado con capacidades de búsqueda semántica mediante embeddings para obtener resultados precisos y con reconocimiento del contexto. Boost instruye a agentes de IA como Claude Code y Cursor para que utilicen esta API con el fin de conocer las funciones más recientes de Laravel y las prácticas recomendadas.
+Boost también proporciona una potente API de documentación del ecosistema de Laravel que combina una herramienta MCP integrada con una amplia base de conocimiento con más de 17.000 fragmentos de información específica de Laravel, todo ello mejorado con capacidades de búsqueda semántica mediante embeddings para obtener resultados precisos y con reconocimiento del contexto. Boost instruye a agentes de IA como Claude Code y Cursor para que utilicen esta API con el fin de conocer las funciones más recientes de Laravel y las prácticas recomendadas.
 
 <a name="installation"></a>
 ## Instalación
@@ -138,7 +138,7 @@ Laravel Boost proporciona un servidor MCP (Model Context Protocol) que expone he
 | Último error           | Leer el último error de los archivos de registro de la aplicación                                                        |
 | Leer entradas del registro     | Leer las últimas N entradas del registro                                                                                 |
 | Registrar regla          | Registrar una [regla del proyecto](#project-rules) duradera en `.ai/rules` para que los agentes futuros la hereden                |
-| Buscar documentación          | Consultar el servicio de API de documentación alojado de Laravel para recuperar documentación según los paquetes instalados    |
+| Search Docs          | Consultar el servicio de API de documentación alojado de Laravel para recuperar documentación según los paquetes instalados    |
 
 </div>
 
@@ -198,7 +198,7 @@ Laravel Boost incluye guías de IA para los siguientes paquetes y frameworks. La
 | Tailwind CSS      | core, 3.x, 4.x         |
 | Livewire Volt     | core                   |
 | Wayfinder         | core                   |
-| Aplicación de pruebas     | condicional            |
+| Enforce Tests     | condicional            |
 
 </div>
 
@@ -245,7 +245,7 @@ $result = PackageName::featureTwo($param1, $param2);
 
 Las [Habilidades de agente](https://agentskills.io/home) son módulos de conocimiento ligeros y específicos que los agentes pueden activar bajo demanda cuando trabajan en dominios concretos. A diferencia de las guías, que se cargan por anticipado, las habilidades permiten cargar patrones detallados y prácticas recomendadas solo cuando son relevantes, lo que reduce la sobrecarga de contexto y mejora la relevancia del código generado por IA.
 
-Cuando ejecutes `boost:install` y selecciones las habilidades como función, las habilidades se instalarán automáticamente en función de los paquetes detectados en tu `composer.json`. Por ejemplo, si tu proyecto incluye `livewire/livewire`, la habilidad `livewire-development` se instalará automáticamente. Las habilidades incluidas con Boost, como `infer-conventions`, se instalan independientemente de los paquetes que tengas.
+Cuando ejecutes `boost:install` y selecciones las habilidades como funcionalidad, las habilidades se instalarán automáticamente en función de los paquetes detectados en tu `composer.json`. Por ejemplo, si tu proyecto incluye `livewire/livewire`, la habilidad `livewire-development` se instalará automáticamente. Las habilidades incluidas con Boost, como `infer-conventions`, se instalan independientemente de los paquetes que tengas.
 
 <a name="available-skills"></a>
 ### Habilidades disponibles
@@ -346,7 +346,7 @@ Aunque las guías y las habilidades enseñan a los agentes cómo escribir Larave
 
 <div class="content-list" markdown="1">
 
-- Decisiones tomadas a lo largo del camino por ti, tus agentes o tus compañeros de equipo.
+- Decisiones tomadas en el camino por ti, tus agentes o tus compañeros de equipo.
 - Guías de estilo y preferencias que es difícil conseguir que un agente siga.
 - Trampas y restricciones que no se pueden inferir del código circundante.
 
@@ -403,13 +403,13 @@ Siempre debes registrar las reglas utilizando la herramienta `record-rule` en lu
 <a name="inferring-your-applications-conventions"></a>
 ### Inferir las convenciones de tu aplicación
 
-Registrar reglas de una en una funciona bien en adelante; sin embargo, una aplicación existente ya contiene años de convenciones. La habilidad `infer-conventions` pondrá en marcha tus reglas a partir del código que ya hayas escrito. Para empezar, pide a tu agente que utilice la habilidad:
+Registrar reglas de una en una funciona bien de cara al futuro; sin embargo, una aplicación existente ya contiene años de convenciones. La habilidad `infer-conventions` pondrá en marcha tus reglas a partir del código que ya hayas escrito. Para empezar, pide a tu agente que utilice la habilidad:
 
 ```text
 Use the infer-conventions skill
 ```
 
-La habilidad examinará tu aplicación a través de una lista de comprobación de dimensiones de convenciones de Laravel, incluidas validación, controladores, autorización, modelos, arquitectura, pruebas, frontend, base de datos y consola, seguida de una pasada abierta para patrones como clases base, traits compartidos y estructuras de módulos.
+La habilidad examinará tu aplicación a través de una lista de comprobación de dimensiones de convenciones de Laravel, incluidas validación, controladores, autorización, modelos, arquitectura, pruebas, frontend, base de datos y consola, seguida de una revisión abierta para patrones como clases base, traits compartidos y estructuras de módulos.
 
 La habilidad documenta lo que tu código hace realmente, en lugar de lo que debería hacer. Registra solo convenciones bien respaldadas y no predeterminadas, omite los valores predeterminados del framework y cualquier cosa que Pint o Rector ya apliquen, e informa de patrones realmente mixtos en lugar de registrarlos. Antes de escribir cualquier regla, la habilidad presentará cada convención descubierta, junto con su evidencia de respaldo, para tu aprobación. Si quieres que la habilidad registre todas las convenciones descubiertas sin confirmación, puedes decirle "yolo".
 
@@ -425,7 +425,7 @@ BOOST_RULES_ENABLED=false
 <a name="documentation-api"></a>
 ## API de documentación
 
-Laravel Boost incluye una API de documentación que proporciona a los agentes de IA acceso a una amplia base de conocimiento con más de 17,000 fragmentos de información específica de Laravel. La API utiliza búsqueda semántica con embeddings para ofrecer resultados precisos y con reconocimiento del contexto.
+Laravel Boost incluye una API de documentación que proporciona a los agentes de IA acceso a una amplia base de conocimiento con más de 17.000 fragmentos de información específica de Laravel. La API utiliza búsqueda semántica con embeddings para ofrecer resultados precisos y adaptados al contexto.
 
 La herramienta MCP `Search Docs` permite a los agentes consultar el servicio de API de documentación alojado de Laravel para recuperar documentación según tus paquetes instalados. Las guías de IA y las habilidades de Boost instruirán automáticamente a tu agente de codificación para que utilice esta API.
 

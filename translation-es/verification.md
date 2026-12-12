@@ -41,7 +41,7 @@ class User extends Authenticatable implements MustVerifyEmail
 }
 ```
 
-Una vez que esta interfaz se haya añadido a tu modelo, los usuarios recién registrados recibirán automáticamente un correo electrónico con un enlace de verificación de correo electrónico. Esto sucede de forma transparente porque Laravel registra automáticamente el `Illuminate\Auth\Listeners\SendEmailVerificationNotification` [listener](/docs/{{version}}/events) para el evento `Illuminate\Auth\Events\Registered`.
+Una vez que esta interfaz se haya añadido a tu modelo, los usuarios recién registrados recibirán automáticamente un correo electrónico con un enlace de verificación de correo electrónico. Esto sucede de forma transparente porque Laravel registra automáticamente el `Illuminate\Auth\Listeners\SendEmailVerificationNotification` [escuchador de eventos](/docs/{{version}}/events) para el evento `Illuminate\Auth\Events\Registered`.
 
 Si estás implementando manualmente el registro dentro de tu aplicación en lugar de usar [un kit inicial](/docs/{{version}}/starter-kits), debes asegurarte de enviar el evento `Illuminate\Auth\Events\Registered` después de que el registro de un usuario se complete correctamente:
 
@@ -59,9 +59,9 @@ A continuación, tu tabla `users` debe contener una columna `email_verified_at` 
 <a name="verification-routing"></a>
 ## Enrutamiento
 
-Para implementar correctamente la verificación de correo electrónico, deberán definirse tres rutas. Primero, será necesaria una ruta para mostrar al usuario un aviso de que debe hacer clic en el enlace de verificación de correo electrónico contenido en el correo electrónico de verificación que Laravel le envió después del registro.
+Para implementar correctamente la verificación de correo electrónico, se deben definir tres rutas. Primero, será necesaria una ruta para mostrar al usuario un aviso de que debe hacer clic en el enlace de verificación de correo electrónico contenido en el correo electrónico de verificación que Laravel le envió después del registro.
 
-En segundo lugar, será necesaria una ruta para gestionar las solicitudes generadas cuando el usuario haga clic en el enlace de verificación de correo electrónico del correo electrónico.
+En segundo lugar, será necesaria una ruta para gestionar las solicitudes generadas cuando el usuario haga clic en el enlace de verificación de correo electrónico incluido en el mensaje.
 
 En tercer lugar, será necesaria una ruta para reenviar un enlace de verificación si el usuario pierde accidentalmente el primer enlace de verificación.
 
@@ -84,7 +84,7 @@ La ruta que devuelve el aviso de verificación de correo electrónico debe denom
 <a name="the-email-verification-handler"></a>
 ### El manejador de verificación de correo electrónico
 
-A continuación, necesitamos definir una ruta que gestione las solicitudes generadas cuando el usuario haga clic en el enlace de verificación de correo electrónico que se le envió. Esta ruta debe denominarse `verification.verify` y tener asignados los middlewares `auth` y `signed`:
+A continuación, es necesario definir una ruta que gestione las solicitudes generadas cuando el usuario haga clic en el enlace de verificación de correo electrónico que se le envió. Esta ruta debe denominarse `verification.verify` y tener asignados los middlewares `auth` y `signed`:
 
 ```php
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
@@ -96,14 +96,14 @@ Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $requ
 })->middleware(['auth', 'signed'])->name('verification.verify');
 ```
 
-Antes de continuar, examinemos esta ruta más de cerca. Primero, notarás que estamos usando un tipo de solicitud `EmailVerificationRequest` en lugar de la instancia típica de `Illuminate\Http\Request`. `EmailVerificationRequest` es una [solicitud de formulario](/docs/{{version}}/validation#form-request-validation) incluida en Laravel. Esta solicitud se encargará automáticamente de validar los parámetros `id` y `hash` de la solicitud.
+Antes de continuar, examina esta ruta más de cerca. Primero, notarás que se está usando un tipo de solicitud `EmailVerificationRequest` en lugar de la instancia típica de `Illuminate\Http\Request`. `EmailVerificationRequest` es una [solicitud de formulario](/docs/{{version}}/validation#form-request-validation) incluida en Laravel. Esta solicitud se encargará automáticamente de validar los parámetros `id` y `hash` de la solicitud.
 
 A continuación, podemos proceder directamente a llamar al método `fulfill` en la solicitud. Este método llamará al método `markEmailAsVerified` en el usuario autenticado y enviará el evento `Illuminate\Auth\Events\Verified`. El método `markEmailAsVerified` está disponible para el modelo predeterminado `App\Models\User` a través de la clase base `Illuminate\Foundation\Auth\User`. Una vez verificada la dirección de correo electrónico del usuario, puedes redirigirlo a donde desees.
 
 <a name="resending-the-verification-email"></a>
 ### Reenvío del correo electrónico de verificación
 
-A veces un usuario puede extraviar o eliminar accidentalmente el correo electrónico de verificación de la dirección de correo electrónico. Para facilitar esto, es posible que desees definir una ruta que permita al usuario solicitar que se reenvíe el correo electrónico de verificación. Luego puedes hacer una solicitud a esta ruta colocando un botón simple de envío de formulario dentro de tu [vista de aviso de verificación](#the-email-verification-notice):
+A veces un usuario puede extraviar o eliminar accidentalmente el correo electrónico de verificación de su dirección. Para facilitar esto, es posible que desees definir una ruta que permita al usuario solicitar que se reenvíe el correo electrónico de verificación. Luego puedes hacer una solicitud a esta ruta colocando un botón simple de envío de formulario dentro de tu [vista de aviso de verificación](#the-email-verification-notice):
 
 ```php
 use Illuminate\Http\Request;
@@ -126,7 +126,7 @@ Route::get('/profile', function () {
 })->middleware(['auth', 'verified']);
 ```
 
-Si un usuario no verificado intenta acceder a una ruta a la que se le haya asignado este middleware, será redirigido automáticamente a la `verification.notice` [ruta con nombre](/docs/{{version}}/routing#named-routes).
+Si un usuario no verificado intenta acceder a una ruta a la que se le haya asignado este middleware, será redirigido automáticamente a la [ruta con nombre](/docs/{{version}}/routing#named-routes) `verification.notice`.
 
 <a name="customization"></a>
 ## Personalización

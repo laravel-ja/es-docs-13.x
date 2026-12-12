@@ -33,7 +33,7 @@ Cuando necesitas una clasificación por relevancia de palabras clave, en la que 
 <a name="introduction-semantic-vector-search"></a>
 #### Búsqueda semántica / vectorial
 
-Para la búsqueda semántica impulsada por IA que coincide los resultados por su *significado* en lugar de por palabras clave exactas, el método del constructor de consultas `whereVectorSimilarTo` usa embeddings vectoriales almacenados en PostgreSQL con la extensión `pgvector` o en MariaDB. Por ejemplo, una búsqueda de "best wineries in Napa Valley" puede mostrar un artículo titulado "Top Vineyards to Visit", aunque las palabras no coincidan. La búsqueda vectorial requiere PostgreSQL con la extensión `pgvector` o MariaDB 11.7 o posterior, así como el [Laravel AI SDK](/docs/{{version}}/ai-sdk).
+Para la búsqueda semántica impulsada por IA que hace coincidir los resultados por su *significado* en lugar de por palabras clave exactas, el método del constructor de consultas `whereVectorSimilarTo` usa embeddings vectoriales almacenados en PostgreSQL con la extensión `pgvector` o en MariaDB. Por ejemplo, una búsqueda de "best wineries in Napa Valley" puede mostrar un artículo titulado "Top Vineyards to Visit", aunque las palabras no coincidan. La búsqueda vectorial requiere PostgreSQL con la extensión `pgvector` o MariaDB 11.7 o posterior, así como el [Laravel AI SDK](/docs/{{version}}/ai-sdk).
 
 <a name="introduction-reranking"></a>
 #### Reordenamiento
@@ -182,7 +182,7 @@ $documents = Document::query()
     ->get();
 ```
 
-Como comodidad, cuando se proporciona una cadena simple en lugar de un arreglo de embedding, Laravel generará automáticamente el embedding por ti utilizando tu proveedor de embeddings configurado. Esto significa que puedes pasar directamente la consulta de búsqueda del usuario sin convertirla manualmente primero a un embedding:
+Por comodidad, cuando se proporciona una cadena simple en lugar de un arreglo de embedding, Laravel generará automáticamente el embedding por ti utilizando tu proveedor de embeddings configurado. Esto significa que puedes pasar directamente la consulta de búsqueda del usuario sin convertirla manualmente primero a un embedding:
 
 ```php
 $documents = Document::query()
@@ -196,7 +196,7 @@ Para un control de menor nivel sobre las consultas vectoriales, también están 
 <a name="reranking-results"></a>
 ## Reordenar resultados
 
-El reordenamiento es una técnica en la que un modelo de IA reordena un conjunto de resultados según lo semánticamente relevante que es cada resultado para una consulta determinada. A diferencia de la búsqueda vectorial, que requiere que precalcules y almacenes embeddings, el reordenamiento funciona con cualquier colección de texto: toma el contenido sin procesar y la consulta como entrada y devuelve los elementos ordenados por relevancia.
+El reordenamiento es una técnica en la que un modelo de IA reordena un conjunto de resultados según la relevancia semántica de cada resultado para una consulta determinada. A diferencia de la búsqueda vectorial, que requiere que precalcules y almacenes embeddings, el reordenamiento funciona con cualquier colección de texto: toma el contenido sin procesar y la consulta como entrada y devuelve los elementos ordenados por relevancia.
 
 El reordenamiento es especialmente potente como segunda etapa después de un paso inicial rápido de recuperación. Por ejemplo, podrías usar la búsqueda de texto completo para reducir rápidamente miles de registros a los 50 candidatos principales y luego usar el reordenamiento para colocar los resultados más relevantes en la parte superior. Este patrón de "recuperar y luego reordenar" te da tanto velocidad como precisión semántica.
 
@@ -214,7 +214,7 @@ $response = Reranking::of([
 $response->first()->document; // "Laravel is a PHP web application framework."
 ```
 
-Las colecciones de Laravel también tienen una macro `rerank` que acepta un nombre de campo (o un cierre) y una consulta, lo que facilita reordenar resultados de Eloquent:
+Las colecciones de Laravel también tienen una macro `rerank` que acepta un nombre de campo (o un closure) y una consulta, lo que facilita reordenar resultados de Eloquent:
 
 ```php
 $articles = Article::all()
@@ -271,7 +271,7 @@ Una vez agregado el rasgo, puedes buscar en tu modelo mediante el método `searc
 $articles = Article::search('Laravel')->get();
 ```
 
-El motor de base de datos es una excelente opción cuando tus necesidades de búsqueda son moderadas y quieres la comodidad de la sincronización automática de índices de Scout sin implementar un servicio externo. Maneja bien los casos de uso de búsqueda más comunes, incluidos el filtrado, la paginación y la gestión de registros eliminados suavemente. Para obtener todos los detalles, consulta la [documentación de Scout](/docs/{{version}}/scout#database-engine).
+El motor de base de datos es una excelente opción cuando tus necesidades de búsqueda son moderadas y quieres la comodidad de la sincronización automática de índices de Scout sin implementar un servicio externo. Maneja bien los casos de uso de búsqueda más comunes, incluidos el filtrado, la paginación y la gestión de registros con eliminación suave. Para obtener todos los detalles, consulta la [documentación de Scout](/docs/{{version}}/scout#database-engine).
 
 En PostgreSQL, Scout también es compatible con la [búsqueda de texto completo ponderada y la tolerancia a errores tipográficos](/docs/{{version}}/scout#postgresql-full-text-search) mediante columnas `tsvector` almacenadas y la extensión `pg_trgm`.
 

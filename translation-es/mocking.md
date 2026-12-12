@@ -9,14 +9,14 @@
 <a name="introduction"></a>
 ## Introducción
 
-Al probar aplicaciones de Laravel, es posible que desees "simular" ciertos aspectos de tu aplicación para que no se ejecuten realmente durante una prueba determinada. Por ejemplo, al probar un controlador que despacha un evento, es posible que desees simular los listeners de eventos para que no se ejecuten realmente durante la prueba. Esto te permite probar únicamente la respuesta HTTP del controlador sin preocuparte por la ejecución de los listeners de eventos, ya que los listeners de eventos se pueden probar en su propio caso de prueba.
+Al probar aplicaciones de Laravel, quizá quieras simular algunos aspectos para evitar que se ejecuten durante una prueba. Por ejemplo, al probar un controlador que despacha un evento, quizá quieras simular los escuchadores de eventos para que no se ejecuten durante la prueba. Así podrás probar únicamente la respuesta HTTP del controlador sin preocuparte por la ejecución de los escuchadores, ya que puedes probarlos por separado.
 
-Laravel proporciona métodos útiles para simular eventos, trabajos y otras facades de forma inmediata. Estos helpers proporcionan principalmente una capa de conveniencia sobre Mockery, para que no tengas que realizar manualmente llamadas complicadas a métodos de Mockery.
+Laravel proporciona métodos útiles para simular eventos, trabajos y otras fachadas sin necesidad de configuración adicional. Estos helpers proporcionan principalmente una capa de conveniencia sobre Mockery, para que no tengas que realizar manualmente llamadas complicadas a métodos de Mockery.
 
 <a name="mocking-objects"></a>
 ## Simulación de objetos
 
-Al simular un objeto que se va a inyectar en tu aplicación mediante el [contenedor de servicios](/docs/{{version}}/container) de Laravel, deberás vincular tu instancia simulada en el contenedor como una vinculación `instance`. Esto indicará al contenedor que use tu instancia simulada del objeto en lugar de construir el objeto en sí:
+Si vas a simular un objeto que se inyectará en tu aplicación mediante el [contenedor de servicios](/docs/{{version}}/container) de Laravel, deberás registrar la instancia simulada en el contenedor mediante un enlace `instance`. Así, el contenedor usará esa instancia en lugar de crear el objeto:
 
 ```php tab=Pest
 use App\Service;
@@ -71,7 +71,7 @@ $mock = $this->partialMock(Service::class, function (MockInterface $mock) {
 });
 ```
 
-Del mismo modo, si quieres [espiar](http://docs.mockery.io/en/latest/reference/spies.html) un objeto, la clase base de casos de prueba de Laravel ofrece un método `spy` como un envoltorio cómodo alrededor del método `Mockery::spy`. Los espías son similares a las simulaciones; sin embargo, los espías registran cualquier interacción entre el espía y el código que se está probando, lo que te permite hacer afirmaciones después de que el código se ejecute:
+Del mismo modo, si quieres [espiar](http://docs.mockery.io/en/latest/reference/spies.html) un objeto, la clase base de casos de prueba de Laravel ofrece un método `spy` como un envoltorio cómodo del método `Mockery::spy`. Los espías son similares a las simulaciones; sin embargo, los espías registran cualquier interacción entre el espía y el código que se está probando, lo que te permite hacer afirmaciones después de que el código se ejecute:
 
 ```php
 use App\Service;
@@ -84,9 +84,9 @@ $spy->shouldHaveReceived('process');
 ```
 
 <a name="mocking-facades"></a>
-## Simulación de facades
+## Simulación de fachadas
 
-A diferencia de las llamadas tradicionales a métodos estáticos, las [facades](/docs/{{version}}/facades) (incluidas las [facades en tiempo real](/docs/{{version}}/facades#real-time-facades)) se pueden simular. Esto proporciona una gran ventaja sobre los métodos estáticos tradicionales y te otorga la misma capacidad de prueba que tendrías si usaras la inyección de dependencias tradicional. Al probar, a menudo es posible que quieras simular una llamada a una facade de Laravel que ocurre en uno de tus controladores. Por ejemplo, considera la siguiente acción del controlador:
+A diferencia de las llamadas tradicionales a métodos estáticos, las [fachadas](/docs/{{version}}/facades) (incluidas las [fachadas en tiempo real](/docs/{{version}}/facades#real-time-facades)) se pueden simular. Esto ofrece una gran ventaja frente a los métodos estáticos tradicionales y la misma facilidad de prueba que proporciona la inyección de dependencias. Al probar, quizá quieras simular una llamada a una fachada de Laravel desde uno de tus controladores. Por ejemplo, considera la siguiente acción del controlador:
 
 ```php
 <?php
@@ -111,7 +111,7 @@ class UserController extends Controller
 }
 ```
 
-Podemos simular la llamada a la facade `Cache` usando el método `expects`, que devolverá una instancia de una simulación de [Mockery](https://github.com/padraic/mockery). Como las facades en realidad las resuelve y gestiona el [contenedor de servicios](/docs/{{version}}/container) de Laravel, tienen mucha más capacidad de prueba que una clase estática típica. Por ejemplo, simulemos nuestra llamada al método `get` de la facade `Cache`:
+Podemos simular la llamada a la fachada `Cache` usando el método `expects`, que devolverá una instancia de un mock de [Mockery](https://github.com/padraic/mockery). Como las facades en realidad las resuelve y gestiona el [contenedor de servicios](/docs/{{version}}/container) de Laravel, tienen mucha más capacidad de prueba que una clase estática típica. Por ejemplo, simulemos nuestra llamada al método `get` de la facade `Cache`:
 
 ```php tab=Pest
 <?php
@@ -153,12 +153,12 @@ class UserControllerTest extends TestCase
 ```
 
 > [!WARNING]
-> No deberías simular la facade `Request`. En su lugar, pasa la entrada que desees a los [métodos de prueba HTTP](/docs/{{version}}/http-tests) como `get` y `post` al ejecutar tu prueba. Del mismo modo, en lugar de simular la facade `Config`, llama al método `Config::set` en tus pruebas.
+> No deberías simular la fachada `Request`. En su lugar, pasa la entrada que quieras a los [métodos de prueba HTTP](/docs/{{version}}/http-tests), como `get` y `post`, al ejecutar la prueba. Del mismo modo, en lugar de simular la fachada `Config`, llama al método `Config::set` en tus pruebas.
 
 <a name="facade-spies"></a>
 ### Espías de facades
 
-Si quieres [espiar](http://docs.mockery.io/en/latest/reference/spies.html) una facade, puedes llamar al método `spy` en la facade correspondiente. Los espías son similares a las simulaciones; sin embargo, los espías registran cualquier interacción entre el espía y el código que se está probando, lo que te permite hacer afirmaciones después de que el código se ejecute:
+Si quieres [espiar](http://docs.mockery.io/en/latest/reference/spies.html) una fachada, puedes llamar al método `spy` en la fachada correspondiente. Los espías son similares a los objetos simulados, pero registran las interacciones entre el espía y el código bajo prueba, lo que permite hacer aserciones después de ejecutar el código:
 
 ```php tab=Pest
 <?php
@@ -194,7 +194,7 @@ public function test_values_are_stored_in_cache(): void
 <a name="interacting-with-time"></a>
 ## Interacción con el tiempo
 
-Al realizar pruebas, ocasionalmente puede que necesites modificar el tiempo que devuelven helpers como `now` o `Illuminate\Support\Carbon::now()`. Afortunadamente, la clase base de pruebas de características de Laravel incluye helpers que te permiten manipular la hora actual:
+Al realizar pruebas, ocasionalmente puede que necesites modificar el tiempo que devuelven helpers como `now` o `Illuminate\Support\Carbon::now()`. Afortunadamente, la clase base de pruebas de funcionalidades de Laravel incluye funciones auxiliares que te permiten manipular la hora actual:
 
 ```php tab=Pest
 test('time can be manipulated', function () {
@@ -253,7 +253,7 @@ $this->travelTo(now()->minus(days: 10), function () {
 });
 ```
 
-El método `freezeTime` se puede usar para congelar la hora actual. Del mismo modo, el método `freezeSecond` congelará la hora actual, pero en el inicio del segundo actual:
+El método `freezeTime` puede usarse para congelar la hora actual. Del mismo modo, `freezeSecond` congela la hora actual al inicio del segundo en curso:
 
 ```php
 use Illuminate\Support\Carbon;
@@ -269,7 +269,7 @@ $this->freezeSecond(function (Carbon $time) {
 });
 ```
 
-Como es de esperar, todos los métodos tratados anteriormente son principalmente útiles para probar comportamientos de la aplicación sensibles al tiempo, como bloquear publicaciones inactivas en un foro de discusión:
+Como cabría esperar, los métodos anteriores son especialmente útiles para probar comportamientos de la aplicación que dependen del tiempo, como bloquear publicaciones inactivas en un foro de debate:
 
 ```php tab=Pest
 use App\Models\Thread;

@@ -137,7 +137,7 @@ services:
       - .:/app
 ```
 
-Si la opción `--log-level` se pasa explícitamente al comando `php artisan octane:start`, Octane utilizará el registrador nativo de FrankenPHP y, a menos que se configure de otra manera, generará registros JSON estructurados.
+Si la opción `--log-level` se pasa explícitamente al comando `php artisan octane:start`, Octane utilizará el registrador nativo de FrankenPHP y, a menos que se configure de otra manera, generará registros estructurados en JSON.
 
 Puedes consultar [la documentación oficial de FrankenPHP](https://frankenphp.dev/docs/docker/) para obtener más información sobre cómo ejecutar FrankenPHP con Docker.
 
@@ -212,7 +212,7 @@ Si deseas utilizar el servidor de aplicaciones Open Swoole para servir tu aplica
 pecl install openswoole
 ```
 
-El uso de Laravel Octane con Open Swoole otorga la misma funcionalidad proporcionada por Swoole, como las tareas concurrentes, los ticks y los intervalos.
+El uso de Laravel Octane con Open Swoole ofrece las mismas funcionalidades que Swoole, como las tareas concurrentes, los ticks y los intervalos.
 
 <a name="swoole-via-laravel-sail"></a>
 #### Swoole vía Laravel Sail
@@ -387,7 +387,7 @@ php artisan octane:start --workers=4 --task-workers=6
 <a name="specifying-the-max-request-count"></a>
 ### Especificar la cantidad máxima de solicitudes
 
-Para ayudar a prevenir fugas de memoria ocasionales, Octane reinicia correctamente cualquier trabajador una vez que ha procesado 500 solicitudes. Para ajustar este número, puedes utilizar la opción `--max-requests`:
+Para ayudar a prevenir fugas de memoria ocasionales, Octane reinicia de forma ordenada cualquier trabajador una vez que ha procesado 500 solicitudes. Para ajustar este número, puedes utilizar la opción `--max-requests`:
 
 ```shell
 php artisan octane:start --max-requests=250
@@ -410,7 +410,7 @@ Esta configuración define la cantidad máxima de segundos que una solicitud ent
 <a name="reloading-the-workers"></a>
 ### Recargar los trabajadores
 
-Puedes reiniciar correctamente los trabajadores de la aplicación del servidor de Octane utilizando el comando `octane:reload`. Por lo general, esto debe hacerse después de la implementación para que el código recién implementado se cargue en memoria y se utilice para atender las solicitudes posteriores:
+Puedes reiniciar de forma ordenada los trabajadores de la aplicación del servidor de Octane utilizando el comando `octane:reload`. Por lo general, esto debe hacerse después de la implementación para que el código recién implementado se cargue en memoria y se utilice para atender las solicitudes posteriores:
 
 ```shell
 php artisan octane:reload
@@ -441,7 +441,7 @@ Dado que Octane inicia tu aplicación una sola vez y la mantiene en memoria mien
 
 En vista de esto, debes tener especial cuidado al inyectar el contenedor de servicios de la aplicación o la solicitud en el constructor de cualquier objeto. Al hacerlo, ese objeto puede tener una versión obsoleta del contenedor o de la solicitud en las solicitudes posteriores.
 
-Octane se encargará automáticamente de restablecer cualquier estado interno del marco entre solicitudes. Sin embargo, Octane no siempre sabe cómo restablecer el estado global creado por tu aplicación. Por lo tanto, debes ser consciente de cómo crear tu aplicación de una manera compatible con Octane. A continuación, analizaremos las situaciones más comunes que pueden causar problemas al utilizar Octane.
+Octane se encargará automáticamente de restablecer cualquier estado interno del framework entre solicitudes. Sin embargo, Octane no siempre sabe cómo restablecer el estado global creado por tu aplicación. Por lo tanto, debes ser consciente de cómo crear tu aplicación de una manera compatible con Octane. A continuación, analizaremos las situaciones más comunes que pueden causar problemas al utilizar Octane.
 
 <a name="container-injection"></a>
 ### Inyección del contenedor
@@ -481,7 +481,7 @@ $this->app->singleton(Service::class, function () {
 });
 ```
 
-El ayudante global `app` y el método `Container::getInstance()` siempre devolverán la versión más reciente del contenedor de la aplicación.
+La función auxiliar global `app` y el método `Container::getInstance()` siempre devolverán la versión más reciente del contenedor de la aplicación.
 
 <a name="request-injection"></a>
 ### Inyección de la solicitud
@@ -524,7 +524,7 @@ $this->app->singleton(Service::class, function (Application $app) {
 $service->method($request->input('name'));
 ```
 
-El ayudante global `request` siempre devolverá la solicitud que la aplicación está procesando actualmente y, por lo tanto, es seguro utilizarlo dentro de tu aplicación.
+La función auxiliar global `request` siempre devolverá la solicitud que la aplicación está procesando actualmente y, por lo tanto, es seguro utilizarla dentro de tu aplicación.
 
 > [!NOTE]
 > Es aceptable anotar el tipo de la instancia de `Illuminate\Http\Request` en los métodos de tu controlador y en los cierres de ruta.
@@ -572,7 +572,7 @@ El global `config` siempre devolverá la versión más reciente del repositorio 
 <a name="managing-memory-leaks"></a>
 ### Gestión de las fugas de memoria
 
-Recuerda que Octane mantiene tu aplicación en memoria entre solicitudes; por lo tanto, agregar datos a un arreglo mantenido de forma estática dará como resultado una fuga de memoria. Por ejemplo, el siguiente controlador tiene una fuga de memoria porque cada solicitud a la aplicación seguirá agregando datos al arreglo estático `$data`:
+Recuerda que Octane mantiene tu aplicación en memoria entre solicitudes; por lo tanto, agregar datos a un arreglo estático provocará una fuga de memoria. Por ejemplo, el siguiente controlador tiene una fuga de memoria porque cada solicitud a la aplicación seguirá agregando datos al arreglo estático `$data`:
 
 ```php
 use App\Service;

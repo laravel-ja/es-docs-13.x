@@ -52,7 +52,7 @@
 
 Blade es el motor de plantillas sencillo pero potente que se incluye con Laravel. A diferencia de algunos motores de plantillas de PHP, Blade no le impide usar código PHP sencillo en sus plantillas. De hecho, todas las plantillas Blade se compilan a código PHP sencillo y se almacenan en caché hasta que se modifican, lo que significa que Blade añade esencialmente cero sobrecarga a su aplicación. Los archivos de plantilla Blade usan la extensión de archivo `.blade.php` y suelen almacenarse en el directorio `resources/views`.
 
-Las vistas Blade pueden devolverse desde rutas o controladores mediante el helper global `view`. Por supuesto, como se menciona en la documentación sobre [vistas](/docs/{{version}}/views), puede pasar datos a la vista Blade mediante el segundo argumento del helper `view`:
+Las vistas Blade pueden devolverse desde rutas o controladores mediante la función auxiliar global `view`. Por supuesto, como se menciona en la documentación sobre [vistas](/docs/{{version}}/views), puede pasar datos a la vista Blade mediante el segundo argumento de la función auxiliar `view`:
 
 ```php
 Route::get('/', function () {
@@ -174,7 +174,7 @@ A veces puede pasar un arreglo a su vista con la intención de renderizarlo como
 </script>
 ```
 
-Sin embargo, en lugar de llamar manualmente a `json_encode`, puede usar el método `Illuminate\Support\Js::from`. El método `from` acepta los mismos argumentos que la función `json_encode` de PHP; sin embargo, garantizará que el JSON resultante se haya escapado correctamente para incluirlo dentro de comillas HTML. El método `from` devolverá una sentencia de JavaScript en forma de cadena `JSON.parse` que convertirá el objeto o arreglo dado en un objeto de JavaScript válido:
+Sin embargo, en lugar de llamar manualmente a `json_encode`, puede usar el método `Illuminate\Support\Js::from`. El método `from` acepta los mismos argumentos que la función `json_encode` de PHP; sin embargo, garantizará que el JSON resultante se haya escapado correctamente para incluirlo dentro de comillas HTML. El método `from` devolverá una cadena con una sentencia de JavaScript `JSON.parse` que convertirá el objeto o arreglo dado en un objeto de JavaScript válido:
 
 ```blade
 <script>
@@ -391,7 +391,7 @@ Además de las sentencias condicionales, Blade proporciona directivas sencillas 
 ```
 
 > [!NOTE]
-> Al iterar por un bucle `foreach`, puede usar la [variable del bucle](#the-loop-variable) para obtener información valiosa sobre el bucle, como si se encuentra en la primera o en la última iteración del bucle.
+> Al iterar por un bucle `foreach`, puede usar la [variable del bucle](#the-loop-variable) para obtener información valiosa sobre el bucle, por ejemplo, si está en la primera o en la última iteración.
 
 Al usar bucles, también puede omitir la iteración actual o finalizar el bucle mediante las directivas `@continue` y `@break`:
 
@@ -456,7 +456,7 @@ La variable `$loop` también contiene diversas propiedades útiles:
 
 <div class="overflow-auto">
 
-| Property           | Descripción                                            |
+| Propiedad          | Descripción                                            |
 | ------------------ | ------------------------------------------------------ |
 | `$loop->index`     | El índice de la iteración actual del bucle (comienza en 0). |
 | `$loop->iteration` | La iteración actual del bucle (comienza en 1).              |
@@ -510,7 +510,7 @@ De forma similar, la directiva `@style` puede usarse para agregar condicionalmen
 <a name="additional-attributes"></a>
 ### Atributos adicionales
 
-Por conveniencia, puede usar la directiva `@checked` para indicar fácilmente si una entrada de casilla de verificación HTML está «checked». Esta directiva mostrará `checked` si la condición proporcionada se evalúa como `true`:
+Por conveniencia, puede usar la directiva `@checked` para indicar fácilmente si un campo de casilla de verificación HTML está «checked». Esta directiva mostrará `checked` si la condición proporcionada se evalúa como `true`:
 
 ```blade
 <input
@@ -565,7 +565,7 @@ Además, la directiva `@required` puede usarse para indicar si un elemento deter
 ### Inclusión de subvistas
 
 > [!NOTE]
-> Si bien es libre de usar la directiva `@include`, los [componentes](#components) de Blade proporcionan una funcionalidad similar y ofrecen varias ventajas sobre la directiva `@include`, como la vinculación de datos y atributos.
+> Aunque puede usar libremente la directiva `@include`, los [componentes](#components) de Blade proporcionan una funcionalidad similar y ofrecen varias ventajas sobre la directiva `@include`, como la vinculación de datos y atributos.
 
 La directiva `@include` de Blade le permite incluir una vista Blade dentro de otra vista. Todas las variables disponibles para la vista padre estarán disponibles para la vista incluida:
 
@@ -591,7 +591,7 @@ Si intenta usar `@include` en una vista que no existe, Laravel lanzará un error
 @includeIf('view.name', ['status' => 'complete'])
 ```
 
-Si desea usar `@include` en una vista si una expresión booleana determinada se evalúa como `true` o `false`, puede usar las directivas `@includeWhen` y `@includeUnless`:
+Si desea usar `@include` en una vista cuando una expresión booleana determinada se evalúa como `true` o `false`, puede usar las directivas `@includeWhen` y `@includeUnless`:
 
 ```blade
 @includeWhen($boolean, 'view.name', ['status' => 'complete'])
@@ -623,7 +623,7 @@ Puede combinar bucles e inclusiones en una sola línea con la directiva `@each` 
 @each('view.name', $jobs, 'job')
 ```
 
-El primer argumento de la directiva `@each` es la vista que se renderizará para cada elemento del arreglo o colección. El segundo argumento es el arreglo o colección por el que desea iterar, mientras que el tercer argumento es el nombre de la variable que se asignará a la iteración actual dentro de la vista. Por lo tanto, por ejemplo, si está iterando por un arreglo de `jobs`, normalmente querrá acceder a cada job como variable `job` dentro de la vista. La clave del arreglo para la iteración actual estará disponible como variable `key` dentro de la vista.
+El primer argumento de la directiva `@each` es la vista que se renderizará para cada elemento del arreglo o colección. El segundo argumento es el arreglo o colección por el que desea iterar, mientras que el tercer argumento es el nombre de la variable que se asignará a la iteración actual dentro de la vista. Por lo tanto, por ejemplo, si está iterando por un arreglo de `jobs`, normalmente querrá acceder a cada job como una variable `job` dentro de la vista. La clave del arreglo para la iteración actual estará disponible como variable `key` dentro de la vista.
 
 También puede pasar un cuarto argumento a la directiva `@each`. Este argumento determina la vista que se renderizará si el arreglo dado está vacío.
 
@@ -770,7 +770,7 @@ Blade también le permite definir comentarios en sus vistas. Sin embargo, a dife
 
 Los componentes y los slots proporcionan beneficios similares a las secciones, los layouts y las inclusiones; sin embargo, algunas personas pueden encontrar más fácil de entender el modelo mental de componentes y slots. Existen dos enfoques para escribir componentes: componentes basados en clases y componentes anónimos.
 
-Para crear un componente basado en clases, puede usar el comando de Artisan `make:component`. Para ilustrar cómo se usan los componentes, crearemos un componente `Alert` sencillo. El comando `make:component` colocará el componente en el directorio `app/View/Components`:
+Para crear un componente basado en clases, puede usar el comando de Artisan `make:component`. Para ilustrar cómo se usan los componentes, se creará un componente `Alert` sencillo. El comando `make:component` colocará el componente en el directorio `app/View/Components`:
 
 ```shell
 php artisan make:component Alert
@@ -832,7 +832,7 @@ Esto permitirá usar los componentes del paquete por su espacio de nombres de ve
 <x-nightshade::color-picker />
 ```
 
-Blade detectará automáticamente la clase vinculada a este componente convirtiendo el nombre del componente a PascalCase. Los subdirectorios también se admiten mediante la notación de «punto».
+Blade detectará automáticamente la clase vinculada a este componente convirtiendo el nombre del componente en PascalCase. Los subdirectorios también se admiten mediante la notación de «punto».
 
 <a name="rendering-components"></a>
 ### Renderizar componentes
@@ -968,7 +968,7 @@ Al pasar atributos a componentes, también puede usar una sintaxis de "atributo 
 <a name="escaping-attribute-rendering"></a>
 #### Escape de la renderización de atributos
 
-Como algunos frameworks de JavaScript como Alpine.js también usan atributos con prefijo de dos puntos, puede usar un prefijo de doble dos puntos (`::`) para informar a Blade de que el atributo no es una expresión de PHP. Por ejemplo, dado el siguiente componente:
+Dado que algunos frameworks de JavaScript, como Alpine.js, también usan atributos con prefijo de dos puntos, puede usar un prefijo de doble dos puntos (`::`) para informar a Blade de que el atributo no es una expresión de PHP. Por ejemplo, dado el siguiente componente:
 
 ```blade
 <x-button ::class="{ danger: isDeleting }">
@@ -987,7 +987,7 @@ El siguiente HTML será renderizado por Blade:
 <a name="component-methods"></a>
 #### Métodos de componentes
 
-Además de que las variables públicas estén disponibles para la plantilla de su componente, puede invocarse cualquier método público del componente. Por ejemplo, imagine un componente que tiene un método `isSelected`:
+Además de las variables públicas disponibles en la plantilla del componente, se puede invocar cualquier método público del componente. Por ejemplo, imagine un componente que tiene un método `isSelected`:
 
 ```php
 /**
@@ -1058,7 +1058,7 @@ class Alert extends Component
 <a name="component-attributes"></a>
 ### Atributos de componentes
 
-Ya hemos examinado cómo pasar atributos de datos a un componente; sin embargo, a veces puede necesitar especificar atributos HTML adicionales, como `class`, que no forman parte de los datos necesarios para que un componente funcione. Normalmente, desea pasar estos atributos adicionales al elemento raíz de la plantilla del componente. Por ejemplo, imagine que queremos renderizar un componente `alert` de la siguiente manera:
+Ya se ha examinado cómo pasar atributos de datos a un componente; sin embargo, a veces puede necesitar especificar atributos HTML adicionales, como `class`, que no forman parte de los datos necesarios para que un componente funcione. Normalmente, desea pasar estos atributos adicionales al elemento raíz de la plantilla del componente. Por ejemplo, imagine que desea renderizar un componente `alert` de la siguiente manera:
 
 ```blade
 <x-alert type="error" :message="$message" class="mt-4"/>
@@ -1257,7 +1257,7 @@ A menudo necesitará pasar contenido adicional a su componente mediante «slots�
 </div>
 ```
 
-Podemos pasar contenido al `slot` inyectando contenido en el componente:
+Puede pasar contenido al `slot` inyectando contenido en el componente:
 
 ```blade
 <x-alert>
@@ -1437,7 +1437,7 @@ El closure debería devolver el nombre de una vista o una instancia de `RawTempl
 <a name="dynamic-components"></a>
 ### Componentes dinámicos
 
-A veces puede necesitar renderizar un componente pero no saber qué componente debe renderizarse hasta el tiempo de ejecución. En esta situación, puede usar el componente integrado `dynamic-component` de Laravel para renderizar el componente según un valor o variable en tiempo de ejecución:
+A veces puede necesitar renderizar un componente pero no saber qué componente debe renderizarse hasta el momento de la ejecución. En esta situación, puede usar el componente integrado `dynamic-component` de Laravel para renderizar el componente según un valor o variable en tiempo de ejecución:
 
 ```blade
 // $componentName = "secondary-button";
@@ -1542,7 +1542,7 @@ Esta estructura de directorios le permite renderizar el componente de acordeón 
 </x-accordion>
 ```
 
-Sin embargo, para poder renderizar el componente de acordeón mediante `x-accordion`, nos vimos obligados a colocar la plantilla del componente de acordeón "índice" en el directorio `resources/views/components` en lugar de anidarla dentro del directorio `accordion` con las demás plantillas relacionadas con el acordeón.
+Sin embargo, para poder renderizar el componente de acordeón mediante `x-accordion`, fue necesario colocar la plantilla del componente de acordeón "índice" en el directorio `resources/views/components` en lugar de anidarla dentro del directorio `accordion` con las demás plantillas relacionadas con el acordeón.
 
 Afortunadamente, Blade le permite colocar un archivo cuyo nombre coincida con el directorio del componente dentro del propio directorio del componente. Cuando existe esta plantilla, puede renderizarse como el elemento "raíz" del componente aunque esté anidada dentro de un directorio. Por lo tanto, podemos seguir usando la misma sintaxis Blade del ejemplo anterior; sin embargo, ajustaremos nuestra estructura de directorios de la siguiente manera:
 
@@ -1552,7 +1552,7 @@ Afortunadamente, Blade le permite colocar un archivo cuyo nombre coincida con el
 ```
 
 <a name="data-properties-attributes"></a>
-### Propiedades de datos / Atributos
+### Propiedades de datos/Atributos
 
 Como los componentes anónimos no tienen ninguna clase asociada, puede preguntarse cómo diferenciar qué datos deben pasarse al componente como variables y qué atributos deben colocarse en la [bolsa de atributos](#component-attributes) del componente.
 
@@ -1895,7 +1895,7 @@ Puede insertar en una pila cuantas veces sea necesario. Para renderizar el conte
 </head>
 ```
 
-La directiva `@stack` renderiza el contenido que se ha insertado en el momento en que se alcanza. El contenido insertado posteriormente, como desde un componente renderizado debajo de la directiva `@stack` en el mismo componente de layout, no se incluirá. Si necesita insertar desde tales componentes, coloque la directiva `@stack` después de ellos, por ejemplo al final de la etiqueta `<body>`.
+La directiva `@stack` renderiza el contenido que se ha insertado en el momento en que se alcanza. El contenido insertado después, por ejemplo desde un componente renderizado debajo de la directiva `@stack` en el mismo componente de layout, no se incluirá. Si necesita insertar desde tales componentes, coloque la directiva `@stack` después de ellos, por ejemplo al final de la etiqueta `<body>`.
 
 Si desea anteponer contenido al comienzo de una pila, debería usar la directiva `@prepend`:
 
@@ -2050,7 +2050,7 @@ Como puede ver, encadenaremos el método `format` a cualquier expresión que se 
 
 Si intenta «mostrar» un objeto mediante Blade, se invocará el método `__toString` del objeto. El método [__toString](https://www.php.net/manual/en/language.oop5.magic.php#object.tostring) es uno de los "métodos mágicos" integrados de PHP. Sin embargo, a veces es posible que no tenga control sobre el método `__toString` de una clase determinada, como cuando la clase con la que está interactuando pertenece a una biblioteca de terceros.
 
-En estos casos, Blade le permite registrar un manejador de echo personalizado para ese tipo particular de objeto. Para lograrlo, debería invocar el método `stringable` de Blade. El método `stringable` acepta un closure. Este closure debería indicar el tipo de objeto del que es responsable de renderizar mediante una sugerencia de tipo. Normalmente, el método `stringable` debería invocarse dentro del método `boot` de la clase `AppServiceProvider` de su aplicación:
+En estos casos, Blade le permite registrar un manejador de echo personalizado para ese tipo particular de objeto. Para lograrlo, debería invocar el método `stringable` de Blade. El método `stringable` acepta un closure. Este closure debería indicar el tipo de objeto del que es responsable de renderizar mediante una declaración de tipo. Normalmente, el método `stringable` debería invocarse dentro del método `boot` de la clase `AppServiceProvider` de su aplicación:
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -2076,7 +2076,7 @@ Cost: {{ $money }}
 <a name="custom-if-statements"></a>
 ### Sentencias condicionales personalizadas
 
-Programar una directiva personalizada a veces es más complejo de lo necesario al definir sentencias condicionales personalizadas sencillas. Por esa razón, Blade proporciona un método `Blade::if` que le permite definir rápidamente directivas condicionales personalizadas mediante closures. Por ejemplo, definamos una condicional personalizada que compruebe el "disco" predeterminado configurado para la aplicación. Podemos hacerlo en el método `boot` de nuestro `AppServiceProvider`:
+Programar una directiva personalizada a veces es más complejo de lo necesario al definir sentencias condicionales personalizadas sencillas. Por esa razón, Blade proporciona un método `Blade::if` que le permite definir rápidamente directivas condicionales personalizadas mediante closures. Por ejemplo, defina una condicional personalizada que compruebe el "disco" predeterminado configurado para la aplicación. Puede hacerlo en el método `boot` de su `AppServiceProvider`:
 
 ```php
 use Illuminate\Support\Facades\Blade;

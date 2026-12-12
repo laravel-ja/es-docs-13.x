@@ -31,7 +31,7 @@ Sin protección CSRF, un sitio web malicioso podría crear un formulario HTML qu
 
 Si el sitio web malicioso envía automáticamente el formulario cuando se carga la página, el usuario malicioso solo necesita atraer a un usuario desprevenido de tu aplicación para que visite su sitio web y su dirección de correo electrónico se cambiará en tu aplicación.
 
-Para prevenir esta vulnerabilidad, necesitamos inspeccionar cada solicitud `POST`, `PUT`, `PATCH`, `DELETE` o `QUERY` entrante en busca de un valor de sesión secreto al que la aplicación maliciosa no puede acceder.
+Para prevenir esta vulnerabilidad, debemos inspeccionar cada solicitud `POST`, `PUT`, `PATCH`, `DELETE` o `QUERY` entrante en busca de un valor de sesión secreto al que la aplicación maliciosa no puede acceder.
 
 <a name="preventing-csrf-requests"></a>
 ## Prevención de solicitudes CSRF
@@ -40,11 +40,11 @@ El `Illuminate\Foundation\Http\Middleware\PreventRequestForgery` [middleware](/d
 
 En primer lugar, el middleware comprueba el encabezado `Sec-Fetch-Site` del navegador. Los navegadores modernos establecen automáticamente este encabezado en cada solicitud, indicando si se originó desde el mismo origen, el mismo sitio o una fuente entre sitios. Si el encabezado indica que la solicitud proviene del mismo origen, la solicitud se permite inmediatamente sin ninguna verificación de token.
 
-Si la verificación de origen no pasa — por ejemplo, porque la solicitud proviene de un navegador anterior que no envía el encabezado `Sec-Fetch-Site` o porque la conexión no es segura — el middleware recurre a la validación tradicional de tokens CSRF.
+Si la verificación de origen no pasa — por ejemplo, porque la solicitud proviene de un navegador más antiguo que no envía el encabezado `Sec-Fetch-Site` o porque la conexión no es segura — el middleware recurre a la validación tradicional de tokens CSRF.
 
 Laravel genera automáticamente un "token" CSRF para cada [sesión de usuario](/docs/{{version}}/session) activa administrada por la aplicación. Este token se utiliza para verificar que el usuario autenticado es la persona que realmente realiza las solicitudes a la aplicación. Dado que este token se almacena en la sesión del usuario y cambia cada vez que se regenera la sesión, una aplicación maliciosa no puede acceder a él.
 
-El token CSRF de la sesión actual se puede acceder a través de la sesión de la solicitud o mediante la función auxiliar `csrf_token`:
+El token CSRF de la sesión actual se puede obtener a través de la sesión de la solicitud o mediante la función auxiliar `csrf_token`:
 
 ```php
 use Illuminate\Http\Request;
@@ -58,7 +58,7 @@ Route::get('/token', function (Request $request) {
 });
 ```
 
-Cada vez que definas un formulario HTML "POST", "PUT", "PATCH" o "DELETE" en tu aplicación, debes incluir un campo oculto `_token` CSRF en el formulario para que el middleware de protección CSRF pueda validar la solicitud. Por comodidad, puedes utilizar la directiva Blade `@csrf` para generar el campo de entrada oculto del token:
+Cada vez que definas un formulario HTML "POST", "PUT", "PATCH" o "DELETE" en tu aplicación, debes incluir en el formulario un campo oculto `_token` para el token CSRF, de modo que el middleware de protección CSRF pueda validar la solicitud. Por comodidad, puedes utilizar la directiva Blade `@csrf` para generar el campo oculto del token:
 
 ```blade
 <form method="POST" action="/profile">
@@ -77,7 +77,7 @@ Si estás creando una SPA que utiliza Laravel como backend de API, debes consult
 <a name="origin-verification"></a>
 ### Verificación de origen
 
-Como se discutió anteriormente, el middleware de falsificación de solicitudes de Laravel comprueba primero el encabezado `Sec-Fetch-Site` para determinar si la solicitud proviene del mismo origen. De forma predeterminada, si esta comprobación no pasa, el middleware recurre a la validación de tokens CSRF.
+Como se discutió anteriormente, el middleware de protección contra la falsificación de solicitudes de Laravel comprueba primero el encabezado `Sec-Fetch-Site` para determinar si la solicitud proviene del mismo origen. De forma predeterminada, si esta comprobación no pasa, el middleware recurre a la validación de tokens CSRF.
 
 Sin embargo, si deseas depender únicamente de la verificación de origen y deshabilitar por completo el respaldo de token CSRF, puedes hacerlo utilizando el método `preventRequestForgery` en el archivo `bootstrap/app.php` de tu aplicación:
 
@@ -144,4 +144,4 @@ $.ajaxSetup({
 
 Laravel almacena el token CSRF actual en una cookie cifrada `XSRF-TOKEN` que se incluye con cada respuesta generada por el framework. Puedes utilizar el valor de la cookie para establecer el encabezado de solicitud `X-XSRF-TOKEN`.
 
-Esta cookie se envía principalmente como comodidad para el desarrollador, ya que algunos frameworks y bibliotecas JavaScript, como Angular y Axios, colocan automáticamente su valor en el encabezado `X-XSRF-TOKEN` en las solicitudes del mismo origen.
+Esta cookie se envía principalmente para comodidad del desarrollador, ya que algunos frameworks y bibliotecas JavaScript, como Angular y Axios, colocan automáticamente su valor en el encabezado `X-XSRF-TOKEN` en las solicitudes del mismo origen.

@@ -325,7 +325,7 @@ resources/views
 <a name="livewire-available-layouts"></a>
 #### Diseños disponibles
 
-El kit de inicio de Livewire incluye dos diseños principales diferentes para elegir: un diseño «sidebar» y un diseño «header». El diseño «sidebar» es el predeterminado, pero puede cambiar al diseño «header» modificando el diseño que utiliza el archivo `resources/views/layouts/app.blade.php` de su aplicación. Además, debe agregar el atributo `container` al componente principal de Flux:
+El kit de inicio de Livewire incluye dos diseños principales diferentes para elegir: un diseño «sidebar» y un diseño «header». El diseño «sidebar» es el predeterminado, pero puede cambiar al diseño «header» modificando el diseño que se utiliza en el archivo `resources/views/layouts/app.blade.php` de su aplicación. Además, debe agregar el atributo `container` al componente principal de Flux:
 
 ```blade
 <x-layouts::app.header>
@@ -399,9 +399,9 @@ use Laravel\Fortify\Features;
 ],
 ```
 
-Para deshabilitar una función, comente o elimine esa entrada de la función del arreglo `features`. Por ejemplo, elimine `Features::registration()` para deshabilitar el registro público.
+Para deshabilitar una función, comente o elimine esa entrada de función del arreglo `features`. Por ejemplo, elimine `Features::registration()` para deshabilitar el registro público.
 
-Cuando utilice los kits de inicio de [React](#react), [Svelte](#svelte) o [Vue](#vue), también deberá eliminar cualquier referencia a las rutas de la función deshabilitada en el código de su frontend. Por ejemplo, si deshabilita la verificación del correo electrónico, deberá eliminar las importaciones y las referencias a las rutas `verification` en sus componentes de React, Svelte o Vue. Esto es necesario porque estos kits de inicio utilizan Wayfinder para el enrutamiento seguro en cuanto a tipos, que genera las definiciones de rutas en tiempo de compilación. Si hace referencia a rutas que ya no existen, su aplicación no podrá compilarse.
+Cuando utilice los kits de inicio de [React](#react), [Svelte](#svelte) o [Vue](#vue), también deberá eliminar cualquier referencia a las rutas de la función deshabilitada en el código de su frontend. Por ejemplo, si deshabilita la verificación del correo electrónico, deberá eliminar las importaciones y las referencias a las rutas `verification` en sus componentes de React, Svelte o Vue. Esto es necesario porque estos kits de inicio utilizan Wayfinder para el enrutamiento con seguridad de tipos, que genera las definiciones de rutas en tiempo de compilación. Si hace referencia a rutas que ya no existen, su aplicación no podrá compilarse.
 
 <a name="customizing-actions"></a>
 ### Personalización de la creación de usuarios y el restablecimiento de contraseña
@@ -465,9 +465,9 @@ RateLimiter::for('login', function ($request) {
 
 Los kits de inicio de React, Svelte, Vue y Livewire también se pueden generar con soporte para equipos. Cuando la función de equipos está habilitada, cada usuario pertenece a uno o más equipos y tiene un equipo actual. Durante el registro, los nuevos usuarios reciben automáticamente un equipo personal. Los kits de inicio también incluyen pantallas de gestión de equipos para crear equipos, cambiar entre equipos, invitar a miembros y actualizar los detalles del equipo.
 
-Cuando una ruta está delimitada al equipo actual, el slug del equipo actual se incluye en la URL. Por ejemplo, la ruta del panel se convierte en `/{current_team}/dashboard`, mientras que las páginas de gestión de equipos utilizan rutas como `settings/teams/{team}`. Cuando se utilizan los parámetros de ruta `{current_team}` y `{team}`, los kits de inicio se aseguran automáticamente de que el usuario autenticado pertenece al equipo solicitado antes de permitir el acceso a la ruta.
+Cuando una ruta está restringida al equipo actual, el slug del equipo actual se incluye en la URL. Por ejemplo, la ruta del panel se convierte en `/{current_team}/dashboard`, mientras que las páginas de gestión de equipos utilizan rutas como `settings/teams/{team}`. Cuando se utilizan los parámetros de ruta `{current_team}` y `{team}`, los kits de inicio se aseguran automáticamente de que el usuario autenticado pertenece al equipo solicitado antes de permitir el acceso a la ruta.
 
-Para que la generación de URL con conocimiento del equipo sea más cómoda, los kits de inicio registran valores predeterminados de URL para el equipo actual del usuario autenticado. Esto permite que las llamadas a funciones auxiliares como `route('dashboard')` incluyan automáticamente el slug del equipo actual. Cuando un usuario inicia sesión, se registra o cambia de equipo, los kits de inicio actualizan el equipo actual y refrescan estos valores predeterminados de URL para que los enlaces generados sigan utilizando el contexto de equipo correcto.
+Para que la generación de URL que tiene en cuenta el equipo sea más cómoda, los kits de inicio registran valores predeterminados de URL para el equipo actual del usuario autenticado. Esto permite que las llamadas a funciones auxiliares como `route('dashboard')` incluyan automáticamente el slug del equipo actual. Cuando un usuario inicia sesión, se registra o cambia de equipo, los kits de inicio actualizan el equipo actual y renuevan estos valores predeterminados de URL para que los enlaces generados sigan utilizando el contexto de equipo correcto.
 
 Al crear o renombrar un equipo, los kits de inicio también impiden que los usuarios elijan nombres reservados que podrían producir segmentos de ruta inseguros o en conflicto. Por ejemplo, no se pueden utilizar nombres que entren en conflicto con prefijos de ruta como `settings`, `login` o `dashboard`.
 
@@ -487,7 +487,7 @@ De forma predeterminada, los kits de inicio de React, Svelte, Vue y Livewire uti
 
 Al utilizar WorkOS como proveedor de autenticación, [se requiere una cuenta de WorkOS](https://workos.com). WorkOS ofrece autenticación gratuita para aplicaciones con hasta 1 millón de usuarios activos mensuales.
 
-Para utilizar WorkOS AuthKit como proveedor de autenticación de su aplicación, seleccione la opción de WorkOS al crear su nueva aplicación con tecnología de kit de inicio mediante `laravel new`.
+Para utilizar WorkOS AuthKit como proveedor de autenticación de su aplicación, seleccione la opción de WorkOS al crear su nueva aplicación basada en un kit de inicio mediante `laravel new`.
 
 <a name="configuring-your-workos-starter-kit"></a>
 ### Configuración de su kit de inicio de WorkOS
@@ -500,7 +500,7 @@ WORKOS_API_KEY=your-api-key
 WORKOS_REDIRECT_URL="${APP_URL}/authenticate"
 ```
 
-Además, debe configurar la URL de la página de inicio de la aplicación en su panel de WorkOS. Esta URL es a la que se redirigirá a los usuarios después de cerrar sesión en su aplicación.
+Además, debe configurar la URL de la página de inicio de la aplicación en su panel de WorkOS. Esta es la URL a la que se redirigirá a los usuarios después de cerrar sesión en su aplicación.
 
 <a name="configuring-authkit-authentication-methods"></a>
 #### Configuración de los métodos de autenticación de AuthKit
@@ -521,7 +521,7 @@ Los kits de inicio de React, Svelte y Vue son compatibles con las capacidades de
 npm run build:ssr
 ```
 
-Por conveniencia, también está disponible un comando `composer dev:ssr`. Este comando iniciará el servidor de desarrollo de Laravel y el servidor Inertia SSR después de compilar un paquete compatible con SSR para su aplicación, lo que le permitirá probar su aplicación localmente utilizando el motor de renderización del lado del servidor de Inertia:
+Por comodidad, también está disponible un comando `composer dev:ssr`. Este comando iniciará el servidor de desarrollo de Laravel y el servidor Inertia SSR después de compilar un paquete compatible con SSR para su aplicación, lo que le permitirá probar su aplicación localmente utilizando el motor de renderización del lado del servidor de Inertia:
 
 ```shell
 composer dev:ssr
@@ -530,7 +530,7 @@ composer dev:ssr
 <a name="community-maintained-starter-kits"></a>
 ### Kits de inicio mantenidos por la comunidad
 
-Al crear una nueva aplicación de Laravel utilizando el instalador de Laravel, puede proporcionar cualquier kit de inicio mantenido por la comunidad disponible en Packagist a la opción `--using`:
+Al crear una nueva aplicación de Laravel utilizando el instalador de Laravel, puede indicar a la opción `--using` cualquier kit de inicio mantenido por la comunidad disponible en Packagist:
 
 ```shell
 laravel new my-app --using=example/starter-kit
@@ -547,7 +547,7 @@ Para asegurarse de que su kit de inicio esté disponible para otros, deberá pub
 <a name="faq-upgrade"></a>
 #### ¿Cómo actualizo?
 
-Cada kit de inicio le ofrece un sólido punto de partida para su próxima aplicación. Con la propiedad total del código, puede ajustar, personalizar y construir su aplicación exactamente como la imagina. Sin embargo, no es necesario actualizar el propio kit de inicio.
+Cada kit de inicio le ofrece un sólido punto de partida para su próxima aplicación. Como el código es completamente suyo, puede ajustar, personalizar y construir su aplicación exactamente como la imagina. Sin embargo, no es necesario actualizar el propio kit de inicio.
 
 <a name="faq-enable-email-verification"></a>
 #### ¿Cómo habilito la verificación del correo electrónico?

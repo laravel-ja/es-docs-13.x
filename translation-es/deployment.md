@@ -20,7 +20,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-Cuando esté listo para desplegar su aplicación de Laravel en producción, hay algunas cosas importantes que puede hacer para asegurarse de que su aplicación se ejecute de la forma más eficiente posible. En este documento, cubriremos algunos puntos de partida excelentes para garantizar que su aplicación de Laravel se despliegue correctamente.
+Cuando esté listo para desplegar su aplicación de Laravel en producción, hay algunas cosas importantes que puede hacer para asegurarse de que su aplicación se ejecute de la forma más eficiente posible. En este documento, se abordan algunos puntos de partida excelentes para garantizar que su aplicación de Laravel se despliegue correctamente.
 
 <a name="server-requirements"></a>
 ## Requisitos del servidor
@@ -74,7 +74,7 @@ Su versión de PHP debe ser 8.3 o superior para ejecutar Laravel 13.
 
 Si va a desplegar su aplicación en un servidor que ejecuta Nginx, puede utilizar el siguiente archivo de configuración como punto de partida para configurar su servidor web. Probablemente, este archivo deberá personalizarse según la configuración de su servidor. **Si necesita ayuda para administrar su servidor, considere usar una plataforma de Laravel totalmente administrada como [Laravel Cloud](https://cloud.laravel.com).**
 
-Asegúrese de que, como en la configuración siguiente, su servidor web dirija todas las solicitudes al archivo `public/index.php` de su aplicación. Nunca intente mover el archivo `index.php` a la raíz de su proyecto, ya que servir la aplicación desde la raíz del proyecto expondrá muchos archivos de configuración confidenciales a Internet público:
+Asegúrese de que, como en la configuración siguiente, su servidor web dirija todas las solicitudes al archivo `public/index.php` de su aplicación. Nunca intente mover el archivo `index.php` a la raíz de su proyecto, ya que servir la aplicación desde la raíz del proyecto expondrá muchos archivos de configuración confidenciales al público de Internet:
 
 ```nginx
 server {
@@ -128,7 +128,7 @@ server {
 frankenphp php-server -r public/
 ```
 
-Para aprovechar funciones más potentes compatibles con FrankenPHP, como su integración con [Laravel Octane](/docs/{{version}}/octane), HTTP/3, la compresión moderna o la capacidad de empaquetar aplicaciones de Laravel como binarios independientes, consulte la [documentación de Laravel](https://frankenphp.dev/docs/laravel/) de FrankenPHP.
+Para aprovechar funciones más potentes compatibles con FrankenPHP, como su integración con [Laravel Octane](/docs/{{version}}/octane), HTTP/3, la compresión moderna o la capacidad de empaquetar aplicaciones de Laravel como binarios independientes, consulte la [documentación de FrankenPHP sobre Laravel](https://frankenphp.dev/docs/laravel/).
 
 <a name="directory-permissions"></a>
 ### Permisos del directorio
@@ -150,7 +150,7 @@ El método `optimize:clear` puede usarse para eliminar todos los archivos de cac
 php artisan optimize:clear
 ```
 
-En la siguiente documentación, discutiremos cada uno de los comandos granulares de optimización que ejecuta el comando `optimize`.
+En la siguiente documentación, se describe cada uno de los comandos granulares de optimización que ejecuta el comando `optimize`.
 
 <a name="optimizing-configuration-loading"></a>
 ### Almacenamiento en caché de la configuración
@@ -169,7 +169,7 @@ Este comando combinará todos los archivos de configuración de Laravel en un ú
 <a name="caching-events"></a>
 ### Almacenamiento en caché de eventos
 
-Debe almacenar en caché las asignaciones de eventos a listeners detectadas automáticamente de su aplicación durante su proceso de despliegue. Esto puede lograrse invocando el comando Artisan `event:cache` durante el despliegue:
+Debe almacenar en caché las asignaciones de eventos a listeners detectadas automáticamente en su aplicación durante su proceso de despliegue. Esto puede lograrse invocando el comando Artisan `event:cache` durante el despliegue:
 
 ```shell
 php artisan event:cache
@@ -184,7 +184,7 @@ Si está creando una aplicación grande con muchas rutas, debe asegurarse de eje
 php artisan route:cache
 ```
 
-Este comando reduce todos los registros de rutas a una única llamada a un método dentro de un archivo almacenado en caché, lo que mejora el rendimiento del registro de rutas al registrar cientos de rutas.
+Este comando reduce todos los registros de rutas a una única llamada a un método dentro de un archivo almacenado en caché, lo que mejora el rendimiento al registrar cientos de rutas.
 
 <a name="optimizing-view-loading"></a>
 ### Almacenamiento en caché de vistas
@@ -203,7 +203,7 @@ Este comando precompila todas sus vistas Blade para que no se compilen bajo dema
 > [!NOTE]
 > Al desplegar en [Laravel Cloud](https://cloud.laravel.com), no es necesario usar el comando `reload`, ya que la recarga sin interrupciones de todos los servicios se gestiona automáticamente.
 
-Tras desplegar una nueva versión de su aplicación, cualquier servicio de ejecución prolongada, como los workers de cola, Laravel Reverb o Laravel Octane, debe recargarse o reiniciarse para usar el nuevo código. Laravel proporciona un único comando Artisan `reload` que terminará estos servicios:
+Tras desplegar una nueva versión de su aplicación, cualquier servicio de ejecución prolongada, como los trabajadores de la cola, Laravel Reverb o Laravel Octane, debe recargarse o reiniciarse para usar el nuevo código. Laravel proporciona un único comando Artisan `reload` que terminará estos servicios:
 
 ```shell
 php artisan reload
@@ -222,7 +222,7 @@ La opción debug en su archivo de configuración `config/app.php` determina cuá
 <a name="the-health-route"></a>
 ## La ruta de salud
 
-Laravel incluye una ruta de verificación de salud integrada que puede usarse para monitorear el estado de su aplicación. En producción, esta ruta puede usarse para informar del estado de su aplicación a un monitor de tiempo de actividad, un balanceador de carga o un sistema de orquestación como Kubernetes.
+Laravel incluye una ruta de verificación de salud integrada que puede usarse para monitorear el estado de su aplicación. En producción, esta ruta puede usarse para informar del estado de su aplicación a un monitor de disponibilidad, un balanceador de carga o un sistema de orquestación como Kubernetes.
 
 De forma predeterminada, la ruta de verificación de salud se sirve en `/up` y devolverá una respuesta HTTP 200 si la aplicación se ha iniciado sin excepciones. En caso contrario, se devolverá una respuesta HTTP 500. Puede configurar la URI de esta ruta en el archivo `bootstrap/app` de su aplicación:
 
@@ -235,7 +235,7 @@ De forma predeterminada, la ruta de verificación de salud se sirve en `/up` y d
 )
 ```
 
-Cuando se realizan solicitudes HTTP a esta ruta, Laravel también despachará un evento `Illuminate\Foundation\Events\DiagnosingHealth`, lo que le permite realizar comprobaciones de salud adicionales relevantes para su aplicación. Dentro de un [listener](/docs/{{version}}/events) para este evento, puede comprobar el estado de la base de datos o de la caché de su aplicación. Si detecta un problema con su aplicación, simplemente puede lanzar una excepción desde el listener.
+Cuando se realizan solicitudes HTTP a esta ruta, Laravel también despachará un evento `Illuminate\Foundation\Events\DiagnosingHealth`, lo que le permite realizar comprobaciones de salud adicionales relevantes para su aplicación. Dentro de un [escuchador de eventos](/docs/{{version}}/events) para este evento, puede comprobar el estado de la base de datos o de la caché de su aplicación. Si detecta un problema con su aplicación, simplemente puede lanzar una excepción desde el escuchador de eventos.
 
 <a name="deploying-with-cloud-or-forge"></a>
 ## Despliegue con Laravel Cloud o Forge
@@ -245,7 +245,7 @@ Cuando se realizan solicitudes HTTP a esta ruta, Laravel también despachará un
 
 Si desea una plataforma de despliegue totalmente administrada y con escalado automático optimizada para Laravel, consulte [Laravel Cloud](https://cloud.laravel.com). Laravel Cloud es una plataforma de despliegue robusta para Laravel que ofrece computación administrada, bases de datos, cachés y almacenamiento de objetos.
 
-Lance su aplicación de Laravel en Cloud y enamórese de la sencillez escalable. Laravel Cloud está optimizado por los creadores de Laravel para trabajar sin problemas con el framework, para que pueda seguir escribiendo sus aplicaciones de Laravel exactamente como está acostumbrado.
+Despliegue su aplicación Laravel en Cloud y descubra lo sencillo que es escalarla. Laravel Cloud está optimizado por los creadores de Laravel para funcionar sin problemas con el framework, de modo que pueda seguir desarrollando sus aplicaciones Laravel como de costumbre.
 
 <a name="laravel-forge"></a>
 #### Laravel Forge

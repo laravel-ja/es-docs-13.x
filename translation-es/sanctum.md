@@ -116,7 +116,7 @@ class User extends Authenticatable
 }
 ```
 
-Para emitir un token, puedes usar el método `createToken`. El método `createToken` devuelve una instancia de `Laravel\Sanctum\NewAccessToken`. Los tokens de API se cifran con SHA-256 antes de almacenarse en tu base de datos, pero puedes acceder al valor en texto plano del token mediante la propiedad `plainTextToken` de la instancia de `NewAccessToken`. Debes mostrar este valor al usuario inmediatamente después de crear el token:
+Para emitir un token, puedes usar el método `createToken`. El método `createToken` devuelve una instancia de `Laravel\Sanctum\NewAccessToken`. Los tokens de API se someten a un hash SHA-256 antes de almacenarse en tu base de datos, pero puedes acceder al valor en texto plano del token mediante la propiedad `plainTextToken` de la instancia de `NewAccessToken`. Debes mostrar este valor al usuario inmediatamente después de crear el token:
 
 ```php
 use Illuminate\Http\Request;
@@ -139,7 +139,7 @@ foreach ($user->tokens as $token) {
 <a name="token-abilities"></a>
 ### Capacidades del token
 
-Sanctum permite asignar "capacidades" a los tokens. Las capacidades cumplen una función similar a los "ámbitos" de OAuth. Puedes pasar un arreglo de capacidades en forma de cadena como segundo argumento al método `createToken`:
+Sanctum permite asignar "capacidades" a los tokens. Las capacidades cumplen una función similar a los "ámbitos" de OAuth. Puedes pasar como segundo argumento al método `createToken` un arreglo de capacidades expresadas como cadenas:
 
 ```php
 return $user->createToken('token-name', ['server:update'])->plainTextToken;
@@ -195,7 +195,7 @@ Route::get('/orders', function () {
 
 Por conveniencia, el método `tokenCan` siempre devolverá `true` si la solicitud autenticada entrante provenía de tu propia SPA y estás usando la [autenticación de SPA](#spa-authentication) integrada de Sanctum.
 
-Sin embargo, esto no significa necesariamente que tu aplicación tenga que permitir que el usuario realice la acción. Normalmente, las [políticas de autorización](/docs/{{version}}/authorization#creating-policies) de tu aplicación determinarán si al token se le ha concedido el permiso para realizar las capacidades, además de comprobar que la propia instancia del usuario debe poder realizar la acción.
+Sin embargo, esto no significa necesariamente que tu aplicación tenga que permitir que el usuario realice la acción. Normalmente, las [políticas de autorización](/docs/{{version}}/authorization#creating-policies) de tu aplicación determinarán si al token se le ha concedido el permiso para realizar las capacidades, además de comprobar que la propia instancia del usuario debería tener permiso para realizar la acción.
 
 Por ejemplo, si imaginamos una aplicación que administra servidores, esto podría significar comprobar que el token está autorizado a actualizar servidores **y** que el servidor pertenece al usuario:
 
@@ -209,7 +209,7 @@ Al principio, permitir que se llame al método `tokenCan` y que siempre devuelva
 <a name="protecting-routes"></a>
 ### Protección de rutas
 
-Para proteger las rutas de modo que todas las solicitudes entrantes deban estar autenticadas, debes adjuntar el guard de autenticación `sanctum` a tus rutas protegidas dentro de los archivos de rutas `routes/web.php` y `routes/api.php`. Este guard garantizará que las solicitudes entrantes se autentiquen como solicitudes con estado, autenticadas con cookies, o que contengan un encabezado de token de API válido si la solicitud proviene de un tercero.
+Para proteger las rutas de modo que todas las solicitudes entrantes deban estar autenticadas, debes adjuntar el guard de autenticación `sanctum` a tus rutas protegidas dentro de los archivos de rutas `routes/web.php` y `routes/api.php`. Este guard garantizará que las solicitudes entrantes se autentiquen como solicitudes con estado autenticadas por cookie, o que contengan un encabezado de token de API válido si la solicitud proviene de un tercero.
 
 Quizá te preguntes por qué sugerimos que autentiques las rutas del archivo `routes/web.php` de tu aplicación usando el guard `sanctum`. Recuerda, Sanctum primero intentará autenticar las solicitudes entrantes usando la cookie de autenticación de sesión típica de Laravel. Si esa cookie no está presente, Sanctum intentará autenticar la solicitud usando un token en el encabezado `Authorization` de la solicitud. Además, autenticar todas las solicitudes usando Sanctum garantiza que siempre podamos llamar al método `tokenCan` en la instancia del usuario actualmente autenticado:
 
@@ -254,7 +254,7 @@ return $user->createToken(
 )->plainTextToken;
 ```
 
-Si has configurado un tiempo de caducidad para los tokens de tu aplicación, también puede que desees [programar una tarea](/docs/{{version}}/scheduling) para eliminar los tokens caducados de tu aplicación. Afortunadamente, Sanctum incluye un comando de Artisan `sanctum:prune-expired` que puedes usar para lograrlo. Por ejemplo, puedes configurar una tarea programada para eliminar todos los registros de tokens caducados en la base de datos que hayan caducado hace al menos 24 horas:
+Si has configurado un tiempo de caducidad para los tokens de tu aplicación, también puede que desees [programar una tarea](/docs/{{version}}/scheduling) para eliminar los tokens caducados de tu aplicación. Afortunadamente, Sanctum incluye un comando de Artisan `sanctum:prune-expired` que puedes usar para lograrlo. Por ejemplo, puedes configurar una tarea programada para eliminar todos los registros de la base de datos de tokens que lleven caducados al menos 24 horas:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -368,7 +368,7 @@ Route::get('/user', function (Request $request) {
 <a name="authorizing-private-broadcast-channels"></a>
 ### Autorización de canales de difusión privados
 
-Si tu SPA necesita autenticarse con [canales de difusión privados / de presencia](/docs/{{version}}/broadcasting#authorizing-channels), debes eliminar la entrada `channels` del método `withRouting` contenido en el archivo `bootstrap/app.php` de tu aplicación. En su lugar, debes invocar el método `withBroadcasting` para que puedas especificar el middleware correcto para las rutas de difusión de tu aplicación:
+Si tu SPA necesita autenticarse con [canales de difusión privados y de presencia](/docs/{{version}}/broadcasting#authorizing-channels), debes eliminar la entrada `channels` del método `withRouting` contenido en el archivo `bootstrap/app.php` de tu aplicación. En su lugar, debes invocar el método `withBroadcasting` para que puedas especificar el middleware correcto para las rutas de difusión de tu aplicación:
 
 ```php
 return Application::configure(basePath: dirname(__DIR__))

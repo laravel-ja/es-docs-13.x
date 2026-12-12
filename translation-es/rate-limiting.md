@@ -48,7 +48,7 @@ if (! $executed) {
 }
 ```
 
-Si es necesario, puede proporcionar un cuarto argumento al método `attempt`, que es la "tasa de decaimiento", o el número de segundos hasta que los intentos disponibles se restablezcan. Por ejemplo, podemos modificar el ejemplo anterior para permitir cinco intentos cada dos minutos:
+Si es necesario, puede proporcionar un cuarto argumento al método `attempt`, que es el «tiempo de decaimiento», o el número de segundos hasta que los intentos disponibles se restablezcan. Por ejemplo, podemos modificar el ejemplo anterior para permitir cinco intentos cada dos minutos:
 
 ```php
 $executed = RateLimiter::attempt(

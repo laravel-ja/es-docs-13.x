@@ -29,9 +29,9 @@
 
 Además de proporcionar servicios de [autenticación](/docs/{{version}}/authentication) integrados, Laravel también ofrece una forma sencilla de autorizar acciones de usuarios sobre un recurso determinado. Por ejemplo, aunque un usuario esté autenticado, es posible que no esté autorizado a actualizar o eliminar ciertos modelos de Eloquent o registros de base de datos gestionados por tu aplicación. Las funciones de autorización de Laravel proporcionan una forma sencilla y organizada de gestionar estos tipos de comprobaciones de autorización.
 
-Laravel ofrece dos formas principales de autorizar acciones: [gates](#gates) y [políticas](#creating-policies). Piensa en los gates y las políticas como en las rutas y los controladores. Los gates proporcionan un enfoque sencillo basado en clausuras para la autorización, mientras que las políticas, como los controladores, agrupan la lógica en torno a un modelo o recurso particular. En esta documentación, exploraremos primero los gates y luego examinaremos las políticas.
+Laravel ofrece dos formas principales de autorizar acciones: [gates](#gates) y [políticas](#creating-policies). Piensa en los gates y las políticas como en las rutas y los controladores. Los gates proporcionan un enfoque sencillo basado en closures para la autorización, mientras que las políticas, como los controladores, agrupan la lógica en torno a un modelo o recurso particular. En esta documentación, exploraremos primero los gates y luego examinaremos las políticas.
 
-No es necesario elegir exclusivamente entre usar gates o usar políticas al crear una aplicación. La mayoría de las aplicaciones probablemente contendrán una combinación de gates y políticas, ¡y eso está perfectamente bien! Los gates son más aplicables a acciones que no están relacionadas con ningún modelo o recurso, como ver un panel de administración. En cambio, las políticas deben usarse cuando deseas autorizar una acción para un modelo o recurso particular.
+No es necesario elegir exclusivamente entre usar gates o usar políticas al crear una aplicación. La mayoría de las aplicaciones probablemente contendrán una combinación de gates y políticas, ¡y eso está perfectamente bien! Los gates se aplican mejor a las acciones que no están relacionadas con ningún modelo o recurso, como ver un panel de administración. En cambio, las políticas deben usarse cuando deseas autorizar una acción para un modelo o recurso particular.
 
 <a name="gates"></a>
 ## Gates
@@ -42,7 +42,7 @@ No es necesario elegir exclusivamente entre usar gates o usar políticas al crea
 > [!WARNING]
 > Los gates son una excelente manera de aprender los fundamentos de las funciones de autorización de Laravel; sin embargo, al crear aplicaciones Laravel robustas deberías considerar usar [políticas](#creating-policies) para organizar tus reglas de autorización.
 
-Los gates son simplemente clausuras que determinan si un usuario está autorizado a realizar una acción determinada. Por lo general, los gates se definen dentro del método `boot` de la clase `App\Providers\AppServiceProvider` usando la fachada `Gate`. Los gates siempre reciben una instancia de usuario como primer argumento y pueden recibir opcionalmente argumentos adicionales, como un modelo de Eloquent relevante.
+Los gates son simplemente closures que determinan si un usuario está autorizado a realizar una acción determinada. Por lo general, los gates se definen dentro del método `boot` de la clase `App\Providers\AppServiceProvider` usando la fachada `Gate`. Los gates siempre reciben una instancia de usuario como primer argumento y pueden recibir opcionalmente argumentos adicionales, como un modelo de Eloquent relevante.
 
 En este ejemplo, definiremos un gate para determinar si un usuario puede actualizar un modelo `App\Models\Post` determinado. El gate lo logrará comparando el `id` del usuario con el `user_id` del usuario que creó la publicación:
 
@@ -80,7 +80,7 @@ public function boot(): void
 <a name="authorizing-actions-via-gates"></a>
 ### Autorizar acciones
 
-Para autorizar una acción usando gates, deberías usar los métodos `allows` o `denies` proporcionados por la fachada `Gate`. Ten en cuenta que no es necesario pasar el usuario actualmente autenticado a estos métodos. Laravel se encargará automáticamente de pasar el usuario a la clausura del gate. Es habitual llamar a los métodos de autorización de gates dentro de los controladores de tu aplicación antes de realizar una acción que requiere autorización:***
+Para autorizar una acción usando gates, deberías usar los métodos `allows` o `denies` proporcionados por la fachada `Gate`. Ten en cuenta que no es necesario pasar el usuario actualmente autenticado a estos métodos. Laravel se encargará automáticamente de pasar el usuario al closure del gate. Es habitual llamar a los métodos de autorización de gates dentro de los controladores de tu aplicación antes de realizar una acción que requiere autorización:
 
 ```php
 <?php
@@ -148,7 +148,7 @@ Gate::authorize('update-post', $post);
 <a name="gates-supplying-additional-context"></a>
 #### Proporcionar contexto adicional
 
-Los métodos de gate para autorizar habilidades (`allows`, `denies`, `check`, `any`, `none`, `authorize`, `can`, `cannot`) y las [directivas de Blade](#via-blade-templates) de autorización (`@can`, `@cannot`, `@canany`) pueden recibir un arreglo como segundo argumento. Estos elementos del arreglo se pasan como parámetros a la clausura del gate y pueden usarse para contexto adicional al tomar decisiones de autorización:
+Los métodos del gate para autorizar permisos (`allows`, `denies`, `check`, `any`, `none`, `authorize`, `can`, `cannot`) y las [directivas de Blade](#via-blade-templates) de autorización (`@can`, `@cannot`, `@canany`) pueden recibir un arreglo como segundo argumento. Estos elementos del arreglo se pasan como parámetros a la clausura del gate y pueden usarse para contexto adicional al tomar decisiones de autorización:
 
 ```php
 use App\Models\Category;
@@ -241,7 +241,7 @@ Gate::define('edit-settings', function (User $user) {
 <a name="intercepting-gate-checks"></a>
 ### Interceptar comprobaciones de los gates
 
-A veces, es posible que desees conceder todas las habilidades a un usuario específico. Puedes usar el método `before` para definir una clausura que se ejecuta antes de todas las demás comprobaciones de autorización:
+A veces, es posible que desees conceder todos los permisos a un usuario específico. Puedes usar el método `before` para definir una clausura que se ejecuta antes de todas las demás comprobaciones de autorización:
 
 ```php
 use App\Models\User;
@@ -294,7 +294,7 @@ Si la acción no está autorizada o si no hay ningún usuario actualmente autent
 
 Las políticas son clases que organizan la lógica de autorización en torno a un modelo o recurso particular. Por ejemplo, si tu aplicación es un blog, puedes tener un modelo `App\Models\Post` y una `App\Policies\PostPolicy` correspondiente para autorizar acciones de usuarios como crear o actualizar publicaciones.
 
-Puedes generar una política usando el comando de Artisan `make:policy`. La política generada se colocará en el directorio `app/Policies`. Si este directorio no existe en tu aplicación, Laravel lo creará por ti:
+Puedes generar una política usando el comando Artisan `make:policy`. La política generada se colocará en el directorio `app/Policies`. Si este directorio no existe en tu aplicación, Laravel lo creará por ti:
 
 ```shell
 php artisan make:policy PostPolicy
@@ -396,7 +396,7 @@ Puedes seguir definiendo métodos adicionales en la política según sea necesar
 Si usaste la opción `--model` al generar tu política mediante la consola de Artisan, ya contendrá métodos para las acciones `viewAny`, `view`, `create`, `update`, `delete`, `restore` y `forceDelete`.
 
 > [!NOTE]
-> Todas las políticas se resuelven mediante el [contenedor de servicios](/docs/{{version}}/container) de Laravel, lo que te permite indicar con tipos cualquier dependencia necesaria en el constructor de la política para que se inyecte automáticamente.
+> Todas las políticas se resuelven mediante el [contenedor de servicios](/docs/{{version}}/container) de Laravel, lo que te permite declarar el tipo de cualquier dependencia necesaria en el constructor de la política para que se inyecte automáticamente.
 
 <a name="policy-responses"></a>
 ### Respuestas de política
@@ -483,7 +483,7 @@ public function update(User $user, Post $post): Response
 <a name="methods-without-models"></a>
 ### Métodos sin modelos
 
-Algunos métodos de política solo reciben una instancia del usuario actualmente autenticado. Esta situación es más común al autorizar acciones `create`. Por ejemplo, si estás creando un blog, es posible que desees determinar si un usuario está autorizado a crear alguna publicación en absoluto. En estas situaciones, tu método de política solo debería esperar recibir una instancia de usuario:
+Algunos métodos de política solo reciben una instancia del usuario actualmente autenticado. Esta situación es más común al autorizar acciones `create`. Por ejemplo, si estás creando un blog, es posible que desees determinar si un usuario está autorizado a crear publicaciones en general. En estas situaciones, tu método de política solo debería esperar recibir una instancia de usuario:
 
 ```php
 /**
@@ -498,7 +498,7 @@ public function create(User $user): bool
 <a name="guest-users"></a>
 ### Usuarios invitados
 
-De forma predeterminada, todos los gates y políticas devuelven automáticamente `false` si la solicitud HTTP entrante no fue iniciada por un usuario autenticado. Sin embargo, puedes permitir que estas comprobaciones de autorización pasen a tus gates y políticas declarando una indicación de tipo "opcional" o proporcionando un valor predeterminado `null` para la definición del argumento de usuario:
+De forma predeterminada, todos los gates y políticas devuelven automáticamente `false` si la solicitud HTTP entrante no fue iniciada por un usuario autenticado. Sin embargo, puedes permitir que estas comprobaciones de autorización pasen a tus gates y políticas declarando un tipo "opcional" o proporcionando un valor predeterminado `null` para la definición del argumento de usuario:
 
 ```php
 <?php
@@ -544,7 +544,7 @@ public function before(User $user, string $ability): bool|null
 Si deseas denegar todas las comprobaciones de autorización para un tipo particular de usuario, puedes devolver `false` desde el método `before`. Si se devuelve `null`, la comprobación de autorización continuará hasta el método de política.
 
 > [!WARNING]
-> El método `before` de una clase de política no se llamará si la clase no contiene un método con un nombre que coincida con el nombre de la habilidad que se está comprobando.
+> El método `before` de una clase de política no se llamará si la clase no contiene un método cuyo nombre coincida con el de la habilidad que se está comprobando.
 
 <a name="authorizing-actions-using-policies"></a>
 ## Autorizar acciones con políticas
@@ -581,7 +581,7 @@ class PostController extends Controller
 }
 ```
 
-Si hay una [política registrada](#registering-policies) para el modelo determinado, el método `can` llamará automáticamente a la política adecuada y devolverá el resultado booleano. Si no hay ninguna política registrada para el modelo, el método `can` intentará llamar al gate basado en clausura que coincida con el nombre de la acción determinada.
+Si hay una [política registrada](#registering-policies) para el modelo determinado, el método `can` llamará automáticamente a la política adecuada y devolverá el resultado booleano. Si no hay ninguna política registrada para el modelo, el método `can` intentará llamar al gate basado en closures que coincida con el nombre de la acción determinada.
 
 <a name="user-model-actions-that-dont-require-models"></a>
 #### Acciones que no requieren modelos
@@ -679,7 +679,7 @@ public function create(Request $request): RedirectResponse
 <a name="via-middleware"></a>
 ### A través de middleware
 
-Laravel incluye un middleware que puede autorizar acciones antes de que la solicitud entrante siquiera llegue a tus rutas o controladores. De forma predeterminada, el middleware `Illuminate\Auth\Middleware\Authorize` puede adjuntarse a una ruta usando el [alias de middleware](/docs/{{version}}/middleware#middleware-aliases) `can`, que Laravel registra automáticamente. Exploremos un ejemplo de uso del middleware `can` para autorizar que un usuario puede actualizar una publicación:
+Laravel incluye un middleware que puede autorizar acciones antes de que la solicitud entrante siquiera llegue a tus rutas o controladores. De forma predeterminada, el middleware `Illuminate\Auth\Middleware\Authorize` puede adjuntarse a una ruta usando el [alias de middleware](/docs/{{version}}/middleware#middleware-aliases) `can`, que Laravel registra automáticamente. Exploremos un ejemplo de uso del middleware `can` para autorizar que un usuario pueda actualizar una publicación:
 
 ```php
 use App\Models\Post;
@@ -755,7 +755,7 @@ Al escribir plantillas Blade, es posible que desees mostrar una parte de la pág
 @endcannot
 ```
 
-Estas directivas son atajos convenientes para escribir sentencias `@if` y `@unless`. Las sentencias `@can` y `@cannot` anteriores corresponden a las siguientes sentencias:
+Estas directivas son atajos prácticos para escribir sentencias `@if` y `@unless`. Las sentencias `@can` y `@cannot` anteriores corresponden a las siguientes sentencias:
 
 ```blade
 @if (Auth::user()->can('update', $post))
@@ -795,7 +795,7 @@ Como la mayoría de los demás métodos de autorización, puedes pasar un nombre
 <a name="supplying-additional-context"></a>
 ### Proporcionar contexto adicional
 
-Al autorizar acciones usando políticas, puedes pasar un arreglo como segundo argumento a las diversas funciones y ayudantes de autorización. El primer elemento del arreglo se usará para determinar qué política debe invocarse, mientras que el resto de los elementos del arreglo se pasan como parámetros al método de política y pueden usarse para contexto adicional al tomar decisiones de autorización. Por ejemplo, considera la siguiente definición de método de `PostPolicy` que contiene un parámetro `$category` adicional:
+Al autorizar acciones usando políticas, puedes pasar un arreglo como segundo argumento a las diversas funciones de autorización y funciones auxiliares. El primer elemento del arreglo se usará para determinar qué política debe invocarse, mientras que el resto de los elementos del arreglo se pasan como parámetros al método de política y pueden usarse para contexto adicional al tomar decisiones de autorización. Por ejemplo, considera la siguiente definición de método de `PostPolicy` que contiene un parámetro `$category` adicional:
 
 ```php
 /**
@@ -829,7 +829,7 @@ public function update(Request $request, Post $post): RedirectResponse
 <a name="authorization-and-inertia"></a>
 ## Autorización e Inertia
 
-Aunque la autorización siempre debe gestionarse en el servidor, a menudo puede resultar conveniente proporcionar a tu aplicación de frontend datos de autorización para representar correctamente la interfaz de usuario de tu aplicación. Laravel no define una convención obligatoria para exponer información de autorización a un frontend impulsado por Inertia.
+Aunque la autorización siempre debe gestionarse en el servidor, a menudo puede resultar conveniente proporcionar a tu aplicación de frontend datos de autorización para representar correctamente la interfaz de usuario de tu aplicación. Laravel no define una convención obligatoria para exponer información de autorización a un frontend basado en Inertia.
 
 Sin embargo, si estás usando uno de los [kits de inicio](/docs/{{version}}/starter-kits) de Laravel basados en Inertia, tu aplicación ya contiene un middleware `HandleInertiaRequests`. Dentro del método `share` de este middleware, puedes devolver datos compartidos que se proporcionarán a todas las páginas de Inertia de tu aplicación. Estos datos compartidos pueden servir como un lugar conveniente para definir la información de autorización del usuario:
 

@@ -44,7 +44,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-Laravel incluye Eloquent, un asignador objeto-relacional (ORM) que hace que interactuar con la base de datos sea agradable. Al usar Eloquent, cada tabla de la base de datos tiene un "Modelo" correspondiente que se utiliza para interactuar con esa tabla. Además de obtener registros de la tabla de la base de datos, los modelos de Eloquent también permiten insertar, actualizar y eliminar registros de la tabla.
+Laravel incluye Eloquent, un mapeador objeto-relacional (ORM) que hace que interactuar con la base de datos sea agradable. Al usar Eloquent, cada tabla de la base de datos tiene un "Modelo" correspondiente que se utiliza para interactuar con esa tabla. Además de obtener registros de la tabla de la base de datos, los modelos de Eloquent también permiten insertar, actualizar y eliminar registros de la tabla.
 
 > [!NOTE]
 > Antes de comenzar, asegúrese de configurar una conexión a la base de datos en el archivo de configuración `config/database.php` de la aplicación. Para obtener más información sobre la configuración de la base de datos, consulte [la documentación de configuración de la base de datos](/docs/{{version}}/database#configuration).
@@ -52,7 +52,7 @@ Laravel incluye Eloquent, un asignador objeto-relacional (ORM) que hace que inte
 <a name="generating-model-classes"></a>
 ## Generación de clases de modelo
 
-Para comenzar, cree un modelo de Eloquent. Los modelos suelen estar en el directorio `app\Models` y extienden la clase `Illuminate\Database\Eloquent\Model`. Puede usar el [comando de Artisan](/docs/{{version}}/artisan) `make:model` para generar un nuevo modelo:
+Para comenzar, cree un modelo de Eloquent. Los modelos suelen estar en el directorio `app\Models` y extienden la clase `Illuminate\Database\Eloquent\Model`. Puede usar el [comando Artisan](/docs/{{version}}/artisan) `make:model` para generar un nuevo modelo:
 
 ```shell
 php artisan make:model Flight
@@ -64,7 +64,7 @@ Si desea generar una [migración de la base de datos](/docs/{{version}}/migratio
 php artisan make:model Flight --migration
 ```
 
-Puede generar varios otros tipos de clases al generar un modelo, como factories, seeders, policies, controladores y solicitudes de formulario. Además, estas opciones se pueden combinar para crear varias clases a la vez:
+Puede generar varios otros tipos de clases al generar un modelo, como fábricas, sembradoras, políticas, controladores y solicitudes de formulario. Además, estas opciones se pueden combinar para crear varias clases a la vez:
 
 ```shell
 # Generate a model and a FlightFactory class...
@@ -151,7 +151,7 @@ class Flight extends Model
 <a name="primary-keys"></a>
 ### Claves primarias
 
-Eloquent también asumirá que la tabla de la base de datos correspondiente de cada modelo tiene una columna de clave primaria llamada `id`. Si es necesario, puede especificar una columna diferente que servirá como clave primaria del modelo usando el argumento `key` en el atributo `Table`:
+Eloquent también asumirá que la tabla de la base de datos correspondiente a cada modelo tiene una columna de clave primaria llamada `id`. Si es necesario, puede especificar una columna diferente que servirá como clave primaria del modelo usando el argumento `key` en el atributo `Table`:
 
 ```php
 <?php
@@ -497,7 +497,7 @@ $flights = Flight::where('active', 1)
 > Dado que los modelos de Eloquent son generadores de consultas, debe revisar todos los métodos proporcionados por el [generador de consultas](/docs/{{version}}/queries) de Laravel. Puede usar cualquiera de estos métodos al escribir las consultas de Eloquent.
 
 <a name="refreshing-models"></a>
-#### Actualización de modelos
+#### Recarga de modelos
 
 Si ya tiene una instancia de un modelo de Eloquent que se obtuvo de la base de datos, puede "actualizar" el modelo usando los métodos `fresh` y `refresh`. El método `fresh` volverá a obtener el modelo desde la base de datos. La instancia de modelo existente no se verá afectada:
 
@@ -559,7 +559,7 @@ foreach ($flights as $flight) {
 
 La aplicación puede quedarse sin memoria si intenta cargar decenas de miles de registros de Eloquent mediante los métodos `all` o `get`. En lugar de usar estos métodos, se puede usar el método `chunk` para procesar grandes cantidades de modelos de forma más eficiente.
 
-El método `chunk` obtendrá un subconjunto de modelos de Eloquent y los pasará a un closure para procesarlos. Dado que en cada momento solo se obtiene el lote actual de modelos de Eloquent, el método `chunk` proporcionará un uso de memoria significativamente menor al trabajar con una gran cantidad de modelos:
+El método `chunk` obtendrá un subconjunto de modelos de Eloquent y los pasará a un closure para procesarlos. Dado que en cada momento solo se obtiene el lote actual de modelos de Eloquent, el método `chunk` consumirá mucha menos memoria al trabajar con una gran cantidad de modelos:
 
 ```php
 use App\Models\Flight;
@@ -627,7 +627,7 @@ De forma similar al método `lazy`, el método `cursor` se puede usar para reduc
 El método `cursor` ejecutará una sola consulta a la base de datos; sin embargo, los modelos individuales de Eloquent no se hidratarán hasta que realmente se recorran. Por lo tanto, en cualquier momento dado, solo se mantiene un modelo de Eloquent en memoria mientras se recorre el cursor.
 
 > [!WARNING]
-> Dado que el método `cursor` solo mantiene un único modelo de Eloquent en memoria a la vez, no puede cargar relaciones de forma eager. Si necesita cargar relaciones de forma eager, considere usar [el método `lazy`](#chunking-using-lazy-collections) en su lugar.
+> Dado que el método `cursor` solo mantiene un único modelo de Eloquent en memoria a la vez, no puede cargar relaciones de forma anticipada. Si necesita cargar relaciones de forma anticipada, considere usar [el método `lazy`](#chunking-using-lazy-collections) en su lugar.
 
 Internamente, el método `cursor` usa [generadores](https://www.php.net/manual/en/language.generators.overview.php) de PHP para implementar esta funcionalidad:
 
@@ -691,7 +691,7 @@ return Destination::orderByDesc(
 ```
 
 <a name="retrieving-single-models"></a>
-## Obtención de modelos individuales / Agregados
+## Obtención de modelos individuales/Agregados
 
 Además de obtener todos los registros que coinciden con una consulta determinada, también puede obtener registros individuales usando los métodos `find`, `first` o `firstWhere`. En lugar de devolver una colección de modelos, estos métodos devuelven una sola instancia de modelo:
 
@@ -765,7 +765,7 @@ Route::get('/api/flights/{id}', function (string $id) {
 <a name="retrieving-or-creating-models"></a>
 ### Obtención o creación de modelos
 
-El método `firstOrCreate` intentará localizar un registro de la base de datos usando los pares columna / valor proporcionados. Si el modelo no se puede encontrar en la base de datos, se insertará un registro con los atributos resultantes de fusionar el primer argumento de arreglo con el segundo argumento de arreglo opcional.
+El método `firstOrCreate` intentará localizar un registro de la base de datos usando los pares columna/valor proporcionados. Si el modelo no se puede encontrar en la base de datos, se insertará un registro con los atributos resultantes de fusionar el primer argumento de arreglo con el segundo argumento de arreglo opcional.
 
 El método `firstOrNew`, al igual que `firstOrCreate`, intentará localizar un registro en la base de datos que coincida con los atributos proporcionados. Sin embargo, si no se encuentra un modelo, se devolverá una nueva instancia de modelo. Tenga en cuenta que el modelo devuelto por `firstOrNew` aún no se ha persistido en la base de datos. Deberá llamar manualmente al método `save` para persistirlo:
 
@@ -921,7 +921,7 @@ Flight::where('active', 1)
 El método `update` espera un arreglo de pares columna y valor que representan las columnas que deben actualizarse. El método `update` devuelve la cantidad de filas afectadas.
 
 > [!WARNING]
-> Al emitir una actualización masiva mediante Eloquent, los eventos `saving`, `saved`, `updating` y `updated` del modelo no se activarán para los modelos actualizados. Esto se debe a que los modelos nunca se obtienen realmente al emitir una actualización masiva.
+> Al emitir una actualización masiva mediante Eloquent, los eventos `saving`, `saved`, `updating` y `updated` del modelo no se enviarán para los modelos actualizados. Esto se debe a que los modelos nunca se obtienen realmente al emitir una actualización masiva.
 
 <a name="examining-attribute-changes"></a>
 #### Examen de cambios en atributos
@@ -1127,7 +1127,7 @@ public function boot(): void
 <a name="upserts"></a>
 ### Upserts
 
-El método `upsert` de Eloquent se puede usar para actualizar o crear registros en una sola operación atómica. El primer argumento del método consiste en los valores que se insertarán o actualizarán, mientras que el segundo argumento enumera la(s) columna(s) que identifican de forma única los registros dentro de la tabla asociada. El tercer y último argumento del método es un arreglo de las columnas que deben actualizarse si ya existe un registro coincidente en la base de datos. El método `upsert` establecerá automáticamente las marcas de tiempo `created_at` y `updated_at` si las marcas de tiempo están habilitadas en el modelo:
+El método `upsert` de Eloquent se puede usar para actualizar o crear registros en una sola operación atómica. El primer argumento del método consiste en los valores que se insertarán o actualizarán, mientras que el segundo argumento enumera las columnas que identifican de forma única los registros dentro de la tabla asociada. El tercer y último argumento del método es un arreglo de las columnas que deben actualizarse si ya existe un registro coincidente en la base de datos. El método `upsert` establecerá automáticamente las marcas de tiempo `created_at` y `updated_at` si las marcas de tiempo están habilitadas en el modelo:
 
 ```php
 Flight::upsert([
@@ -1220,7 +1220,7 @@ class Flight extends Model
 ```
 
 > [!NOTE]
-> El trait `SoftDeletes` convertirá automáticamente el atributo `deleted_at` a una instancia de `DateTime` / `Carbon` por usted.
+> El trait `SoftDeletes` convertirá automáticamente el atributo `deleted_at` a una instancia de `DateTime`/`Carbon` por usted.
 
 También debe agregar la columna `deleted_at` a la tabla de la base de datos. El [constructor de esquemas](/docs/{{version}}/migrations) de Laravel contiene un método auxiliar para crear esta columna:
 
@@ -1797,11 +1797,11 @@ if ($post->author()->is($user)) {
 ## Eventos
 
 > [!NOTE]
-> ¿Desea transmitir los eventos de Eloquent directamente a la aplicación del lado del cliente? Consulte la [transmisión de eventos de modelo](/docs/{{version}}/broadcasting#model-broadcasting) de Laravel.
+> ¿Desea difundir los eventos de Eloquent directamente a la aplicación del lado del cliente? Consulte la [difusión de eventos de modelo](/docs/{{version}}/broadcasting#model-broadcasting) de Laravel.
 
 Los modelos de Eloquent envían varios eventos, lo que le permite conectarse a los siguientes momentos en el ciclo de vida de un modelo: `retrieved`, `creating`, `created`, `updating`, `updated`, `saving`, `saved`, `deleting`, `deleted`, `trashed`, `forceDeleting`, `forceDeleted`, `restoring`, `restored` y `replicating`.
 
-El evento `retrieved` se enviará cuando un modelo existente se obtenga de la base de datos. Cuando un nuevo modelo se guarda por primera vez, se enviarán los eventos `creating` y `created`. Los eventos `updating` / `updated` se enviarán cuando un modelo existente se modifique y se llame al método `save`. Los eventos `saving` / `saved` se enviarán cuando un modelo se cree o actualice, incluso si los atributos del modelo no han cambiado. Los nombres de evento que terminan en `-ing` se envían antes de que cualquier cambio en el modelo se persista, mientras que los eventos que terminan en `-ed` se envían después de que los cambios en el modelo se persisten.
+El evento `retrieved` se enviará cuando un modelo existente se obtenga de la base de datos. Cuando un nuevo modelo se guarda por primera vez, se enviarán los eventos `creating` y `created`. Los eventos `updating` / `updated` se enviarán cuando un modelo existente se modifique y se llame al método `save`. Los eventos `saving` / `saved` se enviarán cuando un modelo se cree o actualice, incluso si los atributos del modelo no han cambiado. Los nombres de evento que terminan en `-ing` se envían antes de que cualquier cambio en el modelo se persista, mientras que los eventos que terminan en `-ed` se envían después de que los cambios en el modelo se persistan.
 
 Para comenzar a escuchar eventos de modelo, defina una propiedad `$dispatchesEvents` en el modelo de Eloquent. Esta propiedad asigna varios puntos del ciclo de vida del modelo de Eloquent a sus propias [clases de evento](/docs/{{version}}/events). Cada clase de evento de modelo debe esperar recibir una instancia del modelo afectado a través de su constructor:
 

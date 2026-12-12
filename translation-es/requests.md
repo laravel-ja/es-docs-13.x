@@ -32,7 +32,7 @@ La clase `Illuminate\Http\Request` de Laravel ofrece una forma orientada a objet
 <a name="accessing-the-request"></a>
 ### Acceso a la solicitud
 
-Para obtener una instancia de la solicitud HTTP actual mediante inyección de dependencias, debes indicar el tipo de la clase `Illuminate\Http\Request` en el cierre de tu ruta o en el método del controlador. La instancia de la solicitud entrante será inyectada automáticamente por el [contenedor de servicios](/docs/{{version}}/container) de Laravel:
+Para obtener una instancia de la solicitud HTTP actual mediante inyección de dependencias, debes indicar el tipo de la clase `Illuminate\Http\Request` en el closure de tu ruta o en el método del controlador. La instancia de la solicitud entrante será inyectada automáticamente por el [contenedor de servicios](/docs/{{version}}/container) de Laravel:
 
 ```php
 <?php
@@ -120,7 +120,7 @@ $uri = $request->path();
 <a name="inspecting-the-request-path"></a>
 #### Inspección de la ruta de la solicitud / ruta
 
-El método `is` te permite verificar que la ruta de la solicitud entrante coincida con un patrón determinado. Puedes usar el carácter `*` como comodín al utilizar este método:
+El método `is` te permite verificar que la ruta de la solicitud entrante coincide con un patrón determinado. Puedes usar el carácter `*` como comodín al utilizar este método:
 
 ```php
 if ($request->is('admin/*')) {
@@ -257,7 +257,7 @@ if ($request->expectsJson()) {
 }
 ```
 
-Si necesitas determinar si la solicitud prefiere específicamente Markdown o aceptará Markdown entre otros tipos de contenido, como cuando se sirven agentes de IA u otros clientes que consumen respuestas Markdown, puedes usar los métodos `wantsMarkdown` y `acceptsMarkdown`:
+Si necesitas determinar si la solicitud prefiere específicamente Markdown o aceptará Markdown entre otros tipos de contenido, como cuando se atiende a agentes de IA u otros clientes que consumen respuestas Markdown, puedes usar los métodos `wantsMarkdown` y `acceptsMarkdown`:
 
 ```php
 if ($request->wantsMarkdown()) {
@@ -336,7 +336,7 @@ Puedes pasar un valor predeterminado como segundo argumento al método `input`. 
 $name = $request->input('name', 'Sally');
 ```
 
-Al trabajar con formularios que contienen entradas de tipo arreglo, usa la notación de "punto" para acceder a los arreglos:
+Al trabajar con formularios que contienen campos de entrada en forma de arreglo, usa la notación de puntos para acceder a ellos:
 
 ```php
 $name = $request->input('products.0.name');
@@ -374,7 +374,7 @@ $query = $request->query();
 <a name="retrieving-json-input-values"></a>
 #### Recuperación de valores de entrada JSON
 
-Al enviar solicitudes JSON a tu aplicación, puedes acceder a los datos JSON mediante el método `input` siempre que el encabezado `Content-Type` de la solicitud esté correctamente establecido en `application/json`. Incluso puedes usar la sintaxis de "punto" para recuperar valores que están anidados dentro de arreglos / objetos JSON:
+Al enviar solicitudes JSON a tu aplicación, puedes acceder a los datos JSON mediante el método `input` siempre que el encabezado `Content-Type` de la solicitud esté correctamente establecido en `application/json`. Incluso puedes usar la notación de puntos para recuperar valores anidados en arreglos u objetos JSON:
 
 ```php
 $name = $request->input('user.name');
@@ -401,7 +401,7 @@ $perPage = $request->integer('per_page');
 <a name="retrieving-boolean-input-values"></a>
 #### Recuperación de valores de entrada booleanos
 
-Al trabajar con elementos HTML como casillas de verificación, tu aplicación puede recibir valores "truthy" que en realidad son cadenas. Por ejemplo, "true" o "on". Para mayor comodidad, puedes usar el método `boolean` para recuperar estos valores como booleanos. El método `boolean` devuelve `true` para 1, "1", true, "true", "on" y "yes". Todos los demás valores devolverán `false`:
+Al trabajar con elementos HTML como casillas de verificación, tu aplicación puede recibir valores que se evalúan como verdaderos (truthy) aunque en realidad sean cadenas, como "true" o "on". Para mayor comodidad, puedes usar el método `boolean` para recuperar estos valores como booleanos. El método `boolean` devuelve `true` para 1, "1", true, "true", "on" y "yes". Todos los demás valores devolverán `false`:
 
 ```php
 $archived = $request->boolean('archived');
@@ -410,7 +410,7 @@ $archived = $request->boolean('archived');
 <a name="retrieving-input-values-strictly"></a>
 #### Recuperación estricta de valores de entrada
 
-Los métodos `string`, `integer`, `float` y `boolean` convierten cualquier entrada que reciban. Por ejemplo, `?count=abc` es convertido a `0` por el método `integer`, mientras que `?name[]=taylor` hace que el método `string` active un error de "Array to string conversion". Si prefieres recibir el valor predeterminado cuando la entrada no tiene el tipo esperado, puedes pasar `strict: true` a estos métodos:
+Los métodos `string`, `integer`, `float` y `boolean` convierten cualquier entrada que reciban. Por ejemplo, `?count=abc` es convertido a `0` por el método `integer`, mientras que `?name[]=taylor` hace que el método `string` provoque un error de "Array to string conversion". Si prefieres recibir el valor predeterminado cuando la entrada no tiene el tipo esperado, puedes pasar `strict: true` a estos métodos:
 
 ```php
 $count = $request->integer('count', 5, strict: true);
@@ -442,7 +442,7 @@ Para mayor comodidad, los valores de entrada que contienen fechas / horas se pue
 $birthday = $request->date('birthday');
 ```
 
-El segundo y tercer argumento aceptados por el método `date` se pueden usar para especificar, respectivamente, el formato y la zona horaria de la fecha:
+Los argumentos segundo y tercero aceptados por el método `date` se pueden usar para especificar, respectivamente, el formato y la zona horaria de la fecha:
 
 ```php
 $elapsed = $request->date('elapsed', '!H:i', 'Europe/Madrid');
@@ -512,7 +512,7 @@ $products = $request->enums('products', Product::class);
 <a name="retrieving-model-input-values"></a>
 #### Recuperación de valores de entrada de tipo modelo
 
-Al usar [form requests](/docs/{{version}}/validation#form-request-validation), puedes recuperar modelos de Eloquent usando los identificadores presentes en los datos de entrada de la solicitud. El método `model` devuelve `null` si la entrada está vacía o no existe ningún registro coincidente, mientras que el método `modelOrFail` lanza una `Illuminate\Database\Eloquent\ModelNotFoundException`. Si el valor de entrada es un arreglo de identificadores, puedes usar el método `models` para recuperar una colección de Eloquent de los registros coincidentes:
+Al usar [solicitudes de formulario](/docs/{{version}}/validation#form-request-validation), puedes recuperar modelos de Eloquent usando los identificadores presentes en los datos de entrada de la solicitud. El método `model` devuelve `null` si la entrada está vacía o no existe ningún registro coincidente, mientras que el método `modelOrFail` lanza una `Illuminate\Database\Eloquent\ModelNotFoundException`. Si el valor de entrada es un arreglo de identificadores, puedes usar el método `models` para recuperar una colección de Eloquent de los registros coincidentes:
 
 ```php
 use App\Models\User;
@@ -524,7 +524,7 @@ $user = $request->modelOrFail('user_id', User::class);
 $users = $request->models('user_ids', User::class);
 ```
 
-Si omites la clase del modelo, Laravel la deducirá de la clave de entrada eliminando cualquier sufijo `_id` o `_ids` y convirtiendo el nombre restante a su forma singular en caso "studly". El modelo se resuelve desde el espacio de nombres `Models` de tu aplicación, con respaldo en el espacio de nombres raíz de la aplicación si no existe tal modelo:
+Si omites la clase del modelo, Laravel la deducirá de la clave de entrada eliminando cualquier sufijo `_id` o `_ids` y convirtiendo el nombre restante a su forma singular en caso "studly". El modelo se resuelve desde el espacio de nombres `Models` de tu aplicación, recurriendo al espacio de nombres raíz de la aplicación si no existe tal modelo:
 
 ```php
 $user = $request->model('user_id'); // App\Models\User
@@ -661,7 +661,7 @@ $request->whenFilled('name', function (string $input) {
 });
 ```
 
-Se puede pasar un segundo cierre al método `whenFilled` que se ejecutará si el valor especificado no está "filled":
+Se puede pasar un segundo closure al método `whenFilled` que se ejecutará si el valor especificado no está relleno:
 
 ```php
 $request->whenFilled('name', function (string $input) {
@@ -746,7 +746,7 @@ Para recuperar los datos de entrada guardados temporalmente de la solicitud ante
 $username = $request->old('username');
 ```
 
-Laravel también ofrece un asistente global `old`. Si estás mostrando datos de entrada antiguos dentro de una [plantilla Blade](/docs/{{version}}/blade), es más conveniente usar el asistente `old` para volver a completar el formulario. Si no existen datos de entrada antiguos para el campo dado, se devolverá `null`:
+Laravel también ofrece una función auxiliar global `old`. Si estás mostrando datos de entrada antiguos dentro de una [plantilla Blade](/docs/{{version}}/blade), es más conveniente usar la función auxiliar `old` para volver a completar el formulario. Si no existen datos de entrada antiguos para el campo dado, se devolverá `null`:
 
 ```blade
 <input type="text" name="username" value="{{ old('username') }}">
@@ -767,7 +767,7 @@ $value = $request->cookie('name');
 <a name="input-trimming-and-normalization"></a>
 ## Recorte y normalización de datos de entrada
 
-De forma predeterminada, Laravel incluye el middleware `Illuminate\Foundation\Http\Middleware\TrimStrings` y `Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull` en la pila global de middleware de tu aplicación. Estos middleware recortarán automáticamente todos los campos de cadena entrantes de la solicitud, así como convertirán cualquier campo de cadena vacío a `null`. Esto te permite no tener que preocuparte por estos aspectos de normalización en tus rutas y controladores.
+De forma predeterminada, Laravel incluye el middleware `Illuminate\Foundation\Http\Middleware\TrimStrings` y `Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull` en la pila global de middleware de tu aplicación. Estos middleware recortarán automáticamente todos los campos de cadena entrantes de la solicitud, y convertirán cualquier campo de cadena vacío en `null`. Esto te permite no tener que preocuparte por estos aspectos de normalización en tus rutas y controladores.
 
 #### Desactivación de la normalización de datos de entrada
 
@@ -885,7 +885,7 @@ $path = $request->photo->storeAs('images', 'filename.jpg', 's3');
 <a name="configuring-trusted-proxies"></a>
 ## Configuración de proxies confiables
 
-Al ejecutar tus aplicaciones detrás de un balanceador de carga que termina certificados TLS / SSL, es posible que notes que tu aplicación a veces no genera enlaces HTTPS al usar el asistente `url`. Normalmente esto se debe a que tu aplicación recibe tráfico reenviado desde tu balanceador de carga en el puerto 80 y no sabe que debe generar enlaces seguros.
+Al ejecutar tus aplicaciones detrás de un balanceador de carga que termina las conexiones TLS/SSL, es posible que notes que tu aplicación a veces no genera enlaces HTTPS al usar el asistente `url`. Normalmente esto se debe a que tu aplicación recibe tráfico reenviado desde tu balanceador de carga en el puerto 80 y no sabe que debe generar enlaces seguros.
 
 Para resolverlo, puedes habilitar el middleware `Illuminate\Http\Middleware\TrustProxies` incluido en tu aplicación de Laravel, que te permite personalizar rápidamente los balanceadores de carga o proxies en los que debe confiar tu aplicación. Tus proxies confiables deben especificarse usando el método de middleware `trustProxies` en el archivo `bootstrap/app.php` de tu aplicación:
 

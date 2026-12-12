@@ -18,7 +18,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-Dado que las aplicaciones basadas en HTTP no tienen estado, las sesiones proporcionan una manera de almacenar información sobre el usuario entre múltiples solicitudes. Esa información del usuario suele colocarse en un almacén / backend persistente al que se puede acceder desde solicitudes posteriores.
+Dado que las aplicaciones basadas en HTTP no tienen estado, las sesiones proporcionan una manera de almacenar información sobre el usuario entre múltiples solicitudes. Esa información del usuario suele colocarse en un almacén persistente (backend) al que se puede acceder desde solicitudes posteriores.
 
 Laravel incluye una variedad de backends de sesión a los que se accede a través de una API expresiva y unificada. Se incluye soporte para backends populares como [Memcached](https://memcached.org), [Redis](https://redis.io) y bases de datos.
 
@@ -36,7 +36,7 @@ La opción de configuración `driver` de la sesión define dónde se almacenará
 - `database` - las sesiones se almacenan en una base de datos relacional.
 - `memcached` / `redis` - las sesiones se almacenan en uno de estos almacenes rápidos basados en caché.
 - `dynamodb` - las sesiones se almacenan en AWS DynamoDB.
-- `array` - las sesiones se almacenan en un array de PHP y no se persistirán.
+- `array` - las sesiones se almacenan en un arreglo de PHP y no se persistirán.
 
 </div>
 
@@ -49,7 +49,7 @@ La opción de configuración `driver` de la sesión define dónde se almacenará
 <a name="database"></a>
 #### Base de datos
 
-Cuando se usa el controlador de sesión `database`, deberás asegurarte de tener una tabla de base de datos para contener los datos de la sesión. Por lo general, esto se incluye en la [migración de base de datos](/docs/{{version}}/migrations) predeterminada de Laravel, `0001_01_01_000000_create_users_table.php`; sin embargo, si por algún motivo no tienes una tabla `sessions`, puedes usar el comando Artisan `make:session-table` para generar esta migración:
+Cuando se usa el controlador de sesión `database`, deberás asegurarte de tener una tabla en la base de datos que contenga los datos de la sesión. Por lo general, esto se incluye en la [migración de base de datos](/docs/{{version}}/migrations) predeterminada de Laravel, `0001_01_01_000000_create_users_table.php`; sin embargo, si por algún motivo no tienes una tabla `sessions`, puedes usar el comando Artisan `make:session-table` para generar esta migración:
 
 ```shell
 php artisan make:session-table
@@ -71,7 +71,7 @@ Antes de usar las sesiones de Redis con Laravel, deberás instalar la extensión
 <a name="retrieving-data"></a>
 ### Recuperar datos
 
-Hay dos formas principales de trabajar con los datos de sesión en Laravel: el helper global `session` y mediante una instancia de `Request`. Primero, veamos cómo acceder a la sesión mediante una instancia de `Request`, que puede indicarse con type-hint en una closure de ruta o en un método de controlador. Recuerda que las dependencias de los métodos del controlador se inyectan automáticamente a través del [contenedor de servicios](/docs/{{version}}/container) de Laravel:
+Hay dos formas principales de trabajar con los datos de sesión en Laravel: la función auxiliar global `session` y mediante una instancia de `Request`. Primero, veamos cómo acceder a la sesión mediante una instancia de `Request`, cuyo tipo puede declararse en una closure de ruta o en un método de controlador. Recuerda que las dependencias de los métodos del controlador se inyectan automáticamente a través del [contenedor de servicios](/docs/{{version}}/container) de Laravel:
 
 ```php
 <?php
@@ -112,7 +112,7 @@ $value = $request->session()->get('key', function () {
 <a name="the-global-session-helper"></a>
 #### El helper global de sesión
 
-También puedes usar la función global de PHP `session` para recuperar y almacenar datos en la sesión. Cuando el helper `session` se llama con un solo argumento de cadena, devolverá el valor de esa clave de sesión. Cuando el helper se llama con un array de pares clave / valor, esos valores se almacenarán en la sesión:
+También puedes usar la función global de PHP `session` para recuperar y almacenar datos en la sesión. Cuando la función auxiliar `session` se llama con un solo argumento de cadena, devolverá el valor de esa clave de sesión. Cuando la función auxiliar se llama con un arreglo de pares clave/valor, esos valores se almacenarán en la sesión:
 
 ```php
 Route::get('/home', function () {
@@ -303,7 +303,7 @@ Para obtener más información sobre los métodos de caché de Laravel, consulta
 > [!WARNING]
 > Para utilizar el bloqueo de sesión, tu aplicación debe usar un controlador de caché que admita [bloqueos atómicos](/docs/{{version}}/cache#atomic-locks). Actualmente, esos controladores de caché incluyen los controladores `memcached`, `dynamodb`, `redis`, `mongodb` (incluido en el paquete oficial `mongodb/laravel-mongodb`), `database`, `file` y `array`. Además, no puedes usar el controlador de sesión `cookie`.
 
-Por defecto, Laravel permite que las solicitudes que usan la misma sesión se ejecuten concurrentemente. Por lo tanto, por ejemplo, si usas una biblioteca HTTP de JavaScript para hacer dos solicitudes HTTP a tu aplicación, ambas se ejecutarán al mismo tiempo. Para muchas aplicaciones, esto no es un problema; sin embargo, puede producirse una pérdida de datos de sesión en un pequeño subconjunto de aplicaciones que hacen solicitudes concurrentes a dos endpoints de aplicación diferentes que ambos escriben datos en la sesión.
+De forma predeterminada, Laravel permite que las solicitudes que usan la misma sesión se ejecuten simultáneamente. Por ejemplo, si usas una biblioteca HTTP de JavaScript para enviar dos solicitudes HTTP a tu aplicación, ambas se ejecutarán al mismo tiempo. En muchas aplicaciones esto no supone un problema; sin embargo, algunas pueden perder datos de sesión si hacen solicitudes simultáneas a dos endpoints distintos de la aplicación que escriben en la sesión.
 
 Para mitigar esto, Laravel proporciona funcionalidad que te permite limitar las solicitudes concurrentes para una sesión determinada. Para comenzar, simplemente puedes encadenar el método `block` a tu definición de ruta. En este ejemplo, una solicitud entrante al endpoint `/profile` adquiriría un bloqueo de sesión. Mientras se mantiene este bloqueo, cualquier solicitud entrante a los endpoints `/profile` u `/order` que compartan el mismo ID de sesión esperará a que la primera solicitud termine de ejecutarse antes de continuar su ejecución:
 
@@ -317,7 +317,7 @@ Route::post('/order', function () {
 })->block($lockSeconds = 10, $waitSeconds = 10);
 ```
 
-El método `block` acepta dos argumentos opcionales. El primer argumento aceptado por el método `block` es el número máximo de segundos que debe mantenerse el bloqueo de sesión antes de liberarse. Por supuesto, si la solicitud termina de ejecutarse antes de este tiempo, el bloqueo se liberará antes.
+El método `block` acepta dos argumentos opcionales. El primer argumento aceptado por el método `block` es el número máximo de segundos durante los cuales debe mantenerse el bloqueo de sesión antes de liberarse. Por supuesto, si la solicitud termina de ejecutarse antes de este tiempo, el bloqueo se liberará antes.
 
 El segundo argumento aceptado por el método `block` es el número de segundos que una solicitud debe esperar al intentar obtener un bloqueo de sesión. Se lanzará una `Illuminate\Contracts\Cache\LockTimeoutException` si la solicitud no puede obtener un bloqueo de sesión dentro del número de segundos dado.
 

@@ -117,7 +117,7 @@ Los modelos predeterminados utilizados para texto, imágenes, audio, transcripci
 <a name="custom-base-urls"></a>
 ### URL base personalizadas
 
-De forma predeterminada, el SDK de IA de Laravel se conecta directamente al endpoint público de la API de cada proveedor. Sin embargo, es posible que necesite dirigir las solicitudes a través de un endpoint diferente; por ejemplo, cuando usa un servicio proxy para centralizar la gestión de claves de API, implementar límites de velocidad o dirigir el tráfico a través de una puerta de enlace corporativa.
+De forma predeterminada, el SDK de IA de Laravel se conecta directamente al endpoint público de la API de cada proveedor. Sin embargo, es posible que necesite dirigir las solicitudes a través de un endpoint diferente; por ejemplo, cuando usa un servicio proxy para centralizar la gestión de claves de API, limitar la frecuencia de las solicitudes o dirigir el tráfico a través de una puerta de enlace corporativa.
 
 Puede configurar URL base personalizadas agregando un parámetro `url` a la configuración de su proveedor:
 
@@ -298,7 +298,7 @@ public function provider(): Provider
 <a name="provider-support"></a>
 ### Compatibilidad de proveedores
 
-El SDK de IA admite una variedad de proveedores en sus funciones. La siguiente tabla resume qué proveedores están disponibles para cada función:
+El SDK de IA admite una variedad de proveedores en sus distintas características. La siguiente tabla resume qué proveedores están disponibles para cada característica:
 
 <div class="overflow-auto">
 
@@ -330,7 +330,7 @@ Lab::Gemini;
 <a name="agents"></a>
 ## Agentes
 
-Los agentes son el bloque fundamental para interactuar con proveedores de IA en el SDK de IA de Laravel. Cada agente es una clase PHP dedicada que encapsula las instrucciones, el contexto de la conversación, las herramientas y el esquema de salida necesarios para interactuar con un modelo de lenguaje grande. Piense en un agente como un asistente especializado —un coach de ventas, un analizador de documentos, un bot de soporte— que configura una vez y solicita según sea necesario en toda su aplicación.
+Los agentes son el bloque fundamental para interactuar con proveedores de IA en el SDK de IA de Laravel. Cada agente es una clase PHP dedicada que encapsula las instrucciones, el contexto de la conversación, las herramientas y el esquema de salida necesarios para interactuar con un modelo de lenguaje grande. Piense en un agente como un asistente especializado —un coach de ventas, un analizador de documentos, un bot de soporte— que configura una vez y al que le envía mensajes según sea necesario en toda su aplicación.
 
 Puede crear un agente mediante el comando de Artisan `make:agent`:
 
@@ -445,7 +445,7 @@ $response = (new SalesCoach)->prompt(
 <a name="raw-http-responses"></a>
 #### Respuestas HTTP sin procesar
 
-Toda respuesta devuelta por un agente generador de texto expone la respuesta HTTP sin procesar de la llamada a la API subyacente del proveedor mediante una propiedad `raw`. Esto le da acceso a información específica del proveedor que no forma parte de la respuesta genérica del SDK de IA: encabezados de límite de velocidad, ID de solicitud u otros campos exactos de la carga útil:
+Toda respuesta devuelta por un agente que genera texto expone la respuesta HTTP sin procesar de la llamada a la API del proveedor subyacente mediante una propiedad `raw`. Esto le da acceso a información específica del proveedor que no forma parte de la respuesta genérica del SDK de IA: encabezados de limitación de solicitudes, ID de solicitud u otros campos exactos de la carga útil:
 
 ```php
 $response = (new SalesCoach)->prompt('Analyze this sales transcript...');
@@ -682,7 +682,7 @@ $message->toolResults();
 
 Una llamada a herramienta contiene un `result` una vez que se ha ejecutado. Las llamadas a herramienta que contienen un `approval_reason` pero ningún `result` siguen esperando una [aprobación de herramienta](#human-tool-approval).
 
-La propiedad `status` contiene una instancia de `Laravel\Ai\Enums\MessageStatus`. Un turno que falló a mitad de camino se almacena como `Failed` junto con los pasos que ya había completado, por lo que las llamadas a herramienta ejecutadas antes del fallo permanecen en el historial. Cuando la conversación continúa, cualquier llamada a herramienta sin un resultado registrado se envía al modelo marcada como interrumpida, ya que Laravel no puede determinar si se ejecutó.
+La propiedad `status` contiene una instancia de `Laravel\Ai\Enums\MessageStatus`. Un turno que falló a medio camino se almacena como `Failed` junto con los pasos que ya había completado, por lo que las llamadas a herramienta ejecutadas antes del fallo permanecen en el historial. Cuando la conversación continúa, cualquier llamada a herramienta sin un resultado registrado se envía al modelo marcada como interrumpida, ya que Laravel no puede determinar si se ejecutó.
 
 Antes de continuar una conversación mediante un ID proporcionado por el frontend de su aplicación, debe verificar que la conversación se haya almacenado para el participante indicado:
 
@@ -884,7 +884,7 @@ Route::get('/coach', function () {
 });
 ```
 
-Como alternativa, puede iterar manualmente por los eventos transmitidos:
+Como alternativa, puede recorrer manualmente los eventos transmitidos:
 
 ```php
 $stream = (new SalesCoach)->stream('Analyze this sales transcript...');
@@ -915,7 +915,7 @@ El razonamiento también está disponible en las respuestas devueltas por el mé
 
 De forma predeterminada, las respuestas en streaming usan el propio formato de eventos del SDK de IA. Sin embargo, puede usar en su lugar un protocolo de streaming para el frontend, lo que le permite combinar su agente con una interfaz de chat existente en lugar de crear la suya.
 
-Puede transmitir los eventos usando el [protocolo de streaming del SDK de IA de Vercel](https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol) invocando el método `usingVercelDataProtocol` en la respuesta susceptible de streaming:
+Puede transmitir los eventos usando el [protocolo de streaming del SDK de IA de Vercel](https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol) invocando el método `usingVercelDataProtocol` en la respuesta que admite streaming:
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -984,7 +984,7 @@ Route::post('/chat', function (Request $request) {
 });
 ```
 
-Si la solicitud contiene [decisiones de aprobación](#human-tool-approval), el agente se reanudará usando esas decisiones. En caso contrario, se envía un prompt al agente con el mensaje más reciente del usuario y los archivos adjuntos de la solicitud. El método `protocol` devuelve el protocolo usado por el cliente.
+Si la solicitud contiene [decisiones de aprobación](#human-tool-approval), la ejecución del agente se reanudará a partir de esas decisiones. En caso contrario, se enviará al agente un prompt con el mensaje más reciente del usuario y los archivos adjuntos de la solicitud. El método `protocol` devuelve el protocolo usado por el cliente.
 
 > [!NOTE]
 > Los agentes que implementan la interfaz `Conversational` cargan su propio historial, por lo que el método `withMessages` se puede omitir.
@@ -1057,7 +1057,7 @@ Echo.channel('channel-name')
 <a name="skipping-oversized-events"></a>
 #### Omisión de eventos de gran tamaño
 
-Algunas plataformas de difusión limitan los mensajes de WebSocket a unos 10 KB aproximadamente. Los eventos en streaming con muchos datos, como resultados de herramientas grandes, pueden superar este límite y hacer que la difusión falle. Puede excluir tipos de eventos específicos de la difusión usando el atributo `WithoutBroadcasting`:
+Algunas plataformas de difusión limitan los mensajes de WebSocket a unos 10 KB. Los eventos en streaming con muchos datos, como resultados de herramientas grandes, pueden superar este límite y hacer que la difusión falle. Puede excluir tipos de eventos específicos de la difusión usando el atributo `WithoutBroadcasting`:
 
 ```php
 <?php
@@ -1080,12 +1080,12 @@ class SearchAgent implements Agent, HasTools
 }
 ```
 
-Los eventos excluidos nunca se difunden, pero aun así se persisten en la tabla `agent_conversation_messages`, por lo que su frontend puede cargar los datos completos de la herramienta después de que el streaming termine. Esto funciona tanto para la difusión encolada (`broadcastOnQueue`) como para la difusión síncrona (`broadcast` / `broadcastNow`).
+Los eventos excluidos nunca se difunden, pero aun así se guardan en la tabla `agent_conversation_messages`, por lo que su frontend puede cargar los datos completos de la herramienta después de que el streaming termine. Esto funciona tanto para la difusión encolada (`broadcastOnQueue`) como para la difusión síncrona (`broadcast` / `broadcastNow`).
 
 <a name="queueing"></a>
 ### Encolado
 
-Usando el método `queue` de un agente, puede enviar un prompt al agente, pero permitir que procese la respuesta en segundo plano, manteniendo su aplicación rápida y receptiva. Los métodos `then` y `catch` se pueden usar para registrar closures que se invocarán cuando haya una respuesta disponible o si ocurre una excepción:
+Con el método `queue` de un agente, puede enviarle un prompt y permitir que procese la respuesta en segundo plano para que su aplicación siga siendo rápida y ágil. Los métodos `then` y `catch` se pueden usar para registrar closures que se invocarán cuando haya una respuesta disponible o si ocurre una excepción:
 
 ```php
 use Illuminate\Http\Request;
@@ -1158,7 +1158,7 @@ class RandomNumberGenerator implements Tool
 }
 ```
 
-Una vez definidas su herramienta, puede devolverla desde el método `tools` de cualquiera de sus agentes:
+Una vez definida su herramienta, puede devolverla desde el método `tools` de cualquiera de sus agentes:
 
 ```php
 use App\Ai\Tools\RandomNumberGenerator;
@@ -1179,7 +1179,7 @@ public function tools(): iterable
 <a name="runtime-tool-overrides"></a>
 #### Anulaciones de herramientas en tiempo de ejecución
 
-El método `withTools` se puede usar para reemplazar las herramientas declaradas por una instancia de agente. Esto resulta útil para conjuntos de herramientas por tenant o controlados por feature flags:
+El método `withTools` se puede usar para reemplazar las herramientas declaradas por una instancia de agente. Esto resulta útil para conjuntos de herramientas por tenant o controlados por marcas:
 
 ```php
 $response = (new SupportAgent)
@@ -1250,7 +1250,7 @@ El resultado fallido está disponible mediante `toolResults` de la respuesta, y 
 <a name="similarity-search"></a>
 #### Búsqueda por similitud
 
-La herramienta `SimilaritySearch` permite a los agentes buscar documentos similares a una consulta dada usando embeddings vectoriales almacenados en su base de datos. Esto resulta útil para la generación aumentada por recuperación (RAG) cuando desea dar a los agentes acceso para buscar en los datos de su aplicación.
+La herramienta `SimilaritySearch` permite a los agentes buscar documentos similares a una consulta determinada mediante embeddings vectoriales almacenados en su base de datos. Esto resulta útil para la generación aumentada por recuperación (RAG) cuando desea que los agentes puedan buscar en los datos de su aplicación.
 
 La forma más sencilla de crear una herramienta de búsqueda por similitud es usando el método `usingModel` con un modelo de Eloquent que tenga embeddings vectoriales:
 
@@ -1310,7 +1310,7 @@ SimilaritySearch::usingModel(Document::class, 'embedding')
 <a name="deferred-tool-loading"></a>
 ### Carga diferida de herramientas
 
-De forma predeterminada, cada herramienta que expone un agente se envía al proveedor con cada solicitud. Cuando un agente proporciona una gran cantidad de herramientas, esto consume tokens y puede reducir la precisión de la selección de herramientas del modelo. Usando la herramienta del proveedor `ToolSearch` con OpenAI, Azure o Anthropic, puede diferir las definiciones de herramientas para que el proveedor solo las cargue cuando las necesite:
+De forma predeterminada, cada herramienta que expone un agente se envía al proveedor con cada solicitud. Cuando un agente proporciona una gran cantidad de herramientas, esto consume tokens y puede reducir la precisión de la selección de herramientas del modelo. Con la herramienta de proveedor `ToolSearch` de OpenAI, Azure o Anthropic, puede posponer la carga de las definiciones de herramientas para que el proveedor solo las cargue cuando las necesite:
 
 ```php
 use App\Ai\Tools\RefundOrder;
@@ -1351,7 +1351,7 @@ Al usar Anthropic, se pueden pasar opciones adicionales específicas del proveed
 <a name="file-storage-tools"></a>
 ### Herramientas de almacenamiento de archivos
 
-La factoría de herramientas `FileStorage` le permite dar a los agentes acceso a un [disco de filesystem](/docs/{{version}}/filesystem) de Laravel. El método `all` devuelve herramientas que permiten al agente listar, leer, inspeccionar, generar URL para, escribir, eliminar, copiar y mover archivos en el disco indicado:
+La factoría de herramientas `FileStorage` le permite dar a los agentes acceso a un [disco del sistema de archivos](/docs/{{version}}/filesystem) de Laravel. El método `all` devuelve herramientas que permiten al agente listar, leer, inspeccionar, generar URL para, escribir, eliminar, copiar y mover archivos en el disco indicado:
 
 ```php
 use Laravel\Ai\Tools\FileStorage;
@@ -1380,7 +1380,7 @@ return FileStorage::all('s3')
 <a name="mcp-tools"></a>
 ### Herramientas MCP
 
-Si su aplicación usa [Laravel MCP](/docs/{{version}}/mcp), puede dar a sus agentes herramientas expuestas por servidores [Model Context Protocol](https://modelcontextprotocol.io). Usando el [cliente de MCP de Laravel](/docs/{{version}}/mcp#client), puede conectarse a un servidor MCP remoto o local y pasar sus herramientas directamente a su agente.
+Si su aplicación usa [Laravel MCP](/docs/{{version}}/mcp), puede proporcionar a sus agentes herramientas ofrecidas por servidores [Model Context Protocol](https://modelcontextprotocol.io). Con el [cliente MCP de Laravel](/docs/{{version}}/mcp#client), puede conectarse a un servidor MCP remoto o local y pasar sus herramientas directamente a su agente.
 
 > [!NOTE]
 > Las herramientas MCP requieren que el paquete [Laravel MCP](/docs/{{version}}/mcp) esté instalado en su aplicación.
@@ -1450,7 +1450,7 @@ resources/skills/
     └── references/EDGE-CASES.md
 ```
 
-El archivo `SKILL.md` comienza con un frontmatter YAML que contiene el `name` y una `description` de la skill sobre cuándo debe usarse, seguido de las instrucciones de la skill:
+El archivo `SKILL.md` comienza con un frontmatter YAML que contiene el `name` de la skill y una `description` que indica cuándo debe usarse, seguido de las instrucciones de la skill:
 
 ```markdown
 ---
@@ -1555,7 +1555,7 @@ public function tools(): iterable
 }
 ```
 
-Puede configurar la herramienta de obtención web para limitar el número de obtenciones o restringirla a dominios específicos:
+Puede configurar la herramienta para limitar el número de páginas web que obtiene o restringirla a dominios específicos:
 
 ```php
 (new WebFetch)->max(3)->allow(['docs.laravel.com']),
@@ -1564,7 +1564,7 @@ Puede configurar la herramienta de obtención web para limitar el número de obt
 <a name="file-search"></a>
 #### Búsqueda de archivos
 
-La herramienta del proveedor `FileSearch` permite a los agentes buscar en [archivos](#files) almacenados en [almacenes vectoriales](#vector-stores). Esto permite la generación aumentada por recuperación (RAG) al permitir que el agente busque en sus documentos cargados la información relevante.
+La herramienta del proveedor `FileSearch` permite a los agentes buscar en [archivos](#files) almacenados en [almacenes vectoriales](#vector-stores). Esto habilita la generación aumentada por recuperación (RAG), ya que permite que el agente busque en sus documentos cargados la información relevante.
 
 **Proveedores compatibles:** OpenAI, Azure, Gemini, xAI
 
@@ -1622,7 +1622,7 @@ public function tools(): iterable
 }
 ```
 
-Al usar OpenAI o Azure, puede poner [archivos almacenados](#files) a disposición del sandbox mediante opciones del proveedor:
+Al usar OpenAI o Azure, puede poner [archivos almacenados](#files) a disposición del entorno aislado mediante opciones del proveedor:
 
 ```php
 (new CodeExecution)->withProviderOptions([
@@ -1636,7 +1636,7 @@ Al usar OpenAI o Azure, puede poner [archivos almacenados](#files) a disposició
 <a name="sub-agents"></a>
 ### Subagentes
 
-Los agentes también se pueden devolver desde el método `tools` de otro agente. Cuando un agente se devuelve como herramienta, el agente principal puede delegar una tarea específica en el subagente y usar la respuesta del subagente mientras responde al prompt original. Esto resulta útil cuando un agente de propósito general necesita acceso a agentes especializados con sus propias instrucciones, herramientas, configuración de modelo o preferencias de proveedor.
+Los agentes también se pueden devolver desde el método `tools` de otro agente. Cuando se ofrece un agente como herramienta, el agente principal puede delegarle una tarea específica al subagente y usar su respuesta para contestar el prompt original. Esto resulta útil cuando un agente de propósito general necesita acceder a agentes especializados con instrucciones, herramientas, configuración de modelo o preferencias de proveedor propias.
 
 Por ejemplo, un agente de atención al cliente podría delegar las preguntas sobre elegibilidad para reembolsos en un agente dedicado a reembolsos:
 
@@ -1675,7 +1675,7 @@ class CustomerSupportAgent implements Agent, HasTools
 }
 ```
 
-Para personalizar cómo se expone el subagente al agente principal, implemente la interfaz `CanActAsTool` en el subagente y defina un nombre y una descripción orientados a la herramienta:
+Para personalizar cómo se presenta el subagente al agente principal, implemente la interfaz `CanActAsTool` en el subagente y defina el nombre y la descripción con los que se presentará como herramienta:
 
 ```php
 use Laravel\Ai\Attributes\Provider;
@@ -1705,7 +1705,7 @@ class RefundsAgent implements Agent, CanActAsTool, HasTools
 }
 ```
 
-Si un subagente no implementa `CanActAsTool`, Laravel usará el nombre base de la clase del agente como nombre de la herramienta y una descripción genérica que pide al agente principal que pase una descripción clara y autónoma de la tarea. Cada invocación de subagente se ejecuta de forma aislada y no recibe el historial de la conversación del agente principal.
+Si un subagente no implementa `CanActAsTool`, Laravel usará el nombre base de la clase del agente como nombre de la herramienta y una descripción genérica que pide al agente principal que pase una descripción clara y completa de la tarea. Cada invocación de subagente se ejecuta de forma aislada y no recibe el historial de la conversación del agente principal.
 
 > [!WARNING]
 > Los subagentes actualmente no admiten herramientas que requieren [aprobación humana](#human-tool-approval). Si una herramienta del subagente requiere aprobación, el subagente se pausa. Sin embargo, el agente principal recibe un resultado de herramienta normal y continúa su ejecución sin notificar a su aplicación de la aprobación pendiente. Registre las herramientas que requieren aprobación en el agente de nivel superior.
@@ -1724,12 +1724,12 @@ foreach ($stream as $event) {
 }
 ```
 
-Los valores de respuesta como `text`, `usage` y `toolResults` ignoran los eventos preliminares. El [protocolo de Vercel](#stream-protocols) los muestra como salida nativa de streaming de herramientas, por lo que `useChat` muestra el progreso sin código personalizado, mientras que el protocolo AG-UI los informa como instantáneas de actividad. El texto final del subagente se convierte en el resultado de la llamada a herramienta, disponible mediante `toolResults` de la respuesta completada. El `text`, `reasoning`, `citations` y `usage` de la respuesta completada solo incluyen la salida propia del agente principal. Para rastrear el uso de un subagente, puede escuchar el [evento](#events) `AgentStreamed` y comparar el `prompt->parentInvocationId` del evento con el `invocationId` de la respuesta principal.
+Los valores de respuesta como `text`, `usage` y `toolResults` ignoran los eventos preliminares. El [protocolo de Vercel](#stream-protocols) los muestra como salida nativa de streaming de herramientas, por lo que `useChat` muestra el progreso sin código personalizado, mientras que el protocolo AG-UI los informa como instantáneas de actividad. El texto final del subagente se convierte en el resultado de la llamada a herramienta, disponible mediante `toolResults` de la respuesta completada. Los valores `text`, `reasoning`, `citations` y `usage` de la respuesta completada solo incluyen la salida propia del agente principal. Para rastrear el uso de un subagente, puede escuchar el [evento](#events) `AgentStreamed` y comparar el `prompt->parentInvocationId` del evento con el `invocationId` de la respuesta principal.
 
 <a name="middleware"></a>
 ### Middleware
 
-Los agentes admiten middleware, lo que le permite interceptar y modificar cada paso de generación antes de enviarlo al proveedor. El middleware se invoca una vez por paso, por lo que una ejecución que tarda tres pasos lo invocará tres veces. El middleware se puede crear usando el comando de Artisan `make:agent-middleware`:
+Los agentes admiten middleware, lo que le permite interceptar y modificar cada paso de generación antes de enviarlo al proveedor. El middleware se invoca una vez por paso, por lo que una ejecución de tres pasos lo invocará tres veces. El middleware se puede crear usando el comando de Artisan `make:agent-middleware`:
 
 ```shell
 php artisan make:agent-middleware LogPrompts
@@ -1814,7 +1814,7 @@ public function handle(PendingStep $step, Closure $next)
 }
 ```
 
-O bien, puede mantener un ciclo largo de llamadas a herramientas dentro de la ventana de contexto resumiendo el medio de la conversación:
+O bien, puede mantener un ciclo largo de llamadas a herramientas dentro de la ventana de contexto resumiendo la parte central de la conversación:
 
 ```php
 use App\Ai\Agents\Summarizer;
@@ -1858,7 +1858,7 @@ El middleware debe devolver el resultado de `$next`, un `StepResponse` o `StepRe
 <a name="stopping-runs"></a>
 #### Detención de ejecuciones
 
-Para terminar la ejecución de un agente antes de su siguiente llamada al modelo, use el middleware `Stop`. Por ejemplo, puede detener una ejecución cuando un usuario pulsa un botón de "detener" o cuando la ejecución alcanza un presupuesto de tokens de entrada. La respuesta conserva los pasos completados y su uso combinado:
+Para terminar la ejecución de un agente antes de su siguiente llamada al modelo, use el middleware `Stop`. Por ejemplo, puede detener una ejecución cuando un usuario presiona un botón de "detener" o cuando la ejecución alcanza un presupuesto de tokens de entrada. La respuesta conserva los pasos completados y su uso combinado:
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -1932,8 +1932,8 @@ Puede configurar las opciones de generación de texto de un agente usando atribu
 - `Temperature`: La temperatura de muestreo que se debe usar para la generación (0.0 a 1.0).
 - `Timeout`: El tiempo de espera HTTP en segundos para las solicitudes del agente (predeterminado: 60).
 - `TopP`: La probabilidad de muestreo por núcleo que se debe usar para la generación (0.0 a 1.0).
-- `UseCheapestModel`: Usa el modelo de texto más barato del proveedor para optimizar el costo.
-- `UseSmartestModel`: Usa el modelo de texto más capaz del proveedor para tareas complejas.
+- `UseCheapestModel`: Use el modelo de texto más barato del proveedor para optimizar el costo.
+- `UseSmartestModel`: Use el modelo de texto más capaz del proveedor para tareas complejas.
 
 ```php
 <?php
@@ -2071,14 +2071,14 @@ Los encabezados también se pueden indicar como un closure, que recibe el provee
 <a name="prompt-caching"></a>
 ### Caché de prompts
 
-La mayoría de los proveedores almacenan en caché automáticamente los prefijos repetidos de prompts y facturan la parte almacenada en caché con descuento. OpenAI, Gemini, Groq, DeepSeek y xAI no requieren configuración, y puede revisar el ahorro mediante el uso de la respuesta:
+La mayoría de los proveedores almacenan en caché automáticamente los prefijos repetidos de prompts y facturan la parte almacenada en caché con descuento. OpenAI, Gemini, Groq, DeepSeek y xAI no requieren configuración, y puede consultar el ahorro a través del uso que reporta la respuesta:
 
 ```php
 $response->usage->cacheReadInputTokens;
 $response->usage->cacheWriteInputTokens;
 ```
 
-Ambos recuentos son subconjuntos del total de tokens de entrada, lo que se trata con más detalle en la [documentación de uso](#usage).
+Ambos recuentos son subconjuntos del total de tokens de entrada, que se analiza con más detalle en la [documentación de uso](#usage).
 
 Los proveedores `anthropic` y `bedrock` solo almacenan en caché cuando se les pide. Los atributos `CacheInstructions` y `CacheToolDefinitions` colocan un punto de corte de caché al final de las instrucciones y las definiciones de herramientas de su agente, para que cada conversación lea ese prefijo desde la caché en lugar de volver a escribirlo:
 
@@ -2110,13 +2110,13 @@ Los prefijos almacenados en caché se conservan durante cinco minutos de forma p
 Como alternativa, la caché automática de Anthropic se puede habilitar mediante una opción de [proveedor](#provider-options) `cache_control` de nivel superior. Esto coloca un único punto de corte después del último bloque de la solicitud, por lo que el punto de corte avanza a medida que crece la conversación y cada turno lee los turnos anteriores desde la caché. Ambos mecanismos se pueden combinar.
 
 > [!WARNING]
-> Como los proveedores construyen los prompts en este orden: herramientas, instrucciones y mensajes, almacenar las instrucciones en caché durante una hora también requiere almacenar en caché las definiciones de herramientas durante una hora. Mezclar ambas cosas lanza una `InvalidArgumentException`.
+> Dado que los proveedores construyen los prompts en el orden herramientas, instrucciones y mensajes, almacenar las instrucciones en caché durante una hora también requiere almacenar en caché las definiciones de herramientas durante una hora. Mezclar ambas cosas lanza una `InvalidArgumentException`.
 
 <a name="human-tool-approval"></a>
 ## Aprobación humana de herramientas
 
 > [!WARNING]
-> La aprobación de herramientas requiere que el historial del turno pausado esté disponible cuando se reanude la ejecución. Debe usar un agente `Conversational`, como uno que use el trait `RemembersConversations`, o proporcionar el historial desde el frontend de su aplicación usando el [método `withMessages`](#conversation-context). Los agentes que no hacen ninguna de las dos cosas lanzarán una `ApprovalNotResumableException` cuando una herramienta se pause.
+> La aprobación de herramientas requiere que el historial del turno pausado esté disponible cuando se reanude la ejecución. Debe usar un agente `Conversational`, como uno que use el trait `RemembersConversations`, o proporcionar el historial desde el frontend de su aplicación mediante el [método `withMessages`](#conversation-context). Los agentes que no hagan ninguna de las dos cosas lanzarán una `ApprovalNotResumableException` cuando una herramienta pause el turno.
 
 Las herramientas que realizan acciones sensibles o irreversibles pueden requerir aprobación humana antes de ejecutarse. Para que una herramienta sea aprobable, implemente el contrato `Approvable` y use el trait `InteractsWithApprovals`. De forma predeterminada, las herramientas aprobables requieren aprobación:
 
@@ -2227,9 +2227,9 @@ $response = (new FileAssistant)
 ```
 
 > [!WARNING]
-> Los turnos pausados se emparejan por su conversación y sus llamadas a herramienta pendientes, no por el participante que los pausó. Por lo tanto, su aplicación debe autorizar el acceso a la conversación antes de reanudarla, como se demuestra en el [flujo completo de aprobación](#complete-approval-flow), o verificar el acceso usando el método `conversationBelongsTo` del almacén de conversaciones.
+> Los turnos pausados se asocian con la conversación y las llamadas a herramientas pendientes correspondientes, no con el participante que los pausó. Por lo tanto, su aplicación debe autorizar el acceso a la conversación antes de reanudarla, como se muestra en el [flujo completo de aprobación](#complete-approval-flow), o verificar el acceso mediante el método `conversationBelongsTo` del almacén de conversaciones.
 
-Los valores booleanos `true` y `false` se pueden usar como atajo para la aprobación y el rechazo. Cada llamada a herramienta pendiente debe recibir una decisión. ID de llamadas a herramienta desconocidos, ausentes o resueltos previamente provocarán que se lance una `ApprovalMismatchException`. Puede proporcionar un valor predeterminado para las llamadas sin una decisión explícita usando los métodos `approveRemaining` o `rejectRemaining`:
+Los valores booleanos `true` y `false` se pueden usar como atajo para la aprobación y el rechazo. Cada llamada a herramienta pendiente debe recibir una decisión. Los ID de llamadas a herramienta desconocidos, ausentes o resueltos previamente provocarán que se lance una `ApprovalMismatchException`. Puede proporcionar un valor predeterminado para las llamadas sin una decisión explícita usando los métodos `approveRemaining` o `rejectRemaining`:
 
 ```php
 $decisions = Decisions::from([
@@ -2588,7 +2588,7 @@ $response = Embeddings::for([
 ])->generate(Lab::Gemini);
 ```
 
-Las entradas multimodales usan las mismas [clases de archivo usadas para los archivos adjuntos](#attachments). Estos archivos se pueden crear a partir de una ruta local, un disco de filesystem, una URL remota o contenido codificado en Base64. Las imágenes, los documentos y los videos también se pueden crear a partir de archivos cargados, mientras que los documentos se pueden crear a partir de contenido de cadena sin procesar:
+Las entradas multimodales usan las mismas [clases de archivo usadas para los archivos adjuntos](#attachments). Estos archivos se pueden crear a partir de una ruta local, un disco del sistema de archivos, una URL remota o contenido codificado en Base64. Las imágenes, los documentos y los videos también se pueden crear a partir de archivos cargados, mientras que los documentos se pueden crear a partir de contenido de cadena sin procesar:
 
 ```php
 use Laravel\Ai\Files\Audio;
@@ -2706,7 +2706,7 @@ La generación de embeddings se puede almacenar en caché para evitar llamadas r
 
 Cuando la caché está habilitada, los embeddings se almacenan en caché durante 30 días. La clave de caché se basa en el proveedor, el modelo, las dimensiones y el contenido de entrada, lo que garantiza que las solicitudes idénticas devuelvan resultados en caché mientras que las configuraciones distintas generan embeddings nuevos.
 
-De forma predeterminada, el embedding de cada entrada se almacena en caché bajo su propia clave, por lo que una solicitud posterior puede acertar en la caché para entradas que ya ha visto incluso cuando el conjunto de entradas o su orden hayan cambiado. Para almacenar en caché en su lugar todo el conjunto de entradas bajo una única clave, establezca la opción de configuración `ai.caching.embeddings.individually` en `false`.
+De forma predeterminada, el embedding de cada entrada se almacena en caché con su propia clave, por lo que una solicitud posterior puede encontrar en caché entradas ya procesadas incluso si ha cambiado el conjunto de entradas o su orden. Si, en cambio, desea almacenar en caché todo el conjunto de entradas bajo una sola clave, establezca la opción de configuración `ai.caching.embeddings.individually` en `false`.
 
 También puede habilitar la caché para una solicitud específica usando el método `cache`, incluso cuando la caché global está deshabilitada:
 
@@ -2849,7 +2849,7 @@ $result['department']->probabilities;               // ['billing' => 0.08, 'tech
 $result['department']->confidence;                  // 0.82
 ```
 
-Las preguntas `Score` devuelven una posición en los niveles ordenados proporcionados. La propiedad `score` tiene ponderación por probabilidad y puede quedar entre dos niveles, mientras que los métodos `level` y `label` describen el nivel más probable:
+Las preguntas `Score` devuelven una posición en los niveles ordenados proporcionados. La propiedad `score` está ponderada por probabilidad y puede quedar entre dos niveles, mientras que los métodos `level` y `label` describen el nivel más probable:
 
 ```php
 $result['frustration']->score;          // 1.24, the probability-weighted level
@@ -2859,9 +2859,9 @@ $result['frustration']->normalized();   // 0.62, the score as a fraction of the 
 $result['frustration']->probabilities;  // [0.12, 0.52, 0.36]
 ```
 
-Los criterios dados a una pregunta `Boolean`, las descripciones de opciones dadas a una pregunta `Choice` y los niveles dados a una pregunta `Score` pueden ser cada uno un arreglo cuando una sola frase no es suficiente. Las preguntas `Choice` requieren al menos dos opciones, mientras que las preguntas `Score` requieren al menos dos niveles.
+Los criterios de una pregunta `Boolean`, las descripciones de las opciones de una pregunta `Choice` y los niveles de una pregunta `Score` pueden proporcionarse como arreglos cuando una sola frase no basta. Las preguntas `Choice` requieren al menos dos opciones, mientras que las preguntas `Score` requieren al menos dos niveles.
 
-La respuesta se puede iterar, contar y acceder a ella como un arreglo. Además, el método `answer` se puede usar para recuperar una sola respuesta, mientras que el método `collect` devuelve todas las respuestas como una [colección](/docs/{{version}}/collections):
+La respuesta se puede iterar y contar, y se puede acceder a ella como un arreglo. Además, el método `answer` se puede usar para recuperar una sola respuesta, mientras que el método `collect` devuelve todas las respuestas como una [colección](/docs/{{version}}/collections):
 
 ```php
 $result->answer('urgent');
@@ -2874,7 +2874,7 @@ $result->meta->provider;
 <a name="classifying-images"></a>
 ### Clasificación de imágenes
 
-Al usar los proveedores OpenAI, compatible con OpenAI, Gemini, TypeSafe u OpenRouter, las imágenes se pueden clasificar junto con el contenido dado pasándolas como segundo argumento al método `of`. Las imágenes se pueden crear usando las mismas [clases de archivo usadas para los archivos adjuntos](#attachments):
+Al usar los proveedores OpenAI, OpenAI Compatible, Gemini, TypeSafe u OpenRouter, las imágenes se pueden clasificar junto con el contenido dado pasándolas como segundo argumento al método `of`. Las imágenes se pueden crear usando las mismas [clases de archivo usadas para los archivos adjuntos](#attachments):
 
 ```php
 use Laravel\Ai\Classification;
@@ -2939,7 +2939,7 @@ $department = Department::all()->decide(
 );
 ```
 
-La descripción definida mediante el argumento `describe` sirve como criterios que el modelo usa para determinar si el texto coincide con esa opción, lo cual resulta útil cuando el nombre de una opción por sí solo es ambiguo. Cuando se proporciona un closure al argumento `describe`, este recibe cada elemento y debe devolver una cadena o un arreglo que lo describa:
+La descripción definida mediante el argumento `describe` sirve como criterio que el modelo usa para determinar si el texto coincide con esa opción, lo cual resulta útil cuando el nombre de una opción por sí solo es ambiguo. Cuando se proporciona un closure al argumento `describe`, este recibe cada elemento y debe devolver una cadena o un arreglo que lo describa:
 
 ```php
 $priority = collect(Priority::cases())->decide(
@@ -3034,7 +3034,7 @@ $response = Document::fromPath(
 )->put(provider: Lab::Anthropic);
 ```
 
-Puede pasar opciones de carga específicas del proveedor usando el método `withProviderOptions`. Por ejemplo, puede establecer el `purpose` de archivo de OpenAI:
+Puede pasar opciones de carga específicas del proveedor usando el método `withProviderOptions`. Por ejemplo, puede establecer el `purpose` del archivo en OpenAI:
 
 ```php
 use Laravel\Ai\Files\Document;
@@ -3168,7 +3168,7 @@ $document->fileId;
 
 > **Nota:** Por lo general, al agregar archivos previamente almacenados a almacenes vectoriales, el ID de documento devuelto coincidirá con el ID asignado anteriormente al archivo; sin embargo, algunos proveedores de almacenamiento vectorial pueden devolver un "ID de documento" nuevo y distinto. Por lo tanto, se recomienda almacenar siempre ambos ID en su base de datos para referencia futura.
 
-Al agregar un archivo a un almacén de Gemini, Laravel espera a que la importación termine para que el documento se pueda buscar en cuanto la llamada regrese. Se lanzará una `Laravel\Ai\Exceptions\AiException` si la importación falla o supera los cinco minutos, por lo que puede preferir agregar archivos de Gemini desde un [trabajo en cola](/docs/{{version}}/queues).
+Al agregar un archivo a un almacén de Gemini, Laravel espera a que termine la importación para que el documento se pueda buscar en cuanto finaliza la llamada. Se lanzará una `Laravel\Ai\Exceptions\AiException` si la importación falla o supera los cinco minutos, por lo que quizá le convenga agregar archivos de Gemini mediante un [trabajo en cola](/docs/{{version}}/queues).
 
 Puede adjuntar metadatos a los archivos al agregarlos a un almacén. Estos metadatos pueden usarse más tarde para filtrar los resultados de búsqueda al usar la [herramienta del proveedor de búsqueda de archivos](#file-search):
 
@@ -3215,7 +3215,7 @@ $response->usage->reasoningTokens; // Subset of the output tokens spent on reaso
 $response->usage->uncachedInputTokens(); // Input tokens that were neither read from nor written to the cache...
 ```
 
-Las lecturas de caché, las escrituras de caché y la entrada sin caché se facturan a tasas distintas, por lo que debe valorar estos tres recuentos por separado en lugar de usar solo el total de entrada.
+Las lecturas de caché, las escrituras de caché y la entrada sin caché se facturan a tasas distintas, por lo que debe calcular el precio de estos tres recuentos por separado en lugar de usar solo el total de entrada.
 
 Las capacidades restantes devuelven un objeto de uso que contiene los recuentos específicos de cada una:
 
@@ -3245,7 +3245,7 @@ Transcription::fromPath('/home/laravel/meeting.mp3')->generate()->usage->audioSe
 <a name="failover"></a>
 ## Conmutación por error
 
-Al enviar prompts o generar otros medios, puede proporcionar un arreglo de proveedores / modelos para conmutar automáticamente a un proveedor / modelo de respaldo si se encuentra una interrupción del servicio o un límite de velocidad en el proveedor principal:
+Al enviar prompts o generar otros medios, puede proporcionar un arreglo de proveedores o modelos para cambiar automáticamente a un proveedor o modelo de respaldo si el proveedor principal sufre una interrupción del servicio o alcanza un límite de solicitudes:
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -3261,9 +3261,9 @@ $image = Image::of('A donut sitting on the kitchen counter')
     ->generate(provider: [Lab::Gemini, Lab::xAI]);
 ```
 
-La conmutación por error solo ocurre cuando se lanza una `FailoverableException`, como un límite de velocidad (`RateLimitedException`), un proveedor sobrecargado o no disponible (`ProviderOverloadedException`) o créditos insuficientes (`InsufficientCreditsException`). Los errores ordinarios, como un error de validación o de solicitud incorrecta, no activarán la conmutación por error.
+La conmutación por error solo se produce cuando se lanza una `FailoverableException`, por ejemplo, por un límite de solicitudes (`RateLimitedException`), un proveedor sobrecargado o no disponible (`ProviderOverloadedException`) o créditos insuficientes (`InsufficientCreditsException`). Los errores comunes, como un error de validación o una solicitud incorrecta, no activarán la conmutación por error.
 
-Cuando pasa una lista simple de proveedores, como `[Lab::OpenAI, Lab::Anthropic]`, cada proveedor usa su modelo predeterminado. Para especificar un modelo particular para cada proveedor en la cadena de conmutación por error, pase un arreglo asociativo con clave de proveedor y use el `value` del enum `Lab` como clave (los casos del enum no se pueden usar directamente como claves de arreglos PHP):
+Cuando pasa una lista simple de proveedores, como `[Lab::OpenAI, Lab::Anthropic]`, cada proveedor usa su modelo predeterminado. Para especificar un modelo particular para cada proveedor en la cadena de conmutación por error, pase un arreglo asociativo indexado por proveedor y use el `value` del enum `Lab` como clave (los casos del enum no se pueden usar directamente como claves de arreglos PHP):
 
 ```php
 use Laravel\Ai\Enums\Lab;
@@ -3336,7 +3336,7 @@ $response = (new FileAssistant)->prompt('Delete the invoice.');
 $response->hasPendingApprovals(); // true
 ```
 
-Además, puede falsificar una respuesta que incluye razonamiento. La falsificación emite eventos de razonamiento, por lo que el razonamiento también se informa en las ejecuciones en streaming:
+Además, puede falsificar una respuesta que incluye razonamiento. La instancia falsa emite eventos de razonamiento, por lo que el razonamiento también se informa en las ejecuciones en streaming:
 
 ```php
 use Laravel\Ai\Responses\AgentResponse;
@@ -3374,7 +3374,7 @@ SalesCoach::assertNotPrompted('Missing prompt');
 SalesCoach::assertNeverPrompted();
 ```
 
-Al afirmar una continuación de aprobación, puede inspeccionar las decisiones de aprobación del prompt:
+Al comprobar una continuación de aprobación, puede inspeccionar las decisiones de aprobación del prompt:
 
 ```php
 use Laravel\Ai\Approvals\Decisions;
@@ -3392,7 +3392,7 @@ FileAssistant::assertPrompted(function (AgentPrompt $prompt) {
 });
 ```
 
-Para las invocaciones de agentes encolados, use los métodos de afirmación encolados:
+Para las invocaciones de agentes encolados, use los métodos de aserción para operaciones encoladas:
 
 ```php
 use Laravel\Ai\QueuedAgentPrompt;
@@ -3772,7 +3772,7 @@ Files::assertNotStored(fn (StorableFile $file) =>
 Files::assertNothingStored();
 ```
 
-Para afirmar sobre eliminaciones de archivos, puede pasar un ID de archivo:
+Para hacer aserciones sobre eliminaciones de archivos, puede pasar un ID de archivo:
 
 ```php
 Files::assertDeleted('file-id');

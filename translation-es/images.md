@@ -20,7 +20,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-Laravel proporciona una API fluida de manipulación de imágenes que te permite cambiar el tamaño, recortar, codificar y almacenar imágenes usando las mismas convenciones expresivas presentes en todo el framework. Las funciones de imagen de Laravel están impulsadas por [Intervention Image](https://image.intervention.io/) y admiten las extensiones PHP GD e Imagick.
+Laravel proporciona una API fluida de manipulación de imágenes que te permite cambiar el tamaño, recortar, codificar y almacenar imágenes usando las mismas convenciones expresivas presentes en todo el framework. Las funciones de imagen de Laravel se basan en [Intervention Image](https://image.intervention.io/) y admiten las extensiones PHP GD e Imagick.
 
 La API de imágenes es útil al trabajar con archivos subidos, archivos almacenados en [discos de sistema de archivos](/docs/{{version}}/filesystem) de Laravel, archivos locales, URL remotas o bytes de imagen sin procesar:
 
@@ -35,7 +35,7 @@ $path = Image::fromStorage('avatars/photo.jpg', 'public')
 ```
 
 > [!NOTE]
-> La manipulación de imágenes puede consumir muchos recursos de CPU y memoria. Considera realizar cargas de trabajo grandes de procesamiento de imágenes en un [trabajo en cola](/docs/{{version}}/queues) en lugar de durante la solicitud HTTP que recibe la subida.
+> La manipulación de imágenes puede consumir muchos recursos de CPU y memoria. Considera ejecutar cargas de trabajo grandes de procesamiento de imágenes en un [trabajo en cola](/docs/{{version}}/queues) en lugar de durante la solicitud HTTP que recibe la subida.
 
 <a name="installation"></a>
 ## Instalación
@@ -57,7 +57,7 @@ El archivo de configuración de imágenes de Laravel se encuentra en `config/ima
 php artisan config:publish images
 ```
 
-El archivo de configuración de imágenes te permite especificar el driver de imágenes predeterminado de tu aplicación. También puedes especificar el driver predeterminado usando la variable de entorno `IMAGE_DRIVER`. Los drivers admitidos son `gd` e `imagick`:
+El archivo de configuración de imágenes te permite especificar el controlador de imágenes predeterminado de tu aplicación. También puedes especificar el controlador predeterminado usando la variable de entorno `IMAGE_DRIVER`. Los controladores admitidos son `gd` e `imagick`:
 
 ```ini
 IMAGE_DRIVER=imagick
@@ -66,7 +66,7 @@ IMAGE_DRIVER=imagick
 <a name="reading-images"></a>
 ## Lectura de imágenes
 
-La facade `Image` proporciona varios métodos para leer imágenes desde fuentes comunes. El contenido de la imagen se carga de forma diferida, por lo que normalmente la fuente no se lee hasta que la imagen se procesa o se solicitan sus bytes.
+La fachada `Image` proporciona varios métodos para leer imágenes desde fuentes comunes. El contenido de la imagen se carga de forma diferida, por lo que normalmente la fuente no se lee hasta que la imagen se procesa o se solicitan sus bytes.
 
 <a name="uploaded-files"></a>
 ### Archivos subidos
@@ -138,7 +138,7 @@ $image = Image::fromUrl('https://example.com/photo.jpg');
 <a name="manipulating-images"></a>
 ## Manipulación de imágenes
 
-Las instancias de imagen son inmutables. Cada método de manipulación devuelve una nueva instancia de imagen con la transformación agregada a su canal de procesamiento, lo que permite encadenar los métodos de forma fluida:
+Las instancias de imagen son inmutables. Cada método de manipulación devuelve una nueva instancia de imagen con la transformación agregada a su flujo de procesamiento, lo que permite encadenar los métodos de forma fluida:
 
 ```php
 $image = $request->image('avatar')
@@ -184,7 +184,7 @@ $image = $image->contain(400, 400, 'dominant');
 
 Puedes especificar `dominant` como color de fondo para rellenar el espacio vacío usando el color dominante de la imagen.
 
-Puedes recortar una imagen usando el método `crop`. Los dos primeros argumentos son el ancho y el alto deseados, y el tercer y cuarto argumentos opcionales especifican las coordenadas `x` e `y` del recorte:
+Puedes recortar una imagen usando el método `crop`. Los dos primeros argumentos son el ancho y el alto deseados, y los argumentos tercero y cuarto, opcionales, especifican las coordenadas `x` e `y` del recorte:
 
 ```php
 $image = $image->crop(300, 200);
@@ -320,7 +320,7 @@ $dominantColor = $image->dominantColor();
 Estos métodos operan sobre la imagen procesada. Por ejemplo, llamar a `width` después de `cover(400, 400)` devolverá `400`.
 
 <a name="image-drivers"></a>
-## Drivers de imágenes
+## Controladores de imágenes
 
 <a name="custom-image-drivers"></a>
 ### Drivers de imágenes personalizados

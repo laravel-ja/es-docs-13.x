@@ -29,12 +29,12 @@
 <a name="introduction"></a>
 ## Introducción
 
-Laravel proporciona una potente abstracción de sistemas de archivos gracias al maravilloso paquete PHP [Flysystem](https://github.com/thephpleague/flysystem) de Frank de Jonge. La integración de Laravel con Flysystem proporciona drivers sencillos para trabajar con sistemas de archivos locales, SFTP y Amazon S3. Y lo mejor es que es sorprendentemente sencillo cambiar entre estas opciones de almacenamiento entre tu máquina de desarrollo local y el servidor de producción, ya que la API se mantiene igual en cada sistema.
+Laravel proporciona una potente abstracción de sistemas de archivos gracias al maravilloso paquete PHP [Flysystem](https://github.com/thephpleague/flysystem) de Frank de Jonge. La integración de Laravel con Flysystem proporciona drivers sencillos para trabajar con sistemas de archivos locales, SFTP y Amazon S3. Y lo mejor es que es sorprendentemente sencillo cambiar entre estas opciones de almacenamiento, ya sea en tu máquina de desarrollo local o en el servidor de producción, ya que la API se mantiene igual en cada sistema.
 
 <a name="configuration"></a>
 ## Configuración
 
-El archivo de configuración del sistema de archivos de Laravel se encuentra en `config/filesystems.php`. Dentro de este archivo puedes configurar todos tus "discos" del sistema de archivos. Cada disco representa un driver de almacenamiento concreto y una ubicación de almacenamiento concreta. En el archivo de configuración se incluyen configuraciones de ejemplo para cada driver compatible, para que puedas modificar la configuración según tus preferencias de almacenamiento y tus credenciales.
+El archivo de configuración del sistema de archivos de Laravel se encuentra en `config/filesystems.php`. En este archivo puedes configurar todos tus «discos» del sistema de archivos. Cada disco representa un controlador de almacenamiento y una ubicación. El archivo de configuración incluye ejemplos para cada controlador compatible, que puedes adaptar a tus preferencias de almacenamiento y credenciales.
 
 El driver `local` interactúa con los archivos almacenados localmente en el servidor que ejecuta la aplicación de Laravel, mientras que el driver de almacenamiento `sftp` se utiliza para FTP basado en claves SSH. El driver `s3` se utiliza para escribir en el servicio de almacenamiento en la nube S3 de Amazon.
 
@@ -65,7 +65,7 @@ Para crear el enlace simbólico puedes utilizar el comando de Artisan `storage:l
 php artisan storage:link
 ```
 
-Una vez que un archivo se ha almacenado y el enlace simbólico se ha creado, puedes crear una URL a los archivos utilizando el helper `asset`:
+Una vez que un archivo se ha almacenado y el enlace simbólico se ha creado, puedes crear una URL a los archivos utilizando la función auxiliar `asset`:
 
 ```php
 echo asset('storage/file.txt');
@@ -201,7 +201,7 @@ Puedes crear una instancia con ámbito de ruta de cualquier disco de sistema de 
 composer require league/flysystem-read-only "^3.0"
 ```
 
-A continuación, puedes incluir la opción de configuración `read-only` en uno o más de los arrays de configuración de tu disco:
+A continuación, puedes incluir la opción de configuración `read-only` en uno o más de los arreglos de configuración de tus discos:
 
 ```php
 's3-videos' => [
@@ -221,7 +221,7 @@ Los discos de lectura a través (read-through) te permiten migrar archivos entre
 ],
 ```
 
-Las escrituras y los listados de directorios se dirigen al disco principal. Las comprobaciones de existencia y de metadatos de archivos utilizan cualquiera de los discos sin copiar archivos al disco principal. Si copiar un archivo de respaldo al disco principal falla, la lectura sigue teniendo éxito por defecto. Para lanzar una excepción en su lugar, establece la opción de configuración `throw_on_promotion_failure` en `true`.
+Las escrituras y los listados de directorios se dirigen al disco principal. Las comprobaciones de existencia y de metadatos de archivos utilizan cualquiera de los dos discos sin copiar archivos al disco principal. Si copiar un archivo de respaldo al disco principal falla, la lectura sigue teniendo éxito por defecto. Para lanzar una excepción en su lugar, establece la opción de configuración `throw_on_promotion_failure` en `true`.
 
 <a name="amazon-s3-compatible-filesystems"></a>
 ### Sistemas de archivos compatibles con Amazon S3
@@ -514,7 +514,7 @@ Como alternativa, puedes definir la opción `report` dentro del array de configu
 ],
 ```
 
-Si no se define ninguna de las opciones `throw` ni `report`, el disco devolverá silenciosamente `false` en caso de fallo y la excepción subyacente no se lanzará ni se registrará.
+Si no se define ninguna de las opciones `throw` o `report`, el disco devolverá silenciosamente `false` en caso de fallo y la excepción subyacente no se lanzará ni se registrará.
 
 <a name="prepending-appending-to-files"></a>
 ### Incorporar contenido al principio y al final de los archivos
@@ -637,7 +637,7 @@ $path = Storage::putFileAs(
 ```
 
 > [!WARNING]
-> Nunca derives el argumento de nombre de archivo de `storeAs` o `putFileAs` de una entrada suministrada por el usuario. Un atacante podría suministrar un nombre como `shell.php`, lo que haría que el archivo almacenado se ejecutara como PHP si es accesible desde la web. Utiliza `hashName()` o un identificador generado por el sistema para el nombre de archivo almacenado, y conserva el nombre original por separado si necesitas mostrarlo.
+> Nunca bases el argumento de nombre de archivo de `storeAs` o `putFileAs` en una entrada suministrada por el usuario. Un atacante podría suministrar un nombre como `shell.php`, lo que haría que el archivo almacenado se ejecutara como PHP si es accesible desde la web. Utiliza `hashName()` o un identificador generado por el sistema para el nombre de archivo almacenado, y conserva el nombre original por separado si necesitas mostrarlo.
 
 > [!WARNING]
 > Los caracteres Unicode no imprimibles y no válidos se eliminarán automáticamente de las rutas de archivo. Por lo tanto, puede que quieras sanear tus rutas de archivo antes de pasarlas a los métodos de almacenamiento de archivos de Laravel. Las rutas de archivo se normalizan utilizando el método `League\Flysystem\WhitespacePathNormalizer::normalizePath`.
@@ -675,7 +675,7 @@ $name = $file->getClientOriginalName();
 $extension = $file->getClientOriginalExtension();
 ```
 
-Sin embargo, ten en cuenta que los métodos `getClientOriginalName` y `getClientOriginalExtension` se consideran inseguros, ya que el usuario malintencionado puede manipular el nombre de archivo y la extensión. Por este motivo, normalmente debes preferir los métodos `hashName` y `extension` para obtener un nombre y una extensión para la subida de archivo dada:
+Sin embargo, ten en cuenta que los métodos `getClientOriginalName` y `getClientOriginalExtension` se consideran inseguros, ya que el usuario malintencionado puede manipular el nombre de archivo y la extensión. Por este motivo, normalmente debes preferir los métodos `hashName` y `extension` para obtener el nombre y la extensión de la subida de archivo en cuestión:
 
 ```php
 $file = $request->file('avatar');
@@ -910,7 +910,7 @@ Por defecto, el método `fake` eliminará todos los archivos de su directorio te
 <a name="custom-filesystems"></a>
 ## Sistemas de archivos personalizados
 
-La integración de Laravel con Flysystem proporciona compatibilidad con varios "drivers" de forma inmediata; sin embargo, Flysystem no se limita a estos y tiene adaptadores para muchos otros sistemas de almacenamiento. Puedes crear un driver personalizado si quieres utilizar uno de estos adaptadores adicionales en tu aplicación de Laravel.
+La integración de Laravel con Flysystem proporciona compatibilidad con varios "drivers" de serie; sin embargo, Flysystem no se limita a estos y tiene adaptadores para muchos otros sistemas de almacenamiento. Puedes crear un driver personalizado si quieres utilizar uno de estos adaptadores adicionales en tu aplicación de Laravel.
 
 Para definir un sistema de archivos personalizado necesitarás un adaptador de Flysystem. Añadamos un adaptador de Dropbox mantenido por la comunidad a nuestro proyecto:
 
@@ -963,6 +963,6 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-El primer argumento del método `extend` es el nombre del driver y el segundo es un cierre que recibe las variables `$app` y `$config`. El cierre debe devolver una instancia de `Illuminate\Filesystem\FilesystemAdapter`. La variable `$config` contiene los valores definidos en `config/filesystems.php` para el disco especificado.
+El primer argumento del método `extend` es el nombre del driver y el segundo es un closure que recibe las variables `$app` y `$config`. El closure debe devolver una instancia de `Illuminate\Filesystem\FilesystemAdapter`. La variable `$config` contiene los valores definidos en `config/filesystems.php` para el disco especificado.
 
 Una vez que hayas creado y registrado el proveedor de servicios de la extensión, puedes utilizar el driver `dropbox` en tu archivo de configuración `config/filesystems.php`.

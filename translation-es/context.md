@@ -15,7 +15,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-Las capacidades de "contexto" de Laravel te permiten capturar, recuperar y compartir información a lo largo de las solicitudes, los trabajos y los comandos que se ejecutan en tu aplicación. Esta información capturada también se incluye en los registros escritos por tu aplicación, lo que te brinda una comprensión más profunda del historial de ejecución del código circundante que ocurrió antes de que se escribiera una entrada de registro y te permite rastrear los flujos de ejecución en un sistema distribuido.
+Las capacidades de "contexto" de Laravel te permiten capturar, recuperar y compartir información a lo largo de las solicitudes, los trabajos y los comandos que se ejecutan en tu aplicación. Esta información capturada también se incluye en los registros escritos por tu aplicación, lo que te brinda una comprensión más profunda del historial de ejecución del código circundante previo a la escritura de una entrada de registro y te permite rastrear los flujos de ejecución en un sistema distribuido.
 
 <a name="how-it-works"></a>
 ### Cómo funciona
@@ -100,7 +100,7 @@ La entrada de registro resultante contendría la información que se agregó al 
 Processing podcast. {"podcast_id":95} {"url":"https://example.com/login","trace_id":"e04e1a11-e75c-4db3-b5b5-cfef4ef56697"}
 ```
 
-Aunque nos hemos centrado en las funciones integradas relacionadas con el registro del contexto de Laravel, la siguiente documentación ilustrará cómo el contexto te permite compartir información a través del límite entre la solicitud HTTP y el trabajo en cola, e incluso cómo agregar [datos de contexto ocultos](#hidden-context) que no se escriben junto con las entradas de registro.
+Aunque nos hemos centrado en las características integradas relacionadas con el registro del contexto de Laravel, la siguiente documentación ilustrará cómo el contexto te permite compartir información a través del límite entre la solicitud HTTP y el trabajo en cola, e incluso cómo agregar [datos de contexto ocultos](#hidden-context) que no se escriben junto con las entradas de registro.
 
 <a name="capturing-context"></a>
 ## Capturar el contexto
@@ -149,7 +149,7 @@ Context::decrement('records_added', 5);
 <a name="conditional-context"></a>
 #### Contexto condicional
 
-El método `when` se puede utilizar para agregar datos al contexto según una condición determinada. La primera clausura proporcionada al método `when` se invocará si la condición dada evalúa a `true`, mientras que la segunda clausura se invocará si la condición evalúa a `false`:
+El método `when` se puede utilizar para agregar datos al contexto según una condición determinada. La primera clausura proporcionada al método `when` se invocará si la condición dada se evalúa como `true`, mientras que la segunda clausura se invocará si la condición se evalúa como `false`:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -165,7 +165,7 @@ Context::when(
 <a name="scoped-context"></a>
 #### Contexto con alcance
 
-El método `scope` proporciona una manera de modificar temporalmente el contexto durante la ejecución de un callback determinado y restaurar el contexto a su estado original cuando el callback termina de ejecutarse. Además, puedes pasar datos adicionales que deben fusionarse en el contexto (como segundo y tercer argumento) mientras se ejecuta la clausura.
+El método `scope` proporciona una manera de modificar temporalmente el contexto durante la ejecución de un callback determinado y restaurar el contexto a su estado original cuando el callback termina de ejecutarse. Además, puedes pasar datos adicionales que deben fusionarse en el contexto (como segundo y tercer argumento) mientras se ejecuta el closure.
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -199,7 +199,7 @@ Context::allHidden();
 ```
 
 > [!WARNING]
-> Si un objeto dentro del contexto se modifica dentro de la clausura con alcance, esa mutación se reflejará fuera del alcance.
+> Si un objeto dentro del contexto se modifica dentro del closure con alcance, esa mutación se reflejará fuera del alcance.
 
 <a name="stacks"></a>
 ### Pilas
@@ -221,7 +221,7 @@ Context::get('breadcrumbs');
 // ]
 ```
 
-Las pilas pueden ser útiles para capturar información histórica sobre una solicitud, como los eventos que ocurren en tu aplicación. Por ejemplo, podrías crear un listener de eventos para agregar a una pila cada vez que se ejecuta una consulta, capturando el SQL de la consulta y su duración como una tupla:
+Las pilas pueden ser útiles para capturar información histórica sobre una solicitud, como los eventos que ocurren en tu aplicación. Por ejemplo, podrías crear un escuchador de eventos para agregar a una pila cada vez que se ejecuta una consulta, capturando el SQL de la consulta y su duración como una tupla:
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -394,9 +394,9 @@ Context::forgetHidden(/* ... */);
 <a name="events"></a>
 ## Eventos
 
-Context envía dos eventos que te permiten engancharte al proceso de hidratación y deshidratación del contexto.
+Context envía dos eventos que te permiten suscribirte al proceso de hidratación y deshidratación del contexto.
 
-Para ilustrar cómo se pueden utilizar estos eventos, imagina que en un middleware de tu aplicación estableces el valor de configuración `app.locale` según el encabezado `Accept-Language` de la solicitud HTTP entrante. Los eventos del contexto te permiten capturar este valor durante la solicitud y restaurarlo en la cola, asegurando que las notificaciones enviadas en la cola tengan el valor correcto de `app.locale`. Podemos utilizar los eventos del contexto y los datos [ocultos](#hidden-context) para lograr esto, lo que la siguiente documentación ilustrará.
+Para ilustrar cómo se pueden utilizar estos eventos, imagina que en un middleware de tu aplicación estableces el valor de configuración `app.locale` según el encabezado `Accept-Language` de la solicitud HTTP entrante. Los eventos del contexto te permiten capturar este valor durante la solicitud y restaurarlo cuando se procese el trabajo en cola, asegurando que las notificaciones enviadas mediante la cola tengan el valor correcto de `app.locale`. Podemos utilizar los eventos del contexto y los datos [ocultos](#hidden-context) para lograrlo, como se explica en la documentación siguiente.
 
 <a name="dehydrating"></a>
 ### Deshidratación
@@ -427,7 +427,7 @@ public function boot(): void
 <a name="hydrated"></a>
 ### Hidratación
 
-Cada vez que un trabajo en cola comienza a ejecutarse en la cola, cualquier contexto que se haya compartido con el trabajo se "hidratará" de nuevo en el contexto actual. El método `Context::hydrated` te permite registrar una clausura que se invocará durante el proceso de hidratación.
+Cada vez que un trabajo en cola comienza a ejecutarse en la cola, cualquier contexto que se haya compartido con el trabajo se "hidratará" de nuevo en el contexto actual. El método `Context::hydrated` te permite registrar un closure que se invocará durante el proceso de hidratación.
 
 Normalmente, debes registrar los callbacks `hydrated` dentro del método `boot` de la clase `AppServiceProvider` de tu aplicación:
 

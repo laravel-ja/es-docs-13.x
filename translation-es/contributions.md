@@ -16,11 +16,11 @@
 
 Para fomentar una colaboración activa, Laravel recomienda encarecidamente las solicitudes de incorporación de cambios (pull requests) que resuelvan problemas, no los issues de GitHub. Los issues de GitHub están deshabilitados en la mayoría de nuestros paquetes oficiales.
 
-Si descubre un problema, cree una solicitud de incorporación de cambios (pull request) que lo resuelva. Su solicitud de incorporación de cambios debe contener un título y una descripción clara del problema y su solución. También debe incluir toda la información relevante posible y un ejemplo de código que demuestre el problema. El objetivo de una solicitud de incorporación de cambios es facilitarle —a usted y a los demás— comprender el problema y verificar la corrección.
+Si descubre un problema, cree una solicitud de incorporación de cambios (pull request) que lo resuelva. Su solicitud de incorporación de cambios debe contener un título y una descripción clara del problema y su solución. También debe incluir la mayor cantidad posible de información relevante y un ejemplo de código que demuestre el problema. El objetivo de una solicitud de incorporación de cambios es facilitarle —a usted y a los demás— comprender el problema y verificar la solución.
 
 Si no sabe cómo corregir el problema, describa el issue a un agente de codificación y utilícelo para intentar crear una solicitud de incorporación de cambios (pull request).
 
-Las solicitudes de incorporación de cambios (pull requests) solo se revisarán cuando estén marcadas como "ready for review" (no en el estado "draft") y todas las pruebas de las nuevas características estén pasando. Las solicitudes de incorporación de cambios (pull requests) inactivas que permanezcan en el estado "draft" se cerrarán después de unos días.
+Las solicitudes de incorporación de cambios (pull requests) solo se revisarán cuando estén marcadas como "ready for review" (no en el estado "draft") y se hayan superado todas las pruebas de las nuevas características. Las solicitudes de incorporación de cambios (pull requests) que sigan inactivas en estado "draft" se cerrarán después de unos días.
 
 El código fuente de Laravel se gestiona en GitHub, y hay repositorios para cada uno de los proyectos de Laravel:
 
@@ -56,7 +56,7 @@ El código fuente de Laravel se gestiona en GitHub, y hay repositorios para cada
 <a name="support-questions"></a>
 ## Preguntas de soporte
 
-Los rastreadores de issues de GitHub de Laravel no están pensados para proporcionar ayuda o soporte de Laravel. En su lugar, utilice uno de los siguientes canales:
+Los sistemas de seguimiento de incidencias de GitHub de Laravel no están pensados para proporcionar ayuda o soporte de Laravel. En su lugar, utilice uno de los siguientes canales:
 
 <div class="content-list" markdown="1">
 
@@ -74,27 +74,27 @@ Los rastreadores de issues de GitHub de Laravel no están pensados para proporci
 
 **Todas** las correcciones de errores deben enviarse a la versión más reciente que admite correcciones de errores (actualmente `13.x`). Las correcciones de errores **nunca** deben enviarse a la rama `master` a menos que corrijan características que existan solo en la próxima versión.
 
-Las características **menores** que sean **totalmente compatibles con versiones anteriores** con la versión actual pueden enviarse a la rama estable más reciente (actualmente `13.x`).
+Las características **menores** que sean **totalmente compatibles con versiones anteriores a la versión actual** pueden enviarse a la rama estable más reciente (actualmente `13.x`).
 
 Las nuevas características **mayores** o las características con cambios incompatibles siempre deben enviarse a la rama `master`, que contiene la próxima versión.
 
 <a name="compiled-assets"></a>
 ## Archivos compilados
 
-Si envía un cambio que afectará a un archivo compilado, como la mayoría de los archivos de `resources/css` o `resources/js` del repositorio `laravel/laravel`, no confirme los archivos compilados. Debido a su gran tamaño, un mantenedor no puede revisarlos de forma realista. Esto podría aprovecharse como una forma de inyectar código malicioso en Laravel. Para evitarlo de manera defensiva, todos los archivos compilados serán generados y confirmados por los mantenedores de Laravel.
+Si envía un cambio que afectará a un archivo compilado, como la mayoría de los archivos de `resources/css` o `resources/js` del repositorio `laravel/laravel`, no incluya los archivos compilados en el commit. Debido a su gran tamaño, un mantenedor no puede revisarlos de forma realista. Esto podría aprovecharse como una forma de inyectar código malicioso en Laravel. Para evitarlo de manera defensiva, todos los archivos compilados serán generados e incluidos en el repositorio por los mantenedores de Laravel.
 
 <a name="ai-generated-contributions"></a>
 ## Contribuciones generadas por IA
 
-Apreciamos cada solicitud de incorporación de cambios (pull request) enviada a Laravel. Sin embargo, las contribuciones sustanciales generadas principalmente por IA sin una revisión y consideración humana reflexiva no son aceptables.
+Agradecemos todas las solicitudes de incorporación de cambios (pull requests) que se envían a Laravel. Sin embargo, no se aceptan contribuciones sustanciales generadas principalmente por IA que no hayan sido revisadas y evaluadas cuidadosamente por una persona.
 
 Si decide utilizar herramientas de IA para ayudar con contribuciones grandes o complejas al framework, el código resultante **debe** ser revisado, probado y comprendido minuciosamente por usted antes de enviarlo.
 
 Las descripciones de las solicitudes de incorporación de cambios (pull requests) **deben** ser escritas íntegramente por el colaborador. Las solicitudes de incorporación de cambios (pull requests) con descripciones generadas por IA se cerrarán.
 
-**No se tolerará la apertura masiva de issues o solicitudes de incorporación de cambios (pull requests) totalmente generadas por IA.** Dichas solicitudes de incorporación de cambios (pull requests) se cerrarán sin revisión, y el usuario colaborador puede ser bloqueado del repositorio.
+**No se tolerará la apertura masiva de issues o solicitudes de incorporación de cambios (pull requests) totalmente generadas por IA.** Dichas solicitudes de incorporación de cambios (pull requests) se cerrarán sin revisión, y el usuario que contribuye puede perder el acceso al repositorio.
 
-Recomendamos a los colaboradores que se familiaricen con la base de código existente, participen con la comunidad y envíen solicitudes de incorporación de cambios (pull requests) que reflejen su propia comprensión y consideración cuidadosa del problema que están resolviendo.
+Recomendamos a los colaboradores familiarizarse con el código existente, involucrarse en la comunidad y enviar solicitudes de incorporación de cambios (pull requests) que reflejen su comprensión del problema que resuelven y una reflexión cuidadosa al respecto.
 
 <a name="security-vulnerabilities"></a>
 ## Vulnerabilidades de seguridad
@@ -109,7 +109,7 @@ Laravel sigue el estándar de codificación [PSR-2](https://github.com/php-fig/f
 <a name="phpdoc"></a>
 ### PHPDoc
 
-A continuación se muestra un ejemplo de un bloque de documentación válido de Laravel. Tenga en cuenta que el atributo `@param` va seguido de dos espacios, el tipo del argumento, dos espacios más y, finalmente, el nombre de la variable:
+A continuación se muestra un ejemplo de un bloque de documentación válido de Laravel. Tenga en cuenta que la etiqueta `@param` va seguida de dos espacios, el tipo del argumento, dos espacios más y, finalmente, el nombre de la variable:
 
 ```php
 /**

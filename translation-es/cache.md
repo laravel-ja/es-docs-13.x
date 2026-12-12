@@ -10,7 +10,7 @@
     - [Ampliar el tiempo de vida de un elemento](#extending-item-lifetime)
     - [Eliminar elementos de la caché](#removing-items-from-the-cache)
     - [Memoización de la caché](#cache-memoization)
-    - [El auxiliar de caché](#the-cache-helper)
+    - [La función auxiliar de caché](#the-cache-helper)
 - [Etiquetas de caché](#cache-tags)
     - [Almacenar elementos de caché etiquetados](#storing-tagged-cache-items)
     - [Acceder a elementos de caché etiquetados](#accessing-tagged-cache-items)
@@ -197,7 +197,7 @@ $value = Cache::get('key');
 $value = Cache::get('key', 'default');
 ```
 
-Incluso puede pasar una clausura como valor predeterminado. El resultado de la clausura se devolverá si el elemento especificado no existe en la caché. Pasar una clausura le permite diferir la recuperación de valores predeterminados desde una base de datos u otro servicio externo:
+Incluso puede pasar un closure como valor predeterminado. El resultado del closure se devolverá si el elemento especificado no existe en la caché. Pasar un closure le permite diferir la recuperación de valores predeterminados desde una base de datos u otro servicio externo:
 
 ```php
 $value = Cache::get('key', function () {
@@ -245,7 +245,7 @@ $value = Cache::remember('users', $seconds, function () {
 
 Si el elemento no existe en la caché, se ejecutará la clausura pasada al método `remember` y su resultado se colocará en la caché.
 
-Si necesita saber si el elemento se recuperó de la caché en lugar de ejecutando la clausura proporcionada, puede utilizar el método `rememberWithWarmth`. Este método devuelve un arreglo que contiene el valor en caché y un booleano que indica si el elemento estaba "warm", es decir, si se recuperó de la caché y no se resolvió desde la clausura:
+Si necesita saber si el elemento se recuperó de la caché en lugar de ejecutar la clausura proporcionada, puede utilizar el método `rememberWithWarmth`. Este método devuelve un arreglo que contiene el valor en caché y un booleano que indica si el elemento estaba "warm", es decir, si se recuperó de la caché y no se resolvió desde la clausura:
 
 ```php
 [$value, $warm] = Cache::rememberWithWarmth('users', $seconds, function () {
@@ -268,7 +268,7 @@ Cuando utiliza el método `Cache::remember`, algunos usuarios pueden experimenta
 
 El método flexible acepta un arreglo que especifica cuánto tiempo se considera que el valor en caché está "fresco" y cuándo pasa a estar "obsoleto". El primer valor del arreglo representa el número de segundos durante los que la caché se considera fresca, mientras que el segundo valor define cuánto tiempo puede servirse como datos obsoletos antes de que sea necesario recalcularlo.
 
-Si se realiza una solicitud dentro del período fresco (antes del primer valor), la caché se devuelve de inmediato sin recalcularla. Si se realiza una solicitud durante el período obsoleto (entre los dos valores), el valor obsoleto se sirve al usuario y se registra una [función diferida](/docs/{{version}}/helpers#deferred-functions) para actualizar el valor en caché después de enviar la respuesta al usuario. Si se realiza una solicitud después del segundo valor, se considera que la caché ha caducado y el valor se recalcula de inmediato, lo que puede dar lugar a una respuesta más lenta para el usuario:
+Si se realiza una solicitud dentro del período de frescura (antes del primer valor), la caché se devuelve de inmediato sin recalcularla. Si se realiza una solicitud durante el período obsoleto (entre los dos valores), el valor obsoleto se sirve al usuario y se registra una [función diferida](/docs/{{version}}/helpers#deferred-functions) para actualizar el valor en caché después de enviar la respuesta al usuario. Si se realiza una solicitud después del segundo valor, se considera que la caché ha caducado y el valor se recalcula de inmediato, lo que puede dar lugar a una respuesta más lenta para el usuario:
 
 ```php
 $value = Cache::flexible('users', [5, 10], function () {
@@ -421,7 +421,7 @@ Cache::memo()->get('name');           // Hits underlying cache again...
 ```
 
 <a name="the-cache-helper"></a>
-### El auxiliar de caché
+### La función auxiliar de caché
 
 Además de utilizar la fachada `Cache`, también puede utilizar la función global `cache` para recuperar y almacenar datos mediante la caché. Cuando la función `cache` se llama con un solo argumento de tipo cadena, devolverá el valor de la clave indicada:
 
@@ -552,7 +552,7 @@ Cache::lock('foo', 10)->block(5, function () {
 <a name="managing-locks-across-processes"></a>
 ### Administrar bloqueos entre procesos
 
-A veces puede que desee adquirir un bloqueo en un proceso y liberarlo en otro proceso. Por ejemplo, puede adquirir un bloqueo durante una solicitud web y desear liberar el bloqueo al final de un trabajo en cola que se activa mediante esa solicitud. En este escenario, debe pasar al trabajo en cola el "token de propietario" con ámbito del bloqueo para que el trabajo pueda reinstanciar el bloqueo utilizando el token indicado.
+A veces puede que desee adquirir un bloqueo en un proceso y liberarlo en otro proceso. Por ejemplo, puede adquirir un bloqueo durante una solicitud web y desear liberar el bloqueo al final de un trabajo en cola que se activa mediante esa solicitud. En este escenario, debe pasar al trabajo en cola el "token de propietario" asociado al bloqueo para que el trabajo pueda reinstanciar el bloqueo utilizando el token indicado.
 
 En el ejemplo siguiente, enviaremos un trabajo en cola si un bloqueo se adquiere correctamente. Además, pasaremos el token de propietario del bloqueo al trabajo en cola mediante el método `owner` del bloqueo:
 
@@ -601,7 +601,7 @@ if ($lock->get()) {
 <a name="concurrency-limiting"></a>
 ### Limitación de la concurrencia
 
-La funcionalidad de bloqueos atómicos de Laravel también ofrece varias formas de limitar la ejecución concurrente de clausuras. Utilice `withoutOverlapping` cuando desee permitir solo una instancia en ejecución en toda su infraestructura:
+La funcionalidad de bloqueos atómicos de Laravel también ofrece varias formas de limitar la ejecución concurrente de closures. Utilice `withoutOverlapping` cuando desee permitir solo una instancia en ejecución en toda su infraestructura:
 
 ```php
 Cache::withoutOverlapping('foo', function () {

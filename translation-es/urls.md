@@ -21,7 +21,7 @@ Laravel proporciona varios auxiliares para ayudarte a generar URL para tu aplica
 <a name="generating-urls"></a>
 ### Generación de URL
 
-El auxiliar `url` se puede usar para generar URL arbitrarias para tu aplicación. La URL generada usará automáticamente el esquema (HTTP o HTTPS) y el host de la solicitud actual que está siendo procesada por la aplicación:
+La función auxiliar `url` se puede usar para generar URL arbitrarias para tu aplicación. La URL generada usará automáticamente el esquema (HTTP o HTTPS) y el host de la solicitud actual que está siendo procesada por la aplicación:
 
 ```php
 $post = App\Models\Post::find(1);
@@ -51,7 +51,7 @@ echo url()->query('/posts?sort=latest', ['sort' => 'oldest']);
 // http://example.com/posts?sort=oldest
 ```
 
-También se pueden pasar arreglos de valores como parámetros de consulta. Estos valores recibirán correctamente las claves correspondientes y se codificarán en la URL generada:
+También se pueden pasar arreglos de valores como parámetros de consulta. Los valores se asociarán correctamente con sus claves y se codificarán en la URL generada:
 
 ```php
 echo $url = url()->query('/posts', ['columns' => ['title', 'body']]);
@@ -76,7 +76,7 @@ echo url()->current();
 echo url()->full();
 ```
 
-Cada uno de estos métodos también se puede acceder a través de la fachada `URL` [facade](/docs/{{version}}/facades):
+También se puede acceder a cada uno de estos métodos a través de la [fachada](/docs/{{version}}/facades) `URL`:
 
 ```php
 use Illuminate\Support\Facades\URL;
@@ -87,7 +87,7 @@ echo URL::current();
 <a name="accessing-the-previous-url"></a>
 #### Acceder a la URL anterior
 
-A veces es útil conocer la URL anterior desde la que el usuario está visitando. Puedes acceder a la URL anterior a través de los métodos `previous` y `previousPath` del auxiliar `url`:
+A veces es útil conocer la URL anterior desde la que llega el usuario. Puedes acceder a la URL anterior a través de los métodos `previous` y `previousPath` del auxiliar `url`:
 
 ```php
 // Get the full URL for the previous request...
@@ -271,7 +271,7 @@ $url = action([UserController::class, 'profile'], ['id' => 1]);
 <a name="fluent-uri-objects"></a>
 ## Objetos URI fluidos
 
-La clase `Uri` de Laravel proporciona una interfaz conveniente y fluida para crear y manipular URI mediante objetos. Esta clase envuelve la funcionalidad proporcionada por el paquete League URI subyacente y se integra perfectamente con el sistema de enrutamiento de Laravel.
+La clase `Uri` de Laravel proporciona una interfaz conveniente y fluida para crear y manipular URI mediante objetos. Esta clase encapsula la funcionalidad proporcionada por el paquete League URI subyacente y se integra perfectamente con el sistema de enrutamiento de Laravel.
 
 Puedes crear una instancia de `Uri` fácilmente usando métodos estáticos:
 
@@ -315,7 +315,7 @@ Para obtener más información sobre cómo trabajar con objetos URI fluidos, con
 <a name="default-values"></a>
 ## Valores predeterminados
 
-Para algunas aplicaciones, es posible que desees especificar valores predeterminados para toda la solicitud para ciertos parámetros de URL. Por ejemplo, imagina que muchas de tus rutas definen un parámetro `{locale}`:
+Para algunas aplicaciones, es posible que desees especificar valores predeterminados para toda la solicitud en ciertos parámetros de URL. Por ejemplo, imagina que muchas de tus rutas definen un parámetro `{locale}`:
 
 ```php
 Route::get('/{locale}/posts', function () {
@@ -356,7 +356,7 @@ Una vez que se ha establecido el valor predeterminado para el parámetro `locale
 <a name="url-defaults-middleware-priority"></a>
 #### Valores predeterminados de URL y prioridad del middleware
 
-Establecer valores predeterminados de URL puede interferir con el manejo de Laravel de los enlaces implícitos de modelos. Por lo tanto, debes [dar prioridad a tu middleware](/docs/{{version}}/middleware#sorting-middleware) que establece valores predeterminados de URL para que se ejecute antes del middleware `SubstituteBindings` propio de Laravel. Puedes lograrlo usando el método `priority` del middleware en el archivo `bootstrap/app.php` de tu aplicación:
+Establecer valores predeterminados de URL puede interferir con el manejo que hace Laravel de la vinculación implícita de modelos. Por lo tanto, debes [dar prioridad a tu middleware](/docs/{{version}}/middleware#sorting-middleware) que establece valores predeterminados de URL para que se ejecute antes del middleware `SubstituteBindings` propio de Laravel. Puedes lograrlo usando el método `priority` del middleware en el archivo `bootstrap/app.php` de tu aplicación:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {

@@ -22,7 +22,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-En lugar de definir toda la lógica de gestión de solicitudes como cierres en los archivos de rutas, es posible que desee organizar este comportamiento utilizando clases «controlador». Los controladores pueden agrupar la lógica relacionada con la gestión de solicitudes en una sola clase. Por ejemplo, una clase `UserController` podría gestionar todas las solicitudes entrantes relacionadas con los usuarios, incluido mostrar, crear, actualizar y eliminar usuarios. Por defecto, los controladores se almacenan en el directorio `app/Http/Controllers`.
+En lugar de definir toda la lógica de gestión de solicitudes como closures en los archivos de rutas, es posible que desee organizar este comportamiento utilizando clases «controlador». Los controladores pueden agrupar la lógica relacionada con la gestión de solicitudes en una sola clase. Por ejemplo, una clase `UserController` podría gestionar todas las solicitudes entrantes relacionadas con los usuarios, incluido mostrar, crear, actualizar y eliminar usuarios. Por defecto, los controladores se almacenan en el directorio `app/Http/Controllers`.
 
 <a name="writing-controllers"></a>
 ## Escritura de controladores
@@ -36,7 +36,7 @@ Para generar rápidamente un nuevo controlador, puede ejecutar el comando Artisa
 php artisan make:controller UserController
 ```
 
-Veamos un ejemplo de un controlador básico. Un controlador puede tener cualquier cantidad de métodos públicos que responderán a las solicitudes HTTP entrantes:
+A continuación, se muestra un ejemplo de un controlador básico. Un controlador puede tener cualquier cantidad de métodos públicos que responderán a las solicitudes HTTP entrantes:
 
 ```php
 <?php
@@ -287,7 +287,7 @@ El primer argumento es la capacidad que desea autorizar. El segundo argumento es
 
 Si piensa en cada modelo Eloquent de su aplicación como un «recurso», es habitual realizar los mismos conjuntos de acciones sobre cada recurso de su aplicación. Por ejemplo, imagine que su aplicación contiene un modelo `Photo` y un modelo `Movie`. Es probable que los usuarios puedan crear, leer, actualizar o eliminar estos recursos.
 
-Debido a este caso de uso común, el enrutamiento de recursos de Laravel asigna las rutas típicas de creación, lectura, actualización y eliminación («CRUD») a un controlador con una sola línea de código. Para empezar, podemos utilizar la opción `--resource` del comando Artisan `make:controller` para crear rápidamente un controlador que gestione estas acciones:
+Debido a este caso de uso común, el enrutamiento de recursos de Laravel asigna las rutas típicas de creación, lectura, actualización y eliminación («CRUD») a un controlador con una sola línea de código. Para empezar, puede utilizar la opción `--resource` del comando Artisan `make:controller` para crear rápidamente un controlador que gestione estas acciones:
 
 ```shell
 php artisan make:controller PhotoController --resource
@@ -357,7 +357,7 @@ Route::resource('photos', PhotoController::class)
 <a name="soft-deleted-models"></a>
 #### Modelos con eliminación suave
 
-Normalmente, la vinculación implícita de modelos no recuperará modelos que hayan sido [eliminados suavemente](/docs/{{version}}/eloquent#soft-deleting) y, en su lugar, devolverá una respuesta HTTP 404. Sin embargo, puede indicar al framework que permita los modelos con eliminación suave invocando el método `withTrashed` al definir su ruta de recurso:
+Normalmente, la vinculación implícita de modelos no recuperará modelos que se hayan [eliminado de forma lógica](/docs/{{version}}/eloquent#soft-deleting) y, en lugar, devolverá una respuesta HTTP 404. Sin embargo, puede indicar al framework que permita los modelos con eliminación suave invocando el método `withTrashed` al definir su ruta de recurso:
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -374,7 +374,7 @@ Route::resource('photos', PhotoController::class)->withTrashed(['show']);
 <a name="specifying-the-resource-model"></a>
 #### Especificación del modelo de recurso
 
-Si está utilizando la [vinculación de modelos por ruta](/docs/{{version}}/routing#route-model-binding) y desea que los métodos del controlador de recursos incluyan una indicación de tipo de una instancia del modelo, puede utilizar la opción `--model` al generar el controlador:
+Si está utilizando la [vinculación de modelos por ruta](/docs/{{version}}/routing#route-model-binding) y desea que los métodos del controlador de recursos incluyan una declaración de tipo de una instancia del modelo, puede utilizar la opción `--model` al generar el controlador:
 
 ```shell
 php artisan make:controller PhotoController --model=Photo --resource
@@ -409,7 +409,7 @@ Route::resource('photos', PhotoController::class)->except([
 <a name="api-resource-routes"></a>
 #### Rutas de recursos de API
 
-Al declarar rutas de recursos que serán consumidas por API, normalmente querrá excluir las rutas que presentan plantillas HTML, como `create` y `edit`. Por comodidad, puede utilizar el método `apiResource` para excluir automáticamente estas dos rutas:
+Al declarar rutas de recursos que serán consumidas por API, normalmente querrá excluir las rutas que muestran plantillas HTML, como `create` y `edit`. Por comodidad, puede utilizar el método `apiResource` para excluir automáticamente estas dos rutas:
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -429,7 +429,7 @@ Route::apiResources([
 ]);
 ```
 
-Para generar rápidamente un controlador de recursos de API que no incluya los métodos `create` ni `edit`, utilice el interruptor `--api` al ejecutar el comando `make:controller`:
+Para generar rápidamente un controlador de recursos de API que no incluya los métodos `create` ni `edit`, utilice la opción `--api` al ejecutar el comando `make:controller`:
 
 ```shell
 php artisan make:controller PhotoController --api

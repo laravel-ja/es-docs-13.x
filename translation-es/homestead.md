@@ -39,11 +39,11 @@
 > [!WARNING]
 > Laravel Homestead es un paquete heredado que ya no se mantiene activamente. [Laravel Sail](/docs/{{version}}/sail) puede utilizarse como una alternativa moderna.
 
-Laravel se esfuerza por hacer que toda la experiencia de desarrollo en PHP sea agradable, incluido tu entorno de desarrollo local. [Laravel Homestead](https://github.com/laravel/homestead) es una caja oficial de Vagrant preparada previamente que te proporciona un entorno de desarrollo maravilloso sin necesidad de instalar PHP, un servidor web ni ningún otro software de servidor en tu máquina local.
+Laravel se esfuerza por ofrecer una experiencia de desarrollo en PHP agradable en todos sus aspectos, incluido el entorno de desarrollo local. [Laravel Homestead](https://github.com/laravel/homestead) es una caja oficial de Vagrant preconfigurada que proporciona un excelente entorno de desarrollo sin necesidad de instalar PHP, un servidor web ni ningún otro software de servidor en tu máquina local.
 
 [Vagrant](https://www.vagrantup.com) ofrece una forma sencilla y elegante de gestionar y aprovisionar máquinas virtuales. Las cajas de Vagrant son completamente desechables. Si algo sale mal, ¡puedes destruir y volver a crear la caja en minutos!
 
-Homestead funciona en cualquier sistema Windows, macOS o Linux e incluye Nginx, PHP, MySQL, PostgreSQL, Redis, Memcached, Node y todo el demás software que necesitas para desarrollar aplicaciones Laravel increíbles.
+Homestead funciona en cualquier sistema Windows, macOS o Linux e incluye Nginx, PHP, MySQL, PostgreSQL, Redis, Memcached, Node y todo el resto del software que necesitas para desarrollar aplicaciones Laravel increíbles.
 
 > [!WARNING]
 > Si utilizas Windows, es posible que necesites habilitar la virtualización por hardware (VT-x). Por lo general, se puede habilitar a través de tu BIOS. Si utilizas Hyper-V en un sistema UEFI, es posible que además necesites deshabilitar Hyper-V para poder acceder a VT-x.
@@ -209,7 +209,7 @@ folders:
 > [!WARNING]
 > Los usuarios de Windows no deben utilizar la sintaxis de ruta `~/`; en su lugar, deben utilizar la ruta completa de su proyecto, como `C:\Users\user\Code\project1`.
 
-Siempre debes asignar aplicaciones individuales a su propia asignación de carpeta en lugar de asignar un único directorio grande que contenga todas tus aplicaciones. Cuando asignas una carpeta, la máquina virtual debe llevar un registro de toda la E/S de disco de *cada* archivo de la carpeta. Es posible que experimentes un rendimiento reducido si tienes un gran número de archivos en una carpeta:
+Siempre debes asignar cada aplicación a su propia carpeta compartida en lugar de asignar un único directorio grande que contenga todas tus aplicaciones. Cuando asignas una carpeta, la máquina virtual debe llevar un registro de toda la E/S de disco de *cada* archivo de la carpeta. Es posible que experimentes un rendimiento reducido si tienes un gran número de archivos en una carpeta:
 
 ```yaml
 folders:
@@ -220,7 +220,7 @@ folders:
 ```
 
 > [!WARNING]
-> Nunca debes montar `.` (el directorio actual) cuando utilizas Homestead. Esto hace que Vagrant no asigne la carpeta actual a `/vagrant` y romperá las funciones opcionales y provocará resultados inesperados durante el aprovisionamiento.
+> Nunca debes montar `.` (el directorio actual) cuando utilizas Homestead. Esto hace que Vagrant no asigne la carpeta actual a `/vagrant` y que rompa las funciones opcionales y provoque resultados inesperados durante el aprovisionamiento.
 
 Para habilitar [NFS](https://developer.hashicorp.com/vagrant/docs/synced-folders/nfs), puedes agregar una opción `type` a tu asignación de carpeta:
 
@@ -403,7 +403,7 @@ alias c='clear'
 alias ..='cd ..'
 ```
 
-Después de actualizar el archivo `aliases`, debes re-aprovisionar la máquina virtual de Homestead utilizando el comando `vagrant reload --provision`. Esto garantizará que tus nuevos alias estén disponibles en la máquina.
+Después de actualizar el archivo `aliases`, debes reaprovisionar la máquina virtual de Homestead utilizando el comando `vagrant reload --provision`. Esto garantizará que tus nuevos alias estén disponibles en la máquina.
 
 <a name="updating-homestead"></a>
 ## Actualización de Homestead
@@ -422,7 +422,7 @@ git fetch
 git pull origin release
 ```
 
-Estos comandos descargan el código más reciente de Homestead desde el repositorio de GitHub, obtienen las etiquetas más recientes y luego cambian a la última versión etiquetada. Puedes encontrar la última versión estable en la [página de versiones de GitHub](https://github.com/laravel/homestead/releases) de Homestead.
+Estos comandos descargan el código más reciente de Homestead desde el repositorio de GitHub, obtienen las etiquetas más recientes y luego cambian a la última versión etiquetada. Puedes encontrar la última versión estable en la [página de versiones de Homestead en GitHub](https://github.com/laravel/homestead/releases).
 
 Si has instalado Homestead a través del archivo `composer.json` de tu proyecto, debes asegurarte de que tu archivo `composer.json` contenga `"laravel/homestead": "^12"` y actualizar tus dependencias:
 
@@ -488,7 +488,7 @@ Una vez agregado el sitio, ejecuta el comando de terminal `vagrant reload --prov
 <a name="site-types"></a>
 #### Tipos de sitio
 
-Homestead admite varios «tipos» de sitios que te permiten ejecutar fácilmente proyectos que no están basados en Laravel. Por ejemplo, podemos agregar fácilmente una aplicación Statamic a Homestead utilizando el tipo de sitio `statamic`:
+Homestead admite varios «tipos» de sitios que te permiten ejecutar fácilmente proyectos que no están basados en Laravel. Por ejemplo, puedes agregar fácilmente una aplicación Statamic a Homestead utilizando el tipo de sitio `statamic`:
 
 ```yaml
 sites:
@@ -526,7 +526,7 @@ variables:
       value: bar
 ```
 
-Después de actualizar el archivo `Homestead.yaml`, asegúrate de re-aprovisionar la máquina ejecutando el comando `vagrant reload --provision`. Esto actualizará la configuración de PHP-FPM para todas las versiones de PHP instaladas y también actualizará el entorno para el usuario `vagrant`.
+Después de actualizar el archivo `Homestead.yaml`, asegúrate de volver a aprovisionar la máquina ejecutando el comando `vagrant reload --provision`. Esto actualizará la configuración de PHP-FPM para todas las versiones de PHP instaladas y también actualizará el entorno para el usuario `vagrant`.
 
 <a name="ports"></a>
 ### Puertos
@@ -543,7 +543,7 @@ De forma predeterminada, los siguientes puertos se reenvían a tu entorno Homest
 <a name="forwarding-additional-ports"></a>
 #### Reenvío de puertos adicionales
 
-Si lo deseas, puedes reenviar puertos adicionales a la caja de Vagrant definiendo una entrada de configuración `ports` dentro de tu archivo `Homestead.yaml`. Después de actualizar el archivo `Homestead.yaml`, asegúrate de re-aprovisionar la máquina ejecutando el comando `vagrant reload --provision`:
+Si lo deseas, puedes reenviar puertos adicionales a la caja de Vagrant definiendo una entrada de configuración `ports` dentro de tu archivo `Homestead.yaml`. Después de actualizar el archivo `Homestead.yaml`, asegúrate de volver a aprovisionar la máquina ejecutando el comando `vagrant reload --provision`:
 
 ```yaml
 ports:
@@ -554,7 +554,7 @@ ports:
       protocol: udp
 ```
 
-A continuación se muestra una lista de puertos adicionales de servicios de Homestead que es posible que desees asignar desde tu máquina anfitriona a tu caja de Vagrant:
+Estos son algunos puertos adicionales de servicios de Homestead que quizá quieras redirigir desde tu máquina anfitriona a tu caja de Vagrant:
 
 <div class="content-list" markdown="1">
 
@@ -571,7 +571,7 @@ A continuación se muestra una lista de puertos adicionales de servicios de Home
 <a name="php-versions"></a>
 ### Versiones de PHP
 
-Homestead admite la ejecución de múltiples versiones de PHP en la misma máquina virtual. Puedes especificar qué versión de PHP utilizar para un sitio determinado dentro de tu archivo `Homestead.yaml`. Las versiones de PHP disponibles son: "5.6", "7.0", "7.1", "7.2", "7.3", "7.4", "8.0", "8.1", "8.2" y "8.3", (la predeterminada):
+Homestead admite la ejecución de múltiples versiones de PHP en la misma máquina virtual. Puedes especificar qué versión de PHP utilizar para un sitio determinado dentro de tu archivo `Homestead.yaml`. Las versiones de PHP disponibles son: "5.6", "7.0", "7.1", "7.2", "7.3", "7.4", "8.0", "8.1", "8.2" y "8.3" (la predeterminada):
 
 ```yaml
 sites:
@@ -595,7 +595,7 @@ php8.2 artisan list
 php8.3 artisan list
 ```
 
-Puedes cambiar la versión predeterminada de PHP utilizada por la CLI emitiendo los siguientes comandos desde dentro de tu máquina virtual de Homestead:
+Puedes cambiar la versión predeterminada de PHP utilizada por la CLI ejecutando los siguientes comandos desde tu máquina virtual de Homestead:
 
 ```shell
 php56
@@ -707,7 +707,7 @@ Después de habilitar la función `webdriver`, debes ejecutar el comando `vagran
 <a name="sharing-your-environment"></a>
 ### Compartir tu entorno
 
-A veces es posible que desees compartir lo que estás trabajando actualmente con compañeros de trabajo o con un cliente. Vagrant tiene compatibilidad integrada para esto a través del comando `vagrant share`; sin embargo, esto no funcionará si tienes varios sitios configurados en tu archivo `Homestead.yaml`.
+A veces quizá quieras compartir con tus compañeros de trabajo o con un cliente aquello en lo que estás trabajando. Vagrant ofrece esta función de forma nativa mediante el comando `vagrant share`; sin embargo, no funcionará si tienes varios sitios configurados en tu archivo `Homestead.yaml`.
 
 Para solucionar este problema, Homestead incluye su propio comando `share`. Para comenzar, [conéctate mediante SSH a tu máquina virtual de Homestead](#connecting-via-ssh) a través de `vagrant ssh` y ejecuta el comando `share homestead.test`. Este comando compartirá el sitio `homestead.test` desde tu archivo de configuración `Homestead.yaml`. Puedes sustituir cualquiera de tus otros sitios configurados por `homestead.test`:
 
@@ -765,7 +765,7 @@ xphp /path/to/script
 
 [Blackfire](https://blackfire.io/docs/introduction) es un servicio para generar perfiles de solicitudes web y aplicaciones CLI. Ofrece una interfaz de usuario interactiva que muestra los datos de perfil en gráficos de llamadas y líneas de tiempo. Está diseñado para su uso en desarrollo, preparación y producción, sin sobrecarga para los usuarios finales. Además, Blackfire proporciona comprobaciones de rendimiento, calidad y seguridad en el código y en los ajustes de configuración de `php.ini`.
 
-El [Reproductor de Blackfire](https://blackfire.io/docs/player/index) es una aplicación de código abierto de rastreo web, pruebas web y extracción web que puede trabajar conjuntamente con Blackfire para crear escenarios de generación de perfiles mediante scripts.
+El [Blackfire Player](https://blackfire.io/docs/player/index) es una aplicación de código abierto de rastreo web, pruebas web y extracción web que puede trabajar conjuntamente con Blackfire para crear escenarios de generación de perfiles mediante scripts.
 
 Para habilitar Blackfire, utiliza el ajuste «features» en tu archivo de configuración de Homestead:
 

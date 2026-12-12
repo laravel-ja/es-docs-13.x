@@ -60,7 +60,7 @@ php artisan make:listener
 <a name="event-discovery"></a>
 ### Descubrimiento de eventos
 
-De forma predeterminada, Laravel encontrará y registrará automáticamente sus escuchadores de eventos escaneando el directorio `Listeners` de su aplicación. Cuando Laravel encuentre algún método de clase escuchadora que comience con `handle` o `__invoke`, registrará esos métodos como escuchadores de eventos para el evento indicado con tipado en la firma del método:
+De forma predeterminada, Laravel encontrará y registrará automáticamente sus escuchadores de eventos escaneando el directorio `Listeners` de su aplicación. Cuando Laravel encuentre algún método de clase escuchadora que comience con `handle` o `__invoke`, registrará esos métodos como escuchadores de eventos para el evento cuyo tipo se declara en la firma del método:
 
 ```php
 use App\Events\PodcastProcessed;
@@ -114,7 +114,7 @@ php artisan event:list
 <a name="event-discovery-in-production"></a>
 #### Descubrimiento de eventos en producción
 
-Para darle a su aplicación un impulso de velocidad, debe almacenar en caché un manifiesto de todos los escuchadores de su aplicación usando los comandos de Artisan `optimize` o `event:cache`. Por lo general, este comando debe ejecutarse como parte del [proceso de despliegue](/docs/{{version}}/deployment#optimization) de su aplicación. Este manifiesto será utilizado por el framework para acelerar el proceso de registro de eventos. El comando `event:clear` puede usarse para eliminar la caché de eventos.
+Para acelerar su aplicación, debe almacenar en caché un manifiesto de todos los escuchadores de su aplicación usando los comandos de Artisan `optimize` o `event:cache`. Por lo general, este comando debe ejecutarse como parte del [proceso de despliegue](/docs/{{version}}/deployment#optimization) de su aplicación. Este manifiesto será utilizado por el framework para acelerar el proceso de registro de eventos. El comando `event:clear` puede usarse para eliminar la caché de eventos.
 
 <a name="dynamic-event-discovery"></a>
 #### Descubrimiento dinámico de eventos
@@ -280,7 +280,7 @@ Como puede ver, esta clase de evento no contiene lógica. Es un contenedor para 
 <a name="defining-listeners"></a>
 ## Definición de escuchadores
 
-A continuación, echemos un vistazo al escuchador de nuestro evento de ejemplo. Los escuchadores de eventos reciben instancias de eventos en su método `handle`. El comando de Artisan `make:listener`, cuando se invoca con la opción `--event`, importará automáticamente la clase de evento adecuada e indicará con tipado el evento en el método `handle`. Dentro del método `handle`, puede realizar cualquier acción necesaria para responder al evento:
+A continuación, echemos un vistazo al escuchador de nuestro evento de ejemplo. Los escuchadores de eventos reciben instancias de eventos en su método `handle`. El comando de Artisan `make:listener`, cuando se invoca con la opción `--event`, importará automáticamente la clase de evento adecuada y declarará el tipo del evento en el método `handle`. Dentro del método `handle`, puede realizar cualquier acción necesaria para responder al evento:
 
 ```php
 <?php
@@ -307,7 +307,7 @@ class SendShipmentNotification
 ```
 
 > [!NOTE]
-> Sus escuchadores de eventos también pueden indicar con tipado cualquier dependencia que necesiten en sus constructores. Todos los escuchadores de eventos se resuelven a través del [contenedor de servicios](/docs/{{version}}/container) de Laravel, por lo que las dependencias se inyectarán automáticamente.
+> Sus escuchadores de eventos también pueden declarar el tipo de cualquier dependencia que necesiten en sus constructores. Todos los escuchadores de eventos se resuelven a través del [contenedor de servicios](/docs/{{version}}/container) de Laravel, por lo que las dependencias se inyectarán automáticamente.
 
 <a name="stopping-the-propagation-of-an-event"></a>
 #### Detener la propagación de un evento
@@ -481,7 +481,7 @@ class SendShipmentNotification implements ShouldQueueAfterCommit
 <a name="queued-listener-middleware"></a>
 ### Middleware de escuchadores en cola
 
-Los escuchadores en cola también pueden utilizar [middleware de trabajos](/docs/{{version}}/queues#job-middleware). El middleware de trabajos le permite envolver lógica personalizada alrededor de la ejecución de escuchadores en cola, reduciendo el código repetitivo en los propios escuchadores. Después de crear el middleware de trabajos, pueden adjuntarse a un escuchador devolviéndolos desde el método `middleware` del escuchador:
+Los escuchadores en cola también pueden utilizar [middleware de trabajos](/docs/{{version}}/queues#job-middleware). El middleware de trabajos le permite envolver con lógica personalizada la ejecución de escuchadores en cola, reduciendo el código repetitivo en los propios escuchadores. Después de crear el middleware de trabajos, pueden adjuntarse a un escuchador devolviéndolos desde el método `middleware` del escuchador:
 
 ```php
 <?php
@@ -690,7 +690,7 @@ class UpdateProductSearchIndex implements ShouldQueue
 
 En el ejemplo anterior, enviar repetidamente eventos `ProductUpdated` para el mismo producto dentro de `30` segundos aplicará debounce al escuchador para que solo se maneje el evento más reciente. Los diferentes ID de debounce se manejan de forma independiente.
 
-Si desea limitar cuánto tiempo puede diferir un evento enviado con frecuencia a un escuchador, puede proporcionar el argumento `maxWait` al atributo `DebounceFor`:
+Si desea limitar el tiempo que un evento enviado con frecuencia puede aplazar la ejecución de un escuchador, puede proporcionar el argumento `maxWait` al atributo `DebounceFor`:
 
 ```php
 #[DebounceFor(30, maxWait: 120)]
@@ -757,7 +757,7 @@ class SendShipmentNotification implements ShouldQueue
 <a name="specifying-queued-listener-maximum-attempts"></a>
 #### Especificación del número máximo de intentos del escuchador en cola
 
-Si uno de sus escuchadores en cola está encontrando un error, probablemente no desee que siga reintentando indefinidamente. Por lo tanto, Laravel proporciona diversas maneras de especificar cuántas veces o durante cuánto tiempo se puede intentar un escuchador.
+Si uno de sus escuchadores en cola está experimentando un error, probablemente no desee que siga reintentando indefinidamente. Por lo tanto, Laravel proporciona diversas maneras de especificar cuántas veces o durante cuánto tiempo se puede intentar un escuchador.
 
 Puede usar el atributo `Tries` en su clase escuchadora para especificar cuántas veces se puede intentar el escuchador antes de considerarlo fallido:
 
@@ -857,7 +857,7 @@ public function backoff(OrderShipped $event): array
 <a name="specifying-queued-listener-max-exceptions"></a>
 #### Especificación del número máximo de excepciones del escuchador en cola
 
-En ocasiones, es posible que desee especificar que un escuchador en cola puede intentarse muchas veces, pero debe fallar si los reintentos son provocados por un número determinado de excepciones no manejadas (a diferencia de liberarse mediante el método `release` directamente). Para lograrlo, puede usar los atributos `Tries` y `MaxExceptions` en su clase escuchadora:
+En ocasiones, es posible que desee especificar que un escuchador en cola puede intentarse muchas veces, pero debe fallar si los reintentos son provocados por un número determinado de excepciones no manejadas (a diferencia de cuando se libera directamente mediante el método `release`). Para lograrlo, puede usar los atributos `Tries` y `MaxExceptions` en su clase escuchadora:
 
 ```php
 <?php
@@ -891,7 +891,7 @@ En este ejemplo, el escuchador se reintentará hasta 25 veces. Sin embargo, el e
 <a name="specifying-queued-listener-timeout"></a>
 #### Especificación del tiempo de espera del escuchador en cola
 
-A menudo, sabe aproximadamente cuánto tiempo espera que tarden sus escuchadores en cola. Por esta razón, Laravel le permite especificar un valor de "tiempo de espera". Si un escuchador está procesando durante más tiempo que el número de segundos especificado por el valor de tiempo de espera, el trabajador que procesa el escuchador saldrá con un error. Puede definir el número máximo de segundos que se debe permitir que un escuchador se ejecute usando el atributo `Timeout` en su clase escuchadora:
+A menudo, sabe aproximadamente cuánto tiempo espera que tarden sus escuchadores en cola. Por esta razón, Laravel le permite especificar un valor de "tiempo de espera". Si un escuchador tarda en procesarse más que el número de segundos especificado por el valor de tiempo de espera, el trabajador que procesa el escuchador saldrá con un error. Puede definir el número máximo de segundos que se debe permitir que un escuchador se ejecute usando el atributo `Timeout` en su clase escuchadora:
 
 ```php
 <?php
@@ -969,7 +969,7 @@ OrderShipped::dispatchUnless($condition, $order);
 ```
 
 > [!NOTE]
-> Al realizar pruebas, puede ser útil verificar que ciertos eventos se enviaron sin activar realmente sus escuchadores. Los [asistentes de pruebas integrados](#testing) de Laravel lo hacen muy sencillo.
+> Al realizar pruebas, puede ser útil verificar que ciertos eventos se enviaron sin activar realmente sus escuchadores. Las [funciones auxiliares de pruebas integradas](#testing) de Laravel lo hacen muy sencillo.
 
 <a name="dispatching-events-after-database-transactions"></a>
 ### Envío de eventos después de transacciones de base de datos
@@ -1250,7 +1250,7 @@ Event::assertListening(
 > Después de llamar a `Event::fake()`, no se ejecutará ningún escuchador de eventos. Por lo tanto, si sus pruebas utilizan fábricas de modelos que dependen de eventos, como crear un UUID durante el evento `creating` de un modelo, debe llamar a `Event::fake()` **después** de usar sus fábricas.
 
 <a name="faking-a-subset-of-events"></a>
-### Fingir un subconjunto de eventos
+### Falsificación de un subconjunto de eventos
 
 Si solo desea fingir escuchadores de eventos para un conjunto específico de eventos, puede pasarlos al método `fake` o `fakeFor`:
 

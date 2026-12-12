@@ -5,7 +5,7 @@
 - [Uso básico](#basic-usage)
     - [Hashing de contraseñas](#hashing-passwords)
     - [Verificación de que una contraseña coincide con un hash](#verifying-that-a-password-matches-a-hash)
-    - [Determinar si una contraseña necesita volver a aplicarse el hash](#determining-if-a-password-needs-to-be-rehashed)
+    - [Determinar si es necesario volver a aplicar el hash a una contraseña](#determining-if-a-password-needs-to-be-rehashed)
 - [Verificación del algoritmo de hash](#hash-algorithm-verification)
 
 <a name="introduction"></a>
@@ -13,14 +13,14 @@
 
 La fachada `Hash` de Laravel ofrece un hashing seguro con Bcrypt y Argon2 para almacenar las contraseñas de los usuarios. Si utilizas uno de los [kits iniciales de aplicaciones de Laravel](/docs/{{version}}/starter-kits), Bcrypt se usará de forma predeterminada para el registro y la autenticación.
 
-Bcrypt es una excelente opción para aplicar hashing a las contraseñas porque su "factor de trabajo" es ajustable, lo que significa que el tiempo necesario para generar un hash puede aumentarse a medida que aumenta la potencia del hardware. Al aplicar hashing a las contraseñas, lento es bueno. Cuanto más tiempo tarde un algoritmo en aplicar hashing a una contraseña, tanto más tiempo tardarán los usuarios malintencionados en generar "tablas arcoíris" (rainbow tables) de todos los valores hash de cadena posibles que podrían utilizarse en ataques de fuerza bruta contra las aplicaciones.
+Bcrypt es una buena opción para generar hashes de contraseñas porque su "factor de trabajo" es ajustable: a medida que aumenta la potencia del hardware, también puede aumentarse el tiempo necesario para generar un hash. Para las contraseñas, cuanto más lento sea el proceso, mejor. Cuanto más tarde un algoritmo en calcular el hash de una contraseña, más tardarán los usuarios malintencionados en generar "tablas arcoíris" (rainbow tables) con todos los posibles valores hash de cadenas que podrían usarse en ataques de fuerza bruta contra las aplicaciones.
 
 <a name="configuration"></a>
 ## Configuración
 
 De forma predeterminada, Laravel utiliza el controlador de hashing `bcrypt` al aplicar hashing a los datos. Sin embargo, se admiten varios otros controladores de hashing, incluidos [argon](https://en.wikipedia.org/wiki/Argon2) y [argon2id](https://en.wikipedia.org/wiki/Argon2).
 
-Puedes especificar el controlador de hashing de tu aplicación mediante la variable de entorno `HASH_DRIVER`. Pero, si quieres personalizar todas las opciones del controlador de hashing de Laravel, debes publicar el archivo de configuración `hashing` completo mediante el comando Artisan `config:publish`:
+Puedes especificar el controlador de hashing de tu aplicación mediante la variable de entorno `HASH_DRIVER`. Sin embargo, si quieres personalizar todas las opciones del controlador de hashing de Laravel, debes publicar el archivo de configuración `hashing` completo mediante el comando Artisan `config:publish`:
 
 ```shell
 php artisan config:publish hashing
@@ -32,7 +32,7 @@ php artisan config:publish hashing
 <a name="hashing-passwords"></a>
 ### Hashing de contraseñas
 
-Puedes aplicar hashing a una contraseña llamando al método `make` de la fachada `Hash`:
+Puedes generar el hash de una contraseña llamando al método `make` de la fachada `Hash`:
 
 ```php
 <?php
@@ -86,7 +86,7 @@ $hashed = Hash::make('password', [
 ```
 
 > [!NOTE]
-> Para obtener más información sobre estas opciones, consulta la [documentación oficial de PHP sobre el hashing Argon](https://secure.php.net/manual/en/function.password-hash.php).
+> Para obtener más información sobre estas opciones, consulta la [documentación oficial de PHP sobre cómo generar hashes con Argon](https://secure.php.net/manual/en/function.password-hash.php).
 
 <a name="verifying-that-a-password-matches-a-hash"></a>
 ### Verificación de que una contraseña coincide con un hash
@@ -102,7 +102,7 @@ if (Hash::check('plain-text', $hashedPassword)) {
 <a name="determining-if-a-password-needs-to-be-rehashed"></a>
 ### Determinar si una contraseña necesita volver a aplicarse el hash
 
-El método `needsRehash` que proporciona la fachada `Hash` te permite determinar si el factor de trabajo utilizado por el hasher ha cambiado desde que se aplicó hashing a la contraseña. Algunas aplicaciones eligen realizar esta comprobación durante el proceso de autenticación de la aplicación:
+El método `needsRehash` que proporciona la fachada `Hash` te permite determinar si el factor de trabajo utilizado por el algoritmo de hash ha cambiado desde que se aplicó el hash a la contraseña. Algunas aplicaciones eligen realizar esta comprobación durante el proceso de autenticación de la aplicación:
 
 ```php
 if (Hash::needsRehash($hashed)) {
@@ -113,9 +113,9 @@ if (Hash::needsRehash($hashed)) {
 <a name="hash-algorithm-verification"></a>
 ## Verificación del algoritmo de hash
 
-Para evitar la manipulación del algoritmo de hash, el método `Hash::check` de Laravel verificará primero que el hash indicado se haya generado utilizando el algoritmo de hashing seleccionado por la aplicación. Si los algoritmos son diferentes, se lanzará una excepción `RuntimeException`.
+Para evitar la manipulación del algoritmo de hash, el método `Hash::check` de Laravel comprobará primero que el hash indicado se haya generado con el algoritmo de hash seleccionado por la aplicación. Si los algoritmos no coinciden, se lanzará una excepción `RuntimeException`.
 
-Este es el comportamiento esperado en la mayoría de las aplicaciones, donde no se espera que el algoritmo de hashing cambie y un algoritmo diferente puede ser indicio de un ataque malicioso. Sin embargo, si necesitas admitir varios algoritmos de hashing en tu aplicación, por ejemplo al migrar de un algoritmo a otro, puedes deshabilitar la verificación del algoritmo de hash estableciendo la variable de entorno `HASH_VERIFY` en `false`:
+Este es el comportamiento esperado en la mayoría de las aplicaciones, ya que no se espera que cambie el algoritmo de hash y el uso de uno diferente puede indicar un ataque malicioso. Sin embargo, si necesitas admitir varios algoritmos de hash en tu aplicación, por ejemplo, al migrar de uno a otro, puedes desactivar la verificación del algoritmo de hash estableciendo la variable de entorno `HASH_VERIFY` en `false`:
 
 ```ini
 HASH_VERIFY=false

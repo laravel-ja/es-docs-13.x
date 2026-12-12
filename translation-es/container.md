@@ -23,9 +23,9 @@
 <a name="introduction"></a>
 ## Introducción
 
-El contenedor de servicios de Laravel es una herramienta potente para gestionar las dependencias de las clases y realizar la inyección de dependencias. La inyección de dependencias es una expresión elegante que significa, en esencia, lo siguiente: las dependencias de una clase se «inyectan» en la clase a través del constructor o, en algunos casos, de métodos «setter».
+El contenedor de servicios de Laravel es una herramienta potente para gestionar las dependencias de las clases y realizar la inyección de dependencias. La inyección de dependencias es una expresión rebuscada que, en esencia, significa lo siguiente: las dependencias de una clase se «inyectan» en la clase a través del constructor o, en algunos casos, de métodos «setter».
 
-Veamos un ejemplo sencillo:
+A continuación, se muestra un ejemplo sencillo:
 
 ```php
 <?php
@@ -56,7 +56,7 @@ class PodcastController extends Controller
 }
 ```
 
-En este ejemplo, `PodcastController` necesita recuperar podcasts de una fuente de datos como Apple Music. Por lo tanto, **inyectaremos** un servicio capaz de recuperar podcasts. Como el servicio se inyecta, podemos crear fácilmente un «mock», o una implementación ficticia, del servicio `AppleMusic` al probar nuestra aplicación.
+En este ejemplo, `PodcastController` necesita recuperar podcasts de una fuente de datos como Apple Music. Por lo tanto, **inyectaremos** un servicio capaz de recuperar podcasts. Como el servicio se inyecta, puedes crear fácilmente un «mock», o una implementación ficticia, del servicio `AppleMusic` al probar tu aplicación.
 
 Comprender a fondo el contenedor de servicios de Laravel es esencial para construir una aplicación grande y potente, así como para contribuir al núcleo mismo de Laravel.
 
@@ -78,14 +78,14 @@ Route::get('/', function (Service $service) {
 });
 ```
 
-En este ejemplo, al acceder a la ruta `/` de tu aplicación, la clase `Service` se resolverá automáticamente y se inyectará en el controlador de tu ruta. Esto representa un cambio radical. Significa que puedes desarrollar tu aplicación y aprovechar la inyección de dependencias sin preocuparte por archivos de configuración voluminosos.
+En este ejemplo, al acceder a la ruta `/` de tu aplicación, la clase `Service` se resolverá automáticamente y se inyectará en el manejador de tu ruta. Esto representa un cambio radical. Significa que puedes desarrollar tu aplicación y aprovechar la inyección de dependencias sin preocuparte por archivos de configuración voluminosos.
 
 Afortunadamente, muchas de las clases que escribirás al construir una aplicación de Laravel recibirán sus dependencias automáticamente a través del contenedor, incluidos [controladores](/docs/{{version}}/controllers), [escuchadores de eventos](/docs/{{version}}/events), [middleware](/docs/{{version}}/middleware) y más. Además, puedes indicar el tipo de las dependencias en el método `handle` de [trabajos en cola](/docs/{{version}}/queues). Una vez que pruebes la potencia de la inyección de dependencias automática y sin configuración, te parecerá imposible desarrollar sin ella.
 
 <a name="when-to-use-the-container"></a>
 ### Cuándo utilizar el contenedor
 
-Gracias a la resolución sin configuración, a menudo indicarás el tipo de dependencias en rutas, controladores, escuchadores de eventos y otros lugares sin interactuar nunca manualmente con el contenedor. Por ejemplo, puedes indicar el tipo del objeto `Illuminate\Http\Request` en la definición de tu ruta para acceder fácilmente a la solicitud actual. Aunque nunca tengamos que interactuar con el contenedor para escribir este código, él gestiona la inyección de estas dependencias entre bastidores:
+Gracias a la resolución sin configuración, a menudo indicarás el tipo de dependencias en rutas, controladores, escuchadores de eventos y otros lugares sin interactuar nunca manualmente con el contenedor. Por ejemplo, puedes indicar el tipo del objeto `Illuminate\Http\Request` en la definición de tu ruta para acceder fácilmente a la solicitud actual. Aunque nunca tenemos que interactuar con el contenedor para escribir este código, él gestiona la inyección de estas dependencias entre bastidores:
 
 ```php
 use Illuminate\Http\Request;
@@ -95,7 +95,7 @@ Route::get('/', function (Request $request) {
 });
 ```
 
-En muchos casos, gracias a la inyección de dependencias automática y a las [facades](/docs/{{version}}/facades), puedes construir aplicaciones de Laravel sin **nunca** vincular ni resolver nada manualmente desde el contenedor. **Entonces, ¿cuándo necesitarías interactuar manualmente con el contenedor?** Examinemos dos situaciones.
+En muchos casos, gracias a la inyección de dependencias automática y a las [facades](/docs/{{version}}/facades), puedes construir aplicaciones de Laravel sin tener que vincular ni resolver nada manualmente desde el contenedor. **Entonces, ¿cuándo necesitarías interactuar manualmente con el contenedor?** Examinemos dos situaciones.
 
 Primero, si escribes una clase que implementa una interfaz y deseas indicar el tipo de esa interfaz en una ruta o en el constructor de una clase, debes [indicarle al contenedor cómo resolver esa interfaz](#binding-interfaces-to-implementations). En segundo lugar, si estás [escribiendo un paquete de Laravel](/docs/{{version}}/packages) que planeas compartir con otros desarrolladores de Laravel, es posible que necesites vincular los servicios de tu paquete en el contenedor.
 
@@ -110,7 +110,7 @@ Primero, si escribes una clase que implementa una interfaz y deseas indicar el t
 
 Casi todas las vinculaciones de tu contenedor de servicios se registrarán dentro de [proveedores de servicios](/docs/{{version}}/providers), por lo que la mayoría de estos ejemplos mostrarán el uso del contenedor en ese contexto.
 
-Dentro de un proveedor de servicios, siempre tienes acceso al contenedor a través de la propiedad `$this->app`. Podemos registrar una vinculación usando el método `bind`, pasando el nombre de la clase o interfaz que deseas registrar junto con un cierre (closure) que devuelve una instancia de la clase:
+Dentro de un proveedor de servicios, siempre tienes acceso al contenedor a través de la propiedad `$this->app`. Podemos registrar una vinculación usando el método `bind`, pasando el nombre de la clase o interfaz que deseas registrar junto con un closure que devuelve una instancia de la clase:
 
 ```php
 use App\Services\Transistor;
@@ -124,7 +124,7 @@ $this->app->bind(Transistor::class, function (Application $app) {
 
 Ten en cuenta que recibimos el contenedor mismo como argumento del resolver. Luego podemos usar el contenedor para resolver las subdependencias del objeto que estamos construyendo.
 
-Como se mencionó, normalmente interactuarás con el contenedor dentro de proveedores de servicios; sin embargo, si deseas interactuar con el contenedor fuera de un proveedor de servicios, puedes hacerlo a través de la [facade](/docs/{{version}}/facades) `App`:
+Como se mencionó, normalmente interactuarás con el contenedor dentro de proveedores de servicios; sin embargo, si deseas interactuar con el contenedor fuera de un proveedor de servicios, puedes hacerlo a través de la [fachada](/docs/{{version}}/facades) `App`:
 
 ```php
 use App\Services\Transistor;
@@ -256,7 +256,7 @@ $this->app->instance(Transistor::class, $service);
 <a name="binding-interfaces-to-implementations"></a>
 ### Vincular interfaces a implementaciones
 
-Una característica muy potente del contenedor de servicios es su capacidad para vincular una interfaz a una implementación dada. Por ejemplo, supongamos que tenemos una interfaz `EventPusher` y una implementación `RedisEventPusher`. Una vez que hayamos codificado nuestra implementación `RedisEventPusher` de esta interfaz, podemos registrarla en el contenedor de servicios así:
+Una característica muy potente del contenedor de servicios es su capacidad para vincular una interfaz a una implementación dada. Por ejemplo, supongamos que tenemos una interfaz `EventPusher` y una implementación `RedisEventPusher`. Una vez que hayas codificado tu implementación `RedisEventPusher` de esta interfaz, puedes registrarla en el contenedor de servicios así:
 
 ```php
 use App\Contracts\EventPusher;
@@ -281,7 +281,7 @@ public function __construct(
 <a name="bind-attribute"></a>
 #### Atributo Bind
 
-Laravel también proporciona un atributo `Bind` por mayor comodidad. Puedes aplicar este atributo a cualquier interfaz para indicar a Laravel qué implementación debe inyectarse automáticamente cada vez que se solicite esa interfaz. Al usar el atributo `Bind`, no es necesario realizar ningún registro adicional de servicios en los proveedores de servicios de tu aplicación.
+Laravel también proporciona un atributo `Bind` para mayor comodidad. Puedes aplicar este atributo a cualquier interfaz para indicar a Laravel qué implementación debe inyectarse automáticamente cada vez que se solicite esa interfaz. Al usar el atributo `Bind`, no es necesario realizar ningún registro adicional de servicios en los proveedores de servicios de tu aplicación.
 
 Además, se pueden colocar varios atributos `Bind` en una interfaz para configurar una implementación diferente que debe inyectarse para un conjunto determinado de entornos:
 
@@ -362,7 +362,7 @@ $this->app->when([VideoController::class, UploadController::class])
 <a name="contextual-attributes"></a>
 ### Atributos contextuales
 
-Dado que la vinculación contextual se utiliza a menudo para inyectar implementaciones de drivers o valores de configuración, Laravel ofrece una variedad de atributos de vinculación contextual que permiten inyectar estos tipos de valores sin definir manualmente las vinculaciones contextuales en tus proveedores de servicios.
+Dado que la vinculación contextual se utiliza a menudo para inyectar implementaciones de controladores o valores de configuración, Laravel ofrece una variedad de atributos de vinculación contextual que permiten inyectar estos tipos de valores sin definir manualmente las vinculaciones contextuales en tus proveedores de servicios.
 
 Por ejemplo, el atributo `Storage` puede usarse para inyectar un [disco de almacenamiento](/docs/{{version}}/filesystem) específico:
 
@@ -575,7 +575,7 @@ $this->app->when(Firewall::class)
 <a name="variadic-tag-dependencies"></a>
 #### Dependencias de etiqueta variádica
 
-A veces una clase puede tener una dependencia variádica indicada con un tipo de clase determinada (`Report ...$reports`). Usando los métodos `needs` y `giveTagged`, puedes inyectar fácilmente todas las vinculaciones del contenedor con esa [etiqueta](#tagging) para la dependencia dada:
+A veces una clase puede tener una dependencia variádica cuyo tipo se declara como una clase determinada (`Report ...$reports`). Usando los métodos `needs` y `giveTagged`, puedes inyectar fácilmente todas las vinculaciones del contenedor con esa [etiqueta](#tagging) para la dependencia dada:
 
 ```php
 $this->app->when(ReportAggregator::class)
@@ -649,7 +649,7 @@ if ($this->app->bound(Transistor::class)) {
 }
 ```
 
-Si estás fuera de un proveedor de servicios, en una ubicación de tu código que no tiene acceso a la variable `$app`, puedes usar la [facade](/docs/{{version}}/facades) `App` o el [helper](/docs/{{version}}/helpers#method-app) `app` para resolver una instancia de clase desde el contenedor:
+Si estás fuera de un proveedor de servicios, en una ubicación de tu código que no tiene acceso a la variable `$app`, puedes usar la [fachada](/docs/{{version}}/facades) `App` o la [función auxiliar](/docs/{{version}}/helpers#method-app) `app` para resolver una instancia de clase desde el contenedor:
 
 ```php
 use App\Services\Transistor;

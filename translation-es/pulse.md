@@ -189,7 +189,7 @@ Si reemplaza un servidor en su infraestructura, es posible que desee dejar de mo
 <a name="application-usage-card"></a>
 #### Uso de la aplicación
 
-La tarjeta `<livewire:pulse.usage />` muestra los 10 usuarios principales que realizan solicitudes a su aplicación, despachan trabajos y experimentan solicitudes lentas.
+La tarjeta `<livewire:pulse.usage />` muestra los 10 usuarios principales que realizan solicitudes a su aplicación, despachan trabajos y sufren solicitudes lentas.
 
 Si desea ver todas las métricas de uso en pantalla al mismo tiempo, puede incluir la tarjeta varias veces y especificar el atributo `type`:
 
@@ -229,7 +229,7 @@ La tarjeta `<livewire:pulse.slow-jobs />` muestra los trabajos en cola de su apl
 
 La tarjeta `<livewire:pulse.slow-queries />` muestra las consultas a la base de datos de su aplicación que superan el umbral configurado, que de forma predeterminada es de 1.000 ms.
 
-De forma predeterminada, las consultas lentas se agrupan según la consulta SQL (sin vinculaciones) y la ubicación donde ocurrió, pero puede optar por no capturar la ubicación si desea agrupar únicamente según la consulta SQL.
+De forma predeterminada, las consultas lentas se agrupan según la consulta SQL (sin parámetros vinculados) y la ubicación donde ocurrió, pero puede optar por no capturar la ubicación si desea agrupar únicamente según la consulta SQL.
 
 Si experimenta problemas de rendimiento en la representación debido a consultas SQL extremadamente grandes que reciben resaltado de sintaxis, puede desactivar el resaltado agregando la propiedad `without-highlighting`:
 
@@ -265,7 +265,7 @@ php artisan pulse:check
 > [!NOTE]
 > Para mantener el proceso `pulse:check` en ejecución permanente en segundo plano, debe usar un monitor de procesos como Supervisor para garantizar que el comando no deje de ejecutarse.
 
-Como el comando `pulse:check` es un proceso de larga duración, no verá cambios en su código sin reiniciarlo. Debe reiniciar el comando de forma segura llamando al comando `pulse:restart` durante el proceso de despliegue de su aplicación:
+Como el comando `pulse:check` es un proceso de larga duración, no verá cambios en su código sin reiniciarlo. Debe reiniciar el comando de forma ordenada llamando al comando `pulse:restart` durante el proceso de despliegue de su aplicación:
 
 ```shell
 php artisan pulse:restart
@@ -442,7 +442,7 @@ Opcionalmente, puede ajustar la [tasa de muestreo](#sampling) y los patrones de 
 <a name="filtering"></a>
 ### Filtrado
 
-Como hemos visto, muchos [grabadores](#recorders) ofrecen la posibilidad de, mediante la configuración, «ignorar» las entradas entrantes según su valor, como la URL de una solicitud. Pero, en ocasiones, puede resultar útil filtrar registros según otros factores, como el usuario autenticado actualmente. Para filtrar estos registros, puede pasar una closure al método `filter` de Pulse. Por lo general, el método `filter` debe invocarse dentro del método `boot` del `AppServiceProvider` de su aplicación:
+Como hemos visto, muchos [grabadores](#recorders) permiten configurar qué entradas entrantes se deben «ignorar» según su valor, por ejemplo, la URL de una solicitud. En ocasiones, también puede resultar útil filtrar registros por otros factores, como el usuario autenticado. Para ello, puede pasar una `closure` al método `filter` de Pulse. Normalmente, este método se invoca en el método `boot` del `AppServiceProvider` de la aplicación:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -509,7 +509,7 @@ php artisan pulse:work
 > [!NOTE]
 > Para mantener el proceso `pulse:work` en ejecución permanente en segundo plano, debe usar un monitor de procesos como Supervisor para garantizar que el trabajador de Pulse no deje de ejecutarse.
 
-Como el comando `pulse:work` es un proceso de larga duración, no verá cambios en su código sin reiniciarlo. Debe reiniciar el comando de forma segura llamando al comando `pulse:restart` durante el proceso de despliegue de su aplicación:
+Como el comando `pulse:work` es un proceso de larga duración, no detectará los cambios en el código si no se reinicia. Debe reiniciar el comando de forma ordenada ejecutando `pulse:restart` durante el despliegue de la aplicación:
 
 ```shell
 php artisan pulse:restart
@@ -642,7 +642,7 @@ A continuación, puede usar la directiva Blade `@vite` en su [vista del panel](#
 <a name="custom-card-styling-css"></a>
 #### Archivos CSS
 
-Para otros casos de uso, incluidas las tarjetas de Pulse contenidas en un paquete, puede indicar a Pulse que cargue hojas de estilo adicionales definiendo un método `css` en su componente de Livewire que devuelva la ruta del archivo a su archivo CSS:
+Para otros casos de uso, incluidas las tarjetas de Pulse contenidas en un paquete, puede indicar a Pulse que cargue hojas de estilo adicionales definiendo un método `css` en su componente de Livewire que devuelva la ruta de su archivo CSS:
 
 ```php
 class TopSellers extends Card
@@ -715,7 +715,7 @@ Los métodos de agregación disponibles son:
 * `sum`
 
 > [!NOTE]
-> Cuando cree un paquete de tarjeta que capture el ID del usuario autenticado actualmente, debe usar el método `Pulse::resolveAuthenticatedUserId()`, que respeta cualquier [personalización del resolvedor de usuarios](#dashboard-resolving-users) realizada en la aplicación.
+> Cuando cree un paquete de tarjeta que capture el ID del usuario autenticado actualmente, debe usar el método `Pulse::resolveAuthenticatedUserId()`, que respeta cualquier [personalización de la resolución de usuarios](#dashboard-resolving-users) realizada en la aplicación.
 
 <a name="custom-card-data-retrieval"></a>
 #### Recuperación de datos agregados
@@ -755,7 +755,7 @@ $total = $this->aggregateTotal('user_sale', 'sum');
 <a name="custom-card-displaying-users"></a>
 #### Visualización de usuarios
 
-Cuando trabaje con agregados que registran un ID de usuario como clave, puede resolver las claves a registros de usuarios usando el método `Pulse::resolveUsers`:
+Cuando trabaje con agregados que registran un ID de usuario como clave, puede convertir las claves en registros de usuarios usando el método `Pulse::resolveUsers`:
 
 ```php
 $aggregates = $this->aggregate('user_sale', ['sum', 'count']);

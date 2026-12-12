@@ -214,7 +214,7 @@ public function boot(): void
 
 Ofrecer la facturación de productos y suscripciones a través de tu aplicación puede resultar intimidante. Sin embargo, gracias a Cashier y al [Checkout Overlay de Paddle](https://developer.paddle.com/concepts/sell/overlay-checkout), puedes crear fácilmente integraciones de pago modernas y robustas.
 
-Para cobrar a los clientes productos de cargo único y no recurrentes, utilizaremos Cashier para cobrarles mediante el Checkout Overlay de Paddle, donde proporcionarán sus datos de pago y confirmarán su compra. Una vez realizado el pago mediante el Checkout Overlay, el cliente será redirigido a una URL de éxito de tu elección dentro de tu aplicación:
+Para cobrar a los clientes por productos no recurrentes de pago único, usaremos Cashier y el Checkout Overlay de Paddle, donde podrán proporcionar sus datos de pago y confirmar la compra. Una vez realizado el pago, se redirigirá al cliente a una URL de éxito de tu elección dentro de tu aplicación:
 
 ```php
 use Illuminate\Http\Request;
@@ -227,11 +227,11 @@ Route::get('/buy', function (Request $request) {
 })->name('checkout');
 ```
 
-Como puedes ver en el ejemplo anterior, utilizaremos el método `checkout` proporcionado por Cashier para crear un objeto de pago que presente al cliente el Checkout Overlay de Paddle para un determinado "identificador de precio". Cuando utilizas Paddle, los "precios" hacen referencia a [precios definidos para productos específicos](https://developer.paddle.com/build/products/create-products-prices).
+Como puedes ver en el ejemplo anterior, usaremos el método `checkout` de Cashier para crear un objeto de checkout que muestre al cliente el Checkout Overlay de Paddle correspondiente a un "identificador de precio" determinado. En Paddle, los "precios" hacen referencia a [precios definidos para productos específicos](https://developer.paddle.com/build/products/create-products-prices).
 
 Si es necesario, el método `checkout` creará automáticamente un cliente en Paddle y conectará ese registro de cliente de Paddle con el usuario correspondiente en la base de datos de tu aplicación. Después de completar la sesión de pago, el cliente será redirigido a una página de éxito dedicada donde puedes mostrarle un mensaje informativo.
 
-En la vista `buy`, incluiremos un botón para mostrar el Checkout Overlay. El componente de Blade `paddle-button` se incluye con Cashier Paddle; sin embargo, también puedes [representar manualmente un pago superpuesto](#manually-rendering-an-overlay-checkout):
+En la vista `buy`, incluiremos un botón para mostrar el Checkout Overlay. El componente de Blade `paddle-button` se incluye con Cashier Paddle; sin embargo, también puedes [renderizar manualmente un pago superpuesto](#manually-rendering-an-overlay-checkout):
 
 ```html
 <x-paddle-button :checkout="$checkout" class="px-8 py-4">
@@ -267,7 +267,7 @@ Route::get('/cart/{cart}/checkout', function (Request $request, Cart $cart) {
 
 Como puedes ver en el ejemplo anterior, cuando un usuario comienza el proceso de pago, proporcionaremos todos los identificadores de precios de Paddle asociados al carrito o al pedido al método `checkout`. Por supuesto, tu aplicación es responsable de asociar estos elementos con el "carrito de compras" o el pedido a medida que un cliente los añade. También proporcionamos el ID del pedido al Checkout Overlay de Paddle mediante el método `customData`.
 
-Por supuesto, probablemente querrás marcar el pedido como "completo" una vez que el cliente haya finalizado el proceso de pago. Para lograrlo, puedes escuchar los webhooks enviados por Paddle y generados mediante eventos por Cashier para almacenar la información del pedido en tu base de datos.
+Por supuesto, probablemente querrás marcar el pedido como "completo" una vez que el cliente haya finalizado el proceso de pago. Para lograrlo, puedes escuchar los webhooks que Paddle despacha y que Cashier emite como eventos para almacenar la información del pedido en tu base de datos.
 
 Para empezar, escucha el evento `TransactionCompleted` enviado por Cashier. Normalmente, debes registrar el oyente de eventos en el método `boot` de `AppServiceProvider` de tu aplicación:
 
@@ -335,7 +335,7 @@ Route::get('/subscribe', function (Request $request) {
 })->name('subscribe');
 ```
 
-En la vista `subscribe`, incluiremos un botón para mostrar el Checkout Overlay. El componente de Blade `paddle-button` se incluye con Cashier Paddle; sin embargo, también puedes [representar manualmente un pago superpuesto](#manually-rendering-an-overlay-checkout):
+En la vista `subscribe`, incluiremos un botón para mostrar el Checkout Overlay. El componente de Blade `paddle-button` se incluye con Cashier Paddle; sin embargo, también puedes [renderizar manualmente un pago superpuesto](#manually-rendering-an-overlay-checkout):
 
 ```html
 <x-paddle-button :checkout="$checkout" class="px-8 py-4">
@@ -522,7 +522,7 @@ $custom = $checkout->getCustomData();
 <a name="inline-checkout"></a>
 ### Pago en línea
 
-Si no quieres utilizar el widget de pago en estilo "superpuesto" de Paddle, Paddle también ofrece la opción de mostrar el widget en línea. Aunque este enfoque no te permite ajustar ninguno de los campos HTML del pago, te permite incrustar el widget dentro de tu aplicación.
+Si no quieres utilizar el widget de pago de Paddle en modo "superpuesto", también puedes mostrarlo integrado en la página. Este enfoque no permite modificar los campos HTML del pago, pero sí incrustar el widget en tu aplicación.
 
 Para que te resulte fácil empezar con el pago en línea, Cashier incluye un componente de Blade `paddle-checkout`. Para empezar, debes [generar una sesión de pago](#overlay-checkout):
 
@@ -688,7 +688,7 @@ A continuación, muestra los precios calculados:
 <a name="customer-defaults"></a>
 ### Valores predeterminados del cliente
 
-Cashier te permite definir algunos valores predeterminados útiles para tus clientes al crear sesiones de pago. Establecer estos valores predeterminados te permite rellenar previamente la dirección de correo electrónico y el nombre de un cliente para que pueda pasar inmediatamente a la parte de pago del widget de pago. Puedes establecer estos valores predeterminados sobrescribiendo los siguientes métodos en tu modelo facturable:
+Cashier te permite definir algunos valores predeterminados útiles para tus clientes al crear sesiones de pago. Establecerlos permite rellenar de antemano el correo electrónico y el nombre del cliente para que pueda pasar directamente a la etapa de pago del widget. Puedes establecer estos valores predeterminados sobrescribiendo los siguientes métodos en tu modelo facturable:
 
 ```php
 /**
@@ -1086,7 +1086,7 @@ $user = User::find(1);
 $user->subscription()->swap(['price_chat', 'price_original' => 2]);
 ```
 
-El ejemplo anterior añadirá el nuevo precio, pero el cliente no será cobrado por él hasta su siguiente ciclo de facturación. Si deseas cobrar al cliente inmediatamente, puedes utilizar el método `swapAndInvoice`:
+En el ejemplo anterior se añadirá el nuevo precio, pero no se cobrará al cliente hasta su siguiente ciclo de facturación. Si deseas cobrarle de inmediato, puedes utilizar el método `swapAndInvoice`:
 
 ```php
 $user->subscription()->swapAndInvoice(['price_chat', 'price_original' => 2]);
@@ -1336,13 +1336,13 @@ $user->subscription()->activate();
 <a name="handling-paddle-webhooks"></a>
 ## Gestión de webhooks de Paddle
 
-Paddle puede notificar a tu aplicación de diversos eventos mediante webhooks. De forma predeterminada, el proveedor de servicios de Cashier registra una ruta que apunta al controlador de webhook de Cashier. Este controlador gestionará todas las solicitudes de webhook entrantes.
+Paddle puede notificar a tu aplicación sobre diversos eventos mediante webhooks. De forma predeterminada, el proveedor de servicios de Cashier registra una ruta que apunta al controlador de webhook de Cashier. Este controlador gestionará todas las solicitudes de webhook entrantes.
 
 De forma predeterminada, este controlador gestionará automáticamente la cancelación de suscripciones con demasiados cargos fallidos, las actualizaciones de suscripciones y los cambios de método de pago; sin embargo, como pronto descubriremos, puedes extender este controlador para gestionar cualquier evento de webhook de Paddle que desees.
 
 Para asegurarte de que tu aplicación pueda gestionar los webhooks de Paddle, asegúrate de [configurar la URL del webhook en el panel de control de Paddle](https://vendors.paddle.com/notifications-v2). De forma predeterminada, el controlador de webhook de Cashier responde a la ruta de URL `/paddle/webhook`. La lista completa de todos los webhooks que debes habilitar en el panel de control de Paddle es:
 
-- Cliente actualizado
+- Customer Updated
 - Transacción completada
 - Transacción actualizada
 - Suscripción creada
@@ -1369,7 +1369,7 @@ Dado que los webhooks de Paddle necesitan omitir la [protección CSRF](/docs/{{v
 <a name="webhooks-local-development"></a>
 #### Webhooks y desarrollo local
 
-Para que Paddle pueda enviar webhooks a tu aplicación durante el desarrollo local, tendrás que exponer tu aplicación mediante un servicio para compartir sitios como [Ngrok](https://ngrok.com/) o [Expose](https://expose.dev/docs/introduction). Si estás desarrollando tu aplicación localmente utilizando [Laravel Sail](/docs/{{version}}/sail), puedes utilizar el [comando para compartir sitios](/docs/{{version}}/sail#sharing-your-site) de Sail.
+Para que Paddle pueda enviar webhooks a tu aplicación durante el desarrollo local, tendrás que exponerla mediante un servicio como [Ngrok](https://ngrok.com/) o [Expose](https://expose.dev/docs/introduction). Si estás desarrollando tu aplicación localmente con [Laravel Sail](/docs/{{version}}/sail), puedes utilizar el [comando para compartir tu sitio](/docs/{{version}}/sail#sharing-your-site) de Sail.
 
 <a name="defining-webhook-event-handlers"></a>
 ### Definición de manejadores de eventos de webhook
@@ -1402,7 +1402,7 @@ class PaddleEventListener
 }
 ```
 
-Cashier también emite eventos dedicados al tipo del webhook recibido. Además de la carga útil completa procedente de Paddle, también contienen los modelos relevantes que se utilizaron para procesar el webhook, como el modelo facturable, la suscripción o el recibo:
+Cashier también emite eventos específicos para cada tipo de webhook recibido. Además de la carga útil completa procedente de Paddle, también contienen los modelos relevantes que se utilizaron para procesar el webhook, como el modelo facturable, la suscripción o el recibo:
 
 <div class="content-list" markdown="1">
 
@@ -1498,7 +1498,7 @@ Para obtener más información sobre los reembolsos, consulta [la documentación
 <a name="crediting-transactions"></a>
 ### Abono de transacciones
 
-Al igual que el reembolso, también puedes abonar transacciones. Abonar transacciones añadirá los fondos al saldo del cliente para que puedan utilizarse en compras futuras. Las transacciones solo pueden abonarse para transacciones cobradas manualmente y no para transacciones cobradas automáticamente (como las suscripciones), ya que Paddle gestiona automáticamente los créditos de suscripción:
+Al igual que el reembolso, también puedes abonar transacciones. Abonar transacciones añadirá los fondos al saldo del cliente para que puedan utilizarse en compras futuras. Solo pueden abonarse transacciones cobradas manualmente y no para transacciones cobradas automáticamente (como las suscripciones), ya que Paddle gestiona automáticamente los créditos de suscripción:
 
 ```php
 $transaction = $user->transactions()->first();

@@ -17,7 +17,7 @@
 
 Cuando inicias un nuevo proyecto de Laravel, el manejo de errores y excepciones ya está configurado para ti; sin embargo, en cualquier momento puedes usar el método `withExceptions` en el archivo `bootstrap/app.php` de tu aplicación para gestionar cómo tu aplicación reporta y renderiza las excepciones.
 
-El objeto `$exceptions` proporcionado al closure de `withExceptions` es una instancia de `Illuminate\Foundation\Configuration\Exceptions` y se encarga de gestionar el manejo de excepciones en tu aplicación. Profundizaremos en este objeto a lo largo de esta documentación.
+El objeto `$exceptions` proporcionado al closure de `withExceptions` es una instancia de `Illuminate\Foundation\Configuration\Exceptions` y se encarga de gestionar el manejo de excepciones en tu aplicación. Este objeto se analiza en detalle a lo largo de esta documentación.
 
 <a name="configuration"></a>
 ## Configuración
@@ -37,7 +37,7 @@ Durante el desarrollo local, debes establecer la variable de entorno `APP_DEBUG`
 
 En Laravel, el reporte de excepciones se utiliza para registrar excepciones o enviarlas a un servicio externo como [Laravel Nightwatch](https://nightwatch.laravel.com), [Sentry](https://github.com/getsentry/sentry-laravel) o [Flare](https://flareapp.io). De forma predeterminada, las excepciones se registrarán según tu configuración de [registro](/docs/{{version}}/logging). Sin embargo, eres libre de registrar las excepciones como desees.
 
-Si necesitas reportar diferentes tipos de excepciones de diferentes maneras, puedes usar el método de excepción `report` en el archivo `bootstrap/app.php` de tu aplicación para registrar un closure que debe ejecutarse cuando sea necesario reportar una excepción de un tipo determinado. Laravel determinará qué tipo de excepción reporta el closure examinando la anotación de tipo del closure:
+Si necesitas reportar diferentes tipos de excepciones de diferentes maneras, puedes usar el método de excepción `report` en el archivo `bootstrap/app.php` de tu aplicación para registrar una clausura que debe ejecutarse cuando sea necesario reportar una excepción de un tipo determinado. Laravel determinará qué tipo de excepción reporta la clausura examinando la anotación de tipo de la clausura:
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -112,7 +112,7 @@ class InvalidOrderException extends Exception
 <a name="the-report-helper"></a>
 #### El helper `report`
 
-A veces puedes necesitar reportar una excepción pero continuar manejando la solicitud actual. La función helper `report` te permite reportar rápidamente una excepción sin mostrar una página de error al usuario:
+A veces puedes necesitar reportar una excepción pero continuar manejando la solicitud actual. La función auxiliar `report` te permite reportar rápidamente una excepción sin mostrar una página de error al usuario:
 
 ```php
 public function isValid(string $value): bool
@@ -140,7 +140,7 @@ Si deseas asegurarte de que una sola instancia de una excepción solo se reporte
 })
 ```
 
-Ahora, cuando el helper `report` se llama con la misma instancia de una excepción, solo se reportará la primera llamada:
+Ahora, cuando se llama a la función auxiliar `report` con la misma instancia de una excepción, solo se reportará la primera llamada:
 
 ```php
 $original = new RuntimeException('Whoops!');
@@ -164,7 +164,7 @@ Cuando los mensajes se escriben en los [registros](/docs/{{version}}/logging) de
 
 Como se señaló anteriormente, incluso cuando registras un callback personalizado de reporte de excepciones usando el método `report`, Laravel seguirá registrando la excepción usando la configuración de registro predeterminada de la aplicación; sin embargo, dado que el nivel de registro a veces puede influir en los canales en los que se registra un mensaje, es posible que desees configurar el nivel de registro en el que se registran determinadas excepciones.
 
-Para lograr esto, puedes usar el método de excepción `level` en el archivo `bootstrap/app.php` de tu aplicación. Este método recibe el tipo de excepción como su primer argumento y el nivel de registro como su segundo argumento:
+Para lograr esto, puedes usar el método de excepción `level` en el archivo `bootstrap/app.php` de tu aplicación. Este método recibe como primer argumento el tipo de excepción y, como segundo, el nivel de registro:
 
 ```php
 use PDOException;
@@ -178,7 +178,7 @@ use Psr\Log\LogLevel;
 <a name="ignoring-exceptions-by-type"></a>
 ### Ignorar excepciones por tipo
 
-Al construir tu aplicación, habrá algunos tipos de excepciones que nunca querrás reportar. Para ignorar estas excepciones, puedes usar el método de excepción `dontReport` en el archivo `bootstrap/app.php` de tu aplicación. Cualquier clase proporcionada a este método nunca se reportará; sin embargo, aún pueden tener una lógica de renderización personalizada:
+Al construir tu aplicación, habrá algunos tipos de excepciones que nunca querrás reportar. Para ignorar estas excepciones, puedes usar el método de excepción `dontReport` en el archivo `bootstrap/app.php` de tu aplicación. Cualquier clase proporcionada a este método nunca se reportará; sin embargo, aún puede tener una lógica de renderización personalizada:
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -206,7 +206,7 @@ class PodcastProcessingException extends Exception implements ShouldntReport
 }
 ```
 
-Si necesitas aún más control sobre cuándo se ignora un tipo particular de excepción, puedes proporcionar un closure al método `dontReportWhen`:
+Si necesitas aún más control sobre cuándo se ignora un tipo particular de excepción, puedes proporcionar una clausura al método `dontReportWhen`:
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -233,9 +233,9 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 <a name="rendering-exceptions"></a>
 ### Renderización de excepciones
 
-De forma predeterminada, el manejador de excepciones de Laravel convertirá las excepciones en una respuesta HTTP por ti. Sin embargo, eres libre de registrar un closure de renderización personalizado para excepciones de un tipo determinado. Puedes lograrlo usando el método de excepción `render` en el archivo `bootstrap/app.php` de tu aplicación.
+De forma predeterminada, el manejador de excepciones de Laravel convertirá las excepciones en una respuesta HTTP por ti. Sin embargo, eres libre de registrar una clausura de renderización personalizada para excepciones de un tipo determinado. Puedes lograrlo usando el método de excepción `render` en el archivo `bootstrap/app.php` de tu aplicación.
 
-El closure pasado al método `render` debe devolver una instancia de `Illuminate\Http\Response`, que puede generarse mediante el helper `response`. Laravel determinará qué tipo de excepción renderiza el closure examinando la anotación de tipo del closure:
+La clausura pasada al método `render` debe devolver una instancia de `Illuminate\Http\Response`, que puede generarse mediante la función auxiliar `response`. Laravel determinará qué tipo de excepción renderiza la clausura examinando la anotación de tipo de la clausura:
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -248,7 +248,7 @@ use Illuminate\Http\Request;
 })
 ```
 
-También puedes usar el método `render` para anular el comportamiento de renderización de excepciones integradas de Laravel o Symfony, como `NotFoundHttpException`. Si el closure proporcionado al método `render` no devuelve un valor, se utilizará la renderización de excepciones predeterminada de Laravel:
+También puedes usar el método `render` para anular el comportamiento de renderización de excepciones integradas de Laravel o Symfony, como `NotFoundHttpException`. Si la clausura proporcionada al método `render` no devuelve un valor, se utilizará la renderización de excepciones predeterminada de Laravel:
 
 ```php
 use Illuminate\Http\Request;
@@ -288,7 +288,7 @@ use Throwable;
 <a name="customizing-the-exception-response"></a>
 #### Personalizar la respuesta de excepción
 
-En raras ocasiones, es posible que necesites personalizar toda la respuesta HTTP renderizada por el manejador de excepciones de Laravel. Para lograr esto, puedes registrar un closure de personalización de respuesta usando el método `respond`:
+En raras ocasiones, es posible que necesites personalizar toda la respuesta HTTP renderizada por el manejador de excepciones de Laravel. Para lograr esto, puedes registrar una clausura de personalización de respuesta usando el método `respond`:
 
 ```php
 use Symfony\Component\HttpFoundation\Response;
@@ -384,7 +384,7 @@ public function report(): bool
 
 Si tu aplicación reporta una cantidad muy grande de excepciones, es posible que desees limitar cuántas excepciones se registran realmente o se envían al servicio externo de seguimiento de errores de tu aplicación.
 
-Para tomar una tasa de muestreo aleatorio de las excepciones, puedes usar el método de excepción `throttle` en el archivo `bootstrap/app.php` de tu aplicación. El método `throttle` recibe un closure que debe devolver una instancia de `Lottery`:
+Para aplicar una tasa de muestreo aleatoria a las excepciones, puedes usar el método de excepción `throttle` en el archivo `bootstrap/app.php` de tu aplicación. El método `throttle` recibe un closure que debe devolver una instancia de `Lottery`:
 
 ```php
 use Illuminate\Support\Lottery;
@@ -468,7 +468,7 @@ use Throwable;
 <a name="http-exceptions"></a>
 ## Excepciones HTTP
 
-Algunas excepciones describen códigos de error HTTP del servidor. Por ejemplo, puede ser un error de "página no encontrada" (404), un "error de no autorizado" (401) o incluso un error 500 generado por el desarrollador. Para generar una respuesta de este tipo desde cualquier lugar de tu aplicación, puedes usar el helper `abort`:
+Algunas excepciones describen códigos de error HTTP del servidor. Por ejemplo, puede tratarse de un error de «página no encontrada» (404), un error de «acceso no autorizado» (401) o incluso de un error 500 generado por el desarrollador. Para generar una respuesta de este tipo desde cualquier lugar de tu aplicación, puedes usar la función auxiliar `abort`:
 
 ```php
 abort(404);

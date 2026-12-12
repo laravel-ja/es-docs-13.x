@@ -1,4 +1,4 @@
-# Facades
+# Fachadas
 
 - [Introducción](#introduction)
 - [Cuándo utilizar facades](#when-to-use-facades)
@@ -11,7 +11,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-En toda la documentación de Laravel, verás ejemplos de código que interactúa con las funciones de Laravel mediante "facades". Las facades proporcionan una interfaz "estática" para las clases que están disponibles en el [contenedor de servicios](/docs/{{version}}/container) de la aplicación. Laravel incluye muchas facades que proporcionan acceso a casi todas las funciones de Laravel.
+En toda la documentación de Laravel, verás ejemplos de código que interactúa con las funciones de Laravel mediante "fachadas". Las fachadas proporcionan una interfaz "estática" para las clases que están disponibles en el [contenedor de servicios](/docs/{{version}}/container) de la aplicación. Laravel incluye muchas fachadas que proporcionan acceso a casi todas las funciones de Laravel.
 
 Las facades de Laravel funcionan como "proxies estáticos" hacia las clases subyacentes del contenedor de servicios, lo que ofrece una sintaxis concisa y expresiva, manteniendo a la vez una mayor capacidad de prueba y flexibilidad que los métodos estáticos tradicionales. No hay ningún problema si no entiendes por completo cómo funcionan las facades: simplemente déjate llevar y continúa aprendiendo sobre Laravel.
 
@@ -54,7 +54,7 @@ Route::get('/users', function () {
 <a name="when-to-use-facades"></a>
 ## Cuándo utilizar facades
 
-Las facades tienen muchas ventajas. Proporcionan una sintaxis concisa y fácil de recordar que te permite utilizar las funciones de Laravel sin tener que memorizar nombres largos de clases que deben inyectarse o configurarse manualmente. Además, debido a su uso singular de los métodos dinámicos de PHP, son fáciles de probar.
+Las fachadas tienen muchas ventajas. Proporcionan una sintaxis concisa y fácil de recordar que te permite utilizar las funciones de Laravel sin tener que memorizar nombres largos de clases que deben inyectarse o configurarse manualmente. Además, gracias al uso particular que hacen de los métodos dinámicos de PHP, son fáciles de probar.
 
 Sin embargo, hay que tener cierto cuidado al utilizar facades. El principal peligro de las facades es la "expansión del alcance" de la clase. Como las facades son muy fáciles de utilizar y no requieren inyección, puede resultar fácil permitir que tus clases sigan creciendo y utilizar muchas facades en una sola clase. Con la inyección de dependencias, este riesgo se mitiga gracias a la retroalimentación visual que te proporciona un constructor grande cuando tu clase está creciendo demasiado. Por lo tanto, al utilizar facades, presta especial atención al tamaño de tu clase para que su ámbito de responsabilidad se mantenga reducido. Si tu clase se está haciendo demasiado grande, considera dividirla en varias clases más pequeñas.
 
@@ -177,7 +177,7 @@ class UserController extends Controller
 
 Observa que cerca del inicio del archivo estamos "importando" la facade `Cache`. Esta facade funciona como un proxy para acceder a la implementación subyacente de la interfaz `Illuminate\Contracts\Cache\Factory`. Cualquier llamada que realicemos utilizando la facade se pasará a la instancia subyacente del servicio de caché de Laravel.
 
-Si observamos esa clase `Illuminate\Support\Facades\Cache`, verás que no existe ningún método estático `get`:
+Si observas esa clase `Illuminate\Support\Facades\Cache`, verás que no existe ningún método estático `get`:
 
 ```php
 class Cache extends Facade

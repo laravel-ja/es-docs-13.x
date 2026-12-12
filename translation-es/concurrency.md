@@ -16,20 +16,20 @@ A veces puede necesitar ejecutar varias tareas lentas que no dependen entre sí.
 
 Laravel logra la concurrencia serializando los closures indicados y enviándolos a un comando oculto de la CLI de Artisan, que los deserializa y los invoca dentro de su propio proceso de PHP. Una vez invocado el closure, el valor resultante se serializa de vuelta al proceso principal.
 
-La fachada `Concurrency` admite tres drivers: `process` (el predeterminado), `fork` y `sync`.
+La fachada `Concurrency` admite tres controladores: `process` (el predeterminado), `fork` y `sync`.
 
-El driver `fork` ofrece un mejor rendimiento en comparación con el driver `process` predeterminado, pero solo puede utilizarse en el contexto de CLI de PHP, ya que PHP no admite la bifurcación (forking) durante las solicitudes web. Antes de utilizar el driver `fork`, debe instalar el paquete `spatie/fork`:
+El controlador `fork` ofrece un mejor rendimiento en comparación con el controlador `process` predeterminado, pero solo puede utilizarse en el contexto de CLI de PHP, ya que PHP no admite la bifurcación (forking) durante las solicitudes web. Antes de utilizar el controlador `fork`, debe instalar el paquete `spatie/fork`:
 
 ```shell
 composer require spatie/fork
 ```
 
-El driver `sync` resulta especialmente útil durante las pruebas, cuando se desea desactivar toda la concurrencia y simplemente ejecutar los closures indicados secuencialmente en el proceso principal.
+El controlador `sync` resulta especialmente útil durante las pruebas, cuando se desea desactivar toda la concurrencia y simplemente ejecutar los closures indicados secuencialmente en el proceso principal.
 
 <a name="running-concurrent-tasks"></a>
 ## Ejecución de tareas concurrentes
 
-Para ejecutar tareas concurrentes, puede invocar el método `run` de la fachada `Concurrency`. El método `run` acepta un array de closures que deben ejecutarse simultáneamente en procesos secundarios de PHP:
+Para ejecutar tareas concurrentes, puede invocar el método `run` de la fachada `Concurrency`. El método `run` acepta un arreglo de closures que deben ejecutarse simultáneamente en procesos secundarios de PHP:
 
 ```php
 use Illuminate\Support\Facades\Concurrency;
@@ -41,13 +41,13 @@ use Illuminate\Support\Facades\DB;
 ]);
 ```
 
-Para utilizar un driver específico, puede usar el método `driver`:
+Para utilizar un controlador específico, puede usar el método `driver`:
 
 ```php
 $results = Concurrency::driver('fork')->run(...);
 ```
 
-O bien, para cambiar el driver de concurrencia predeterminado, debe publicar el archivo de configuración `concurrency` mediante el comando de Artisan `config:publish` y actualizar la opción `default` dentro del archivo:
+O bien, para cambiar el controlador de concurrencia predeterminado, debe publicar el archivo de configuración `concurrency` mediante el comando de Artisan `config:publish` y actualizar la opción `default` dentro del archivo:
 
 ```shell
 php artisan config:publish concurrency
@@ -74,7 +74,7 @@ $orderCount = $results['orders'];
 <a name="task-timeouts"></a>
 ### Tiempos límite de las tareas
 
-Al utilizar el driver `process` (el predeterminado), puede especificar el número máximo de segundos que una tarea concurrente puede ejecutarse antes de ser finalizada, proporcionando un tiempo límite al método `run`:
+Al utilizar el controlador `process` (el predeterminado), puede especificar el número máximo de segundos que una tarea concurrente puede ejecutarse antes de ser finalizada, proporcionando un tiempo límite al método `run`:
 
 ```php
 use Illuminate\Support\Facades\Concurrency;

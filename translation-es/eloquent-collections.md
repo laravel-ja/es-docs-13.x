@@ -21,7 +21,7 @@ foreach ($users as $user) {
 }
 ```
 
-Sin embargo, como se mencionó anteriormente, las colecciones son mucho más potentes que los arreglos y exponen una variedad de operaciones de asignación y reducción que pueden encadenarse mediante una interfaz intuitiva. Por ejemplo, podemos eliminar todos los modelos inactivos y luego reunir el nombre de cada usuario restante:
+Sin embargo, como se mencionó anteriormente, las colecciones son mucho más potentes que los arreglos y exponen una variedad de operaciones de mapeo y reducción que pueden encadenarse mediante una interfaz intuitiva. Por ejemplo, podemos eliminar todos los modelos inactivos y luego reunir el nombre de cada usuario restante:
 
 ```php
 $names = User::all()->reject(function (User $user) {
@@ -39,7 +39,7 @@ Aunque la mayoría de los métodos de colección de Eloquent devuelven una nueva
 <a name="available-methods"></a>
 ## Métodos disponibles
 
-Todas las colecciones de Eloquent extienden el objeto [colección de Laravel](/docs/{{version}}/collections#available-methods) base; por tanto, heredan todos los potentes métodos proporcionados por la clase de colección base.
+Todas las colecciones de Eloquent extienden el objeto de [colección base de Laravel](/docs/{{version}}/collections#available-methods); por tanto, heredan todos los métodos potentes proporcionados por esa clase.
 
 Además, la clase `Illuminate\Database\Eloquent\Collection` proporciona un conjunto ampliado de métodos para ayudar a gestionar tus colecciones de modelos. La mayoría de los métodos devuelven instancias de `Illuminate\Database\Eloquent\Collection`; sin embargo, algunos métodos, como `pluck`, devuelven una instancia de `Illuminate\Support\Collection`.
 
@@ -263,7 +263,7 @@ $users = $users->only([1, 2, 3]);
 <a name="method-partition"></a>
 #### `partition` {.collection-method}
 
-El método `partition` devuelve una instancia de `Illuminate\Support\Collection` que contiene instancias de colección `Illuminate\Database\Eloquent\Collection`:
+El método `partition` devuelve una instancia de `Illuminate\Support\Collection` que contiene instancias de la clase `Illuminate\Database\Eloquent\Collection`:
 
 ```php
 $partition = $users->partition(fn ($user) => $user->age > 18);

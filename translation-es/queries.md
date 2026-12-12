@@ -42,7 +42,7 @@
 
 El constructor de consultas (query builder) de la base de datos de Laravel proporciona una interfaz fluida y conveniente para crear y ejecutar consultas de base de datos. Se puede utilizar para realizar la mayoría de las operaciones de base de datos en su aplicación y funciona perfectamente con todos los sistemas de base de datos compatibles con Laravel.
 
-El constructor de consultas de Laravel utiliza la vinculación de parámetros de PDO para proteger su aplicación contra ataques de inyección SQL. No es necesario limpiar ni sanear las cadenas pasadas al constructor de consultas como vínculos de consulta.
+El constructor de consultas de Laravel utiliza la vinculación de parámetros de PDO para proteger su aplicación contra ataques de inyección SQL. No es necesario limpiar ni sanear las cadenas pasadas al constructor de consultas como vinculaciones de consulta.
 
 > [!WARNING]
 > PDO no admite la vinculación de nombres de columnas. Por lo tanto, nunca debe permitir que la entrada del usuario determine los nombres de columna a los que hacen referencia sus consultas, incluidas las columnas de "order by".
@@ -93,7 +93,7 @@ foreach ($users as $user) {
 > Las colecciones de Laravel proporcionan una variedad de métodos extremadamente potentes para mapear y reducir datos. Para obtener más información sobre las colecciones de Laravel, consulte la [documentación de colecciones](/docs/{{version}}/collections).
 
 <a name="retrieving-a-single-row-column-from-a-table"></a>
-#### Recuperación de una sola fila / columna de una tabla
+#### Recuperación de una sola fila/columna de una tabla
 
 Si solo necesita recuperar una sola fila de una tabla de base de datos, puede utilizar el método `first` de la fachada `DB`. Este método devolverá un solo objeto `stdClass`:
 
@@ -103,7 +103,7 @@ $user = DB::table('users')->where('name', 'John')->first();
 return $user->email;
 ```
 
-Si desea recuperar una sola fila de una tabla de base de datos, pero lanzar una `Illuminate\Database\RecordNotFoundException` si no se encuentra ninguna fila coincidente, puede utilizar el método `firstOrFail`. Si no se captura la `RecordNotFoundException`, se enviará automáticamente una respuesta HTTP 404 al cliente:
+Si desea recuperar una sola fila de una tabla de base de datos, pero quiere que se lance una `Illuminate\Database\RecordNotFoundException` si no se encuentra ninguna fila coincidente, puede utilizar el método `firstOrFail`. Si no se captura la `RecordNotFoundException`, se enviará automáticamente una respuesta HTTP 404 al cliente:
 
 ```php
 $user = DB::table('users')->where('name', 'John')->firstOrFail();
@@ -155,7 +155,7 @@ foreach ($titles as $name => $title) {
 <a name="chunking-results"></a>
 ### División de resultados en fragmentos
 
-Si necesita trabajar con miles de registros de base de datos, considere utilizar el método `chunk` proporcionado por la fachada `DB`. Este método recupera un pequeño fragmento de resultados a la vez y entrega cada fragmento a una clausura para su procesamiento. Por ejemplo, recuperemos toda la tabla `users` en fragmentos de 100 registros a la vez:
+Si necesita trabajar con miles de registros de base de datos, considere utilizar el método `chunk` proporcionado por la fachada `DB`. Este método recupera un pequeño fragmento de resultados a la vez y entrega cada fragmento a un closure para su procesamiento. Por ejemplo, recuperemos toda la tabla `users` en fragmentos de 100 registros a la vez:
 
 ```php
 use Illuminate\Support\Collection;
@@ -320,12 +320,12 @@ $users = DB::table('users')
 <a name="raw-methods"></a>
 ### Métodos sin procesar
 
-En lugar de utilizar el método `DB::raw`, también puede utilizar los siguientes métodos para insertar una expresión sin procesar en varias partes de su consulta. **Recuerde, Laravel no puede garantizar que ninguna consulta que utilice expresiones sin procesar esté protegida contra vulnerabilidades de inyección SQL.**
+En lugar de utilizar el método `DB::raw`, también puede utilizar los siguientes métodos para insertar una expresión sin procesar en varias partes de su consulta. **Recuerde, Laravel no puede garantizar que una consulta que utilice expresiones sin procesar esté protegida contra vulnerabilidades de inyección SQL.**
 
 <a name="selectraw"></a>
 #### `selectRaw`
 
-El método `selectRaw` se puede utilizar en lugar de `addSelect(DB::raw(/* ... */))`. Este método acepta un arreglo opcional de vínculos como su segundo argumento:
+El método `selectRaw` se puede utilizar en lugar de `addSelect(DB::raw(/* ... */))`. Este método acepta un arreglo opcional de vínculos como segundo argumento:
 
 ```php
 $orders = DB::table('orders')
@@ -386,7 +386,7 @@ $orders = DB::table('orders')
 <a name="inner-join-clause"></a>
 #### Cláusula de unión interna (inner join)
 
-El constructor de consultas también se puede utilizar para agregar cláusulas de unión a sus consultas. Para realizar una "unión interna" (inner join) básica, puede utilizar el método `join` en una instancia del constructor de consultas. El primer argumento pasado al método `join` es el nombre de la tabla a la que necesita unirse, mientras que los argumentos restantes especifican las restricciones de columna para la unión. Incluso puede unir varias tablas en una sola consulta:
+El constructor de consultas también permite agregar cláusulas de unión a las consultas. Para realizar una unión interna básica, puede usar el método `join` en una instancia del constructor de consultas. El primer argumento del método `join` es el nombre de la tabla con la que se hará la unión; los argumentos restantes especifican las condiciones de columna de esta unión. Incluso puede unir varias tablas en una sola consulta:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -471,7 +471,7 @@ $users = DB::table('users')
 > [!WARNING]
 > Actualmente, las uniones laterales son compatibles con PostgreSQL, MySQL >= 8.0.14 y SQL Server.
 
-Puede utilizar los métodos `joinLateral` y `leftJoinLateral` para realizar una "unión lateral" (lateral join) con una subconsulta. Cada uno de estos métodos recibe dos argumentos: la subconsulta y su alias de tabla. La(s) condición(es) de unión debe(n) especificarse dentro de la cláusula `where` de la subconsulta indicada. Las uniones laterales se evalúan para cada fila y pueden referenciar columnas externas a la subconsulta.
+Puede utilizar los métodos `joinLateral` y `leftJoinLateral` para realizar una "unión lateral" (lateral join) con una subconsulta. Cada uno de estos métodos recibe dos argumentos: la subconsulta y su alias de tabla. Las condiciones de unión deben especificarse dentro de la cláusula `where` de la subconsulta indicada. Las uniones laterales se evalúan para cada fila y pueden referenciar columnas externas a la subconsulta.
 
 En este ejemplo, recuperaremos una colección de usuarios junto con las tres publicaciones de blog más recientes de cada usuario. Cada usuario puede producir hasta tres filas en el conjunto de resultados: una por cada una de sus publicaciones de blog más recientes. La condición de unión se especifica con una cláusula `whereColumn` dentro de la subconsulta, referenciando la fila del usuario actual:
 
@@ -504,7 +504,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-Además del método `union`, el constructor de consultas proporciona un método `unionAll`. Las consultas combinadas con el método `unionAll` no tendrán eliminados sus resultados duplicados. El método `unionAll` tiene la misma firma de método que el método `union`.
+Además del método `union`, el constructor de consultas proporciona un método `unionAll`. Las consultas combinadas con el método `unionAll` no eliminarán sus resultados duplicados. El método `unionAll` tiene la misma firma de método que el método `union`.
 
 <a name="basic-where-clauses"></a>
 ## Cláusulas WHERE básicas
@@ -523,7 +523,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-Por conveniencia, si desea verificar que una columna es `=` a un valor dado, puede pasar el valor como el segundo argumento al método `where`. Laravel asumirá que desea utilizar el operador `=`:
+Por conveniencia, si desea verificar que una columna es igual (`=`) a un valor dado, puede pasar el valor como el segundo argumento al método `where`. Laravel asumirá que desea utilizar el operador `=`:
 
 ```php
 $users = DB::table('users')->where('votes', 100)->get();
@@ -554,7 +554,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-También puede pasar un arreglo de condiciones a la función `where`. Cada elemento del arreglo debe ser un arreglo que contenga los tres argumentos que normalmente se pasan al método `where`:
+También puede pasar un arreglo de condiciones al método `where`. Cada elemento del arreglo debe ser un arreglo que contenga los tres argumentos que normalmente se pasan al método `where`:
 
 ```php
 $users = DB::table('users')->where([
@@ -621,7 +621,7 @@ $products = DB::table('products')
 <a name="where-any-all-none-clauses"></a>
 ### Cláusulas WHERE ANY / ALL / NONE
 
-A veces puede necesitar aplicar las mismas restricciones de consulta a múltiples columnas. Por ejemplo, puede querer recuperar todos los registros donde alguna columna de una lista dada es `LIKE` un valor dado. Puede lograr esto utilizando el método `whereAny`:
+A veces puede necesitar aplicar las mismas restricciones de consulta a múltiples columnas. Por ejemplo, puede querer recuperar todos los registros donde alguna columna de una lista dada coincide con un valor dado mediante `LIKE`. Puede lograr esto utilizando el método `whereAny`:
 
 ```php
 $users = DB::table('users')
@@ -762,7 +762,7 @@ $users = DB::table('users')
 
 **whereLike / orWhereLike / whereNotLike / orWhereNotLike**
 
-El método `whereLike` le permite agregar cláusulas "LIKE" a su consulta para la coincidencia de patrones. Estos métodos proporcionan una manera agnóstica a la base de datos de realizar consultas de coincidencia de cadenas, con la capacidad de alternar la sensibilidad a mayúsculas y minúsculas. Por defecto, la coincidencia de cadenas no distingue mayúsculas de minúsculas:
+El método `whereLike` permite agregar cláusulas «LIKE» a la consulta para buscar patrones. Estos métodos ofrecen una forma independiente del motor de base de datos de realizar búsquedas de cadenas y permiten activar la distinción entre mayúsculas y minúsculas. De forma predeterminada, las búsquedas no distinguen entre mayúsculas y minúsculas:
 
 ```php
 $users = DB::table('users')
@@ -809,7 +809,7 @@ $users = DB::table('users')
 
 **whereIn / whereNotIn / orWhereIn / orWhereNotIn**
 
-El método `whereIn` verifica que el valor de una columna dada esté contenido dentro del arreglo dado:
+El método `whereIn` verifica que el valor de una columna dada esté contenido en el arreglo dado:
 
 ```php
 $users = DB::table('users')
@@ -846,7 +846,7 @@ select * from comments where user_id in (
 ```
 
 > [!NOTE]
-> Si está agregando un arreglo grande de vínculos enteros a su consulta, los métodos `whereIntegerInRaw` o `whereIntegerNotInRaw` se pueden utilizar para reducir enormemente su uso de memoria.
+> Si está agregando un arreglo grande de valores enteros vinculados a su consulta, los métodos `whereIntegerInRaw` o `whereIntegerNotInRaw` se pueden utilizar para reducir enormemente su uso de memoria.
 
 **whereBetween / orWhereBetween**
 
@@ -860,7 +860,7 @@ $users = DB::table('users')
 
 **whereNotBetween / orWhereNotBetween**
 
-El método `whereNotBetween` verifica que el valor de una columna esté fuera de dos valores:
+El método `whereNotBetween` comprueba que el valor de una columna quede fuera del intervalo delimitado por dos valores:
 
 ```php
 $users = DB::table('users')
@@ -870,7 +870,7 @@ $users = DB::table('users')
 
 **whereBetweenColumns / whereNotBetweenColumns / orWhereBetweenColumns / orWhereNotBetweenColumns**
 
-El método `whereBetweenColumns` verifica que el valor de una columna esté entre los dos valores de dos columnas en la misma fila de tabla:
+El método `whereBetweenColumns` verifica que el valor de una columna esté entre los dos valores de dos columnas en la misma fila de la tabla:
 
 ```php
 $patients = DB::table('patients')
@@ -878,7 +878,7 @@ $patients = DB::table('patients')
     ->get();
 ```
 
-El método `whereNotBetweenColumns` verifica que el valor de una columna esté fuera de los dos valores de dos columnas en la misma fila de tabla:
+El método `whereNotBetweenColumns` comprueba que el valor de una columna quede fuera del intervalo delimitado por los valores de otras dos columnas de la misma fila de la tabla:
 
 ```php
 $patients = DB::table('patients')
@@ -896,7 +896,7 @@ $products = DB::table('products')
     ->get();
 ```
 
-El método `whereValueNotBetween` verifica que un valor esté fuera de los valores de dos columnas en la misma fila de tabla:
+El método `whereValueNotBetween` comprueba que un valor quede fuera del intervalo delimitado por los valores de dos columnas de la misma fila de la tabla:
 
 ```php
 $products = DB::table('products')
@@ -990,7 +990,7 @@ $invoices = DB::table('invoices')
     ->get();
 ```
 
-Los métodos `whereNowOrPast` y `whereNowOrFuture` se pueden utilizar para determinar si el valor de una columna está en el pasado o en el futuro, inclusive la fecha y hora actuales:
+Los métodos `whereNowOrPast` y `whereNowOrFuture` permiten determinar si el valor de una columna está en el pasado o en el futuro, incluida la fecha y la hora actuales:
 
 ```php
 $invoices = DB::table('invoices')
@@ -1018,7 +1018,7 @@ $invoices = DB::table('invoices')
     ->get();
 ```
 
-De manera similar, los métodos `whereTodayOrBefore` y `whereTodayOrAfter` se pueden utilizar para determinar si el valor de una columna está antes de hoy o después de hoy, inclusive la fecha de hoy:
+De manera similar, los métodos `whereTodayOrBefore` y `whereTodayOrAfter` permiten determinar si el valor de una columna corresponde a una fecha anterior o posterior a hoy, incluida la fecha de hoy:
 
 ```php
 $invoices = DB::table('invoices')
@@ -1073,7 +1073,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-Como puede ver, pasar una clausura al método `where` instruye al constructor de consultas para que inicie un grupo de restricciones. La clausura recibirá una instancia del constructor de consultas que puede utilizar para establecer las restricciones que deben contenerse dentro del grupo entre paréntesis. El ejemplo anterior producirá el siguiente SQL:
+Como puede ver, pasar una clausura al método `where` indica al constructor de consultas que inicie un grupo de restricciones. La clausura recibe una instancia del constructor que permite establecer las restricciones que deben quedar dentro del grupo entre paréntesis. El ejemplo anterior genera el siguiente SQL:
 
 ```sql
 select * from users where name = 'John' and (votes > 100 or title = 'Admin')
@@ -1172,7 +1172,7 @@ $users = DB::table('users')
 > [!NOTE]
 > Actualmente, las cláusulas de similitud vectorial son compatibles con conexiones PostgreSQL que utilizan la extensión `pgvector` y con MariaDB 11.7 o posterior. Para obtener información sobre cómo definir columnas e índices vectoriales, consulte la [documentación de migraciones](/docs/{{version}}/migrations#available-column-types).
 
-El método `whereVectorSimilarTo` filtra los resultados por similitud coseno con un vector dado y ordena los resultados por relevancia. El umbral `minSimilarity` debe ser un valor entre `0.0` y `1.0`, donde `1.0` es idéntico:
+El método `whereVectorSimilarTo` filtra los resultados según su similitud coseno con un vector dado y los ordena por relevancia. El umbral `minSimilarity` debe estar entre `0.0` y `1.0`; `1.0` representa una coincidencia exacta:
 
 ```php
 $documents = DB::table('documents')
@@ -1244,7 +1244,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-La dirección de ordenamiento es opcional y es ascendente por defecto. Si desea ordenar en orden descendente, puede especificar el segundo parámetro para el método `orderBy`, o simplemente utilizar `orderByDesc`:
+La dirección de ordenamiento es opcional y es ascendente por defecto. Si desea ordenar en orden descendente, puede especificar el segundo argumento para el método `orderBy`, o simplemente utilizar `orderByDesc`:
 
 ```php
 $users = DB::table('users')
@@ -1372,7 +1372,7 @@ $users = DB::table('users')
 <a name="conditional-clauses"></a>
 ## Cláusulas condicionales
 
-A veces puede querer que ciertas cláusulas de consulta se apliquen a una consulta según otra condición. Por instancia, puede querer aplicar una instrucción `where` solo si un valor de entrada dado está presente en la solicitud HTTP entrante. Puede lograr esto utilizando el método `when`:
+A veces puede querer que ciertas cláusulas de consulta se apliquen a una consulta según otra condición. Por ejemplo, puede querer aplicar una instrucción `where` solo si un valor de entrada dado está presente en la solicitud HTTP entrante. Puede lograr esto utilizando el método `when`:
 
 ```php
 $role = $request->input('role');
@@ -1403,7 +1403,7 @@ $users = DB::table('users')
 <a name="insert-statements"></a>
 ## Instrucciones INSERT
 
-El constructor de consultas también proporciona un método `insert` que se puede utilizar para insertar registros en la tabla de base de datos. El método `insert` acepta un arreglo de nombres de columna y valores:
+El constructor de consultas también proporciona un método `insert` que se puede utilizar para insertar registros en la tabla de la base de datos. El método `insert` acepta un arreglo de nombres de columna y valores:
 
 ```php
 DB::table('users')->insert([
@@ -1457,7 +1457,7 @@ $id = DB::table('users')->insertGetId(
 <a name="upserts"></a>
 ### Upserts
 
-El método `upsert` insertará los registros que no existen y actualizará los registros que ya existen con nuevos valores que puede especificar. El primer argumento del método consiste en los valores que se insertarán o actualizarán, mientras que el segundo argumento enumera la(s) columna(s) que identifican de forma única los registros dentro de la tabla asociada. El tercer y último argumento del método es un arreglo de columnas que deben actualizarse si ya existe un registro coincidente en la base de datos:
+El método `upsert` insertará los registros que no existen y actualizará los registros que ya existen con nuevos valores que puede especificar. El primer argumento del método consiste en los valores que se insertarán o actualizarán, mientras que el segundo argumento enumera las columnas que identifican de forma única los registros dentro de la tabla asociada. El tercer y último argumento del método es un arreglo de columnas que deben actualizarse si ya existe un registro coincidente en la base de datos:
 
 ```php
 DB::table('flights')->upsert(
@@ -1489,7 +1489,7 @@ $affected = DB::table('users')
 <a name="update-or-insert"></a>
 #### Actualizar o insertar
 
-A veces puede querer actualizar un registro existente en la base de datos o crearlo si no existe ningún registro coincidente. En este escenario, se puede utilizar el método `updateOrInsert`. El método `updateOrInsert` acepta dos argumentos: un arreglo de condiciones por las que encontrar el registro, y un arreglo de pares de columna y valor que indican las columnas que se actualizarán.
+A veces puede querer actualizar un registro existente en la base de datos o crearlo si no existe ninguno que coincida. En ese caso, puede utilizar el método `updateOrInsert`. El método `updateOrInsert` acepta dos argumentos: un arreglo de condiciones para buscar el registro y otro de pares de columnas y valores que indica qué columnas actualizar.
 
 El método `updateOrInsert` intentará localizar un registro coincidente en la base de datos utilizando los pares de columna y valor del primer argumento. Si el registro existe, se actualizará con los valores del segundo argumento. Si no se puede encontrar el registro, se insertará un nuevo registro con los atributos combinados de ambos argumentos:
 
@@ -1531,7 +1531,7 @@ $affected = DB::table('users')
 <a name="increment-and-decrement"></a>
 ### Incremento y decremento
 
-El constructor de consultas también proporciona métodos convenientes para incrementar o decrementar el valor de una columna dada. Ambos métodos aceptan al menos un argumento: la columna que se modificará. Se puede proporcionar un segundo argumento para especificar la cantidad en la que debe incrementarse o decrementarse la columna:
+El constructor de consultas también proporciona métodos convenientes para incrementar o decrementar el valor de una columna dada. Ambos métodos aceptan al menos un argumento: la columna que se modificará. Se puede proporcionar un segundo argumento para especificar la cantidad en que debe incrementarse o decrementarse la columna:
 
 ```php
 DB::table('users')->increment('votes');
@@ -1590,7 +1590,7 @@ DB::table('users')
     ->get();
 ```
 
-Si bien no es obligatorio, se recomienda envolver los bloqueos pesimistas dentro de una [transacción](/docs/{{version}}/database#database-transactions). Esto garantiza que los datos recuperados permanezcan sin cambios en la base de datos hasta que se complete toda la operación. En caso de falla, la transacción revertirá cualquier cambio y liberará los bloqueos automáticamente:
+Si bien no es obligatorio, se recomienda incluir los bloqueos pesimistas en una [transacción](/docs/{{version}}/database#database-transactions). Esto garantiza que los datos recuperados permanezcan sin cambios en la base de datos hasta que se complete toda la operación. En caso de falla, la transacción revertirá cualquier cambio y liberará los bloqueos automáticamente:
 
 ```php
 DB::transaction(function () {
@@ -1623,7 +1623,7 @@ DB::transaction(function () {
 <a name="reusable-query-components"></a>
 ## Componentes de consulta reutilizables
 
-Si tiene lógica de consulta repetida en toda su aplicación, puede extraer la lógica en objetos reutilizables utilizando los métodos `tap` y `pipe` del constructor de consultas. Imagine que tiene estas dos consultas diferentes en su aplicación:
+Si tiene lógica de consulta repetida en toda su aplicación, puede extraer la lógica a objetos reutilizables utilizando los métodos `tap` y `pipe` del constructor de consultas. Imagine que tiene estas dos consultas diferentes en su aplicación:
 
 ```php
 use Illuminate\Database\Query\Builder;
@@ -1737,7 +1737,7 @@ class Paginate
 }
 ```
 
-Utilizando el método `pipe` del constructor de consultas, podemos aprovechar este objeto para aplicar nuestra lógica de paginación compartida:
+Utilizando el método `pipe` del constructor de consultas, puede aprovechar este objeto para aplicar su lógica de paginación compartida:
 
 ```php
 $flights = DB::table('flights')

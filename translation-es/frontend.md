@@ -50,16 +50,16 @@ Al crear aplicaciones de esta forma, los envíos de formularios y otras interacc
 
 Sin embargo, a medida que las expectativas de los usuarios respecto a las aplicaciones web han madurado, muchos desarrolladores han descubierto la necesidad de crear frontends más dinámicos con interacciones que se sientan más pulidas. En vista de ello, algunos desarrolladores eligen comenzar a crear el frontend de su aplicación usando frameworks de JavaScript como React, Svelte y Vue.
 
-Otros, que prefieren seguir usando el lenguaje de backend con el que se sienten cómodos, han desarrollado soluciones que permiten crear interfaces de usuario de aplicaciones web modernas y, al mismo tiempo, seguir utilizando principalmente el lenguaje de backend de su elección. Por ejemplo, en el ecosistema de [Rails](https://rubyonrails.org/), esto ha impulsado la creación de bibliotecas como [Turbo](https://turbo.hotwired.dev/) [Hotwire](https://hotwired.dev/), y [Stimulus](https://stimulus.hotwired.dev/).
+Otros, que prefieren seguir usando el lenguaje de backend con el que se sienten cómodos, han desarrollado soluciones que permiten crear interfaces de usuario de aplicaciones web modernas y, al mismo tiempo, seguir utilizando principalmente el lenguaje de backend de su elección. Por ejemplo, en el ecosistema de [Rails](https://rubyonrails.org/), esto ha impulsado la creación de bibliotecas como [Turbo](https://turbo.hotwired.dev/), [Hotwire](https://hotwired.dev/) y [Stimulus](https://stimulus.hotwired.dev/).
 
 Dentro del ecosistema de Laravel, la necesidad de crear frontends modernos y dinámicos utilizando principalmente PHP ha dado lugar a la creación de [Laravel Livewire](https://livewire.laravel.com) y [Alpine.js](https://alpinejs.dev/).
 
 <a name="livewire"></a>
 ### Livewire
 
-[Laravel Livewire](https://livewire.laravel.com) es un framework para crear frontends impulsados por Laravel que se sienten dinámicos, modernos y vivos, igual que los frontends creados con frameworks modernos de JavaScript como React, Svelte y Vue.
+[Laravel Livewire](https://livewire.laravel.com) es un framework para crear frontends basados en Laravel que se sienten dinámicos, modernos y vivos, igual que los frontends creados con frameworks modernos de JavaScript como React, Svelte y Vue.
 
-Cuando uses Livewire, crearás "componentes" de Livewire que renderizan una parte discreta de tu UI y exponen métodos y datos que se pueden invocar e interactuar con ellos desde el frontend de tu aplicación. Por ejemplo, un componente sencillo de "Contador" podría verse así:
+Cuando uses Livewire, crearás "componentes" de Livewire que renderizan una parte discreta de tu UI y exponen métodos y datos que se pueden invocar y con los que se puede interactuar desde el frontend de tu aplicación. Por ejemplo, un componente sencillo de "Contador" podría verse así:
 
 ```php
 <?php
@@ -86,7 +86,7 @@ new class extends Component
 
 Como puedes ver, Livewire te permite escribir nuevos atributos HTML como `wire:click` que conectan el frontend y el backend de tu aplicación de Laravel. Además, puedes renderizar el estado actual de tu componente usando expresiones Blade sencillas.
 
-Para muchos, Livewire ha revolucionado el desarrollo del frontend con Laravel, ya que les permite permanecer en la comodidad de Laravel mientras construyen aplicaciones web modernas y dinámicas. Por lo general, los desarrolladores que usan Livewire también utilizarán [Alpine.js](https://alpinejs.dev/) para "espolvorear" JavaScript sobre su frontend solo donde sea necesario, por ejemplo, para renderizar una ventana de diálogo.
+Para muchos, Livewire ha revolucionado el desarrollo del frontend con Laravel, ya que les permite permanecer en la comodidad de Laravel mientras construyen aplicaciones web modernas y dinámicas. Por lo general, los desarrolladores que usan Livewire también utilizarán [Alpine.js](https://alpinejs.dev/) para añadir JavaScript a su frontend solo donde sea necesario, por ejemplo, para renderizar una ventana de diálogo.
 
 Si eres nuevo en Laravel, te recomendamos familiarizarte con el uso básico de [vistas](/docs/{{version}}/views) y [Blade](/docs/{{version}}/blade). Luego, consulta la [documentación oficial de Laravel Livewire](https://livewire.laravel.com/docs) para aprender a llevar tu aplicación al siguiente nivel con componentes interactivos de Livewire.
 
@@ -100,7 +100,7 @@ Si deseas crear tu frontend usando PHP y Livewire, puedes aprovechar nuestro [ki
 
 Aunque es posible crear frontends modernos usando Laravel y Livewire, muchos desarrolladores aún prefieren aprovechar la potencia de un framework de JavaScript como React, Svelte o Vue. Esto permite a los desarrolladores aprovechar el rico ecosistema de paquetes y herramientas de JavaScript disponibles a través de NPM.
 
-Sin embargo, sin herramientas adicionales, combinar Laravel con React, Svelte o Vue nos dejaría necesitando resolver una variedad de problemas complicados, como el enrutamiento del lado del cliente, la hidratación de datos y la autenticación. El enrutamiento del lado del cliente suele simplificarse usando frameworks de React / Svelte / Vue con opiniones bien definidas como [Next](https://nextjs.org/) y [Nuxt](https://nuxt.com/); sin embargo, la hidratación de datos y la autenticación siguen siendo problemas complicados y engorrosos de resolver al combinar un framework de backend como Laravel con estos frameworks de frontend.
+Sin embargo, sin herramientas adicionales, combinar Laravel con React, Svelte o Vue nos obligaría a resolver una variedad de problemas complicados, como el enrutamiento del lado del cliente, la hidratación de datos y la autenticación. El enrutamiento del lado del cliente suele simplificarse usando frameworks de React / Svelte / Vue con opiniones bien definidas como [Next](https://nextjs.org/) y [Nuxt](https://nuxt.com/); sin embargo, la hidratación de datos y la autenticación siguen siendo problemas complicados y engorrosos de resolver al combinar un framework de backend como Laravel con estos frameworks de frontend.
 
 Además, los desarrolladores deben mantener dos repositorios de código separados, y a menudo necesitan coordinar el mantenimiento, las versiones y las implementaciones en ambos repositorios. Aunque estos problemas no son insuperables, no creemos que sea una forma productiva ni agradable de desarrollar aplicaciones.
 

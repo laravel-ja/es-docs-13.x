@@ -27,7 +27,7 @@ Laravel es un framework de aplicaciones web con una sintaxis expresiva y elegant
 
 Laravel se esfuerza por ofrecer una experiencia increíble para los desarrolladores, al mismo tiempo que proporciona funcionalidades potentes como inyección de dependencias exhaustiva, una capa de abstracción de base de datos expresiva, colas y tareas programadas, pruebas unitarias y de integración, y mucho más.
 
-Tanto si eres nuevo en los frameworks web de PHP como si tienes años de experiencia, Laravel es un framework que puede crecer contigo. Te ayudaremos a dar tus primeros pasos como desarrollador web o te daremos un impulso para que lleves tu experiencia al siguiente nivel. No podemos esperar a ver qué construyes.
+Tanto si eres nuevo en los frameworks web de PHP como si tienes años de experiencia, Laravel puede crecer contigo. Te ayudaremos a dar tus primeros pasos como desarrollador web o a llevar tu experiencia al siguiente nivel. Tenemos muchas ganas de ver lo que crearás.
 
 <a name="why-laravel"></a>
 ### ¿Por qué Laravel?
@@ -38,7 +38,7 @@ Hay una variedad de herramientas y frameworks disponibles para ti al construir u
 
 Nos gusta llamar a Laravel un framework "progresivo". Con eso queremos decir que Laravel crece contigo. Si apenas estás dando tus primeros pasos en el desarrollo web, la extensa biblioteca de documentación, guías y [tutoriales en video](https://laracasts.com) de Laravel te ayudará a aprender lo básico sin sentirte abrumado.
 
-Si eres un desarrollador sénior, Laravel te ofrece herramientas robustas para [inyección de dependencias](/docs/{{version}}/container), [pruebas unitarias](/docs/{{version}}/testing), [colas](/docs/{{version}}/queues), [eventos en tiempo real](/docs/{{version}}/broadcasting), y mucho más. Laravel está ajustado para construir aplicaciones web profesionales y está listo para manejar cargas de trabajo empresariales.
+Si eres un desarrollador sénior, Laravel te ofrece herramientas robustas para [inyección de dependencias](/docs/{{version}}/container), [pruebas unitarias](/docs/{{version}}/testing), [colas](/docs/{{version}}/queues), [eventos en tiempo real](/docs/{{version}}/broadcasting), y mucho más. Laravel está optimizado para construir aplicaciones web profesionales y está listo para manejar cargas de trabajo empresariales.
 
 #### Un framework escalable
 
@@ -48,7 +48,7 @@ Laravel es increíblemente escalable. Gracias a la naturaleza favorable al escal
 
 #### Un framework listo para agentes
 
-Las convenciones opinadas y la estructura bien definida de Laravel lo convierten en un framework ideal para el [desarrollo asistido por IA](/docs/{{version}}/ai) utilizando herramientas como Cursor y Claude Code. Cuando le pides a un agente de IA que agregue un controlador, sabe exactamente dónde colocarlo. Cuando necesitas una nueva migración, las convenciones de nombres y las ubicaciones de los archivos son predecibles. Esta consistencia elimina las conjeturas que a menudo dificultan el trabajo de las herramientas de IA en frameworks más flexibles.
+Las convenciones definidas de Laravel y su estructura bien organizada lo convierten en un framework ideal para el [desarrollo asistido por IA](/docs/{{version}}/ai) con herramientas como Cursor y Claude Code. Cuando le pides a un agente de IA que agregue un controlador, sabe exactamente dónde colocarlo. Cuando necesitas una nueva migración, las convenciones de nombres y las ubicaciones de los archivos son predecibles. Esta consistencia elimina las conjeturas que a menudo dificultan el trabajo de las herramientas de IA en frameworks más flexibles.
 
 Más allá de la organización de archivos, la sintaxis expresiva y la documentación exhaustiva de Laravel ofrecen a los agentes de IA el contexto que necesitan para generar código preciso e idiomático. Funcionalidades como las relaciones de Eloquent, las solicitudes de formulario y el middleware siguen patrones que los agentes pueden comprender y replicar de forma confiable. El resultado es código generado por IA que parece escrito por un desarrollador de Laravel experimentado, no cosido a partir de fragmentos genéricos de PHP.
 
@@ -64,7 +64,7 @@ Laravel combina los mejores paquetes del ecosistema de PHP para ofrecer el frame
 <a name="getting-started-using-ai"></a>
 ### Primeros pasos con IA
 
-Si estás utilizando un agente de codificación con IA como [Claude Code](https://docs.anthropic.com/en/docs/claude-code) o [OpenCode](https://opencode.ai), puedes comenzar con un prompt que le ofrece al agente un manual específico para Laravel antes de que toque tu proyecto.
+Si utilizas un agente de codificación con IA como [Claude Code](https://docs.anthropic.com/en/docs/claude-code) o [OpenCode](https://opencode.ai), puedes empezar con un prompt que proporcione al agente una guía específica de Laravel antes de que modifique tu proyecto.
 
 El prompt siguiente le indica al agente dónde encontrar la guía de instalación de Laravel, qué priorizar y cómo tomar decisiones predeterminadas sensatas cuando aún no has tomado una decisión. Pégalo en tu agente para comenzar:
 
@@ -134,14 +134,14 @@ Una vez que hayas iniciado el servidor de desarrollo, puedes acceder a tu aplica
 
 Todos los archivos de configuración del framework de Laravel se almacenan en el directorio `config`. Cada opción está documentada, así que siéntete libre de revisar los archivos y familiarizarte con las opciones disponibles para ti.
 
-Laravel necesita casi ninguna configuración adicional de fábrica. ¡Puedes empezar a desarrollar libremente! Sin embargo, es posible que desees revisar el archivo `config/app.php` y su documentación. Contiene varias opciones como `url` y `locale` que es posible que desees cambiar según tu aplicación.
+Laravel casi no necesita configuración adicional de fábrica. ¡Puedes empezar a desarrollar libremente! Sin embargo, es posible que desees revisar el archivo `config/app.php` y su documentación. Contiene varias opciones como `url` y `locale` que es posible que desees cambiar según tu aplicación.
 
 <a name="environment-based-configuration"></a>
 ### Configuración basada en el entorno
 
 Dado que muchos valores de las opciones de configuración de Laravel pueden variar según si tu aplicación se ejecuta en tu máquina local o en un servidor web de producción, muchos valores importantes de configuración se definen mediante el archivo `.env` que existe en la raíz de tu aplicación.
 
-Tu archivo `.env` no debería incorporarse al control de versiones de tu aplicación, ya que cada desarrollador / servidor que utilice tu aplicación podría requerir una configuración de entorno diferente. Además, esto sería un riesgo de seguridad en caso de que un intruso obtenga acceso a tu repositorio de control de versiones, ya que cualquier credencial confidencial quedaría expuesta.
+Tu archivo `.env` no debería incorporarse al control de versiones de tu aplicación, ya que cada desarrollador o servidor que la utilice podría requerir una configuración de entorno diferente. Además, esto supondría un riesgo de seguridad si un intruso obtuviera acceso a tu repositorio, porque quedarían expuestas las credenciales confidenciales.
 
 > [!NOTE]
 > Para obtener más información sobre el archivo `.env` y la configuración basada en el entorno, consulta la documentación completa sobre [configuración](/docs/{{version}}/configuration#environment-configuration).
@@ -231,7 +231,7 @@ Puedes obtener más información sobre Herd consultando la [documentación de He
 <a name="ide-support"></a>
 ## Compatibilidad con IDE
 
-Puedes utilizar libremente cualquier editor de código que desees al desarrollar aplicaciones de Laravel. El [Laravel LSP](https://github.com/laravel/lsp) proporciona soporte para editores consciente del framework, incluyendo completado de código, información al pasar el cursor, diagnósticos, enlaces a documentos, ir a la definición y correcciones rápidas para código de Laravel y Blade.
+Puedes utilizar libremente cualquier editor de código que desees al desarrollar aplicaciones de Laravel. El [Laravel LSP](https://github.com/laravel/lsp) proporciona soporte para editores conscientes del framework, incluyendo completado de código, información al pasar el cursor, diagnósticos, enlaces a documentos, ir a la definición y correcciones rápidas para código de Laravel y Blade.
 
 Para instalar el Laravel LSP, instálalo globalmente mediante Composer. Asegúrate de que el directorio bin global de vendor de Composer esté en tu `PATH`:
 
@@ -243,16 +243,16 @@ Si buscas editores ligeros y extensibles, [VS Code](https://code.visualstudio.co
 
 Para obtener un soporte amplio y robusto de Laravel, echa un vistazo a [PhpStorm](https://www.jetbrains.com/phpstorm/laravel/?utm_source=laravel.com&utm_medium=link&utm_campaign=laravel-2025&utm_content=partner&ref=laravel-2025), un IDE de JetBrains. El soporte integrado del framework de Laravel en PhpStorm incluye plantillas Blade, autocompletado inteligente para modelos de Eloquent, rutas, vistas, traducciones y componentes, junto con una potente generación de código y navegación en proyectos de Laravel.
 
-Para quienes buscan una experiencia de desarrollo basada en la nube, [Firebase Studio](https://firebase.studio/) proporciona acceso instantáneo a la creación con Laravel directamente en tu navegador. Sin necesidad de configuración, Firebase Studio facilita empezar a crear aplicaciones de Laravel desde cualquier dispositivo.
+Para quienes buscan una experiencia de desarrollo en la nube, [Firebase Studio](https://firebase.studio/) permite desarrollar con Laravel directamente en el navegador y sin configuración previa. Así, facilita empezar a crear aplicaciones de Laravel desde cualquier dispositivo.
 
 <a name="laravel-and-ai"></a>
 ## Laravel e IA
 
-[Laravel Boost](https://github.com/laravel/boost) es una herramienta potente que cierra la brecha entre los agentes de codificación con IA y las aplicaciones de Laravel. Boost proporciona a los agentes de IA contexto, herramientas y directrices específicas de Laravel para que puedan generar código más preciso y específico por versión que siga las convenciones de Laravel.
+[Laravel Boost](https://github.com/laravel/boost) es una herramienta potente que conecta los agentes de codificación con IA con las aplicaciones de Laravel. Boost proporciona a los agentes de IA contexto, herramientas y directrices específicas de Laravel para que puedan generar código más preciso, adaptado a la versión y acorde con las convenciones de Laravel.
 
 Cuando instalas Boost en tu aplicación de Laravel, los agentes de IA obtienen acceso a más de 15 herramientas especializadas, incluyendo la capacidad de saber qué paquetes estás utilizando, consultar tu base de datos, buscar en la documentación de Laravel, leer los registros del navegador, generar pruebas y ejecutar código mediante Tinker.
 
-Además, Boost ofrece a los agentes de IA acceso a más de 17,000 fragmentos de documentación vectorizada del ecosistema de Laravel, específicos para las versiones de paquetes que tienes instaladas. Esto significa que los agentes pueden proporcionar orientación dirigida a las versiones exactas que utiliza tu proyecto.
+Además, Boost ofrece a los agentes de IA acceso a más de 17.000 fragmentos de documentación vectorizada del ecosistema de Laravel, específicos para las versiones de paquetes que tienes instaladas. Esto significa que los agentes pueden proporcionar orientación dirigida a las versiones exactas que utiliza tu proyecto.
 
 Boost también incluye directrices de IA mantenidas por Laravel que ayudan a los agentes a seguir las convenciones del framework, escribir pruebas adecuadas y evitar errores comunes al generar código de Laravel.
 
@@ -271,7 +271,7 @@ Una vez instalado, ejecuta el instalador interactivo:
 php artisan boost:install
 ```
 
-El instalador detectará automáticamente tu IDE y tus agentes de IA, lo que te permitirá optar por las funciones que tengan sentido para tu proyecto. Boost respeta las convenciones existentes del proyecto y no impone reglas de estilo opinadas por defecto.
+El instalador detectará automáticamente tu IDE y tus agentes de IA, lo que te permitirá optar por las funciones que tengan sentido para tu proyecto. Boost respeta las convenciones existentes del proyecto y no impone reglas de estilo rígidas por defecto.
 
 > [!NOTE]
 > Para obtener más información sobre Boost, consulta el [repositorio de Laravel Boost en GitHub](https://github.com/laravel/boost).
@@ -293,7 +293,7 @@ Ahora que has creado tu aplicación de Laravel, es posible que te preguntes qué
 - [Estructura de directorios](/docs/{{version}}/structure)
 - [Frontend](/docs/{{version}}/frontend)
 - [Contenedor de servicios](/docs/{{version}}/container)
-- [Facades](/docs/{{version}}/facades)
+- [Fachadas](/docs/{{version}}/facades)
 
 </div>
 
@@ -302,7 +302,7 @@ La forma en que quieras usar Laravel también determinará los próximos pasos e
 <a name="laravel-the-fullstack-framework"></a>
 ### Laravel, el framework de pila completa
 
-Laravel puede servir como un framework de pila completa. Por framework de "pila completa" queremos decir que vas a usar Laravel para enrutar solicitudes a tu aplicación y renderizar tu frontend mediante [plantillas Blade](/docs/{{version}}/blade) o una tecnología híbrida de aplicación de una sola página como [Inertia](https://inertiajs.com). Esta es la forma más común de usar el framework de Laravel y, en nuestra opinión, la forma más productiva de usar Laravel.
+Laravel puede servir como un framework de pila completa. Por framework de "pila completa" queremos decir que usarás Laravel para enrutar solicitudes a tu aplicación y renderizar el frontend mediante [plantillas Blade](/docs/{{version}}/blade) o una tecnología híbrida para aplicaciones de una sola página, como [Inertia](https://inertiajs.com). Esta es la forma más común de usar el framework de Laravel y, en nuestra opinión, la más productiva.
 
 Si esta es la forma en que planeas usar Laravel, es posible que quieras consultar nuestra documentación sobre [desarrollo de frontend](/docs/{{version}}/frontend), [enrutamiento](/docs/{{version}}/routing), [vistas](/docs/{{version}}/views) o el [ORM de Eloquent](/docs/{{version}}/eloquent). Además, es posible que te interese aprender sobre paquetes de la comunidad como [Livewire](https://livewire.laravel.com) e [Inertia](https://inertiajs.com). Estos paquetes te permiten usar Laravel como un framework de pila completa mientras disfrutas de muchas de las ventajas de interfaz de usuario que proporcionan las aplicaciones de JavaScript de una sola página.
 
@@ -314,6 +314,6 @@ Si estás utilizando Laravel como un framework de pila completa, también te ani
 <a name="laravel-the-api-backend"></a>
 ### Laravel, el backend de API
 
-Laravel también puede servir como backend de API para una aplicación JavaScript de una sola página o una aplicación móvil. Por ejemplo, podrías usar Laravel como backend de API para tu aplicación de [Next.js](https://nextjs.org). En este contexto, puedes usar Laravel para proporcionar [autenticación](/docs/{{version}}/sanctum) y almacenamiento / recuperación de datos para tu aplicación, al mismo tiempo que aprovechas los servicios potentes de Laravel como colas, correos electrónicos, notificaciones y mucho más.
+Laravel también puede servir como backend de API para una aplicación JavaScript de una sola página o una aplicación móvil. Por ejemplo, podrías usar Laravel como backend de API para tu aplicación de [Next.js](https://nextjs.org). En este contexto, puedes usar Laravel para proporcionar [autenticación](/docs/{{version}}/sanctum) y almacenar y recuperar los datos de tu aplicación, además de aprovechar servicios potentes de Laravel, como colas, correo electrónico, notificaciones y mucho más.
 
 Si esta es la forma en que planeas usar Laravel, es posible que quieras consultar nuestra documentación sobre [enrutamiento](/docs/{{version}}/routing), [Laravel Sanctum](/docs/{{version}}/sanctum) y el [ORM de Eloquent](/docs/{{version}}/eloquent).

@@ -23,7 +23,7 @@
 
 Para ayudarte a saber más sobre lo que ocurre dentro de tu aplicación, Laravel ofrece sólidos servicios de registro que te permiten registrar mensajes en archivos, en el registro de errores del sistema e incluso en Slack para notificar a todo tu equipo.
 
-El registro de Laravel se basa en "canales". Cada canal representa una forma específica de escribir información de registro. Por ejemplo, el canal `single` escribe archivos de registro en un único archivo de registro, mientras que el canal `slack` envía mensajes de registro a Slack. Los mensajes de registro se pueden escribir en varios canales según su gravedad.
+El registro de Laravel se basa en "canales". Cada canal representa una forma específica de registrar información. Por ejemplo, el canal `single` escribe los registros en un único archivo, mientras que el canal `slack` envía mensajes a Slack. Los mensajes de registro se pueden escribir en varios canales según su gravedad.
 
 Internamente, Laravel utiliza la biblioteca [Monolog](https://github.com/Seldaek/monolog), que ofrece compatibilidad con una gran variedad de manejadores de registro potentes. Laravel facilita enormemente la configuración de estos manejadores, lo que te permite combinarlos para personalizar el tratamiento de registros de tu aplicación.
 
@@ -50,7 +50,7 @@ Cada canal de registro funciona con un "controlador". El controlador determina c
 | `monolog`    | Un controlador de fábrica de Monolog que puede usar cualquier manejador Monolog compatible. |
 | `single`     | Un canal registrador basado en un único archivo o una ruta (`StreamHandler`).        |
 | `slack`      | Un controlador Monolog basado en `SlackWebhookHandler`.                        |
-| `stack`      | Un envoltorio para facilitar la creación de canales de "varios canales".           |
+| `stack`      | Un envoltorio que facilita la creación de canales «multicanal».           |
 | `syslog`     | Un controlador Monolog basado en `SyslogHandler`.                              |
 
 </div>
@@ -174,7 +174,7 @@ Así que, imagina que registramos un mensaje usando el método `debug`:
 Log::debug('An informational message.');
 ```
 
-Dada nuestra configuración, el canal `syslog` escribirá el mensaje en el registro del sistema; sin embargo, como el mensaje de error no es `critical` ni superior, no se enviará a Slack. Sin embargo, si registramos un mensaje `emergency`, se enviará tanto al registro del sistema como a Slack, ya que el nivel `emergency` está por encima de nuestro umbral de nivel mínimo para ambos canales:
+Dada nuestra configuración, el canal `syslog` escribirá el mensaje en el registro del sistema; sin embargo, como el mensaje no alcanza el nivel `critical`, no se enviará a Slack. En cambio, si registramos un mensaje de nivel `emergency`, se enviará tanto al registro del sistema como a Slack, ya que el nivel `emergency` supera el umbral mínimo de ambos canales:
 
 ```php
 Log::emergency('The system is down!');
@@ -538,7 +538,7 @@ Para empezar a seguir los registros, ejecuta el comando `pail`:
 php artisan pail
 ```
 
-Para aumentar la verbosidad de la salida y evitar la truncación (…), usa la opción `-v`:
+Para aumentar la verbosidad de la salida y evitar el truncamiento (…), usa la opción `-v`:
 
 ```shell
 php artisan pail -v

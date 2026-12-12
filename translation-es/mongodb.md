@@ -11,7 +11,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-[MongoDB](https://www.mongodb.com/resources/products/fundamentals/why-use-mongodb) es una de las bases de datos NoSQL orientadas a documentos más populares, utilizada por su alta carga de escritura (útil para analítica o IoT) y su alta disponibilidad (es fácil configurar conjuntos de réplicas con conmutación por error automática). También puede fragmentar la base de datos fácilmente para lograr escalabilidad horizontal y cuenta con un potente lenguaje de consultas para realizar agregaciones, búsquedas de texto o consultas geoespaciales.
+[MongoDB](https://www.mongodb.com/resources/products/fundamentals/why-use-mongodb) es una de las bases de datos NoSQL orientadas a documentos más populares, apreciada por su capacidad para gestionar un gran volumen de escrituras (útil para analítica o IoT) y por su alta disponibilidad (es fácil configurar conjuntos de réplicas con conmutación por error automática). También permite particionar la base de datos para escalar horizontalmente y cuenta con un potente lenguaje de consultas para realizar agregaciones, búsquedas de texto o consultas geoespaciales.
 
 En lugar de almacenar los datos en tablas de filas o columnas como las bases de datos SQL, cada registro en una base de datos MongoDB es un documento descrito en BSON, una representación binaria de los datos. Las aplicaciones pueden luego recuperar esta información en formato JSON. Admite una amplia variedad de tipos de datos, incluidos documentos, arreglos, documentos incrustados y datos binarios.
 
@@ -54,7 +54,7 @@ MONGODB_DATABASE="laravel_app"
 ```
 
 Para alojar MongoDB en la nube, considera utilizar [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
-Para acceder localmente desde tu aplicación a un clúster de MongoDB Atlas, deberás [agregar tu propia dirección IP en la configuración de red del clúster](https://www.mongodb.com/docs/atlas/security/add-ip-address-to-list/) a la lista de acceso IP del proyecto.
+Para acceder localmente desde tu aplicación a un clúster de MongoDB Atlas, deberás [agregar tu propia dirección IP a la lista de acceso IP del proyecto](https://www.mongodb.com/docs/atlas/security/add-ip-address-to-list/) en la configuración de red del clúster.
 
 La cadena de conexión de MongoDB Atlas también puede configurarse en tu archivo `.env`:
 

@@ -30,7 +30,7 @@ El programador de comandos de Laravel ofrece un enfoque nuevo para gestionar las
 <a name="defining-schedules"></a>
 ## Definición de horarios
 
-Puede definir todas sus tareas programadas en el archivo `routes/console.php` de su aplicación. Para empezar, veamos un ejemplo. En este ejemplo, programaremos una función de cierre (closure) que se llamará cada día a medianoche. Dentro de la función de cierre ejecutaremos una consulta a la base de datos (database) para vaciar una tabla:
+Puede definir todas sus tareas programadas en el archivo `routes/console.php` de su aplicación. Para empezar, veamos un ejemplo. En este ejemplo, programaremos una función de cierre (closure) que se llamará cada día a medianoche. Dentro de la función de cierre ejecutaremos una consulta a la base de datos para vaciar una tabla:
 
 ```php
 <?php
@@ -43,7 +43,7 @@ Schedule::call(function () {
 })->daily();
 ```
 
-Además de programar mediante funciones de cierre (closures), también puede programar [objetos invocables](https://secure.php.net/manual/en/language.oop5.magic.php#object.invoke). Los objetos invocables son clases sencillas de PHP que contienen un método `__invoke`:
+Además de programar closures, también puede programar [objetos invocables](https://secure.php.net/manual/en/language.oop5.magic.php#object.invoke). Los objetos invocables son clases sencillas de PHP que contienen un método `__invoke`:
 
 ```php
 Schedule::call(new DeleteRecentUsers)->daily();
@@ -59,7 +59,7 @@ use Illuminate\Console\Scheduling\Schedule;
 })
 ```
 
-Si desea ver un resumen de sus tareas programadas y la próxima vez que están programadas para ejecutarse, puede utilizar el comando de Artisan `schedule:list`:
+Si desea ver un resumen de sus tareas programadas y cuándo está programada su próxima ejecución, puede utilizar el comando de Artisan `schedule:list`:
 
 ```shell
 php artisan schedule:list
@@ -112,7 +112,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::job(new Heartbeat)->everyFiveMinutes();
 ```
 
-Los argumentos opcionales segundo y tercero se pueden proporcionar al método `job`, los cuales especifican el nombre de la cola y la conexión de cola que deben utilizarse para poner el trabajo en cola:
+Los argumentos segundo y tercero del método `job` son opcionales y especifican el nombre de la cola y la conexión de cola que se usarán para poner el trabajo en cola:
 
 ```php
 use App\Jobs\Heartbeat;
@@ -136,7 +136,7 @@ Schedule::exec('node /home/forge/script.js')->daily();
 <a name="schedule-frequency-options"></a>
 ### Opciones de frecuencia de horarios
 
-Ya hemos visto algunos ejemplos de cómo puede configurar una tarea para que se ejecute en intervalos especificados. Sin embargo, hay muchas más frecuencias de horarios de tareas que puede asignar a una tarea:
+Ya hemos visto algunos ejemplos de cómo configurar una tarea para que se ejecute a intervalos determinados. Sin embargo, hay muchas otras frecuencias de ejecución que puede asignar a una tarea:
 
 <div class="overflow-auto">
 
@@ -217,7 +217,7 @@ A continuación se muestra una lista de restricciones adicionales de horarios:
 | `->thursdays();`                         | Limita la tarea al jueves. |
 | `->fridays();`                           | Limita la tarea al viernes. |
 | `->saturdays();`                         | Limita la tarea al sábado. |
-| `->days(array\|mixed);`                  | Limit the task to specific days.                       |
+| `->days(array\|mixed);`                  | Limita la tarea a días específicos.                       |
 | `->between($startTime, $endTime);`       | Limita la tarea para que se ejecute entre las horas de inicio y fin. |
 | `->unlessBetween($startTime, $endTime);` | Limita la tarea para que no se ejecute entre las horas de inicio y fin. |
 | `->when(Closure);`                       | Limita la tarea en función de una prueba de veracidad. |
@@ -343,7 +343,7 @@ Si es necesario, puede especificar cuántos minutos deben transcurrir antes de q
 Schedule::command('emails:send')->withoutOverlapping(10);
 ```
 
-Internamente, el método `withoutOverlapping` utiliza la [caché](/docs/{{version}}/cache) de su aplicación para obtener bloqueos. Si es necesario, puede borrar estos bloqueos de caché utilizando el comando de Artisan `schedule:clear-cache`. Esto normalmente solo es necesario si una tarea se bloquea debido a un problema inesperado del servidor:
+Internamente, el método `withoutOverlapping` utiliza la [caché](/docs/{{version}}/cache) de su aplicación para obtener bloqueos. Si es necesario, puede borrar estos bloqueos de caché utilizando el comando de Artisan `schedule:clear-cache`. Esto normalmente solo es necesario si una tarea se queda atascada debido a un problema inesperado del servidor:
 
 <a name="running-tasks-on-one-server"></a>
 ### Ejecución de tareas en un solo servidor
@@ -351,7 +351,7 @@ Internamente, el método `withoutOverlapping` utiliza la [caché](/docs/{{versio
 > [!WARNING]
 > Para utilizar esta función, su aplicación debe estar usando el controlador de caché `database`, `memcached`, `dynamodb` o `redis` como controlador de caché predeterminado de su aplicación. Además, todos los servidores deben comunicarse con el mismo servidor de caché central.
 
-Si el programador de su aplicación se ejecuta en varios servidores, puede limitar un trabajo programado para que se ejecute solo en un único servidor. Por ejemplo, suponga que tiene una tarea programada que genera un nuevo informe cada viernes por la noche. Si el programador de tareas se ejecuta en tres servidores de trabajo, la tarea programada se ejecutará en los tres servidores y generará el informe tres veces. ¡Nada bueno!
+Si el programador de su aplicación se ejecuta en varios servidores, puede limitar un trabajo programado para que se ejecute solo en un único servidor. Por ejemplo, suponga que tiene una tarea programada que genera un nuevo informe cada viernes por la noche. Si el programador de tareas se ejecuta en tres servidores de trabajo, la tarea programada se ejecutará en los tres servidores y generará el informe tres veces. ¡Eso no es bueno!
 
 Para indicar que la tarea debe ejecutarse solo en un servidor, utilice el método `onOneServer` al definir la tarea programada. El primer servidor que obtenga la tarea asegurará un bloqueo atómico sobre el trabajo para evitar que otros servidores ejecuten la misma tarea al mismo tiempo:
 
@@ -498,9 +498,9 @@ Schedule::call(function () {
 })->everySecond();
 ```
 
-Cuando las tareas por debajo de un minuto están definidas en su aplicación, el comando `schedule:run` seguirá ejecutándose hasta el final del minuto actual en lugar de salir inmediatamente. Esto permite que el comando invoque todas las tareas requeridas por debajo de un minuto a lo largo del minuto.
+Cuando su aplicación define tareas que se ejecutan a intervalos inferiores a un minuto, el comando `schedule:run` seguirá funcionando hasta el final del minuto actual en lugar de salir inmediatamente. Esto permite que el comando invoque durante ese minuto todas las tareas necesarias con esa frecuencia.
 
-Dado que las tareas por debajo de un minuto que tardan más de lo esperado en ejecutarse podrían retrasar la ejecución de tareas posteriores por debajo de un minuto, se recomienda que todas las tareas por debajo de un minuto envíen trabajos en cola o comandos en segundo plano para encargarse del procesamiento real de la tarea:
+Dado que las tareas de menos de un minuto que tardan más de lo esperado en ejecutarse podrían retrasar la ejecución de tareas posteriores de menos de un minuto, se recomienda que todas las tareas de menos de un minuto envíen trabajos en cola o comandos en segundo plano para encargarse del procesamiento real de la tarea:
 
 ```php
 use App\Jobs\DeleteRecentUsers;
@@ -572,7 +572,7 @@ Schedule::command('report:generate')
 > Los métodos `emailOutputTo`, `emailOutputOnFailure`, `sendOutputTo` y `appendOutputTo` son exclusivos de los métodos `command` y `exec`.
 
 <a name="task-hooks"></a>
-## Funciones de enlace de tareas
+## Hooks de tareas
 
 Utilizando los métodos `before` y `after`, puede especificar el código que debe ejecutarse antes y después de la ejecución de la tarea programada:
 
@@ -602,7 +602,7 @@ Schedule::command('emails:send')
     });
 ```
 
-Si su comando dispone de salida, puede acceder a ella en sus funciones de enlace `after`, `onSuccess` o `onFailure` indicando el tipo de una instancia de `Illuminate\Support\Stringable` como argumento `$output` de la definición de la función de cierre (closure) de su función de enlace:
+Si su comando genera una salida, puede acceder a ella en los hooks `after`, `onSuccess` o `onFailure`, indicando `Illuminate\Support\Stringable` como tipo del argumento `$output` de la closure de cada hook:
 
 ```php
 use Illuminate\Support\Stringable;
@@ -655,7 +655,7 @@ Schedule::command('emails:send')
 <a name="events"></a>
 ## Eventos
 
-Laravel envía una variedad de [eventos](/docs/{{version}}/events) durante el proceso de programación. Puede [definir agentes de escucha (listeners)](/docs/{{version}}/events) para cualquiera de los siguientes eventos:
+Laravel envía una variedad de [eventos](/docs/{{version}}/events) durante el proceso de programación. Puede [definir receptores de eventos](/docs/{{version}}/events) para cualquiera de los siguientes eventos:
 
 <div class="overflow-auto">
 

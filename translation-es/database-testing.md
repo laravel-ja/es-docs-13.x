@@ -9,12 +9,12 @@
 <a name="introduction"></a>
 ## Introducción
 
-Laravel proporciona una variedad de herramientas y aserciones útiles para facilitar la prueba de sus aplicaciones basadas en bases de datos. Además, las fábricas de modelos y los seeders de Laravel facilitan la creación de registros de prueba en la base de datos utilizando los modelos y las relaciones de Eloquent de su aplicación. En la siguiente documentación se analizarán todas estas potentes características.
+Laravel proporciona una variedad de herramientas y aserciones útiles para facilitar la prueba de sus aplicaciones con base de datos. Además, las fábricas de modelos y los seeders de Laravel facilitan la creación de registros de prueba en la base de datos utilizando los modelos y las relaciones de Eloquent de su aplicación. En la siguiente documentación se analizarán todas estas potentes características documentadas.
 
 <a name="resetting-the-database-after-each-test"></a>
 ### Restablecimiento de la base de datos después de cada prueba
 
-Antes de continuar mucho más, conversemos sobre cómo restablecer su base de datos después de cada una de sus pruebas para que los datos de una prueba anterior no interfieran con las pruebas siguientes. El trait `Illuminate\Foundation\Testing\RefreshDatabase` incluido en Laravel se encargará de esto por usted. Simplemente use el trait en su clase de prueba:
+Antes de seguir adelante, conversemos sobre cómo restablecer su base de datos después de cada una de sus pruebas para que los datos de una prueba anterior no interfieran con las pruebas siguientes. El trait `Illuminate\Foundation\Testing\RefreshDatabase` incluido en Laravel se encargará de esto por usted. Simplemente use el trait en su clase de prueba:
 
 ```php tab=Pest
 <?php
@@ -54,7 +54,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-El trait `Illuminate\Foundation\Testing\RefreshDatabase` no migra su base de datos si su esquema está actualizado. En su lugar, solo ejecutará la prueba dentro de una transacción de base de datos. Por lo tanto, es posible que cualquier registro agregado a la base de datos por los casos de prueba que no utilizan este trait siga existiendo en la base de datos.
+El trait `Illuminate\Foundation\Testing\RefreshDatabase` no migra su base de datos si su esquema está al día. En su lugar, solo ejecutará la prueba dentro de una transacción de base de datos. Por lo tanto, es posible que cualquier registro agregado a la base de datos por los casos de prueba que no utilizan este trait siga existiendo en la base de datos.
 
 Si desea restablecer totalmente la base de datos, puede usar en su lugar los traits `Illuminate\Foundation\Testing\DatabaseMigrations` o `Illuminate\Foundation\Testing\DatabaseTruncation`. Sin embargo, ambas opciones son significativamente más lentas que el trait `RefreshDatabase`.
 
@@ -155,7 +155,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-Como alternativa, puede instruir a Laravel para que siembre automáticamente la base de datos antes de cada prueba que utilice el trait `RefreshDatabase`. Puede lograrlo agregando el atributo `Seed` a su clase de prueba base:
+Como alternativa, puede configurar Laravel para que ejecute automáticamente los seeders en la base de datos antes de cada prueba que utilice el trait `RefreshDatabase`. Para ello, agregue el atributo `Seed` a la clase base de pruebas:
 
 ```php
 <?php
@@ -206,7 +206,7 @@ Afirma que una tabla de la base de datos contiene el número de registros indica
 $this->assertDatabaseCount('users', 5);
 ```
 
-También puede pasar un arreglo de tablas y sus cantidades de registros esperadas para afirmar las cantidades de varias tablas a la vez. Los nombres de clases de modelos pueden utilizarse en lugar de los nombres de tablas:
+También puede pasar un arreglo de tablas y sus recuentos de registros esperados para afirmar los recuentos de varias tablas a la vez. Los nombres de clases de modelos pueden utilizarse en lugar de los nombres de tablas:
 
 ```php
 $this->assertDatabaseCount([
@@ -227,7 +227,7 @@ $this->assertDatabaseEmpty('users');
 <a name="assert-database-has"></a>
 #### assertDatabaseHas
 
-Afirma que una tabla de la base de datos contiene registros que coinciden con las restricciones de consulta de clave / valor dadas:
+Afirma que una tabla de la base de datos contiene registros que coinciden con las restricciones de consulta de clave/valor indicadas:
 
 ```php
 $this->assertDatabaseHas('users', [
@@ -238,7 +238,7 @@ $this->assertDatabaseHas('users', [
 <a name="assert-database-missing"></a>
 #### assertDatabaseMissing
 
-Afirma que una tabla de la base de datos no contiene registros que coinciden con las restricciones de consulta de clave / valor dadas:
+Afirma que una tabla de la base de datos no contiene registros que cumplen las condiciones de consulta especificadas para los pares clave-valor:
 
 ```php
 $this->assertDatabaseMissing('users', [
@@ -295,7 +295,7 @@ $this->assertModelMissing($user);
 <a name="expects-database-query-count"></a>
 #### expectsDatabaseQueryCount
 
-El método `expectsDatabaseQueryCount` puede invocarse al principio de su prueba para especificar el número total de consultas de base de datos que espera que se ejecuten durante la prueba. Si el número real de consultas ejecutadas no coincide exactamente con esta expectativa, la prueba fallará:
+El método `expectsDatabaseQueryCount` puede invocarse al principio de su prueba para especificar el número total de consultas a la base de datos que espera que se ejecuten durante ella. Si el número real de consultas ejecutadas no coincide exactamente con esta expectativa, la prueba fallará:
 
 ```php
 $this->expectsDatabaseQueryCount(5);

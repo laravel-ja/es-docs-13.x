@@ -61,7 +61,7 @@ Los conceptos fundamentales de la difusión son sencillos: los clientes se conec
 De forma predeterminada, Laravel incluye cuatro controladores de difusión del lado del servidor para que elija: [Laravel Reverb](https://reverb.laravel.com), [Pusher Channels](https://pusher.com/channels), [Ably](https://ably.com) y [Mercure](https://mercure.rocks).
 
 > [!NOTE]
-> Antes de profundizar en la difusión de eventos, asegúrese de haber leído la documentación de Laravel sobre [eventos y escuchas](/docs/{{version}}/events).
+> Antes de profundizar en la difusión de eventos, asegúrese de haber leído la documentación de Laravel sobre [eventos y escuchadores](/docs/{{version}}/events).
 
 <a name="quickstart"></a>
 ## Inicio rápido
@@ -181,7 +181,7 @@ openssl rand -base64 32
 ### Ably
 
 > [!NOTE]
-> La documentación siguiente explica cómo utilizar Ably en modo de "compatibilidad con Pusher". Sin embargo, el equipo de Ably recomienda y mantiene un difusor y un cliente de Echo capaz de aprovechar las capacidades únicas que ofrece Ably. Para obtener más información sobre el uso de los controladores mantenidos por Ably, consulte [la documentación del difusor de Laravel de Ably](https://github.com/ably/laravel-broadcaster).
+> La documentación siguiente explica cómo utilizar Ably en modo de "compatibilidad con Pusher". Sin embargo, el equipo de Ably recomienda y mantiene un difusor y un cliente de Echo capaces de aprovechar las capacidades únicas que ofrece Ably. Para obtener más información sobre el uso de los controladores mantenidos por Ably, consulte [la documentación del difusor de Laravel de Ably](https://github.com/ably/laravel-broadcaster).
 
 Para habilitar rápidamente la compatibilidad con las funcionalidades de difusión de Laravel usando [Ably](https://ably.com) como difusor de eventos, invoque el comando de Artisan `install:broadcasting` con la opción `--ably`. Este comando de Artisan le pedirá sus credenciales de Ably, instalará los SDK de PHP y JavaScript de Ably y actualizará el archivo `.env` de su aplicación con las variables apropiadas:
 
@@ -285,7 +285,7 @@ Como los trabajadores de la cola publican actualizaciones a través de HTTP, `ME
 
 [Laravel Echo](https://github.com/laravel/echo) es una biblioteca de JavaScript que facilita la suscripción a canales y la escucha de eventos difundidos por su controlador de difusión del lado del servidor.
 
-Cuando instala Laravel Reverb mediante el comando de Artisan `install:broadcasting`, el código base y la configuración de Reverb y Echo se inyectan automáticamente en su aplicación. Sin embargo, si desea configurar Laravel Echo manualmente, puede hacerlo siguiendo las instrucciones siguientes.
+Cuando instala Laravel Reverb mediante el comando de Artisan `install:broadcasting`, el scaffolding y la configuración de Reverb y Echo se inyectan automáticamente en su aplicación. Sin embargo, si desea configurar Laravel Echo manualmente, puede hacerlo siguiendo las instrucciones siguientes.
 
 <a name="reverb-client-manual-installation"></a>
 #### Instalación manual
@@ -837,7 +837,7 @@ public function broadcastAs(): string
 }
 ```
 
-Si personaliza el nombre de difusión con el método `broadcastAs`, debe asegurarse de registrar su escucha con un carácter `.` inicial. Esto indicará a Echo que no anteponga el espacio de nombres de la aplicación al evento:
+Si personaliza el nombre de difusión con el método `broadcastAs`, debe asegurarse de registrar su escuchador con un carácter `.` inicial. Esto indicará a Echo que no anteponga el espacio de nombres de la aplicación al evento:
 
 ```js
 .listen('.server.created', function (e) {
@@ -963,7 +963,7 @@ class ServerCreated implements ShouldBroadcast, ShouldDispatchAfterCommit
 <a name="authorizing-channels"></a>
 ## Autorización de canales
 
-Los canales privados requieren que autorice que el usuario autenticado actualmente realmente puede escuchar en el canal. Esto se logra realizando una solicitud HTTP a su aplicación de Laravel con el nombre del canal y permitiendo que su aplicación determine si el usuario puede escuchar en ese canal. Cuando usa [Laravel Echo](#client-side-installation), la solicitud HTTP para autorizar suscripciones a canales privados se realizará automáticamente.
+Los canales privados requieren que autorice que el usuario autenticado actualmente realmente pueda escuchar en el canal. Esto se logra realizando una solicitud HTTP a su aplicación de Laravel con el nombre del canal y permitiendo que su aplicación determine si el usuario puede escuchar en ese canal. Cuando usa [Laravel Echo](#client-side-installation), la solicitud HTTP para autorizar suscripciones a canales privados se realizará automáticamente.
 
 Cuando se instala la difusión, Laravel intenta registrar automáticamente la ruta `/broadcasting/auth` para gestionar las solicitudes de autorización. Si Laravel no logra registrar estas rutas automáticamente, puede registrarlas manualmente en el archivo `/bootstrap/app.php` de su aplicación:
 
@@ -1013,7 +1013,7 @@ Broadcast::channel('orders.{order}', function (User $user, Order $order) {
 ```
 
 > [!WARNING]
-> A diferencia del enlace de modelos de rutas HTTP, el enlace de modelos de canales no admite el [alcance del enlace de modelos implícito](/docs/{{version}}/routing#implicit-model-binding-scoping) automático. Sin embargo, rara vez supone un problema, ya que la mayoría de los canales pueden delimitarse según la clave primaria única de un único modelo.
+> A diferencia del enlace de modelos de rutas HTTP, el enlace de modelos de canales no admite el [alcance automático del enlace de modelos implícito](/docs/{{version}}/routing#implicit-model-binding-scoping). Sin embargo, rara vez supone un problema, ya que la mayoría de los canales pueden delimitarse según la clave primaria única de un único modelo.
 
 <a name="authorization-callback-authentication"></a>
 #### Autenticación en devoluciones de llamada de autorización
@@ -1029,7 +1029,7 @@ Broadcast::channel('channel', function () {
 <a name="defining-channel-classes"></a>
 ### Definición de clases de canal
 
-Si su aplicación consume muchos canales distintos, su archivo `routes/channels.php` podría volverse voluminoso. Por lo tanto, en lugar de usar clausuras para autorizar canales, puede usar clases de canal. Para generar una clase de canal, use el comando de Artisan `make:channel`. Este comando colocará una clase de canal nueva en el directorio `App/Broadcasting`.
+Si su aplicación consume muchos canales distintos, su archivo `routes/channels.php` podría volverse voluminoso. Por lo tanto, en lugar de usar closures para autorizar canales, puede usar clases de canal. Para generar una clase de canal, use el comando de Artisan `make:channel`. Este comando colocará una clase de canal nueva en el directorio `App/Broadcasting`.
 
 ```shell
 php artisan make:channel OrderChannel
@@ -1071,7 +1071,7 @@ class OrderChannel
 ```
 
 > [!NOTE]
-> Como muchas otras clases en Laravel, las clases de canal se resuelven automáticamente mediante el [contenedor de servicios](/docs/{{version}}/container). Así, puede indicar con tipos cualquier dependencia que requiera su canal en su constructor.
+> Como muchas otras clases en Laravel, las clases de canal se resuelven automáticamente mediante el [contenedor de servicios](/docs/{{version}}/container). Así, puede declarar el tipo de cualquier dependencia que requiera su canal en su constructor.
 
 <a name="broadcasting-events"></a>
 ## Difusión de eventos
@@ -1087,7 +1087,7 @@ OrderShipmentStatusUpdated::dispatch($order);
 <a name="only-to-others"></a>
 ### Solo a otros
 
-Cuando crea una aplicación que utiliza la difusión de eventos, ocasionalmente puede necesitar difundir un evento a todos los suscriptores de un canal determinado excepto al usuario actual. Puede lograrlo usando el helper `broadcast` y el método `toOthers`:
+Cuando crea una aplicación que utiliza la difusión de eventos, ocasionalmente puede necesitar difundir un evento a todos los suscriptores de un canal determinado excepto al usuario actual. Puede lograrlo usando la función auxiliar `broadcast` y el método `toOthers`:
 
 ```php
 use App\Events\OrderShipmentStatusUpdated;
@@ -1163,7 +1163,7 @@ class OrderShipmentStatusUpdated implements ShouldBroadcast
 <a name="anonymous-events"></a>
 ### Eventos anónimos
 
-A veces, puede querer difundir un evento sencillo al frontend de su aplicación sin crear una clase de evento dedicada. Para facilitarlo, la facade `Broadcast` le permite difundir "eventos anónimos":
+A veces, puede querer difundir un evento sencillo al frontend de su aplicación sin crear una clase de evento dedicada. Para facilitarlo, la fachada `Broadcast` le permite difundir "eventos anónimos":
 
 ```php
 Broadcast::on('orders.'.$order->id)->send();
@@ -1222,9 +1222,9 @@ Broadcast::on('orders.'.$order->id)
 <a name="rescuing-broadcasts"></a>
 ### Recuperación ante errores en las difusiones
 
-Cuando el servidor de cola de su aplicación no está disponible o Laravel encuentra un error al difundir un evento, se lanza una excepción que normalmente hace que el usuario final vea un error de la aplicación. Como la difusión de eventos a menudo es secundaria respecto de la funcionalidad principal de su aplicación, puede evitar que estas excepciones interrumpan la experiencia del usuario implementando la interfaz `ShouldRescue` en sus eventos.
+Cuando el servidor de cola de su aplicación no está disponible o se produce un error en Laravel al difundir un evento, se lanza una excepción que normalmente hace que el usuario final vea un error de la aplicación. Como la difusión de eventos a menudo es secundaria respecto de la funcionalidad principal de su aplicación, puede evitar que estas excepciones interrumpan la experiencia del usuario implementando la interfaz `ShouldRescue` en sus eventos.
 
-Los eventos que implementan la interfaz `ShouldRescue` utilizan automáticamente la [función auxiliar rescue](/docs/{{version}}/helpers#method-rescue) de Laravel durante los intentos de difusión. Este helper captura cualquier excepción, la informa al controlador de excepciones de su aplicación para su registro y permite que la aplicación continúe ejecutándose normalmente sin interrumpir el flujo del usuario:
+Los eventos que implementan la interfaz `ShouldRescue` utilizan automáticamente la [función auxiliar rescue](/docs/{{version}}/helpers#method-rescue) de Laravel durante los intentos de difusión. Esta función auxiliar captura cualquier excepción, la informa al controlador de excepciones de su aplicación para su registro y permite que la aplicación continúe ejecutándose normalmente sin interrumpir el flujo del usuario:
 
 ```php
 <?php
@@ -1313,7 +1313,7 @@ Echo.channel('orders')
 <a name="using-react-or-vue"></a>
 ### Uso con React, Vue o Svelte
 
-Laravel Echo incluye hooks de React, Vue y Svelte que facilitan escuchar eventos. Para empezar, invoque el hook `useEcho`, que se utiliza para escuchar eventos privados. El hook `useEcho` abandonará automáticamente los canales cuando se desmonte el componente consumidor:
+Laravel Echo incluye hooks de React, Vue y Svelte que facilitan escuchar eventos. Para empezar, invoque el hook `useEcho`, que se utiliza para escuchar eventos privados. El hook `useEcho` saldrá automáticamente de los canales cuando se desmonte el componente consumidor:
 
 ```js tab=React
 import { useEcho } from "@laravel/echo-react";
@@ -1387,7 +1387,7 @@ useEcho<OrderData>(`orders.${orderId}`, "OrderShipmentStatusUpdated", (e) => {
 });
 ```
 
-El hook `useEcho` abandonará automáticamente los canales cuando se desmonte el componente consumidor; sin embargo, puede utilizar las funciones devueltas para detener / iniciar manualmente la escucha en canales mediante programación cuando sea necesario:
+El hook `useEcho` abandonará automáticamente los canales cuando se desmonte el componente consumidor; sin embargo, puede utilizar las funciones devueltas para detener/iniciar manualmente la escucha en canales mediante programación cuando sea necesario:
 
 ```js tab=React
 import { useEcho } from "@laravel/echo-react";
@@ -1627,7 +1627,7 @@ Los canales de presencia se basan en la seguridad de los canales privados y, ade
 
 Todos los canales de presencia son también canales privados; por lo tanto, los usuarios deben estar [autorizados a acceder a ellos](#authorizing-channels). Sin embargo, al definir devoluciones de llamada de autorización para canales de presencia, no devolverá `true` si el usuario está autorizado a unirse al canal. En su lugar, debe devolver un arreglo de datos sobre el usuario.
 
-Los datos devueltos por la devolución de llamada de autorización estarán disponibles para las escuchas de eventos del canal de presencia en su aplicación de JavaScript. Si el usuario no está autorizado a unirse al canal de presencia, debe devolver `false` o `null`:
+Los datos devueltos por la devolución de llamada de autorización estarán disponibles para los escuchadores de eventos del canal de presencia en su aplicación de JavaScript. Si el usuario no está autorizado a unirse al canal de presencia, debe devolver `false` o `null`:
 
 ```php
 use App\Models\User;
@@ -1681,7 +1681,7 @@ public function broadcastOn(): array
 }
 ```
 
-Como ocurre con otros eventos, puede usar el helper `broadcast` y el método `toOthers` para excluir al usuario actual de recibir la difusión:
+Como ocurre con otros eventos, puede usar la función auxiliar `broadcast` y el método `toOthers` para excluir al usuario actual de recibir la difusión:
 
 ```php
 broadcast(new NewMessage($message));
@@ -1887,7 +1887,7 @@ Así, por ejemplo, una actualización del modelo `App\Models\Post` difundiría u
 
 La eliminación del modelo `App\Models\User` difundiría un evento llamado `UserDeleted`.
 
-Si lo desea, puede definir un nombre de difusión y una carga útil personalizados agregando un método `broadcastAs` y `broadcastWith` a su modelo. Estos métodos reciben el nombre del evento del modelo / la operación que está ocurriendo, lo que le permite personalizar el nombre y la carga útil del evento para cada operación del modelo. Si `null` es el valor devuelto por el método `broadcastAs`, Laravel utilizará las convenciones de nombre de eventos de difusión de modelos analizadas arriba al difundir el evento:
+Si lo desea, puede definir un nombre de difusión y una carga útil personalizados agregando un método `broadcastAs` y `broadcastWith` a su modelo. Estos métodos reciben el nombre del evento o la operación del modelo que está ocurriendo, lo que le permite personalizar el nombre y la carga útil del evento para cada operación del modelo. Si `null` es el valor devuelto por el método `broadcastAs`, Laravel utilizará las convenciones de nombre de eventos de difusión de modelos analizadas arriba al difundir el evento:
 
 ```php
 /**

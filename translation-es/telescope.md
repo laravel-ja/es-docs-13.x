@@ -35,7 +35,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-[Laravel Telescope](https://github.com/laravel/telescope) es un excelente compañero para su entorno de desarrollo local de Laravel. Telescope proporciona información sobre las solicitudes que recibe su aplicación, las excepciones, las entradas de registro, las consultas a la base de datos, los trabajos en cola, el correo electrónico, las notificaciones, las operaciones de caché, las tareas programadas, los volcados de variables y mucho más.
+[Laravel Telescope](https://github.com/laravel/telescope) es el complemento ideal para su entorno de desarrollo local de Laravel. Telescope proporciona información sobre las solicitudes que recibe su aplicación, las excepciones, las entradas de registro, las consultas a la base de datos, los trabajos en cola, el correo electrónico, las notificaciones, las operaciones de caché, las tareas programadas, los volcados de variables y mucho más.
 
 <img src="https://laravel.com/img/docs/telescope-example.png">
 
@@ -61,7 +61,7 @@ Por último, puede acceder al panel de control de Telescope mediante la ruta `/t
 <a name="local-only-installation"></a>
 ### Instalación solo local
 
-Si planea utilizar Telescope únicamente para ayudar en su desarrollo local, puede instalar Telescope utilizando la opción `--dev`:
+Si planea utilizar Telescope únicamente para ayudar en su desarrollo local, puede instalar Telescope utilizando la marca `--dev`:
 
 ```shell
 composer require laravel/telescope --dev
@@ -160,7 +160,7 @@ Schedule::command('telescope:prune --hours=48')->daily();
 <a name="dashboard-authorization"></a>
 ### Autorización del panel de control
 
-Se puede acceder al panel de control de Telescope mediante la ruta `/telescope`. De forma predeterminada, solo podrá acceder a este panel de control en el entorno `local`. En su archivo `app/Providers/TelescopeServiceProvider.php` hay una definición de [gate de autorización](/docs/{{version}}/authorization#gates). Este gate de autorización controla el acceso a Telescope en entornos **no locales**. Puede modificar este gate según sea necesario para restringir el acceso a su instalación de Telescope:
+Se puede acceder al panel de Telescope mediante la ruta `/telescope`. De forma predeterminada, solo podrá acceder a este panel en el entorno `local`. En su archivo `app/Providers/TelescopeServiceProvider.php` hay una definición de [gate de autorización](/docs/{{version}}/authorization#gates). Este gate de autorización controla el acceso a Telescope en entornos **no locales**. Puede modificar este gate según sea necesario para restringir el acceso a su instalación de Telescope:
 
 ```php
 use App\Models\User;
@@ -212,7 +212,7 @@ Para mantener los activos actualizados y evitar problemas en futuras actualizaci
 <a name="filtering-entries"></a>
 ### Entradas
 
-Puede filtrar los datos que registra Telescope mediante la clausura `filter` definida en su clase `App\Providers\TelescopeServiceProvider`. De forma predeterminada, esta clausura registra todos los datos en el entorno `local` y las excepciones, los trabajos fallidos, las tareas programadas y los datos con etiquetas supervisadas en todos los demás entornos:
+Puede filtrar los datos que registra Telescope mediante el closure `filter` definido en su clase `App\Providers\TelescopeServiceProvider`. De forma predeterminada, este closure registra todos los datos en el entorno `local` y las excepciones, los trabajos fallidos, las tareas programadas y los datos con etiquetas supervisadas en todos los demás entornos:
 
 ```php
 use Laravel\Telescope\IncomingEntry;
@@ -325,12 +325,12 @@ Algunos observadores también le permiten proporcionar opciones de personalizaci
 <a name="batch-watcher"></a>
 ### Observador de lotes
 
-El observador de lotes registra información sobre los [lotes](/docs/{{version}}/queues#job-batching) en cola, incluidos el trabajo y la información de conexión.
+El observador de lotes registra información sobre los [lotes](/docs/{{version}}/queues#job-batching) en cola, incluida la información del trabajo y de la conexión.
 
 <a name="cache-watcher"></a>
 ### Observador de caché
 
-El observador de caché registra datos cuando una clave de caché tiene un acierto, un fallo, una actualización y una eliminación.
+El observador de caché registra cuándo se encuentra una clave de caché, cuándo no se encuentra, cuándo se actualiza y cuándo se elimina.
 
 <a name="command-watcher"></a>
 ### Observador de comandos
@@ -365,7 +365,7 @@ El observador de excepciones registra los datos y el rastro de pila de cualquier
 <a name="gate-watcher"></a>
 ### Observador de gates
 
-El observador de gates registra los datos y el resultado de las comprobaciones de [gates y políticas](/docs/{{version}}/authorization) realizadas por su aplicación. Si desea excluir ciertas capacidades para que el observador no las registre, puede especificarlas en la opción `ignore_abilities` de su archivo `config/telescope.php`:
+El observador de gates registra los datos y el resultado de las comprobaciones de [gates y políticas](/docs/{{version}}/authorization) realizadas por su aplicación. Si desea excluir ciertas habilidades para que el observador no las registre, puede especificarlas en la opción `ignore_abilities` de su archivo `config/telescope.php`:
 
 ```php
 'watchers' => [
@@ -380,7 +380,7 @@ El observador de gates registra los datos y el resultado de las comprobaciones d
 <a name="http-client-watcher"></a>
 ### Observador del cliente HTTP
 
-El observador del cliente HTTP registra las [solicitudes del cliente HTTP](/docs/{{version}}/http-client) salientes realizadas por su aplicación.
+El observador del cliente HTTP registra las [solicitudes salientes del cliente HTTP](/docs/{{version}}/http-client) realizadas por su aplicación.
 
 <a name="job-watcher"></a>
 ### Observador de trabajos
@@ -390,7 +390,7 @@ El observador de trabajos registra los datos y el estado de cualquier [trabajo](
 <a name="log-watcher"></a>
 ### Observador de registros
 
-El observador de registros registra los [datos de registro](/docs/{{version}}/logging) de cualquier registro escrito por su aplicación.
+El observador de registros registra la [información de registro](/docs/{{version}}/logging) de las entradas generadas por la aplicación.
 
 De forma predeterminada, Telescope solo registrará los registros de nivel `error` en adelante. Sin embargo, puede modificar la opción `level` del archivo de configuración `config/telescope.php` de su aplicación para modificar este comportamiento:
 
@@ -446,7 +446,7 @@ El observador de notificaciones registra todas las [notificaciones](/docs/{{vers
 <a name="query-watcher"></a>
 ### Observador de consultas
 
-El observador de consultas registra el SQL sin procesar, los enlaces y el tiempo de ejecución de todas las consultas ejecutadas por su aplicación. El observador también etiqueta cualquier consulta más lenta que 100 milisegundos como `slow`. Puede personalizar el umbral de consultas lentas utilizando la opción `slow` del observador:
+El observador de consultas registra el SQL sin procesar, los bindings y el tiempo de ejecución de todas las consultas ejecutadas por su aplicación. El observador también etiqueta cualquier consulta más lenta que 100 milisegundos como `slow`. Puede personalizar el umbral de consultas lentas utilizando la opción `slow` del observador:
 
 ```php
 'watchers' => [

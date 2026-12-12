@@ -29,7 +29,7 @@ La opción de configuración `driver` del restablecimiento de contraseña define
 <div class="content-list" markdown="1">
 
 - `database` - los datos de restablecimiento de contraseña se almacenan en una base de datos relacional.
-- `cache` - los datos de restablecimiento de contraseña se almacenan en uno de tus almacenes basados en caché.
+- `cache` - los datos de restablecimiento de contraseña se almacenan en uno de tus almacenes de caché.
 
 </div>
 
@@ -39,7 +39,7 @@ La opción de configuración `driver` del restablecimiento de contraseña define
 <a name="database"></a>
 #### Base de datos
 
-Al usar el controlador `database` predeterminado, se debe crear una tabla para almacenar los tokens de restablecimiento de contraseña de tu aplicación. Normalmente, esto se incluye en la migración de base de datos predeterminada de Laravel `0001_01_01_000000_create_users_table.php`.
+Al usar el controlador `database` predeterminado, se debe crear una tabla para almacenar los tokens de restablecimiento de contraseña de tu aplicación. Normalmente, esto se incluye en la migración de base de datos predeterminada `0001_01_01_000000_create_users_table.php` de Laravel.
 
 <a name="cache"></a>
 #### Caché
@@ -79,7 +79,7 @@ Para obtener más información sobre este método middleware, consulta la [docum
 <a name="routing"></a>
 ## Enrutamiento
 
-Para implementar correctamente el soporte que permite a los usuarios restablecer sus contraseñas, necesitaremos definir varias rutas. Primero, necesitaremos un par de rutas para gestionar que el usuario pueda solicitar un enlace de restablecimiento de contraseña a través de su dirección de correo electrónico. Segundo, necesitaremos un par de rutas para gestionar el restablecimiento efectivo de la contraseña una vez que el usuario visite el enlace de restablecimiento de contraseña que se le envía por correo electrónico y complete el formulario de restablecimiento de contraseña.
+Para implementar correctamente el soporte que permite a los usuarios restablecer sus contraseñas, necesitaremos definir varias rutas. Primero, necesitaremos un par de rutas para gestionar la solicitud de un enlace de restablecimiento de contraseña por parte del usuario a través de su dirección de correo electrónico. Segundo, necesitaremos un par de rutas para gestionar el restablecimiento efectivo de la contraseña una vez que el usuario visite el enlace de restablecimiento de contraseña que se le envía por correo electrónico y complete el formulario de restablecimiento de contraseña.
 
 <a name="requesting-the-password-reset-link"></a>
 ### Solicitud del enlace de restablecimiento de contraseña
@@ -119,9 +119,9 @@ Route::post('/forgot-password', function (Request $request) {
 })->middleware('guest')->name('password.email');
 ```
 
-Antes de continuar, examinemos esta ruta con más detalle. Primero, se valida el atributo `email` de la solicitud. A continuación, usaremos el "password broker" integrado de Laravel (a través de la fachada `Password`) para enviar un enlace de restablecimiento de contraseña al usuario. El password broker se encargará de recuperar al usuario mediante el campo indicado (en este caso, la dirección de correo electrónico) y de enviarle un enlace de restablecimiento de contraseña a través del [sistema de notificaciones](/docs/{{version}}/notifications) integrado de Laravel.
+Antes de continuar, examinemos esta ruta con más detalle. Primero, se valida el atributo `email` de la solicitud. A continuación, usaremos el "intermediario de contraseñas" integrado de Laravel (a través de la fachada `Password`) para enviar un enlace de restablecimiento de contraseña al usuario. El intermediario de contraseñas se encargará de recuperar al usuario mediante el campo indicado (en este caso, la dirección de correo electrónico) y de enviarle un enlace de restablecimiento de contraseña a través del [sistema de notificaciones](/docs/{{version}}/notifications) integrado de Laravel.
 
-El método `sendResetLink` devuelve un slug de "estado". Este estado puede traducirse usando los helpers de [localización](/docs/{{version}}/localization) de Laravel para mostrar un mensaje comprensible para el usuario sobre el estado de su solicitud. La traducción del estado de restablecimiento de contraseña la determina el archivo de idioma `lang/{lang}/passwords.php` de tu aplicación. Dentro del archivo de idioma `passwords` se encuentra una entrada para cada valor posible del slug de estado.
+El método `sendResetLink` devuelve un slug de "estado". Este estado puede traducirse usando las funciones auxiliares de [localización](/docs/{{version}}/localization) de Laravel para mostrar un mensaje comprensible para el usuario sobre el estado de su solicitud. La traducción del estado de restablecimiento de contraseña la determina el archivo de idioma `lang/{lang}/passwords.php` de tu aplicación. Dentro del archivo de idioma `passwords` se encuentra una entrada para cada valor posible del slug de estado.
 
 > [!NOTE]
 > De forma predeterminada, el esqueleto de aplicación de Laravel no incluye el directorio `lang`. Si deseas personalizar los archivos de idioma de Laravel, puedes publicarlos mediante el comando Artisan `lang:publish`.

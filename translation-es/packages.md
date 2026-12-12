@@ -31,7 +31,7 @@ Por otro lado, otros paquetes están destinados específicamente para su uso con
 <a name="creating-a-package"></a>
 ### Creación de un paquete
 
-La manera más sencilla de empezar a crear un nuevo paquete de Laravel es usar el [esqueleto oficial de paquetes de Laravel](https://github.com/laravel/package-skeleton). El esqueleto proporciona todo lo necesario para crear un paquete de Laravel, incluyendo un proveedor de servicios, pruebas mediante Pest, análisis estático mediante Larastan, formato de código mediante Pint y una aplicación de workbench para el desarrollo completo de extremo a extremo del paquete. Puedes crear un nuevo paquete usando el comando `package` de la [CLI del instalador de Laravel](/docs/{{version}}/installation#creating-a-laravel-project):
+La manera más sencilla de empezar a crear un nuevo paquete de Laravel es usar el [esqueleto oficial de paquetes de Laravel](https://github.com/laravel/package-skeleton). El esqueleto proporciona todo lo necesario para crear un paquete de Laravel, incluyendo un proveedor de servicios, pruebas mediante Pest, análisis estático mediante Larastan, formato de código mediante Pint y una aplicación de workbench para el desarrollo integral del paquete y las pruebas de extremo a extremo. Puedes crear un nuevo paquete usando el comando `package` de la [CLI del instalador de Laravel](/docs/{{version}}/installation#creating-a-laravel-project):
 
 ```shell
 laravel package my-package
@@ -42,7 +42,7 @@ Un script interactivo de configuración personalizará el esqueleto para tu paqu
 <a name="a-note-on-facades"></a>
 ### Una nota sobre las fachadas
 
-Al escribir una aplicación de Laravel, generalmente no importa si usas contratos o fachadas, ya que ambos proporcionan niveles esencialmente iguales de facilidad de prueba. Sin embargo, al escribir paquetes, tu paquete normalmente no tendrá acceso a todos los auxiliares de prueba de Laravel. Si deseas poder escribir las pruebas de tu paquete como si el paquete estuviera instalado dentro de una aplicación típica de Laravel, puedes usar el paquete [Orchestral Testbench](https://github.com/orchestral/testbench).
+Al escribir una aplicación de Laravel, generalmente no importa si usas contratos o fachadas, ya que ambos proporcionan niveles esencialmente iguales de facilidad de prueba. Sin embargo, al escribir paquetes, tu paquete normalmente no tendrá acceso a todas las funciones auxiliares de prueba de Laravel. Si deseas poder escribir las pruebas de tu paquete como si el paquete estuviera instalado dentro de una aplicación típica de Laravel, puedes usar el paquete [Orchestral Testbench](https://github.com/orchestral/testbench).
 
 <a name="package-discovery"></a>
 ## Descubrimiento de paquetes
@@ -332,7 +332,7 @@ Esto permitirá el uso de componentes del paquete por su espacio de nombres del 
 <x-nightshade::color-picker />
 ```
 
-Blade detectará automáticamente la clase vinculada a este componente convirtiendo el nombre del componente a PascalCase. Los subdirectorios también son compatibles usando la notación "dot".
+Blade detectará automáticamente la clase vinculada a este componente convirtiendo el nombre del componente a PascalCase. Los subdirectorios también son compatibles usando la notación de puntos.
 
 <a name="anonymous-components"></a>
 #### Componentes anónimos
@@ -437,7 +437,7 @@ public function boot(): void
 }
 ```
 
-Ahora, cuando los usuarios de tu paquete ejecuten el comando `vendor:publish`, tus recursos se copiarán a la ubicación de publicación especificada. Dado que los usuarios normalmente necesitarán sobrescribir los recursos cada vez que se actualice el paquete, pueden usar la bandera `--force`:
+Ahora, cuando los usuarios de tu paquete ejecuten el comando `vendor:publish`, tus recursos se copiarán a la ubicación de publicación especificada. Dado que los usuarios normalmente necesitarán sobrescribir los recursos cada vez que se actualice el paquete, pueden usar la marca `--force`:
 
 ```shell
 php artisan vendor:publish --tag=public --force
@@ -470,7 +470,7 @@ Ahora tus usuarios pueden publicar estos grupos por separado haciendo referencia
 php artisan vendor:publish --tag=courier-config
 ```
 
-Tus usuarios también pueden publicar todos los archivos publicables definidos por el proveedor de servicios de tu paquete usando la bandera `--provider`:
+Tus usuarios también pueden publicar todos los archivos publicables definidos por el proveedor de servicios de tu paquete usando la marca `--provider`:
 
 ```shell
 php artisan vendor:publish --provider="Your\Package\ServiceProvider"

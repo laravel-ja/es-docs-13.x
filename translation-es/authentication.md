@@ -21,7 +21,7 @@
     - [Enrutamiento](#password-confirmation-routing)
     - [Proteger rutas](#password-confirmation-protecting-routes)
 - [Añadir guards personalizados](#adding-custom-guards)
-    - [Guards de solicitud por cierre](#closure-request-guards)
+    - [Guards de solicitud por closure](#closure-request-guards)
 - [Añadir proveedores de usuario personalizados](#adding-custom-user-providers)
     - [El contrato del proveedor de usuario](#the-user-provider-contract)
     - [El contrato Authenticatable](#the-authenticatable-contract)
@@ -46,16 +46,16 @@ El archivo de configuración de autenticación de su aplicación se encuentra en
 <a name="starter-kits"></a>
 ### Kits de inicio
 
-¿Desea empezar rápidamente? Instale un [kit de inicio de aplicaciones de Laravel](/docs/{{version}}/starter-kits) en una aplicación de Laravel nueva. Después de migrar su base de datos, navegue con su navegador hasta `/register` o cualquier otra URL asignada a su aplicación. ¡Los kits de inicio se encargarán de generar todo su sistema de autenticación!
+¿Desea empezar rápidamente? Instale un [kit de inicio de aplicaciones de Laravel](/docs/{{version}}/starter-kits) en una aplicación de Laravel nueva. Después de migrar su base de datos, visite `/register` o cualquier otra URL asignada a su aplicación desde el navegador. ¡Los kits de inicio se encargarán de generar todo su sistema de autenticación!
 
-**Aunque decida no utilizar un kit de inicio en su aplicación final de Laravel, instalar un [kit de inicio](/docs/{{version}}/starter-kits) puede ser una excelente oportunidad para aprender a implementar todas las funcionalidades de autenticación de Laravel en un proyecto real de Laravel.** Dado que los kits de inicio de Laravel contienen por usted los controladores, las rutas y las vistas de autenticación, puede examinar el código de estos archivos para aprender cómo pueden implementarse las funcionalidades de autenticación de Laravel.
+**Aunque decida no utilizar un kit de inicio en su aplicación final de Laravel, instalar un [kit de inicio](/docs/{{version}}/starter-kits) puede ser una excelente oportunidad para aprender a implementar todas las funcionalidades de autenticación de Laravel en un proyecto real de Laravel.** Dado que los kits de inicio de Laravel incluyen los controladores, las rutas y las vistas de autenticación, puede examinar el código de estos archivos para aprender cómo pueden implementarse las funcionalidades de autenticación de Laravel.
 
 <a name="introduction-database-considerations"></a>
 ### Consideraciones sobre la base de datos
 
 De forma predeterminada, Laravel incluye un modelo [Eloquent](/docs/{{version}}/eloquent) `App\Models\User` en su directorio `app/Models`. Este modelo puede utilizarse con el mecanismo de autenticación Eloquent predeterminado.
 
-Si su aplicación no utiliza Eloquent, puede usar el proveedor de autenticación `database`, que utiliza el constructor de consultas de Laravel. Si su aplicación utiliza MongoDB, consulte la [documentación oficial de autenticación de usuarios de Laravel de MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/user-authentication/).
+Si su aplicación no utiliza Eloquent, puede usar el proveedor de autenticación `database`, que utiliza el constructor de consultas de Laravel. Si su aplicación utiliza MongoDB, consulte la [documentación oficial de MongoDB sobre la autenticación de usuarios con Laravel](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/user-authentication/).
 
 Al crear el esquema de la base de datos para el modelo `App\Models\User`, asegúrese de que la columna de contraseña tenga al menos 60 caracteres de longitud. Por supuesto, la migración de la tabla `users` incluida en las nuevas aplicaciones de Laravel ya crea una columna que supera esta longitud.
 
@@ -64,9 +64,9 @@ Además, debe verificar que su tabla `users` (o equivalente) contenga una column
 <a name="ecosystem-overview"></a>
 ### Resumen del ecosistema
 
-Laravel ofrece varios paquetes relacionados con la autenticación. Antes de continuar, revisaremos el ecosistema general de autenticación en Laravel y discutiremos el propósito previsto de cada paquete.
+Laravel ofrece varios paquetes relacionados con la autenticación. Antes de continuar, revisaremos el ecosistema general de autenticación de Laravel y analizaremos el propósito de cada paquete.
 
-Primero, considere cómo funciona la autenticación. Al usar un navegador web, un usuario proporcionará su nombre de usuario y su contraseña a través de un formulario de inicio de sesión. Si estas credenciales son correctas, la aplicación almacenará información sobre el usuario autenticado en la [sesión](/docs/{{version}}/session) del usuario. Una cookie emitida al navegador contiene el ID de sesión para que las solicitudes posteriores a la aplicación puedan asociar al usuario con la sesión correcta. Una vez recibida la cookie de sesión, la aplicación recuperará los datos de la sesión a partir del ID de sesión, observará que la información de autenticación se ha almacenado en la sesión y considerará al usuario como «autenticado».
+Primero, considere cómo funciona la autenticación. Al usar un navegador web, un usuario proporcionará su nombre de usuario y su contraseña a través de un formulario de inicio de sesión. Si estas credenciales son correctas, la aplicación almacenará información sobre el usuario autenticado en la [sesión](/docs/{{version}}/session) del usuario. Una cookie emitida al navegador contiene el ID de sesión para que las solicitudes posteriores a la aplicación puedan asociar al usuario con la sesión correcta. Cuando se recibe la cookie de sesión, la aplicación recupera los datos de la sesión a partir del ID, comprueba que la información de autenticación esté almacenada en ella y considera al usuario «autenticado».
 
 Cuando un servicio remoto necesita autenticarse para acceder a una API, normalmente no se utilizan cookies para la autenticación porque no hay navegador web. En su lugar, el servicio remoto envía un token de API a la API en cada solicitud. La aplicación puede validar el token entrante frente a una tabla de tokens de API válidos y «autenticar» la solicitud como realizada por el usuario asociado a ese token de API.
 
@@ -90,18 +90,18 @@ Passport es un proveedor de autenticación OAuth2, que ofrece diversos «tipos d
 
 **Sanctum**
 
-En respuesta a la complejidad de OAuth2 y a la confusión de los desarrolladores, nos propusimos crear un paquete de autenticación más sencillo y optimizado que pudiera gestionar tanto las solicitudes web de primera parte procedentes de un navegador web como las solicitudes de API mediante tokens. Este objetivo se logró con la publicación de [Laravel Sanctum](/docs/{{version}}/sanctum), que debe considerarse el paquete de autenticación preferido y recomendado para las aplicaciones que ofrecerán una interfaz web de primera parte además de una API, o que funcionarán con una aplicación de página única (SPA) que exista por separado de la aplicación de Laravel del backend, o para las aplicaciones que ofrecen un cliente móvil.
+En respuesta a la complejidad de OAuth2 y a la confusión de los desarrolladores, nos propusimos crear un paquete de autenticación más sencillo y optimizado que pudiera gestionar tanto las solicitudes web de la propia aplicación procedentes de un navegador como las solicitudes de API mediante tokens. Este objetivo se logró con la publicación de [Laravel Sanctum](/docs/{{version}}/sanctum), que debe considerarse el paquete de autenticación preferido y recomendado para las aplicaciones que ofrecerán una interfaz web propia además de una API, para las que funcionarán con una aplicación de página única (SPA) independiente del backend de Laravel, o para las que ofrecen un cliente móvil.
 
 Laravel Sanctum es un paquete híbrido de autenticación web/API que puede gestionar todo el proceso de autenticación de su aplicación. Esto es posible porque, cuando las aplicaciones basadas en Sanctum reciben una solicitud, Sanctum determinará primero si la solicitud incluye una cookie de sesión que haga referencia a una sesión autenticada. Sanctum lo logra llamando a los servicios integrados de autenticación de Laravel que comentamos anteriormente. Si la solicitud no se está autenticando mediante una cookie de sesión, Sanctum inspeccionará la solicitud en busca de un token de API. Si hay un token de API presente, Sanctum autenticará la solicitud utilizando ese token. Para obtener más información sobre este proceso, consulte la documentación de Sanctum sobre [«cómo funciona»](/docs/{{version}}/sanctum#how-it-works).
 
 <a name="summary-choosing-your-stack"></a>
 #### Resumen y elección de su stack
 
-En resumen, si su aplicación se utilizará mediante un navegador y está creando una aplicación monolítica de Laravel, su aplicación utilizará los servicios integrados de autenticación de Laravel.
+En resumen, si se accederá a su aplicación mediante un navegador y está creando una aplicación monolítica de Laravel, esta utilizará los servicios integrados de autenticación de Laravel.
 
 A continuación, si su aplicación ofrece una API que será consumida por terceros, deberá elegir entre [Passport](/docs/{{version}}/passport) o [Sanctum](/docs/{{version}}/sanctum) para proporcionar la autenticación mediante tokens de API a su aplicación. En general, debe preferirse Sanctum cuando sea posible, ya que es una solución sencilla y completa para la autenticación de API, la autenticación de SPA y la autenticación móvil, incluido el soporte para «ámbitos» o «habilidades».
 
-Si está creando una aplicación de página única (SPA) que funcionará con un backend de Laravel, debe utilizar [Laravel Sanctum](/docs/{{version}}/sanctum). Al utilizar Sanctum, deberá [implementar manualmente sus propias rutas de autenticación del backend](#authenticating-users) o utilizar [Laravel Fortify](/docs/{{version}}/fortify) como servicio de backend de autenticación sin interfaz (headless) que proporciona rutas y controladores para funcionalidades como el registro, el restablecimiento de la contraseña, la verificación del correo electrónico y mucho más.
+Si está creando una aplicación de página única (SPA) que funcionará con un backend de Laravel, debe utilizar [Laravel Sanctum](/docs/{{version}}/sanctum). Al utilizar Sanctum, deberá [implementar manualmente sus propias rutas de autenticación del backend](#authenticating-users) o utilizar [Laravel Fortify](/docs/{{version}}/fortify) como servicio de autenticación headless que proporciona rutas y controladores para funcionalidades como el registro, el restablecimiento de la contraseña, la verificación del correo electrónico y mucho más.
 
 Passport puede elegirse cuando su aplicación necesita absolutamente todas las funcionalidades proporcionadas por la especificación de OAuth2. Además, si está creando un [servidor MCP](/docs/{{version}}/mcp) al que accederán clientes de IA, debe utilizar Passport, ya que los clientes MCP suelen esperar [autenticarse mediante OAuth](/docs/{{version}}/mcp#oauth).
 
@@ -133,7 +133,7 @@ $user = Auth::user();
 $id = Auth::id();
 ```
 
-Como alternativa, una vez que un usuario se ha autenticado, puede acceder al usuario autenticado mediante una instancia de `Illuminate\Http\Request`. Recuerde que las clases con tipos definidos se inyectarán automáticamente en los métodos de su controlador. Al definir el tipo del objeto `Illuminate\Http\Request`, puede obtener un acceso cómodo al usuario autenticado desde cualquier método de controlador de su aplicación mediante el método `user` de la solicitud:
+Como alternativa, una vez que un usuario se ha autenticado, puede acceder al usuario autenticado mediante una instancia de `Illuminate\Http\Request`. Recuerde que las clases cuyo tipo se indica como parámetro se inyectan automáticamente en los métodos de su controlador. Al indicar el tipo del objeto `Illuminate\Http\Request`, puede acceder fácilmente al usuario autenticado desde cualquier método del controlador de su aplicación mediante el método `user` de la solicitud:
 
 ```php
 <?php
@@ -232,10 +232,10 @@ Route::get('/flights', function () {
 <a name="login-throttling"></a>
 ### Limitación de intentos de inicio de sesión
 
-Si utiliza uno de nuestros [kits de inicio de aplicaciones](/docs/{{version}}/starter-kits), la limitación de velocidad se aplicará automáticamente a los intentos de inicio de sesión. De forma predeterminada, el usuario no podrá iniciar sesión durante un minuto si no proporciona las credenciales correctas tras varios intentos. La limitación es específica del nombre de usuario / dirección de correo electrónico del usuario y de su dirección IP.
+Si utiliza uno de nuestros [kits de inicio de aplicaciones](/docs/{{version}}/starter-kits), la frecuencia de los intentos de inicio de sesión se limitará automáticamente. De forma predeterminada, el usuario no podrá iniciar sesión durante un minuto si no proporciona las credenciales correctas tras varios intentos. El límite se aplica al nombre de usuario o a la dirección de correo electrónico del usuario y a su dirección IP.
 
 > [!NOTE]
-> Si desea aplicar limitación de velocidad a otras rutas de su aplicación, consulte la [documentación sobre limitación de velocidad](/docs/{{version}}/routing#rate-limiting).
+> Si desea limitar la frecuencia de las solicitudes a otras rutas de su aplicación, consulte la [documentación sobre limitación de solicitudes](/docs/{{version}}/routing#rate-limiting).
 
 <a name="authenticating-users"></a>
 ## Autenticar usuarios manualmente
@@ -278,7 +278,7 @@ class LoginController extends Controller
 }
 ```
 
-El método `attempt` acepta un arreglo de pares clave / valor como primer argumento. Los valores del arreglo se utilizarán para buscar al usuario en su tabla de la base de datos. Por lo tanto, en el ejemplo anterior, el usuario se obtendrá mediante el valor de la columna `email`. Si se encuentra al usuario, la contraseña hasheada almacenada en la base de datos se comparará con el valor de `password` pasado al método mediante el arreglo. No debe hashear el valor de `password` de la solicitud entrante, ya que el framework hasheará automáticamente el valor antes de compararlo con la contraseña hasheada de la base de datos. Se iniciará una sesión autenticada para el usuario si las dos contraseñas hasheadas coinciden.
+El método `attempt` acepta un arreglo de pares clave/valor como primer argumento. Los valores del arreglo se utilizarán para buscar al usuario en su tabla de la base de datos. Por lo tanto, en el ejemplo anterior, el usuario se obtendrá mediante el valor de la columna `email`. Si se encuentra al usuario, la contraseña hasheada almacenada en la base de datos se comparará con el valor de `password` pasado al método mediante el arreglo. No debe hashear el valor de `password` de la solicitud entrante, ya que el framework hasheará automáticamente el valor antes de compararlo con la contraseña hasheada de la base de datos. Se iniciará una sesión autenticada para el usuario si las dos contraseñas hasheadas coinciden.
 
 Recuerde que los servicios de autenticación de Laravel obtendrán usuarios de su base de datos según la configuración de «proveedor» del guard de autenticación. En el archivo de configuración predeterminado `config/auth.php`, se especifica el proveedor de usuario Eloquent y se le indica que utilice el modelo `App\Models\User` al obtener usuarios. Puede cambiar estos valores dentro de su archivo de configuración según las necesidades de su aplicación.
 
@@ -297,7 +297,7 @@ if (Auth::attempt(['email' => $email, 'password' => $password, 'active' => 1])) 
 }
 ```
 
-Para condiciones de consulta complejas, puede proporcionar un cierre en su arreglo de credenciales. Este cierre se invocará con la instancia de consulta, lo que le permite personalizar la consulta según las necesidades de su aplicación:
+Para condiciones de consulta complejas, puede proporcionar un closure en su arreglo de credenciales. Este closure se invocará con la instancia de consulta, lo que le permite personalizar la consulta según las necesidades de su aplicación:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -443,7 +443,7 @@ RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 <a name="stateless-http-basic-authentication"></a>
 ### Autenticación HTTP básica sin estado
 
-También puede utilizar la autenticación HTTP básica sin establecer una cookie de identificador de usuario en la sesión. Esto es especialmente útil si elige utilizar la autenticación HTTP para autenticar solicitudes a la API de su aplicación. Para lograrlo, [defina un middleware](/docs/{{version}}/middleware) que llame al método `onceBasic`. Si el método `onceBasic` no devuelve respuesta, la solicitud puede pasar más adelante a la aplicación:
+También puede utilizar la autenticación HTTP básica sin establecer una cookie de identificador de usuario en la sesión. Esto es especialmente útil si elige utilizar la autenticación HTTP para autenticar solicitudes a la API de su aplicación. Para lograrlo, [defina un middleware](/docs/{{version}}/middleware) que llame al método `onceBasic`. Si `onceBasic` no devuelve una respuesta, la solicitud puede continuar hacia el resto de la aplicación:
 
 ```php
 <?php
@@ -508,7 +508,7 @@ public function logout(Request $request): RedirectResponse
 <a name="invalidating-sessions-on-other-devices"></a>
 ### Invalidar sesiones en otros dispositivos
 
-Laravel también proporciona un mecanismo para invalidar y «cerrar la sesión» de las sesiones de un usuario que están activas en otros dispositivos sin invalidar la sesión en su dispositivo actual. Esta funcionalidad se utiliza normalmente cuando un usuario está cambiando o actualizando su contraseña y usted desea invalidar las sesiones en otros dispositivos manteniendo autenticado el dispositivo actual.
+Laravel también proporciona un mecanismo para invalidar y cerrar las sesiones de un usuario que están activas en otros dispositivos sin invalidar la sesión de su dispositivo actual. Esta funcionalidad se utiliza normalmente cuando un usuario está cambiando o actualizando su contraseña y usted desea invalidar las sesiones en otros dispositivos manteniendo autenticado el dispositivo actual.
 
 Antes de empezar, debe asegurarse de que el middleware `Illuminate\Session\Middleware\AuthenticateSession` está incluido en las rutas que deben recibir autenticación de sesión. Normalmente, debe colocar este middleware en una definición de grupo de rutas para que pueda aplicarse a la mayoría de las rutas de su aplicación. De forma predeterminada, el middleware `AuthenticateSession` puede adjuntarse a una ruta utilizando el [alias de middleware](/docs/{{version}}/middleware#middleware-aliases) `auth.session`:
 
@@ -533,7 +533,7 @@ Cuando se invoca el método `logoutOtherDevices`, las demás sesiones del usuari
 <a name="password-confirmation"></a>
 ## Confirmación de la contraseña
 
-Al crear su aplicación, puede haber acciones ocasionales que deberían requerir que el usuario confirme su contraseña antes de que se realice la acción o antes de que el usuario sea redirigido a una zona sensible de la aplicación. Laravel incluye middleware integrados para hacer este proceso muy sencillo. Implementar esta funcionalidad requerirá que defina dos rutas: una ruta para mostrar una vista que solicite al usuario confirmar su contraseña y otra ruta para confirmar que la contraseña es válida y redirigir al usuario a su destino previsto.
+Al desarrollar su aplicación, es posible que haya acciones que deban requerir que el usuario confirme su contraseña antes de ejecutarse o antes de que se le redirija a una zona sensible de la aplicación. Laravel incluye middleware integrados para facilitar este proceso. Para implementar esta funcionalidad, deberá definir dos rutas: una para mostrar una vista que pida al usuario confirmar su contraseña y otra para verificar que la contraseña sea válida y redirigirlo a su destino previsto.
 
 > [!NOTE]
 > La siguiente documentación explica cómo integrarse directamente con las funcionalidades de confirmación de contraseña de Laravel; sin embargo, si desea empezar más rápidamente, ¡los [kits de inicio de aplicaciones de Laravel](/docs/{{version}}/starter-kits) incluyen soporte para esta funcionalidad!
@@ -541,7 +541,7 @@ Al crear su aplicación, puede haber acciones ocasionales que deberían requerir
 <a name="password-confirmation-configuration"></a>
 ### Configuración
 
-Después de confirmar su contraseña, no se volverá a pedir a un usuario que confirme su contraseña durante tres horas. Sin embargo, puede configurar el intervalo de tiempo antes de que se vuelva a solicitar la contraseña al usuario cambiando el valor del valor de configuración `password_timeout` dentro del archivo de configuración `config/auth.php` de su aplicación.
+Después de confirmar su contraseña, no se volverá a pedir a un usuario que confirme su contraseña durante tres horas. Sin embargo, puede configurar el intervalo de tiempo antes de que se vuelva a solicitar la contraseña al usuario cambiando el valor de la opción de configuración `password_timeout` dentro del archivo de configuración `config/auth.php` de su aplicación.
 
 <a name="password-confirmation-routing"></a>
 ### Enrutamiento
@@ -581,7 +581,7 @@ Route::post('/confirm-password', function (Request $request) {
 })->middleware(['auth', 'throttle:6,1']);
 ```
 
-Antes de continuar, examinemos esta ruta con más detalle. Primero, se determina que el campo `password` de la solicitud coincide realmente con la contraseña del usuario autenticado. Si la contraseña es válida, necesitamos informar a la sesión de Laravel de que el usuario ha confirmado su contraseña. El método `passwordConfirmed` establecerá una marca temporal en la sesión del usuario que Laravel puede utilizar para determinar cuándo confirmó el usuario su contraseña por última vez. Finalmente, podemos redirigir al usuario a su destino previsto.
+Antes de continuar, examinemos esta ruta con más detalle. Primero, se verifica que el valor del campo `password` de la solicitud coincida con la contraseña del usuario autenticado. Si la contraseña es válida, necesitamos informar a la sesión de Laravel de que el usuario la ha confirmado. El método `passwordConfirmed` establecerá una marca de tiempo en la sesión del usuario que Laravel puede utilizar para determinar cuándo fue la última vez que el usuario confirmó su contraseña. Finalmente, podemos redirigir al usuario a su destino previsto.
 
 <a name="password-confirmation-protecting-routes"></a>
 ### Proteger rutas
@@ -643,7 +643,7 @@ Como puede ver en el ejemplo anterior, la devolución de llamada pasada al méto
 ```
 
 <a name="closure-request-guards"></a>
-### Guards de solicitud por cierre
+### Guards de solicitud por closure
 
 La forma más sencilla de implementar un sistema de autenticación personalizado basado en solicitudes HTTP es utilizando el método `Auth::viaRequest`. Este método le permite definir rápidamente su proceso de autenticación utilizando un único cierre.
 
@@ -686,7 +686,7 @@ Route::middleware('auth:api')->group(function () {
 <a name="adding-custom-user-providers"></a>
 ## Añadir proveedores de usuario personalizados
 
-Si no utiliza una base de datos relacional tradicional para almacenar a sus usuarios, deberá extender Laravel con su propio proveedor de usuario de autenticación. Utilizaremos el método `provider` de la fachada `Auth` para definir un proveedor de usuario personalizado. El resolvedor del proveedor de usuario debe devolver una implementación de `Illuminate\Contracts\Auth\UserProvider`:
+Si no utiliza una base de datos relacional tradicional para almacenar a sus usuarios, deberá ampliar Laravel con un proveedor de autenticación de usuarios propio. Utilizaremos el método `provider` de la fachada `Auth` para definir un proveedor de autenticación de usuarios personalizado. El resolvedor del proveedor de usuarios debe devolver una implementación de `Illuminate\Contracts\Auth\UserProvider`:
 
 ```php
 <?php
@@ -770,7 +770,7 @@ El método `retrieveByCredentials` recibe el arreglo de credenciales pasado al m
 
 El método `validateCredentials` debe comparar el `$user` proporcionado con las `$credentials` para autenticar al usuario. Por ejemplo, este método utilizará normalmente el método `Hash::check` para comparar el valor de `$user->getAuthPassword()` con el valor de `$credentials['password']`. Este método debe devolver `true` o `false` para indicar si la contraseña es válida.
 
-El método `rehashPasswordIfRequired` debe recalcular el hash de la contraseña del `$user` proporcionado si es necesario y compatible. Por ejemplo, este método utilizará normalmente el método `Hash::needsRehash` para determinar si el valor de `$credentials['password']` necesita recalcularse. Si la contraseña necesita recalcular su hash, el método debe utilizar el método `Hash::make` para recalcular el hash de la contraseña y actualizar el registro del usuario en el almacenamiento persistente subyacente.
+El método `rehashPasswordIfRequired` debe recalcular el hash de la contraseña del `$user` proporcionado si es necesario y compatible. Por ejemplo, este método utilizará normalmente el método `Hash::needsRehash` para determinar si el valor de `$credentials['password']` necesita recalcularse. Si es necesario recalcular el hash de la contraseña, el método debe utilizar el método `Hash::make` para recalcular el hash de la contraseña y actualizar el registro del usuario en el almacenamiento persistente subyacente.
 
 <a name="the-authenticatable-contract"></a>
 ### El contrato Authenticatable
@@ -803,7 +803,7 @@ Esta interfaz permite que el sistema de autenticación funcione con cualquier cl
 
 El algoritmo predeterminado de hash de contraseñas de Laravel es bcrypt. El «factor de trabajo» de los hashes bcrypt puede ajustarse mediante el archivo de configuración `config/hashing.php` de su aplicación o la variable de entorno `BCRYPT_ROUNDS`.
 
-Normalmente, el factor de trabajo de bcrypt debería aumentarse con el tiempo a medida que aumenta la potencia de procesamiento de CPU / GPU. Si aumenta el factor de trabajo de bcrypt de su aplicación, Laravel recalculará de forma elegante y automática el hash de las contraseñas de los usuarios a medida que estos se autentiquen en su aplicación mediante los kits de inicio de Laravel o cuando usted [autentique usuarios manualmente](#authenticating-users) mediante el método `attempt`.
+Normalmente, el factor de trabajo de bcrypt debería aumentarse con el tiempo a medida que aumenta la potencia de procesamiento de CPU / GPU. Si aumenta el factor de trabajo de bcrypt de su aplicación, Laravel recalculará automáticamente el hash de las contraseñas de los usuarios a medida que estos se autentiquen en su aplicación mediante los kits de inicio de Laravel o cuando usted [autentique usuarios manualmente](#authenticating-users) mediante el método `attempt`.
 
 Normalmente, el recálculo automático del hash de la contraseña no debería afectar a su aplicación; sin embargo, puede desactivar este comportamiento publicando el archivo de configuración `hashing`:
 

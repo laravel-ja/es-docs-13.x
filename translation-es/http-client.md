@@ -53,7 +53,7 @@ $response->header($header) : string;
 $response->headers() : array;
 ```
 
-El objeto `Illuminate\Http\Client\Response` también implementa la interfaz `ArrayAccess` de PHP, lo que te permite acceder directamente a los datos de respuesta JSON en la respuesta:
+El objeto `Illuminate\Http\Client\Response` también implementa la interfaz `ArrayAccess` de PHP, lo que te permite acceder directamente a los datos JSON de la respuesta mediante el propio objeto de respuesta:
 
 ```php
 return Http::get('http://example.com/users/1')['name'];
@@ -106,7 +106,7 @@ return Http::dd()->get('http://example.com');
 <a name="request-data"></a>
 ### Datos de la solicitud
 
-Por supuesto, es común al realizar solicitudes `POST`, `PUT` y `PATCH` enviar datos adicionales junto con tu solicitud, por lo que estos métodos aceptan un arreglo de datos como segundo argumento. De forma predeterminada, los datos se enviarán usando el tipo de contenido `application/json`:
+Por supuesto, al realizar solicitudes `POST`, `PUT` y `PATCH` es común enviar datos adicionales junto con la solicitud, por lo que estos métodos aceptan un arreglo de datos como segundo argumento. De forma predeterminada, los datos se enviarán usando el tipo de contenido `application/json`:
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -120,7 +120,7 @@ $response = Http::post('http://example.com/users', [
 <a name="get-request-query-parameters"></a>
 #### Parámetros de consulta de solicitudes GET
 
-Al realizar solicitudes `GET`, puedes agregar una cadena de consulta directamente a la URL o pasar un arreglo de pares clave / valor como segundo argumento del método `get`:
+Al realizar solicitudes `GET`, puedes agregar una cadena de consulta directamente a la URL o pasar un arreglo de pares clave/valor como segundo argumento del método `get`:
 
 ```php
 $response = Http::get('http://example.com/users', [
@@ -243,7 +243,7 @@ $response = Http::withToken('token')->post(/* ... */);
 ```
 
 <a name="timeout"></a>
-### Tiempo de espera agotado
+### Tiempo de espera
 
 El método `timeout` se puede usar para especificar el número máximo de segundos que se debe esperar una respuesta. De forma predeterminada, el cliente HTTP agotará el tiempo de espera después de 30 segundos:
 
@@ -426,7 +426,7 @@ return Http::truncateExceptionsAt(240)->post(/* ... */);
 <a name="guzzle-middleware"></a>
 ### Middleware de Guzzle
 
-Como el cliente HTTP de Laravel está impulsado por Guzzle, puedes aprovechar el [Middleware de Guzzle](https://docs.guzzlephp.org/en/stable/handlers-and-middleware.html) para manipular la solicitud saliente o inspeccionar la respuesta entrante. Para manipular la solicitud saliente, registra un middleware de Guzzle mediante el método `withRequestMiddleware`:
+Como el cliente HTTP de Laravel se basa en Guzzle, puedes aprovechar el [Middleware de Guzzle](https://docs.guzzlephp.org/en/stable/handlers-and-middleware.html) para manipular la solicitud saliente o inspeccionar la respuesta entrante. Para manipular la solicitud saliente, registra un middleware de Guzzle mediante el método `withRequestMiddleware`:
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -528,7 +528,7 @@ return $responses[0]->ok() &&
        $responses[2]->ok();
 ```
 
-Como puedes ver, se puede acceder a cada instancia de respuesta según el orden en que se agregó al grupo. Si lo deseas, puedes nombrar las solicitudes usando el método `as`, que te permite acceder a las respuestas correspondientes por nombre:
+Como puedes ver, puedes acceder a cada instancia de respuesta según el orden en que se agregó la solicitud correspondiente al grupo. Si lo deseas, puedes nombrar las solicitudes usando el método `as`, que te permite acceder a las respuestas correspondientes por nombre:
 
 ```php
 use Illuminate\Http\Client\Pool;
@@ -551,7 +551,7 @@ $responses = Http::pool(fn (Pool $pool) => [
 ], concurrency: 5);
 ```
 
-Si una solicitud agrupada falla a nivel de conexión (por ejemplo, un tiempo de espera agotado o un fallo de DNS), la entrada correspondiente en el arreglo `$responses` será una instancia de `Illuminate\Http\Client\ConnectionException` en lugar de una instancia de `Response`:
+Si una solicitud agrupada falla a nivel de conexión (por ejemplo, porque se agote el tiempo de espera o falle el DNS), la entrada correspondiente en el arreglo `$responses` será una instancia de `Illuminate\Http\Client\ConnectionException` en lugar de una instancia de `Response`:
 
 ```php
 foreach ($responses as $response) {
@@ -622,7 +622,7 @@ $responses = Http::batch(fn (Batch $batch) => [
 ])->send();
 ```
 
-Después de que un `batch` haya comenzado al llamarse al método `send`, no puedes agregarle nuevas solicitudes. Intentarlo dará lugar a que se lance una excepción `Illuminate\Http\Client\BatchInProgressException`.
+Después de que un `batch` haya comenzado al llamar al método `send`, no puedes agregarle nuevas solicitudes. Intentarlo dará lugar a que se lance una excepción `Illuminate\Http\Client\BatchInProgressException`.
 
 La concurrencia máxima del lote de solicitudes se puede controlar mediante el método `concurrency`. Este valor determina el número máximo de solicitudes HTTP que pueden estar en curso simultáneamente mientras se procesa el lote de solicitudes:
 
@@ -657,7 +657,7 @@ $batch->finished();
 $batch->hasFailures();
 ```
 <a name="deferring-batches"></a>
-#### Diferir lotes
+#### Aplazar lotes
 
 Cuando se invoca el método `defer`, el lote de solicitudes no se ejecuta de inmediato. En cambio, Laravel ejecutará el lote después de que la respuesta HTTP de la solicitud actual de la aplicación se haya enviado al usuario, manteniendo tu aplicación rápida y receptiva:
 
@@ -722,7 +722,7 @@ $response = Http::post(/* ... */);
 <a name="faking-specific-urls"></a>
 #### Falsificar URL específicas
 
-Alternativamente, puedes pasar un arreglo al método `fake`. Las claves del arreglo deben representar patrones de URL que deseas falsificar y sus respuestas asociadas. El carácter `*` se puede usar como carácter comodín. Puedes usar el método `response` de la fachada `Http` para construir respuestas falsificadas / simuladas para estos puntos finales:
+Alternativamente, puedes pasar un arreglo al método `fake`. Las claves del arreglo deben representar patrones de URL que deseas simular y sus respuestas asociadas. El carácter `*` se puede usar como comodín. Puedes usar el método `response` de la fachada `Http` para crear respuestas simuladas para estos endpoints:
 
 ```php
 Http::fake([
@@ -734,7 +734,7 @@ Http::fake([
 ]);
 ```
 
-Cualquier solicitud realizada a URL que no hayan sido falsificadas se ejecutará realmente. Si deseas especificar un patrón de URL de reserva que falsificará todas las URL no coincidentes, puedes usar un solo carácter `*`:
+Cualquier solicitud realizada a una URL que no se haya falsificado se ejecutará realmente. Si deseas especificar un patrón de URL de reserva que falsificará todas las URL no coincidentes, puedes usar un solo carácter `*`:
 
 ```php
 Http::fake([
@@ -746,7 +746,7 @@ Http::fake([
 ]);
 ```
 
-Por conveniencia, se pueden generar respuestas sencillas de cadena, JSON y vacías proporcionando una cadena, un arreglo o un entero como respuesta:
+Por conveniencia, se pueden generar respuestas simples de tipo cadena, JSON y vacías proporcionando una cadena, un arreglo o un entero como respuesta:
 
 ```php
 Http::fake([
@@ -815,7 +815,7 @@ Http::fakeSequence()
 <a name="fake-callback"></a>
 #### Función de devolución de llamada de falsificación
 
-Si requieres una lógica más complicada para determinar qué respuestas devolver para ciertos puntos finales, puedes pasar una función anónima (closure) al método `fake`. Esta función anónima recibirá una instancia de `Illuminate\Http\Client\Request` y debe devolver una instancia de respuesta. Dentro de tu función anónima, puedes realizar la lógica que sea necesaria para determinar qué tipo de respuesta devolver:
+Si requieres una lógica más complicada para determinar qué respuestas devolver para ciertos endpoints, puedes pasar una función anónima (closure) al método `fake`. Esta función anónima recibirá una instancia de `Illuminate\Http\Client\Request` y debe devolver una instancia de respuesta. Dentro de tu función anónima, puedes realizar la lógica que sea necesaria para determinar qué tipo de respuesta devolver:
 
 ```php
 use Illuminate\Http\Client\Request;
@@ -830,7 +830,7 @@ Http::fake(function (Request $request) {
 
 Al falsificar respuestas, es posible que ocasionalmente desees inspeccionar las solicitudes que recibe el cliente para asegurarte de que tu aplicación envía los datos o encabezados correctos. Puedes lograrlo llamando al método `Http::assertSent` después de llamar a `Http::fake`.
 
-El método `assertSent` acepta una función anónima (closure) que recibirá una instancia de `Illuminate\Http\Client\Request` y debe devolver un valor booleano que indique si la solicitud coincide con tus expectativas. Para que la prueba pase, al menos una solicitud debe haberse emitido coincidiendo con las expectativas indicadas:
+El método `assertSent` acepta una función anónima (closure) que recibirá una instancia de `Illuminate\Http\Client\Request` y debe devolver un valor booleano que indique si la solicitud coincide con tus expectativas. Para que la prueba pase, se debe haber enviado al menos una solicitud que coincida con las expectativas indicadas:
 
 ```php
 use Illuminate\Http\Client\Request;
@@ -888,7 +888,7 @@ Http::assertNothingSent();
 ```
 
 <a name="recording-requests-and-responses"></a>
-#### Registrar solicitudes / respuestas
+#### Registrar solicitudes/respuestas
 
 Puedes usar el método `recorded` para recopilar todas las solicitudes y sus respuestas correspondientes. El método `recorded` devuelve una colección de arreglos que contiene instancias de `Illuminate\Http\Client\Request` y `Illuminate\Http\Client\Response`:
 
@@ -970,7 +970,7 @@ Http::get('https://laravel.com');
 
 Laravel dispara tres eventos durante el proceso de envío de solicitudes HTTP. El evento `RequestSending` se dispara antes de que se envíe una solicitud, mientras que el evento `ResponseReceived` se dispara después de que se reciba una respuesta para una solicitud dada. El evento `ConnectionFailed` se dispara si no se recibe ninguna respuesta para una solicitud dada.
 
-Los eventos `RequestSending` y `ConnectionFailed` contienen ambos una propiedad pública `$request` que puedes usar para inspeccionar la instancia de `Illuminate\Http\Client\Request`. Del mismo modo, el evento `ResponseReceived` contiene una propiedad `$request` y también una propiedad `$response` que se puede usar para inspeccionar la instancia de `Illuminate\Http\Client\Response`. Puedes crear [escuchadores de eventos](/docs/{{version}}/events) para estos eventos dentro de tu aplicación:
+Ambos eventos, `RequestSending` y `ConnectionFailed`, contienen una propiedad pública `$request` que puedes usar para inspeccionar la instancia de `Illuminate\Http\Client\Request`. Del mismo modo, el evento `ResponseReceived` contiene una propiedad `$request` y también una propiedad `$response` que se puede usar para inspeccionar la instancia de `Illuminate\Http\Client\Response`. Puedes crear [escuchadores de eventos](/docs/{{version}}/events) para estos eventos dentro de tu aplicación:
 
 ```php
 use Illuminate\Http\Client\Events\RequestSending;

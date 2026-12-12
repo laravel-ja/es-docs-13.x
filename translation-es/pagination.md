@@ -108,7 +108,7 @@ $users = User::where('votes', '>', 100)->cursorPaginate(15);
 <a name="multiple-paginator-instances-per-page"></a>
 #### Varias instancias de paginador por página
 
-A veces es posible que necesites representar dos paginadores separados en una sola pantalla que renderiza tu aplicación. Sin embargo, si ambas instancias del paginador utilizan el parámetro de cadena de consulta `page` para almacenar la página actual, los dos paginadores entrarán en conflicto. Para resolver este conflicto, puedes pasar el nombre del parámetro de cadena de consulta que deseas utilizar para almacenar la página actual del paginador mediante el tercer argumento proporcionado a los métodos `paginate`, `simplePaginate` y `cursorPaginate`:
+A veces quizá necesites mostrar dos paginadores distintos en una misma pantalla de tu aplicación. Sin embargo, si ambas instancias utilizan el parámetro de cadena de consulta `page` para guardar la página actual, entrarán en conflicto. Para resolverlo, puedes pasar el nombre del parámetro de cadena de consulta que quieres usar para guardar la página actual del paginador como tercer argumento de los métodos `paginate`, `simplePaginate` y `cursorPaginate`:
 
 ```php
 use App\Models\User;
@@ -123,7 +123,7 @@ $users = User::where('votes', '>', 100)->paginate(
 
 Aunque `paginate` y `simplePaginate` crean consultas utilizando la cláusula SQL "offset", la paginación por cursor funciona construyendo cláusulas "where" que comparan los valores de las columnas ordenadas contenidas en la consulta, ofreciendo el rendimiento de base de datos más eficiente disponible entre todos los métodos de paginación de Laravel. Este método de paginación es especialmente adecuado para conjuntos de datos grandes e interfaces de usuario de desplazamiento "infinito".
 
-A diferencia de la paginación basada en offset, que incluye un número de página en la cadena de consulta de las URL generadas por el paginador, la paginación basada en cursor coloca una cadena de "cursor" en la cadena de consulta. El cursor es una cadena codificada que contiene la ubicación desde la que la siguiente consulta paginada debe empezar a paginar y la dirección en la que debe paginar:
+A diferencia de la paginación basada en offset, que incluye un número de página en la cadena de consulta de las URL generadas por el paginador, la paginación basada en cursor coloca una cadena de "cursor" en la cadena de consulta. El cursor es una cadena codificada que contiene la ubicación desde la que debe comenzar la siguiente consulta paginada y la dirección en la que debe paginar:
 
 ```text
 http://localhost/users?cursor=eyJpZCI6MTUsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0
@@ -257,7 +257,7 @@ Cuando el paginador muestra los enlaces de paginación, se muestra el número de
 <a name="converting-results-to-json"></a>
 ### Conversión de resultados a JSON
 
-Las clases del paginador de Laravel implementan el contrato de la interfaz `Illuminate\Contracts\Support\Jsonable` y exponen el método `toJson`, por lo que es muy fácil convertir tus resultados de paginación a JSON. También puedes convertir una instancia del paginador a JSON devolviéndola desde una ruta o una acción del controlador:
+Las clases de paginador de Laravel implementan el contrato `Illuminate\Contracts\Support\Jsonable` y exponen el método `toJson`, por lo que es muy fácil convertir los resultados de paginación a JSON. También puedes convertir una instancia del paginador a JSON devolviéndola desde una ruta o una acción del controlador:
 
 ```php
 use App\Models\User;
@@ -267,7 +267,7 @@ Route::get('/users', function () {
 });
 ```
 
-El JSON del paginador incluirá información meta como `total`, `current_page`, `last_page` y más. Los registros de resultados están disponibles mediante la clave `data` en el arreglo JSON. Aquí tienes un ejemplo del JSON creado al devolver una instancia del paginador desde una ruta:
+El JSON del paginador incluirá metadatos como `total`, `current_page`, `last_page` y más. Los registros de resultados están disponibles mediante la clave `data` en el arreglo JSON. Aquí tienes un ejemplo del JSON creado al devolver una instancia del paginador desde una ruta:
 
 ```json
 {
@@ -366,11 +366,11 @@ Cada instancia del paginador proporciona información adicional de paginación m
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `$paginator->count()` | Obtener el número de elementos de la página actual. |
 | `$paginator->currentPage()` | Obtener el número de la página actual. |
-| `$paginator->firstItem()` | Obtener el número de resultado del primer elemento de los resultados. |
+| `$paginator->firstItem()` | Obtener el número del primer resultado de la lista. |
 | `$paginator->getOptions()` | Obtener las opciones del paginador. |
 | `$paginator->getUrlRange($start, $end)` | Crear un rango de URL de paginación. |
 | `$paginator->hasPages()` | Determinar si hay suficientes elementos para dividirlos en varias páginas. |
-| `$paginator->hasMorePages()` | Determinar si hay más elementos en el almacén de datos. |
+| `$paginator->hasMorePages()` | Determinar si hay más elementos en el conjunto de datos. |
 | `$paginator->items()` | Obtener los elementos de la página actual. |
 | `$paginator->lastItem()` | Obtener el número de resultado del último elemento de los resultados. |
 | `$paginator->lastPage()` | Obtener el número de página de la última página disponible. (No disponible al utilizar `simplePaginate`). |

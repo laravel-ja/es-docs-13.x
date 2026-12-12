@@ -14,7 +14,7 @@
     - [Ciclo de vida de la solicitud](/docs/{{version}}/lifecycle)
     - [Contenedor de servicios](/docs/{{version}}/container)
     - [Proveedores de servicios](/docs/{{version}}/providers)
-    - [Facades](/docs/{{version}}/facades)
+    - [Fachadas](/docs/{{version}}/facades)
 - ## Lo básico
     - [Enrutamiento](/docs/{{version}}/routing)
     - [Middleware](/docs/{{version}}/middleware)
@@ -49,7 +49,7 @@
     - [Desarrollo de paquetes](/docs/{{version}}/packages)
     - [Procesos](/docs/{{version}}/processes)
     - [Colas](/docs/{{version}}/queues)
-    - [Limitación de tasa](/docs/{{version}}/rate-limiting)
+    - [Limitación de velocidad](/docs/{{version}}/rate-limiting)
     - [Búsqueda](/docs/{{version}}/search)
     - [Cadenas de texto](/docs/{{version}}/strings)
     - [Programación de tareas](/docs/{{version}}/scheduling)
@@ -75,7 +75,7 @@
     - [Mutadores / Casts](/docs/{{version}}/eloquent-mutators)
     - [Recursos de API](/docs/{{version}}/eloquent-resources)
     - [Serialización](/docs/{{version}}/eloquent-serialization)
-    - [Factories](/docs/{{version}}/eloquent-factories)
+    - [Fábricas](/docs/{{version}}/eloquent-factories)
 - ## IA
     - [SDK de IA](/docs/{{version}}/ai-sdk)
     - [MCP](/docs/{{version}}/mcp)

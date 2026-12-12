@@ -179,7 +179,7 @@ public function boot(): void
 ```
 
 > [!WARNING]
-> Las columnas `expires_at` de las tablas de la base de datos de Passport son de solo lectura y tienen fines únicamente de visualización. Al emitir tokens, Passport almacena la información de caducidad dentro de los tokens firmados y cifrados. Si necesita invalidar un token, debe [revocarlo](#revoking-tokens).
+> Las columnas `expires_at` de las tablas de la base de datos de Passport son de solo lectura y tienen únicamente fines de visualización. Al emitir tokens, Passport almacena la información de caducidad dentro de los tokens firmados y cifrados. Si necesita invalidar un token, debe [revocarlo](#revoking-tokens).
 
 <a name="overriding-default-models"></a>
 ### Personalización de los modelos predeterminados
@@ -221,7 +221,7 @@ public function boot(): void
 <a name="overriding-routes"></a>
 ### Personalización de las rutas
 
-En ocasiones puede desear personalizar las rutas definidas por Passport. Para lograrlo, primero debe ignorar las rutas registradas por Passport agregando `Passport::ignoreRoutes` al método `register` de `AppServiceProvider` de su aplicación:
+En ocasiones puede desear personalizar las rutas definidas por Passport. Para lograrlo, primero debe ignorar las rutas registradas por Passport llamando a `Passport::ignoreRoutes` desde el método `register` de `AppServiceProvider` de su aplicación:
 
 ```php
 use Laravel\Passport\Passport;
@@ -286,7 +286,7 @@ Passport definirá automáticamente la ruta `/oauth/authorize` que devuelve esta
 <a name="managing-clients"></a>
 ### Gestión de clientes
 
-Los desarrolladores que construyen aplicaciones que necesitan interactuar con la API de su aplicación deberán registrar su aplicación en la suya creando un «cliente». Normalmente, esto consiste en proporcionar el nombre de su aplicación y una URI a la que su aplicación pueda redirigir después de que los usuarios aprueben su solicitud de autorización.
+Los desarrolladores que construyan aplicaciones que necesiten interactuar con la API de su aplicación deberán registrar esas aplicaciones en la aplicación Laravel mediante la creación de un «cliente». Normalmente, esto consiste en proporcionar el nombre de su aplicación y una URI a la que su aplicación pueda redirigir después de que los usuarios aprueben su solicitud de autorización.
 
 <a name="managing-first-party-clients"></a>
 #### Clientes propios
@@ -605,7 +605,7 @@ Route::get('/redirect', function (Request $request) {
 
 Si el usuario aprueba la solicitud de autorización, será redirigido de vuelta a la aplicación consumidora. El consumidor debería verificar el parámetro `state` comparándolo con el valor almacenado antes de la redirección, como en la concesión de código de autorización estándar.
 
-Si el parámetro state coincide, el consumidor debería emitir una solicitud `POST` a su aplicación para solicitar un token de acceso. La solicitud debería incluir el código de autorización emitido por su aplicación cuando el usuario aprobó la solicitud de autorización junto con el code verifier generado originalmente:
+Si el parámetro state coincide, el consumidor debería emitir una solicitud `POST` a su aplicación para solicitar un token de acceso. La solicitud debería incluir el código de autorización emitido por su aplicación cuando el usuario aprobó la solicitud de autorización junto con el código verificador generado originalmente:
 
 ```php
 use Illuminate\Http\Request;
@@ -636,7 +636,7 @@ Route::get('/callback', function (Request $request) {
 <a name="device-authorization-grant"></a>
 ## Concesión de autorización por dispositivo
 
-La concesión de autorización por dispositivo OAuth2 permite a los dispositivos sin explorador o con entrada limitada, como televisores y consolas de videojuegos, obtener un token de acceso intercambiando un «código de dispositivo». Al utilizar el flujo por dispositivo, el cliente del dispositivo indicará al usuario que utilice un dispositivo secundario, como una computadora o un teléfono inteligente, y se conecte a su servidor, donde introducirá el «código de usuario» proporcionado y podrá aprobar o denegar la solicitud de acceso.
+La concesión de autorización por dispositivo OAuth2 permite a los dispositivos sin navegador o con entrada limitada, como televisores y consolas de videojuegos, obtener un token de acceso intercambiando un «código de dispositivo». Al utilizar el flujo por dispositivo, el cliente del dispositivo indicará al usuario que utilice un dispositivo secundario, como una computadora o un teléfono inteligente, y se conecte a su servidor, donde introducirá el «código de usuario» proporcionado y podrá aprobar o denegar la solicitud de acceso.
 
 Para empezar, necesitamos indicar a Passport cómo devolver nuestras vistas de «código de usuario» y de «autorización».
 
@@ -975,7 +975,7 @@ Route::get('/orders', function (Request $request) {
 ```
 
 > [!WARNING]
-> El [servidor OAuth2 subyacente](https://oauth2.thephpleague.com/database-setup/#:~:text=Please%20note%20that,the%20bearer%20token.) establece la reclamación `sub` del token en el identificador del cliente para los tokens de credenciales de cliente. De manera predeterminada, Passport utiliza UUID para los clientes, por lo que esto no puede entrar en conflicto con la clave principal entera de un usuario. Sin embargo, si ha establecido `Passport::$clientUuids` en `false`, un token de credenciales de cliente podría resolver inadvertidamente un usuario cuyo ID coincida con el ID del cliente. En tales casos, utilizar este middleware no puede garantizar que el token entrante sea un token de credenciales de cliente.
+> El [servidor OAuth2 subyacente](https://oauth2.thephpleague.com/database-setup/#:~:text=Please%20note%20that,the%20bearer%20token.) establece la reclamación `sub` del token en el identificador del cliente para los tokens de credenciales de cliente. De manera predeterminada, Passport utiliza UUID para los clientes, por lo que esto no puede entrar en conflicto con la clave principal de tipo entero de un usuario. Sin embargo, si ha establecido `Passport::$clientUuids` en `false`, un token de credenciales de cliente podría resolver inadvertidamente un usuario cuyo ID coincida con el ID del cliente. En tales casos, utilizar este middleware no puede garantizar que el token entrante sea un token de credenciales de cliente.
 
 <a name="retrieving-tokens"></a>
 ### Recuperación de tokens
@@ -1020,7 +1020,7 @@ Si su aplicación utiliza más de un [proveedor de usuarios de autenticación](/
 <a name="managing-personal-access-tokens"></a>
 ### Gestión de tokens de acceso personal
 
-Una vez creado un cliente de acceso personal, puede emitir tokens para un usuario determinado utilizando el método `createToken` de la instancia del modelo `App\Models\User`. El método `createToken` acepta el nombre del token como primer argumento y una matriz opcional de [ámbitos](#token-scopes) como segundo argumento:
+Una vez creado un cliente de acceso personal, puede emitir tokens para un usuario determinado utilizando el método `createToken` de la instancia del modelo `App\Models\User`. El método `createToken` acepta el nombre del token como primer argumento y un arreglo opcional de [ámbitos](#token-scopes) como segundo argumento:
 
 ```php
 use App\Models\User;
@@ -1218,7 +1218,7 @@ Route::get('/orders', function () {
 <a name="scope-attributes"></a>
 #### Atributos de ámbito
 
-Si su aplicación utiliza [atributos de middleware de controlador](/docs/{{version}}/controllers#middleware-attributes), puede utilizar el atributo `Laravel\Passport\Attributes\AuthorizeToken` como un acceso directo conveniente para el middleware de ámbitos de Passport:
+Si su aplicación utiliza [atributos de middleware de controlador](/docs/{{version}}/controllers#middleware-attributes), puede utilizar el atributo `Laravel\Passport\Attributes\AuthorizeToken` como un atajo cómodo para el middleware de ámbitos de Passport:
 
 ```php
 <?php
@@ -1295,7 +1295,7 @@ Passport::hasScope('orders:create');
 
 Al crear una API, puede ser extremadamente útil poder consumir su propia API desde su aplicación JavaScript. Este enfoque para el desarrollo de API permite a su propia aplicación consumir la misma API que comparte con el mundo. La misma API puede ser consumida por su aplicación web, aplicaciones móviles, aplicaciones de terceros y cualquier SDK que pueda publicar en diversos gestores de paquetes.
 
-Normalmente, si desea consumir su API desde su aplicación JavaScript, necesitaría enviar manualmente un token de acceso a la aplicación y pasarlo con cada solicitud a su aplicación. Sin embargo, Passport incluye un middleware que puede encargarse de esto por usted. Solo necesita agregar el middleware `CreateFreshApiToken` al grupo de middleware `web` en el archivo `bootstrap/app.php` de su aplicación:
+Normalmente, si desea consumir su API desde su aplicación JavaScript, necesita enviar manualmente un token de acceso a la aplicación y pasarlo con cada solicitud a su aplicación. Sin embargo, Passport incluye un middleware que puede encargarse de esto por usted. Solo necesita agregar el middleware `CreateFreshApiToken` al grupo de middleware `web` en el archivo `bootstrap/app.php` de su aplicación:
 
 ```php
 use Laravel\Passport\Http\Middleware\CreateFreshApiToken;
@@ -1310,7 +1310,7 @@ use Laravel\Passport\Http\Middleware\CreateFreshApiToken;
 > [!WARNING]
 > Debe asegurarse de que el middleware `CreateFreshApiToken` sea el último middleware enumerado en su pila de middleware.
 
-Este middleware adjuntará una cookie `laravel_token` a sus respuestas salientes. Esta cookie contiene un JWT cifrado que Passport utilizará para autenticar las solicitudes de API de su aplicación JavaScript. El JWT tiene una vida útil igual al valor de configuración `session.lifetime`. Ahora, como el explorador enviará automáticamente la cookie con todas las solicitudes posteriores, puede realizar solicitudes a la API de su aplicación sin pasar explícitamente un token de acceso:
+Este middleware adjuntará una cookie `laravel_token` a sus respuestas salientes. Esta cookie contiene un JWT cifrado que Passport utilizará para autenticar las solicitudes de API de su aplicación JavaScript. El JWT tiene una vida útil igual al valor de configuración `session.lifetime`. Ahora, como el navegador enviará automáticamente la cookie con todas las solicitudes posteriores, puede realizar solicitudes a la API de su aplicación sin pasar explícitamente un token de acceso:
 
 ```js
 axios.get('/api/user')
@@ -1337,7 +1337,7 @@ public function boot(): void
 <a name="csrf-protection"></a>
 #### Protección CSRF
 
-Al utilizar este método de autenticación, deberá asegurarse de que sus solicitudes incluyan un encabezado de token CSRF válido. El andamiaje JavaScript predeterminado de Laravel incluido con la aplicación esqueleto y todos los kits de inicio incluye una instancia de [Axios](https://github.com/axios/axios), que utilizará automáticamente el valor cifrado de la cookie `XSRF-TOKEN` para enviar un encabezado `X-XSRF-TOKEN` en las solicitudes del mismo origen.
+Al utilizar este método de autenticación, deberá asegurarse de que sus solicitudes incluyan un encabezado de token CSRF válido. La estructura JavaScript predeterminada de Laravel incluida con la aplicación esqueleto y todos los kits de inicio incluye una instancia de [Axios](https://github.com/axios/axios), que utilizará automáticamente el valor cifrado de la cookie `XSRF-TOKEN` para enviar un encabezado `X-XSRF-TOKEN` en las solicitudes del mismo origen.
 
 > [!NOTE]
 > Si elige enviar el encabezado `X-CSRF-TOKEN` en lugar de `X-XSRF-TOKEN`, deberá utilizar el token sin cifrar proporcionado por `csrf_token()`.

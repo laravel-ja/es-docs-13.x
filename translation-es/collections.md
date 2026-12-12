@@ -14,7 +14,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-La clase `Illuminate\Support\Collection` proporciona un envoltorio fluido y práctico para trabajar con arreglos de datos. Por ejemplo, observa el siguiente código. Usaremos el helper `collect` para crear una nueva instancia de colección a partir del arreglo, ejecutar la función `strtoupper` en cada elemento y luego eliminar todos los elementos vacíos:
+La clase `Illuminate\Support\Collection` proporciona un envoltorio fluido y práctico para trabajar con arreglos de datos. Por ejemplo, observa el siguiente código. Usaremos la función auxiliar `collect` para crear una nueva instancia de colección a partir del arreglo, ejecutar la función `strtoupper` en cada elemento y luego eliminar todos los elementos vacíos:
 
 ```php
 $collection = collect(['Taylor', 'Abigail', null])->map(function (?string $name) {
@@ -24,7 +24,7 @@ $collection = collect(['Taylor', 'Abigail', null])->map(function (?string $name)
 });
 ```
 
-Como puedes ver, la clase `Collection` te permite encadenar sus métodos para realizar la asignación y la reducción fluidas del arreglo subyacente. En general, las colecciones son inmutables, es decir, cada método de `Collection` devuelve una instancia de `Collection` completamente nueva.
+Como puedes ver, la clase `Collection` te permite encadenar sus métodos para realizar el mapeo y la reducción fluidos del arreglo subyacente. En general, las colecciones son inmutables, es decir, cada método de `Collection` devuelve una instancia de `Collection` completamente nueva.
 
 <a name="creating-collections"></a>
 ### Creación de colecciones
@@ -89,7 +89,7 @@ $translated = $collection->toLocale('es');
 <a name="available-methods"></a>
 ## Métodos disponibles
 
-En la mayoría de la documentación restante sobre colecciones, discutiremos cada método disponible en la clase `Collection`. Recuerda que todos estos métodos se pueden encadenar para manipular fluidamente el arreglo subyacente. Además, casi todos los métodos devuelven una nueva instancia de `Collection`, lo que te permite conservar la copia original de la colección cuando sea necesario:
+En la mayoría de la documentación restante sobre colecciones, analizaremos cada método disponible en la clase `Collection`. Recuerda que todos estos métodos se pueden encadenar para manipular fluidamente el arreglo subyacente. Además, casi todos los métodos devuelven una nueva instancia de `Collection`, lo que te permite conservar la copia original de la colección cuando sea necesario:
 
 <style>
     .collection-method-list > p {
@@ -392,7 +392,7 @@ $chunks->all();
 // [[1, 2, 3, 4], [5, 6, 7]]
 ```
 
-Este método es especialmente útil en las [vistas](/docs/{{version}}/views) al trabajar con un sistema de rejilla como [Bootstrap](https://getbootstrap.com/docs/5.3/layout/grid/). Por ejemplo, imagina que tienes una colección de modelos de [Eloquent](/docs/{{version}}/eloquent) que deseas mostrar en una rejilla:
+Este método es especialmente útil en las [vistas](/docs/{{version}}/views) al trabajar con un sistema de cuadrícula como [Bootstrap](https://getbootstrap.com/docs/5.3/layout/grid/). Por ejemplo, imagina que tienes una colección de modelos de [Eloquent](/docs/{{version}}/eloquent) que deseas mostrar en una cuadrícula:
 
 ```blade
 @foreach ($products->chunk(3) as $chunk)
@@ -1126,7 +1126,7 @@ $collection->firstWhere('age', '>=', 18);
 // ['name' => 'Diego', 'age' => 23]
 ```
 
-Al igual que el método [where](#method-where), puedes pasar un argumento al método `firstWhere`. En este escenario, el método `firstWhere` devolverá el primer elemento cuyo valor de clave sea «truthy»:
+Al igual que el método [where](#method-where), puedes pasar un argumento al método `firstWhere`. En este escenario, el método `firstWhere` devolverá el primer elemento cuyo valor de clave sea verdadero («truthy»):
 
 ```php
 $collection->firstWhere('age');
@@ -2066,7 +2066,7 @@ $users = collect([
 <a name="method-nth"></a>
 #### `nth()` {.collection-method}
 
-El método `nth` crea una nueva colección que consiste en cada enésimo elemento:
+El método `nth` crea una nueva colección que contiene cada enésimo elemento:
 
 ```php
 $collection = collect(['a', 'b', 'c', 'd', 'e', 'f']);
@@ -2622,7 +2622,7 @@ $replaced->all();
 <a name="method-replacerecursive"></a>
 #### `replaceRecursive()` {.collection-method}
 
-El método `replaceRecursive` se comporta de manera similar a `replace`, pero recurrirá en los arreglos y aplicará el mismo proceso de reemplazo a los valores internos:
+El método `replaceRecursive` se comporta de manera similar a `replace`, pero recorrerá los arreglos y aplicará el mismo proceso de reemplazo a los valores internos:
 
 ```php
 $collection = collect([
@@ -3893,7 +3893,7 @@ $filtered->all();
 <a name="method-wherein"></a>
 #### `whereIn()` {.collection-method}
 
-El método `whereIn` elimina de la colección los elementos que no tengan un valor de elemento especificado contenido dentro del arreglo dado:
+El método `whereIn` elimina de la colección los elementos cuyo valor no esté contenido en el arreglo dado:
 
 ```php
 $collection = collect([
@@ -3973,7 +3973,7 @@ $filtered->all();
 <a name="method-wherenotin"></a>
 #### `whereNotIn()` {.collection-method}
 
-El método `whereNotIn` elimina de la colección los elementos que tengan un valor de elemento especificado contenido dentro del arreglo dado:
+El método `whereNotIn` elimina de la colección los elementos cuyo valor esté contenido en el arreglo dado:
 
 ```php
 $collection = collect([

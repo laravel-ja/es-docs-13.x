@@ -11,7 +11,7 @@
 
 Los "contratos" de Laravel son un conjunto de interfaces que definen los servicios principales que proporciona el framework. Por ejemplo, un contrato `Illuminate\Contracts\Queue\Queue` define los métodos necesarios para poner trabajos en cola, mientras que el contrato `Illuminate\Contracts\Mail\Mailer` define los métodos necesarios para enviar correos electrónicos.
 
-Cada contrato tiene una implementación correspondiente proporcionada por el framework. Por ejemplo, Laravel proporciona una implementación de cola con una variedad de drivers, y una implementación de correo impulsada por [Symfony Mailer](https://symfony.com/doc/current/mailer.html).
+Cada contrato tiene una implementación correspondiente proporcionada por el framework. Por ejemplo, Laravel proporciona una implementación de cola con una variedad de drivers, y una implementación de correo basada en [Symfony Mailer](https://symfony.com/doc/current/mailer.html).
 
 Todos los contratos de Laravel se encuentran en [su propio repositorio de GitHub](https://github.com/illuminate/contracts). Esto proporciona un punto de referencia rápido para todos los contratos disponibles, así como un paquete único y desacoplado que se puede utilizar al crear paquetes que interactúan con los servicios de Laravel.
 
@@ -25,16 +25,16 @@ A diferencia de las fachadas, que no es necesario declarar en el constructor de 
 <a name="when-to-use-contracts"></a>
 ## Cuándo usar contratos
 
-La decisión de usar contratos o fachadas dependerá del gusto personal y del gusto del equipo de desarrollo. Tanto los contratos como las fachadas se pueden usar para crear aplicaciones de Laravel robustas y bien probadas. Los contratos y las fachadas no son mutuamente excluyentes. Algunas partes de las aplicaciones pueden usar fachadas, mientras que otras dependen de contratos. Siempre que se mantengan enfocadas las responsabilidades de cada clase, se notarán muy pocas diferencias prácticas entre usar contratos y fachadas.
+La decisión de usar contratos o fachadas dependerá de las preferencias personales y de las del equipo de desarrollo. Tanto los contratos como las fachadas se pueden usar para crear aplicaciones de Laravel robustas y bien probadas. Los contratos y las fachadas no son mutuamente excluyentes. Algunas partes de las aplicaciones pueden usar fachadas, mientras que otras dependen de contratos. Siempre que se mantengan enfocadas las responsabilidades de cada clase, se notarán muy pocas diferencias prácticas entre usar contratos y fachadas.
 
-En general, la mayoría de las aplicaciones pueden usar fachadas sin problemas durante el desarrollo. Si se está creando un paquete que se integra con múltiples frameworks de PHP, se puede desear usar el paquete `illuminate/contracts` para definir la integración con los servicios de Laravel sin necesidad de requerir las implementaciones concretas de Laravel en el archivo `composer.json` del paquete.
+En general, la mayoría de las aplicaciones pueden usar fachadas sin problemas durante el desarrollo. Si se está creando un paquete que se integra con múltiples frameworks de PHP, es posible que se desee usar el paquete `illuminate/contracts` para definir la integración con los servicios de Laravel sin necesidad de requerir las implementaciones concretas de Laravel en el archivo `composer.json` del paquete.
 
 <a name="how-to-use-contracts"></a>
 ## Cómo usar contratos
 
 Entonces, ¿cómo se obtiene una implementación de un contrato? En realidad, es bastante sencillo.
 
-Muchos tipos de clases en Laravel se resuelven a través del [contenedor de servicios](/docs/{{version}}/container), incluidos los controladores, los escuchadores de eventos, el middleware, los trabajos en cola e incluso los cierres de ruta. Por lo tanto, para obtener una implementación de un contrato, basta con "indicar el tipo" de la interfaz en el constructor de la clase que se está resolviendo.
+Muchos tipos de clases en Laravel se resuelven a través del [contenedor de servicios](/docs/{{version}}/container), incluidos los controladores, los escuchadores de eventos, el middleware, los trabajos en cola e incluso los closures de ruta. Por lo tanto, para obtener una implementación de un contrato, basta con "indicar el tipo" de la interfaz en el constructor de la clase que se está resolviendo.
 
 Por ejemplo, vea este escuchador de eventos:
 

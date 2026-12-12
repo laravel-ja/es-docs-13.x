@@ -16,7 +16,7 @@
 ## Introducción
 
 > [!NOTE]
-> De forma predeterminada, el esqueleto de la aplicación de Laravel no incluye el directorio `lang`. Si se desean personalizar los archivos de idioma de Laravel, se pueden publicar mediante el comando de Artisan `lang:publish`.
+> De forma predeterminada, el esqueleto de la aplicación de Laravel no incluye el directorio `lang`. Si se desean personalizar los archivos de idioma de Laravel, se pueden publicar mediante el comando Artisan `lang:publish`.
 
 Las funciones de localización de Laravel proporcionan una forma práctica de recuperar cadenas en varios idiomas, lo que permite admitir fácilmente varios idiomas dentro de la aplicación.
 
@@ -98,7 +98,7 @@ if (App::isLocale('en')) {
 
 <div class="code-list-no-flex-break">
 
-Se puede indicar al "pluralizador" de Laravel, que Eloquent y otras partes del framework utilizan para convertir cadenas en singular a cadenas en plural, que utilice un idioma distinto del inglés. Esto se puede lograr invocando el método `useLanguage` dentro del método `boot` de uno de los proveedores de servicios de la aplicación. Los idiomas admitidos actualmente por el pluralizador son: `french`, `norwegian-bokmal`, `portuguese`, `spanish` y `turkish`:
+Se puede indicar al "pluralizador" de Laravel, que Eloquent y otras partes del framework utilizan para convertir cadenas en singular en cadenas en plural, que utilice un idioma distinto del inglés. Esto se puede lograr invocando el método `useLanguage` dentro del método `boot` de uno de los proveedores de servicios de la aplicación. Los idiomas admitidos actualmente por el pluralizador son: `french`, `norwegian-bokmal`, `portuguese`, `spanish` y `turkish`:
 
 </div>
 
@@ -135,7 +135,7 @@ Normalmente, las cadenas de traducción se almacenan en archivos dentro del dire
         messages.php
 ```
 
-Todos los archivos de idioma devuelven una matriz de cadenas con claves. Por ejemplo:
+Todos los archivos de idioma devuelven un arreglo de cadenas con claves. Por ejemplo:
 
 ```php
 <?php
@@ -201,7 +201,7 @@ Si se desea, se pueden definir marcadores de posición en las cadenas de traducc
 'welcome' => 'Welcome, :name',
 ```
 
-Para reemplazar los marcadores de posición al recuperar una cadena de traducción, se puede pasar una matriz de reemplazos como segundo argumento a la función `__`:
+Para reemplazar los marcadores de posición al recuperar una cadena de traducción, se puede pasar un arreglo de reemplazos como segundo argumento a la función `__`:
 
 ```php
 echo __('messages.welcome', ['name' => 'dayle']);
@@ -217,9 +217,9 @@ Si el marcador de posición contiene todas las letras en mayúscula, o solo tien
 <a name="object-replacement-formatting"></a>
 #### Formato de reemplazo de objetos
 
-Si se intenta proporcionar un objeto como marcador de posición de traducción, se invocará el método `__toString` del objeto. El método [__toString](https://www.php.net/manual/en/language.oop5.magic.php#object.tostring) es uno de los "métodos mágicos" integrados de PHP. Sin embargo, a veces no se controla el método `__toString` de una clase determinada, como cuando la clase con la que se interactúa pertenece a una biblioteca de terceros.
+Si se intenta proporcionar un objeto como marcador de posición de traducción, se invocará el método `__toString` del objeto. El método [__toString](https://www.php.net/manual/en/language.oop5.magic.php#object.tostring) es uno de los "métodos mágicos" integrados de PHP. Sin embargo, a veces no se tiene control sobre el método `__toString` de una clase determinada, como cuando la clase con la que se interactúa pertenece a una biblioteca de terceros.
 
-En estos casos, Laravel permite registrar un controlador de formato personalizado para ese tipo de objeto en particular. Para lograrlo, se debe invocar el método `stringable` del traductor. El método `stringable` acepta un closure, que debe indicar mediante type-hint el tipo de objeto responsable de formatear. Normalmente, el método `stringable` se debe invocar dentro del método `boot` de la clase `AppServiceProvider` de la aplicación:
+En estos casos, Laravel permite registrar un formateador personalizado para ese tipo de objeto en particular. Para lograrlo, se debe invocar el método `stringable` del traductor. El método `stringable` acepta un closure, que debe declarar el tipo de objeto responsable de formatear. Normalmente, el método `stringable` se debe invocar dentro del método `boot` de la clase `AppServiceProvider` de la aplicación:
 
 ```php
 use Illuminate\Support\Facades\Lang;
@@ -259,7 +259,7 @@ Incluso se pueden crear reglas de pluralización más complejas que especifiquen
 'apples' => '{0} There are none|[1,19] There are some|[20,*] There are many',
 ```
 
-Después de definir una cadena de traducción con opciones de pluralización, se puede utilizar la función `trans_choice` para recuperar la línea para un "conteo" determinado. En este ejemplo, como el conteo es mayor que uno, se devuelve la forma en plural de la cadena de traducción:
+Después de definir una cadena de traducción con opciones de pluralización, se puede utilizar la función `trans_choice` para recuperar la cadena correspondiente a un "conteo" determinado. En este ejemplo, como el conteo es mayor que uno, se devuelve la forma en plural de la cadena de traducción:
 
 ```php
 echo trans_choice('messages.apples', 10);

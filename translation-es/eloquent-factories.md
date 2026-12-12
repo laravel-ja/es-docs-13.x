@@ -71,7 +71,7 @@ class UserFactory extends Factory
 
 Como puede ver, en su forma más básica, las fábricas son clases que extienden la clase base de fábrica de Laravel y definen un método `definition`. El método `definition` devuelve el conjunto predeterminado de valores de atributos que deben aplicarse al crear un modelo utilizando la fábrica.
 
-A través del helper `fake`, las fábricas tienen acceso a la biblioteca de PHP [Faker](https://github.com/FakerPHP/Faker), que le permite generar convenientemente diversos tipos de datos aleatorios para pruebas y para la siembra de datos.
+A través de la función auxiliar `fake`, las fábricas tienen acceso a la biblioteca de PHP [Faker](https://github.com/FakerPHP/Faker), que le permite generar convenientemente diversos tipos de datos aleatorios para pruebas y para la siembra de datos.
 
 > [!NOTE]
 > Puede cambiar la configuración regional de Faker de su aplicación actualizando la opción `faker_locale` en su archivo de configuración `config/app.php`.
@@ -93,7 +93,7 @@ La nueva clase de fábrica se ubicará en su directorio `database/factories`.
 <a name="factory-and-model-discovery-conventions"></a>
 #### Convenciones de descubrimiento de modelos y fábricas
 
-Una vez que haya definido sus fábricas, puede utilizar el método estático `factory` que el trait `Illuminate\Database\Eloquent\Factories\HasFactory` proporciona a sus modelos para instanciar una instancia de fábrica para ese modelo.
+Una vez que haya definido sus fábricas, puede utilizar el método estático `factory` que el trait `Illuminate\Database\Eloquent\Factories\HasFactory` proporciona a sus modelos para crear una instancia de fábrica para ese modelo.
 
 El método `factory` del trait `HasFactory` utilizará convenciones para determinar la fábrica adecuada para el modelo al que se asigna el trait. Específicamente, el método buscará una fábrica en el espacio de nombres `Database\Factories` que tenga un nombre de clase coincidente con el nombre del modelo y tenga el sufijo `Factory`. Si estas convenciones no se aplican a su aplicación o fábrica en particular, puede agregar el atributo `UseFactory` al modelo para especificar manualmente la fábrica del modelo:
 
@@ -139,7 +139,7 @@ class FlightFactory extends Factory
 <a name="factory-states"></a>
 ### Estados de fábrica
 
-Los métodos de manipulación de estados le permiten definir modificaciones discretas que pueden aplicarse a sus fábricas de modelos en cualquier combinación. Por ejemplo, su fábrica `Database\Factories\UserFactory` podría contener un método de estado `suspended` que modifica uno de sus valores de atributo predeterminados.
+Los métodos de manipulación de estados le permiten definir modificaciones independientes que pueden aplicarse a sus fábricas de modelos en cualquier combinación. Por ejemplo, su fábrica `Database\Factories\UserFactory` podría contener un método de estado `suspended` que modifica uno de sus valores de atributo predeterminados.
 
 Los métodos de transformación de estado normalmente llaman al método `state` proporcionado por la clase base de fábrica de Laravel. El método `state` acepta un closure que recibirá el arreglo de atributos sin procesar definidos para la fábrica y debe devolver un arreglo de atributos que se modificarán:
 
@@ -228,7 +228,7 @@ public function suspended(): Factory
 <a name="instantiating-models"></a>
 ### Instanciación de modelos
 
-Una vez que haya definido sus fábricas, puede utilizar el método estático `factory` que el trait `Illuminate\Database\Eloquent\Factories\HasFactory` proporciona a sus modelos para instanciar una instancia de fábrica para ese modelo. Echemos un vistazo a algunos ejemplos de creación de modelos. Primero, utilizaremos el método `make` para crear modelos sin persistirlos en la base de datos:
+Una vez que haya definido sus fábricas, puede utilizar el método estático `factory` que el trait `Illuminate\Database\Eloquent\Factories\HasFactory` proporciona a sus modelos para crear una instancia de la fábrica correspondiente a ese modelo. Echemos un vistazo a algunos ejemplos de creación de modelos. Primero, utilizaremos el método `make` para crear modelos sin persistirlos en la base de datos:
 
 ```php
 use App\Models\User;
@@ -276,7 +276,7 @@ $user = User::factory()->state([
 <a name="persisting-models"></a>
 ### Persistencia de modelos
 
-El método `create` instancia instancias de modelo y las persiste en la base de datos utilizando el método `save` de Eloquent:
+El método `create` crea instancias de modelo y las persiste en la base de datos utilizando el método `save` de Eloquent:
 
 ```php
 use App\Models\User;
@@ -329,7 +329,7 @@ $users = User::factory()
     ->create();
 ```
 
-Dentro de un closure de secuencia, puede acceder a la propiedad `$index` de la instancia de secuencia que se inyecta en el closure. La propiedad `$index` contiene el número de iteraciones a través de la secuencia que han ocurrido hasta el momento:
+Dentro de un closure de secuencia, puede acceder a la propiedad `$index` de la instancia de secuencia que se inyecta en el closure. La propiedad `$index` contiene el número de iteraciones de la secuencia que se han producido hasta el momento:
 
 ```php
 $users = User::factory()
@@ -402,7 +402,7 @@ $user = User::factory()
     ->create();
 ```
 
-Al utilizar métodos mágicos para crear relaciones de fábrica, puede pasar un arreglo de atributos para sobrescribir en los modelos relacionados:
+Al utilizar métodos mágicos para crear relaciones de fábrica, puede pasar un arreglo de atributos para sobrescribir los valores de los modelos relacionados:
 
 ```php
 $user = User::factory()
@@ -493,7 +493,7 @@ $user = User::factory()
 <a name="pivot-table-attributes"></a>
 #### Atributos de la tabla pivote
 
-Si necesita definir atributos que deben establecerse en la tabla pivote o intermedia que vincula los modelos, puede utilizar el método `hasAttached`. Este método acepta un arreglo con los nombres y valores de los atributos de la tabla pivote como su segundo argumento:
+Si necesita definir atributos que deben establecerse en la tabla pivote o intermedia que vincula los modelos, puede utilizar el método `hasAttached`. Este método acepta un arreglo con los nombres y valores de los atributos de la tabla pivote como segundo argumento:
 
 ```php
 use App\Models\Role;
@@ -522,7 +522,7 @@ $user = User::factory()
     ->create();
 ```
 
-También puede pasar un arreglo de arreglos pivote para proporcionar datos pivote únicos para cada modelo relacionado:
+También puede pasar un arreglo de arreglos de atributos de la tabla pivote para proporcionar datos distintos a cada modelo relacionado:
 
 ```php
 $user = User::factory()

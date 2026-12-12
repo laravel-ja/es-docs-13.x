@@ -133,7 +133,7 @@ public function touch($key, $seconds);
 
 **Probabilidad de impacto: media**
 
-La configuración predeterminada de aplicación `cache` ahora incluye una opción `serializable_classes` establecida en `false`. Esto refuerza el comportamiento de deserialización de la caché para ayudar a prevenir ataques mediante cadenas de gadgets de deserialización de PHP si tu `APP_KEY` se filtra. Si tu aplicación almacena intencionalmente objetos PHP en caché, debes enumerar explícitamente las clases que pueden deserializarse:
+La configuración predeterminada de la aplicación para `cache` ahora incluye la opción `serializable_classes`, cuyo valor es `false`. Esto refuerza el comportamiento de deserialización de la caché para ayudar a prevenir ataques mediante cadenas de gadgets de deserialización de PHP si se filtra el `APP_KEY` de tu aplicación. Si tu aplicación almacena intencionalmente objetos PHP en la caché, debes enumerar explícitamente las clases que se pueden deserializar:
 
 ```php
 'serializable_classes' => [
@@ -145,14 +145,14 @@ La configuración predeterminada de aplicación `cache` ahora incluye una opció
 Si tu aplicación anteriormente dependía de deserializar objetos en caché arbitrarios, deberás migrar ese uso a listas permitidas explícitas de clases o a cargas útiles de caché que no sean objetos (como arreglos).
 
 <a name="container"></a>
-### Container
+### Contenedor
 
 <a name="containercall-and-nullable-class-defaults"></a>
 #### `Container::call` y valores predeterminados de clase anulables
 
 **Probabilidad de impacto: baja**
 
-`Container::call` ahora respeta los valores predeterminados anulables de parámetros de clase cuando no existe ningún enlace, en coincidencia con el comportamiento de inyección por constructor introducido en Laravel 12:
+`Container::call` ahora respeta los valores predeterminados de parámetros de clase anulables cuando no existe ningún enlace, lo que coincide con el comportamiento de inyección mediante el constructor introducido en Laravel 12:
 
 ```php
 $container->call(function (?Carbon $date = null) {
@@ -205,7 +205,7 @@ Si proporcionas una implementación personalizada de este contrato, agrega este 
 
 Laravel ahora valida que quien llama proporcione un valor no vacío para `uniqueBy`, y lanzará una `InvalidArgumentException` en lugar de generar SQL no válido.
 
-Aunque los drivers de base de datos de MariaDB y MySQL ignoran el valor de `uniqueBy` y siempre usan los índices primario y únicos de la tabla para detectar registros existentes, la validación sigue aplicándose. Se lanzará una `InvalidArgumentException` si `uniqueBy` está vacío.
+Aunque los controladores de base de datos de MariaDB y MySQL ignoran el valor de `uniqueBy` y siempre usan los índices primarios y únicos de la tabla para detectar registros existentes, la validación sigue aplicándose. Se lanzará una `InvalidArgumentException` si `uniqueBy` está vacío.
 
 <a name="mysql-delete-queries-with-join-order-by-and-limit"></a>
 #### Consultas `DELETE` de MySQL con `JOIN`, `ORDER BY` y `LIMIT`
@@ -247,7 +247,7 @@ Mueve esta lógica fuera del ciclo de arranque para evitar el arranque anidado.
 
 Cuando se infieren nombres de tablas para modelos pivote polimórficos usando clases personalizadas de modelo pivote, Laravel ahora genera nombres en plural.
 
-Si tu aplicación dependía de los nombres inferidos anteriores en singular para las tablas pivote morfológicas y usaba clases pivote personalizadas, debes definir explícitamente el nombre de la tabla en tu modelo pivote.
+Si tu aplicación dependía de los nombres inferidos anteriores en singular para las tablas pivote polimórficas y usaba clases pivote personalizadas, debes definir explícitamente el nombre de la tabla en tu modelo pivote.
 
 <a name="collection-model-serialization-restores-eager-loaded-relations"></a>
 #### La serialización de modelos de colección restaura las relaciones cargadas anticipadamente
@@ -340,7 +340,7 @@ Si tus listeners hacen referencia a `$connection`, actualízalos a `$connectionN
 
 El contrato `Illuminate\Contracts\Queue\Queue` ahora incluye métodos de inspección del tamaño de la cola que antes solo se declaraban en docblocks.
 
-Si mantienes implementaciones personalizadas de drivers de cola de este contrato, agrega implementaciones para:
+Si mantienes implementaciones personalizadas de controladores de cola de este contrato, agrega implementaciones para:
 
 <div class="content-list" markdown="1">
 
@@ -359,7 +359,7 @@ Si mantienes implementaciones personalizadas de drivers de cola de este contrato
 
 **Probabilidad de impacto: baja**
 
-Las rutas con un dominio explícito ahora tienen prioridad antes que las rutas sin dominio en la coincidencia de rutas.
+Las rutas con un dominio explícito ahora tienen prioridad sobre las rutas sin dominio en la coincidencia de rutas.
 
 Esto permite que las rutas comodín de subdominio se comporten de forma coherente incluso cuando las rutas sin dominio se registran antes. Si tu aplicación dependía de la prioridad de registro anterior entre rutas con dominio y sin dominio, revisa el comportamiento de coincidencia de rutas.
 
@@ -375,7 +375,7 @@ Para ayudar a prevenir ataques mediante cadenas de gadgets de deserialización d
 
 Si estás actualizando una aplicación existente y sincronizando tus archivos de configuración con el esqueleto de Laravel 13, actualizar este valor de `php` a `json` invalidará todas las sesiones activas de usuario.
 
-Si deseas mantener sin interrupciones las sesiones activas durante tu actualización, debes asegurarte de que este valor permanezca establecido en `php`. Sin embargo, si tu aplicación no almacena objetos PHP en la sesión y te sientes cómodo requiriendo que tus usuarios vuelvan a autenticarse, recomendamos actualizar este valor a `json` para mejorar la seguridad.
+Si deseas mantener activas las sesiones durante tu actualización sin interrumpirlas, asegúrate de que este valor siga siendo `php`. Sin embargo, si tu aplicación no almacena objetos PHP en la sesión y no te importa que tus usuarios tengan que volver a autenticarse, recomendamos cambiar el valor a `json` para mejorar la seguridad.
 
 <a name="scheduling"></a>
 ### Programación
@@ -387,7 +387,7 @@ Si deseas mantener sin interrupciones las sesiones activas durante tu actualizac
 
 Las programaciones registradas mediante `ApplicationBuilder::withScheduling()` ahora se difieren hasta que se resuelve `Schedule`.
 
-Si tu aplicación dependía del momento inmediato de registro de la programación durante el arranque, es posible que debas ajustar esa lógica.
+Si tu aplicación dependía de que el registro de la programación se realizara inmediatamente durante el arranque, quizá debas ajustar esa lógica.
 
 <a name="security"></a>
 ### Seguridad
@@ -397,7 +397,7 @@ Si tu aplicación dependía del momento inmediato de registro de la programació
 
 **Probabilidad de impacto: alta**
 
-El middleware CSRF de Laravel ha sido renombrado de `VerifyCsrfToken` a `PreventRequestForgery`, y ahora incluye verificación del origen de la solicitud usando el encabezado `Sec-Fetch-Site`.
+El middleware CSRF de Laravel ahora se llama `PreventRequestForgery` en lugar de `VerifyCsrfToken` e incluye la verificación del origen de la solicitud mediante el encabezado `Sec-Fetch-Site`.
 
 `VerifyCsrfToken` y `ValidateCsrfToken` permanecen como alias obsoletos, pero las referencias directas deben actualizarse a `PreventRequestForgery`, especialmente al excluir middleware en pruebas o definiciones de rutas:
 
@@ -431,7 +431,7 @@ Si anteriormente dependías de otro objeto enlazado (como una instancia de prove
 
 **Probabilidad de impacto: baja**
 
-Laravel ahora restablece las factorías personalizadas de `Str` durante la finalización de las pruebas.
+Laravel ahora restablece las fábricas personalizadas de `Str` al finalizar las pruebas.
 
 Si tus pruebas dependían de que las factorías personalizadas de UUID / ULID / cadenas aleatorias persistieran entre métodos de prueba, debes establecerlas en cada prueba relevante o hook de configuración.
 
@@ -496,7 +496,7 @@ Si tu aplicación hace referencia directamente a los nombres antiguos de vistas 
 
 **Probabilidad de impacto: baja**
 
-Los alcances globales eliminados dentro de un closure `where` anidado ahora se aplican a toda la consulta. En versiones anteriores, Laravel los ignoraba silenciosamente y seguía aplicando el alcance a la consulta externa. Esto afecta a los closures pasados a `where`, `orWhere`, `whereNot` y `orWhereNot` que llaman a `withoutGlobalScope`, `withoutGlobalScopes` o a un alcance local que elimina un alcance global, como `onlyTrashed`:
+La eliminación de alcances globales dentro de un closure `where` anidado ahora se aplica a toda la consulta. En versiones anteriores, Laravel los ignoraba silenciosamente y seguía aplicando el alcance a la consulta externa. Esto afecta a los closures pasados a `where`, `orWhere`, `whereNot` y `orWhereNot` que llaman a `withoutGlobalScope`, `withoutGlobalScopes` o a un alcance local que elimina un alcance global, como `onlyTrashed`:
 
 ```php
 User::where(function ($query) {
@@ -507,7 +507,7 @@ User::where(function ($query) {
 // Laravel >= 13.x: the "active" scope is removed from the entire query
 ```
 
-Porque el alcance ya no se aplica a la consulta externa, estas consultas ahora pueden devolver registros que antes excluían. Si tu aplicación dependía del comportamiento antiguo, elimina la eliminación del alcance del closure anidado. Si querías eliminar el alcance, llámalo en el builder externo en su lugar, por ejemplo `User::withoutGlobalScope('active')->where(...)`.
+Como el alcance ya no se aplica a la consulta externa, estas consultas ahora pueden devolver registros que antes excluían. Si tu aplicación dependía del comportamiento antiguo, quita del closure anidado la llamada que elimina el alcance. Si querías eliminar el alcance, llámalo en el builder externo en su lugar, por ejemplo `User::withoutGlobalScope('active')->where(...)`.
 
 <a name="miscellaneous"></a>
 ### Varios

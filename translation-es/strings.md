@@ -277,7 +277,7 @@ Si la cadena de traducción o la clave indicada no existe, la función `__` devo
 <a name="method-class-basename"></a>
 #### `class_basename()` {.collection-method}
 
-La función `class_basename` devuelve el nombre de la clase de la clase indicada sin el espacio de nombres de la clase:
+La función `class_basename` devuelve el nombre de la clase indicada sin su espacio de nombres:
 
 ```php
 $class = class_basename('Foo\Bar\Baz');
@@ -735,7 +735,7 @@ $decoded = Str::fromBase64('TGFyYXZlbA==');
 <a name="method-str-headline"></a>
 #### `Str::headline()` {.collection-method}
 
-El método `Str::headline` convertirá las cadenas delimitadas por mayúsculas y minúsculas, guiones o guiones bajos en una cadena delimitada por espacios con la primera letra de cada palabra en mayúscula:
+El método `Str::headline` convierte cadenas separadas por cambios de mayúsculas y minúsculas, guiones o guiones bajos en una cadena separada por espacios, con la primera letra de cada palabra en mayúscula:
 
 ```php
 use Illuminate\Support\Str;
@@ -1128,7 +1128,7 @@ $result = Str::isMatch('/foo (.*)/', 'laravel');
 <a name="method-str-ordered-uuid"></a>
 #### `Str::orderedUuid()` {.collection-method}
 
-El método `Str::orderedUuid` genera un UUID con la "marca de tiempo primero" que puede almacenarse de forma eficiente en una columna de base de datos indexada. Cada UUID generado con este método se ordenará después de los UUID generados anteriormente con el método:
+El método `Str::orderedUuid` genera un UUID que coloca primero la marca de tiempo y puede almacenarse de forma eficiente en una columna de base de datos indexada. Cada UUID generado con este método se ordenará después de los UUID generados anteriormente con el método:
 
 ```php
 use Illuminate\Support\Str;
@@ -1139,7 +1139,7 @@ return (string) Str::orderedUuid();
 <a name="method-str-padboth"></a>
 #### `Str::padBoth()` {.collection-method}
 
-El método `Str::padBoth` envuelve la función `str_pad` de PHP y rellena ambos lados de una cadena con otra cadena hasta que la cadena final alcance una longitud deseada:
+El método `Str::padBoth` encapsula la función `str_pad` de PHP y rellena ambos lados de una cadena con otra cadena hasta que la cadena final alcance una longitud deseada:
 
 ```php
 use Illuminate\Support\Str;
@@ -1207,7 +1207,7 @@ $password = Str::password(12);
 <a name="method-str-counted"></a>
 #### `Str::counted()` {.collection-method}
 
-El método `Str::counted` convierte una cadena de palabra en singular a su forma en singular o plural según la cantidad indicada y antepone la cantidad formateada al resultado:
+El método `Str::counted` convierte una palabra en singular a su forma en singular o plural según la cantidad indicada y antepone la cantidad formateada al resultado:
 
 ```php
 use Illuminate\Support\Str;
@@ -1224,7 +1224,7 @@ $label = Str::counted('order', 1000);
 <a name="method-str-plural"></a>
 #### `Str::plural()` {.collection-method}
 
-El método `Str::plural` convierte una cadena de palabra en singular a su forma en plural. Esta función admite [cualquiera de los idiomas admitidos por el pluralizador de Laravel](/docs/{{version}}/localization#pluralization-language):
+El método `Str::plural` convierte una palabra en singular a su forma en plural. Esta función admite [cualquiera de los idiomas admitidos por el pluralizador de Laravel](/docs/{{version}}/localization#pluralization-language):
 
 ```php
 use Illuminate\Support\Str;
@@ -1265,7 +1265,7 @@ $label = Str::plural('car', 1000, prependCount: true);
 <a name="method-str-plural-studly"></a>
 #### `Str::pluralStudly()` {.collection-method}
 
-El método `Str::pluralStudly` convierte una cadena de palabra en singular formateada en tipo studly caps a su forma en plural. Esta función admite [cualquiera de los idiomas admitidos por el pluralizador de Laravel](/docs/{{version}}/localization#pluralization-language):
+El método `Str::pluralStudly` convierte una palabra en singular formateada en tipo studly caps a su forma en plural. Esta función admite [cualquiera de los idiomas admitidos por el pluralizador de Laravel](/docs/{{version}}/localization#pluralization-language):
 
 ```php
 use Illuminate\Support\Str;
@@ -1800,7 +1800,7 @@ $segments = Str::ucsplit('FooBar');
 <a name="method-str-ucwords"></a>
 #### `Str::ucwords()` {.collection-method}
 
-El método `Str::ucwords` convierte el primer carácter de cada palabra de la cadena indicada a mayúscula:
+El método `Str::ucwords` pone en mayúscula el primer carácter de cada palabra de la cadena indicada:
 
 ```php
 use Illuminate\Support\Str;
@@ -2197,7 +2197,7 @@ $character = Str::of('This is my name.')->charAt(6);
 <a name="method-fluent-str-class-basename"></a>
 #### `classBasename` {.collection-method}
 
-El método `classBasename` devuelve el nombre de la clase de la clase indicada sin el espacio de nombres de la clase:
+El método `classBasename` devuelve el nombre de la clase indicada, sin incluir su espacio de nombres:
 
 ```php
 use Illuminate\Support\Str;
@@ -2350,7 +2350,7 @@ $result = Str::of('The---Laravel---Framework')->deduplicate('-');
 <a name="method-fluent-str-dirname"></a>
 #### `dirname` {.collection-method}
 
-El método `dirname` devuelve la parte del directorio principal de la cadena indicada:
+El método `dirname` devuelve la ruta del directorio padre de la cadena indicada:
 
 ```php
 use Illuminate\Support\Str;
@@ -2595,7 +2595,7 @@ $hashed = Str::of('secret')->hash(algorithm: 'sha256');
 <a name="method-fluent-str-headline"></a>
 #### `headline` {.collection-method}
 
-El método `headline` convertirá las cadenas delimitadas por mayúsculas y minúsculas, guiones o guiones bajos en una cadena delimitada por espacios con la primera letra de cada palabra en mayúscula:
+El método `headline` convierte cadenas separadas por cambios entre mayúsculas y minúsculas, guiones o guiones bajos en cadenas separadas por espacios, con la primera letra de cada palabra en mayúscula:
 
 ```php
 use Illuminate\Support\Str;
@@ -2976,7 +2976,7 @@ $string = Str::of('taylor@example.com')->mask('*', 3);
 // tay***************
 ```
 
-Si es necesario, puede proporcionar números negativos como segundo o tercer argumento del método `mask`, lo que instruirá al método para que comience a enmascarar a la distancia indicada desde el final de la cadena:
+Si es necesario, puede proporcionar números negativos como segundo o tercer argumento del método `mask`, lo que hará que el método comience a enmascarar a la distancia indicada desde el final de la cadena:
 
 ```php
 $string = Str::of('taylor@example.com')->mask('*', -15, 3);
@@ -3135,7 +3135,7 @@ $closure = Str::of('foo')->pipe(function (Stringable $str) {
 <a name="method-fluent-str-counted"></a>
 #### `counted` {.collection-method}
 
-El método `counted` convierte una cadena de palabra en singular a su forma en singular o plural según la cantidad indicada y antepone la cantidad formateada al resultado:
+El método `counted` convierte una cadena que contiene una palabra en singular a su forma singular o plural según la cantidad indicada y antepone la cantidad formateada al resultado:
 
 ```php
 use Illuminate\Support\Str;
@@ -3152,7 +3152,7 @@ $label = Str::of('order')->counted(1000);
 <a name="method-fluent-str-plural"></a>
 #### `plural` {.collection-method}
 
-El método `plural` convierte una cadena de palabra en singular a su forma en plural. Esta función admite [cualquiera de los idiomas admitidos por el pluralizador de Laravel](/docs/{{version}}/localization#pluralization-language):
+El método `plural` convierte una cadena que contiene una palabra en singular a su forma plural. Esta función admite [cualquiera de los idiomas admitidos por el pluralizador de Laravel](/docs/{{version}}/localization#pluralization-language):
 
 ```php
 use Illuminate\Support\Str;

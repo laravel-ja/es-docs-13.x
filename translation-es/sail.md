@@ -49,7 +49,7 @@ Puedes instalar Sail usando el gestor de paquetes de Composer:
 composer require laravel/sail --dev
 ```
 
-Una vez instalado Sail, puedes ejecutar el comando de Artisan `sail:install`. Este comando publicará el archivo `compose.yaml` de Sail en la raíz de tu aplicación y modificará tu archivo `.env` con las variables de entorno necesarias para conectarse a los servicios de Docker:
+Una vez instalado Sail, puedes ejecutar el comando Artisan `sail:install`. Este comando publicará el archivo `compose.yaml` de Sail en la raíz de tu aplicación y modificará tu archivo `.env` con las variables de entorno necesarias para conectarse a los servicios de Docker:
 
 ```shell
 php artisan sail:install
@@ -110,7 +110,7 @@ Sin embargo, en lugar de escribir `vendor/bin/sail` repetidamente para ejecutar 
 alias sail='sh $([ -f sail ] && echo sail || echo vendor/bin/sail)'
 ```
 
-Para asegurarte de que esté siempre disponible, puedes agregar esto a tu archivo de configuración de shell en tu directorio principal, como `~/.zshrc` o `~/.bashrc`, y luego reiniciar tu shell.
+Para asegurarte de que esté siempre disponible, puedes agregar esto a tu archivo de configuración de shell en tu directorio de inicio, como `~/.zshrc` o `~/.bashrc`, y luego reiniciar tu shell.
 
 Una vez que el alias de shell esté configurado, puedes ejecutar comandos de Sail simplemente escribiendo `sail`. El resto de los ejemplos de esta documentación asumirán que has configurado este alias:
 
@@ -188,7 +188,7 @@ sail artisan queue:work
 ```
 
 <a name="executing-node-npm-commands"></a>
-### Ejecutar comandos de Node / NPM
+### Ejecutar comandos de Node/NPM
 
 Los comandos de Node se pueden ejecutar usando el comando `node`, mientras que los comandos de NPM se pueden ejecutar usando el comando `npm`:
 
@@ -273,7 +273,7 @@ Desde tu máquina local, puedes acceder a la API de Typesense a través de `http
 <a name="file-storage"></a>
 ## Almacenamiento de archivos
 
-Si planeas usar Amazon S3 para almacenar archivos mientras ejecutas tu aplicación en su entorno de producción, es posible que desees instalar el servicio [RustFS](https://rustfs.com) al instalar Sail. RustFS proporciona una API compatible con S3 que puedes usar para desarrollar localmente usando el controlador de almacenamiento de archivos `s3` de Laravel sin crear buckets de almacenamiento "test" en tu entorno de producción de S3. Si eliges instalar RustFS al instalar Sail, se agregará una sección de configuración de RustFS al archivo `compose.yaml` de tu aplicación.
+Si planeas usar Amazon S3 para almacenar archivos mientras ejecutas tu aplicación en su entorno de producción, es posible que desees instalar el servicio [RustFS](https://rustfs.com) al instalar Sail. RustFS proporciona una API compatible con S3 que puedes usar para desarrollar localmente usando el controlador de almacenamiento de archivos `s3` de Laravel sin crear buckets de prueba en tu entorno de producción de S3. Si eliges instalar RustFS mientras instalas Sail, se agregará una sección de configuración de RustFS al archivo `compose.yaml` de tu aplicación.
 
 De forma predeterminada, el archivo de configuración `filesystems` de tu aplicación ya contiene una configuración de disco para el disco `s3`. Además de usar este disco para interactuar con Amazon S3, puedes usarlo para interactuar con cualquier servicio de almacenamiento de archivos compatible con S3, como RustFS, simplemente modificando las variables de entorno asociadas que controlan su configuración. Por ejemplo, al usar RustFS, la configuración de variables de entorno de tu sistema de archivos debe definirse de la siguiente manera:
 
@@ -290,7 +290,7 @@ AWS_USE_PATH_STYLE_ENDPOINT=true
 <a name="running-tests"></a>
 ## Ejecutar pruebas
 
-Laravel proporciona un excelente soporte para pruebas desde el principio, y puedes usar el comando `test` de Sail para ejecutar las [pruebas de funcionalidad y unitarias](/docs/{{version}}/testing) de tu aplicación. Cualquier opción de CLI aceptada por Pest / PHPUnit también se puede pasar al comando `test`:
+Laravel proporciona un excelente soporte para pruebas desde el principio, y puedes usar el comando `test` de Sail para ejecutar las [pruebas de funcionalidad y unitarias](/docs/{{version}}/testing) de tu aplicación. Cualquier opción de CLI aceptada por Pest/PHPUnit también se puede pasar al comando `test`:
 
 ```shell
 sail test
@@ -370,7 +370,7 @@ MAIL_ENCRYPTION=null
 
 Cuando Sail está en ejecución, puedes acceder a la interfaz web de Mailpit en: http://localhost:8025
 
-Si elegiste instalar el servicio [Mailtrap Local](https://github.com/mailtrap/mailtrap-local) al instalar Sail, o lo agregaste después usando el comando de Artisan `sail:add`, el archivo `compose.yaml` de tu aplicación contendrá una entrada para este captador de correos electrónicos. El host predeterminado de Mailtrap Local es `mailtrap-local` y está disponible a través del puerto 3535:
+Si elegiste instalar el servicio [Mailtrap Local](https://github.com/mailtrap/mailtrap-local) al instalar Sail, o lo agregaste después usando el comando de Artisan `sail:add`, el archivo `compose.yaml` de tu aplicación contendrá una entrada para este capturador de correos electrónicos. El host predeterminado de Mailtrap Local es `mailtrap-local` y está disponible a través del puerto 3535:
 
 ```ini
 MAIL_HOST=mailtrap-local
@@ -478,7 +478,7 @@ A veces es posible que necesites compartir tu sitio públicamente para mostrar u
 sail share
 ```
 
-Al compartir tu sitio a través del comando `share`, debes configurar los proxies de confianza de tu aplicación usando el método de middleware `trustProxies` en el archivo `bootstrap/app.php` de tu aplicación. De lo contrario, los auxiliares de generación de URL como `url` y `route` no podrán determinar el host HTTP correcto que debe usarse durante la generación de URL:
+Al compartir tu sitio a través del comando `share`, debes configurar los proxies de confianza de tu aplicación usando el método de middleware `trustProxies` en el archivo `bootstrap/app.php` de tu aplicación. De lo contrario, las funciones auxiliares de generación de URL como `url` y `route` no podrán determinar el host HTTP correcto que debe usarse durante la generación de URL:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {

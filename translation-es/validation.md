@@ -43,12 +43,12 @@
 
 Laravel ofrece varios enfoques diferentes para validar los datos entrantes de su aplicación. Lo más común es utilizar el método `validate` disponible en todas las solicitudes HTTP entrantes. Sin embargo, también analizaremos otros enfoques de validación.
 
-Laravel incluye una amplia variedad de reglas de validación útiles que puede aplicar a los datos, e incluso ofrece la posibilidad de validar si los valores son únicos en una tabla determinada de la base de datos. Trataremos cada una de estas reglas de validación en detalle para que conozca todas las funciones de validación de Laravel.
+Laravel incluye una amplia variedad de reglas de validación útiles que puede aplicar a los datos, e incluso ofrece la posibilidad de validar si los valores son únicos en una tabla determinada de la base de datos. Trataremos cada una de estas reglas de validación en detalle para que conozca todas las características de validación de Laravel.
 
 <a name="validation-quickstart"></a>
 ## Guía rápida de validación
 
-Para conocer las potentes funciones de validación de Laravel, veamos un ejemplo completo de validación de un formulario y de mostrar los mensajes de error al usuario. Al leer esta descripción general de alto nivel, podrá hacerse una buena idea general de cómo validar los datos de las solicitudes entrantes con Laravel:
+Para conocer las potentes características de validación de Laravel, veamos un ejemplo completo de cómo validar un formulario y mostrar los mensajes de error al usuario. Al leer esta descripción general de alto nivel, podrá hacerse una buena idea general de cómo validar los datos de las solicitudes entrantes con Laravel:
 
 <a name="quick-defining-the-routes"></a>
 ### Definición de las rutas
@@ -128,7 +128,7 @@ public function store(Request $request): RedirectResponse
 }
 ```
 
-Como puede ver, las reglas de validación se pasan al método `validate`. No se preocupe: todas las reglas de validación disponibles están [documentadas](#available-validation-rules). De nuevo, si la validación falla, la respuesta adecuada se generará automáticamente. Si la validación se cumple, nuestro controlador seguirá ejecutándose con normalidad.
+Como puede ver, las reglas de validación se pasan al método `validate`. No se preocupe: todas las reglas de validación disponibles están [documentadas](#available-validation-rules). De nuevo, si la validación falla, la respuesta adecuada se generará automáticamente. Si la validación tiene éxito, nuestro controlador seguirá ejecutándose con normalidad.
 
 Además, puede utilizar el método `validateWithBag` para validar una solicitud y almacenar los mensajes de error en una [bolsa de errores con nombre](#named-error-bags):
 
@@ -140,7 +140,7 @@ $validated = $request->validateWithBag('post', [
 ```
 
 <a name="stopping-on-first-validation-failure"></a>
-#### Detener la validación tras el primer error
+#### Detener la validación tras el primer fallo
 
 A veces puede desear detener la ejecución de las reglas de validación en un atributo tras el primer fallo de validación. Para ello, asigne la regla `bail` al atributo:
 
@@ -217,7 +217,7 @@ Además, puede copiar este archivo a otro directorio de idioma para traducir los
 <a name="quick-xhr-requests-and-validation"></a>
 #### Solicitudes XHR y validación
 
-En este ejemplo, utilizamos un formulario tradicional para enviar datos a la aplicación. Sin embargo, muchas aplicaciones reciben solicitudes XHR desde un frontend impulsado por JavaScript. Al utilizar el método `validate` durante una solicitud XHR, Laravel no generará una respuesta de redirección. En su lugar, Laravel genera una [respuesta JSON que contiene todos los errores de validación](#validation-error-response-format). Esta respuesta JSON se enviará con un código de estado HTTP 422.
+En este ejemplo, utilizamos un formulario tradicional para enviar datos a la aplicación. Sin embargo, muchas aplicaciones reciben solicitudes XHR desde un frontend basado en JavaScript. Al utilizar el método `validate` durante una solicitud XHR, Laravel no generará una respuesta de redirección. En su lugar, Laravel genera una [respuesta JSON que contiene todos los errores de validación](#validation-error-response-format). Esta respuesta JSON se enviará con un código de estado HTTP 422.
 
 <a name="the-at-error-directive"></a>
 #### La directiva `@error`
@@ -252,13 +252,13 @@ Si utiliza [bolsas de errores con nombre](#named-error-bags), puede pasar el nom
 
 Cuando Laravel genera una respuesta de redirección debido a un error de validación, el framework almacenará automáticamente [toda la entrada de la solicitud en la sesión](/docs/{{version}}/session#flash-data). Esto se hace para que pueda acceder cómodamente a la entrada durante la siguiente solicitud y volver a completar el formulario que el usuario intentó enviar.
 
-Para recuperar la entrada almacenada temporalmente de la solicitud anterior, invoque el método `old` en una instancia de `Illuminate\Http\Request`. El método `old` obtendrá los datos de entrada almacenados temporalmente anteriormente desde la [sesión](/docs/{{version}}/session):
+Para recuperar la entrada almacenada temporalmente de la solicitud anterior, invoque el método `old` en una instancia de `Illuminate\Http\Request`. El método `old` extraerá de la [sesión](/docs/{{version}}/session) los datos de entrada que se guardaron temporalmente:
 
 ```php
 $title = $request->old('title');
 ```
 
-Laravel también proporciona un helper global `old`. Si está mostrando la entrada anterior dentro de una [plantilla Blade](/docs/{{version}}/blade), resulta más cómodo utilizar el helper `old` para volver a completar el formulario. Si no existe entrada anterior para el campo indicado, se devolverá `null`:
+Laravel también proporciona una función auxiliar global `old`. Si está mostrando la entrada anterior dentro de una [plantilla Blade](/docs/{{version}}/blade), resulta más cómodo utilizar la función auxiliar `old` para volver a completar el formulario. Si no existe entrada anterior para el campo indicado, se devolverá `null`:
 
 ```blade
 <input type="text" name="title" value="{{ old('title') }}">
@@ -313,7 +313,7 @@ A continuación, puede revisar un ejemplo del formato de la respuesta JSON para 
 <a name="creating-form-requests"></a>
 ### Creación de solicitudes de formulario
 
-Para escenarios de validación más complejos, puede que desee crear una "solicitud de formulario". Las solicitudes de formulario son clases de solicitud personalizadas que encapsulan su propia lógica de validación y autorización. Para crear una clase de solicitud de formulario, puede utilizar el comando CLI de Artisan `make:request`:
+Para escenarios de validación más complejos, puede que desee crear una "solicitud de formulario". Las solicitudes de formulario son clases de solicitud personalizadas que encapsulan su propia lógica de validación y autorización. Para crear una clase de solicitud de formulario, puede utilizar el comando Artisan `make:request`:
 
 ```shell
 php artisan make:request StorePostRequest
@@ -440,7 +440,7 @@ class StorePostRequest extends FormRequest
 ```
 
 <a name="request-failing-on-unknown-fields"></a>
-#### Fallar ante campos desconocidos
+#### Rechazo de campos desconocidos
 
 Al añadir el atributo `FailOnUnknownFields` a su clase de solicitud, puede indicar a Laravel que rechace cualquier campo entrante que no esté definido por las reglas de validación de su solicitud:
 
@@ -489,7 +489,7 @@ class PublicWebhookRequest extends FormRequest
 }
 ```
 
-Rechazar los campos desconocidos puede ofrecer protección adicional contra problemas propios de la asignación masiva al evitar que claves de entrada inesperadas penetren más profundamente en su aplicación. Sin embargo, aún debe configurar las propiedades `$fillable` / `$guarded` de su modelo y persistir solo la entrada validada y confiable.
+Rechazar los campos desconocidos puede ofrecer protección adicional contra problemas similares a los de la asignación masiva al evitar que claves de entrada inesperadas penetren más profundamente en su aplicación. Sin embargo, aún debe configurar las propiedades `$fillable` / `$guarded` de su modelo y persistir solo la entrada validada y confiable.
 
 <a name="customizing-the-redirect-location"></a>
 #### Personalización de la ubicación de redirección
@@ -511,7 +511,7 @@ class StorePostRequest extends FormRequest
 }
 ```
 
-O, si desea redirigir a los usuarios a una ruta con nombre, puede utilizar en su lugar el atributo `RedirectToRoute`:
+O bien, si desea redirigir a los usuarios a una ruta con nombre, puede utilizar en su lugar el atributo `RedirectToRoute`:
 
 ```php
 <?php
@@ -551,7 +551,7 @@ class LoginRequest extends FormRequest
 <a name="authorizing-form-requests"></a>
 ### Autorización de solicitudes de formulario
 
-La clase de solicitud de formulario también contiene un método `authorize`. Dentro de este método, puede determinar si el usuario autenticado tiene realmente la autoridad para actualizar un recurso determinado. Por ejemplo, puede determinar si un usuario es realmente el propietario de un comentario de blog que intenta actualizar. Lo más probable es que interactúe con sus [puertas de acceso y políticas de autorización](/docs/{{version}}/authorization) dentro de este método:
+La clase de solicitud de formulario también contiene un método `authorize`. Dentro de este método, puede determinar si el usuario autenticado tiene realmente la autoridad para actualizar un recurso determinado. Por ejemplo, puede determinar si un usuario es realmente el propietario de un comentario de blog que intenta actualizar. Lo más probable es que interactúe con sus [gates y políticas de autorización](/docs/{{version}}/authorization) dentro de este método:
 
 ```php
 use App\Models\Comment;
@@ -599,7 +599,7 @@ public function authorize(): bool
 <a name="customizing-the-error-messages"></a>
 ### Personalización de los mensajes de error
 
-Puede personalizar los mensajes de error que utiliza la solicitud de formulario sobrescribiendo el método `messages`. Este método debe devolver un arreglo de pares atributo / regla y sus mensajes de error correspondientes:
+Puede personalizar los mensajes de error que utiliza la solicitud de formulario sobrescribiendo el método `messages`. Este método debe devolver un arreglo de pares atributo/regla y sus mensajes de error correspondientes:
 
 ```php
 /**
@@ -712,9 +712,9 @@ class PostController extends Controller
 }
 ```
 
-El primer argumento que se pasa al método `make` son los datos que se están validando. El segundo argumento es un arreglo de las reglas de validación que deben aplicarse a los datos.
+El primer argumento que se pasa al método `make` corresponde a los datos que se están validando. El segundo argumento es un arreglo de las reglas de validación que deben aplicarse a los datos.
 
-Después de determinar si falló la validación de la solicitud, puede utilizar el método `withErrors` para almacenar los mensajes de error en la sesión. Al utilizar este método, la variable `$errors` se compartirá automáticamente con sus vistas tras la redirección, lo que le permite mostrarlos fácilmente al usuario. El método `withErrors` acepta un validador, un `MessageBag` o un `array` de PHP.
+Después de determinar si falló la validación de la solicitud, puede utilizar el método `withErrors` para almacenar los mensajes de error en la sesión. Al utilizar este método, la variable `$errors` se compartirá automáticamente con sus vistas tras la redirección, lo que le permite mostrarlos fácilmente al usuario. El método `withErrors` acepta un validador, un `MessageBag` o un `arreglo` de PHP.
 
 #### Detener la validación tras el primer fallo
 
@@ -865,7 +865,7 @@ $validated = $request->safe()->except(['name', 'email']);
 $validated = $request->safe()->all();
 ```
 
-Además, la instancia de `Illuminate\Support\ValidatedInput` puede recorrerse y accederse como un arreglo:
+Además, la instancia de `Illuminate\Support\ValidatedInput` se puede recorrer y se puede acceder a ella como a un arreglo:
 
 ```php
 // Validated data may be iterated...
@@ -918,7 +918,7 @@ foreach ($errors->get('email') as $message) {
 }
 ```
 
-Si está validando un campo de formulario con tipo de arreglo, puede recuperar todos los mensajes de cada uno de los elementos del arreglo utilizando el carácter `*`:
+Si está validando un campo de formulario de tipo arreglo, puede recuperar todos los mensajes de cada uno de los elementos del arreglo utilizando el carácter `*`:
 
 ```php
 foreach ($errors->get('attachments.*') as $message) {
@@ -1081,7 +1081,7 @@ A continuación se muestra una lista de todas las reglas de validación disponib
 [Min](#rule-min)
 [No en](#rule-not-in)
 [Expresión regular](#rule-regex)
-[No expresión regular](#rule-not-regex)
+[No coincide con la expresión regular](#rule-not-regex)
 [Igual](#rule-same)
 [Tamaño](#rule-size)
 [Empieza con](#rule-starts-with)
@@ -1270,7 +1270,7 @@ El campo que se está validando debe ser `"yes"`, `"on"`, `1`, `"1"`, `true` o `
 
 El campo que se está validando debe tener un registro A o AAAA válido según la función de PHP `dns_get_record`. El nombre de host de la URL proporcionada se extrae utilizando la función de PHP `parse_url` antes de pasarlo a `dns_get_record`.
 
-Al probar reglas de validación que realizan búsquedas DNS, como `active_url` y `email:dns`, puede utilizar el método `Validator::fakeDnsLookups`. Este método falsifica las búsquedas DNS conservando el resto del comportamiento de validación de las reglas:
+Al probar reglas de validación que realizan búsquedas DNS, como `active_url` y `email:dns`, puede utilizar el método `Validator::fakeDnsLookups`. Este método simula las búsquedas DNS y conserva el resto del comportamiento de validación de las reglas:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1304,7 +1304,7 @@ use Illuminate\Validation\Rule;
 ],
 ```
 
-Los métodos `afterToday` y `todayOrAfter` pueden utilizarse para expresar de forma fluida que la fecha debe ser posterior a hoy o hoy o posterior, respectivamente:
+Los métodos `afterToday` y `todayOrAfter` permiten expresar de forma concisa que la fecha debe ser posterior al día de hoy o igual o posterior a este, respectivamente:
 
 ```php
 'start_date' => [
@@ -1402,7 +1402,7 @@ Validator::make($input, [
 ]);
 ```
 
-En general, siempre debe especificar las claves de arreglo que tienen permitido estar presentes dentro de su arreglo.
+En general, siempre debe especificar qué claves están permitidas en el arreglo.
 
 <a name="rule-array-keys"></a>
 #### array_keys:_foo_,_bar_,...
@@ -1453,7 +1453,7 @@ use Illuminate\Validation\Rule;
 ],
 ```
 
-Los métodos `beforeToday` y `todayOrBefore` pueden utilizarse para expresar de forma fluida que la fecha debe ser anterior a hoy o hoy o anterior, respectivamente:
+Los métodos `beforeToday` y `todayOrBefore` permiten expresar de forma concisa que la fecha debe ser anterior al día de hoy o igual o anterior a este, respectivamente:
 
 ```php
 'start_date' => [
@@ -1516,7 +1516,7 @@ También puede utilizar el método `Rule::confirmed`, especificando un campo de 
 <a name="rule-contains"></a>
 #### contains:_foo_,_bar_,...
 
-El campo que se está validando debe ser un arreglo que contenga todos los valores de parámetro indicados. Puesto que esta regla a menudo requiere que usted `implode` un arreglo, puede utilizar el método `Rule::contains` para construir la regla de forma fluida:
+El campo que se está validando debe ser un arreglo que contenga todos los valores de parámetro indicados. Puesto que esta regla a menudo requiere convertir un arreglo en una cadena con `implode`, puede utilizar el método `Rule::contains` para construir la regla de forma fluida:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1534,7 +1534,7 @@ Validator::make($data, [
 <a name="rule-doesnt-contain"></a>
 #### doesnt_contain:_foo_,_bar_,...
 
-El campo que se está validando debe ser un arreglo que no contenga ninguno de los valores de parámetro indicados. Puesto que esta regla a menudo requiere que usted `implode` un arreglo, puede utilizar el método `Rule::doesntContain` para construir la regla de forma fluida:
+El campo que se está validando debe ser un arreglo que no contenga ninguno de los valores de parámetro indicados. Como esta regla suele requerir aplicar `implode` a un arreglo, puede utilizar el método `Rule::doesntContain` para construir la regla de forma fluida:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1552,13 +1552,13 @@ Validator::make($data, [
 <a name="rule-current-password"></a>
 #### current_password
 
-El campo que se está validando debe coincidir con la contraseña del usuario autenticado. Puede especificar un [guardian de autenticación](/docs/{{version}}/authentication) utilizando el primer parámetro de la regla:
+El campo que se está validando debe coincidir con la contraseña del usuario autenticado. Puede especificar un [guard de autenticación](/docs/{{version}}/authentication) utilizando el primer parámetro de la regla:
 
 ```php
 'password' => ['current_password:api']
 ```
 
-Como alternativa, puede utilizar el método `Rule::currentPassword` y especificar el guardian de autenticación mediante el método `guard`:
+Como alternativa, puede utilizar el método `Rule::currentPassword` y especificar el guard de autenticación mediante el método `guard`:
 
 ```php
 'password' => [Rule::currentPassword()->guard('api')],
@@ -1985,7 +1985,7 @@ El campo que se está validando no debe estar vacío cuando está presente.
 <a name="rule-gt"></a>
 #### gt:_field_
 
-El campo que se está validando debe ser mayor que el _field_ o _value_ indicado. Ambos campos deben ser del mismo tipo. Las cadenas, los valores numéricos, los arreglos y los archivos se evalúan utilizando las mismas convenciones que en la regla [size](#rule-size).
+El campo que se está validando debe ser mayor que el _field_ o _value_ indicado. Ambos campos deben ser del mismo tipo. Las cadenas, los valores numéricos, los arreglos y los archivos se evalúan del mismo modo que en la regla [size](#rule-size).
 
 <a name="rule-gte"></a>
 #### gte:_field_
@@ -2022,7 +2022,7 @@ Validator::make($data, [
 ]);
 ```
 
-Cuando la regla `in` se combina con la regla `array`, cada valor del arreglo de entrada debe estar presente dentro de la lista de valores proporcionada a la regla `in`. En el siguiente ejemplo, el código de aeropuerto `LAS` del arreglo de entrada no es válido porque no está contenido en la lista de aeropuertos proporcionada a la regla `in`:
+Cuando la regla `in` se combina con la regla `array`, cada valor del arreglo de entrada debe estar en la lista de valores proporcionada a la regla `in`. En el siguiente ejemplo, el código de aeropuerto `LAS` del arreglo de entrada no es válido porque no está contenido en la lista de aeropuertos proporcionada a la regla `in`:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2161,10 +2161,10 @@ Aunque solo necesita especificar las extensiones, esta regla en realidad valida 
 <a name="mime-types-and-extensions"></a>
 #### Tipos MIME y extensiones
 
-Esta regla de validación no verifica la concordancia entre el tipo MIME y la extensión asignada por el usuario al archivo. Por ejemplo, la regla de validación `mimes:png` consideraría que un archivo que contiene contenido PNG válido es una imagen PNG válida, aunque el archivo se llame `photo.txt`. Si desea validar la extensión asignada por el usuario al archivo, puede utilizar la regla [extensions](#rule-extensions).
+Esta regla de validación no verifica la correspondencia entre el tipo MIME y la extensión asignada por el usuario al archivo. Por ejemplo, la regla de validación `mimes:png` consideraría que un archivo que contiene contenido PNG válido es una imagen PNG válida, aunque el archivo se llame `photo.txt`. Si desea validar la extensión asignada por el usuario al archivo, puede utilizar la regla [extensions](#rule-extensions).
 
 > [!WARNING]
-> Pasar la validación de imagen no impide que un archivo se ejecute como PHP si se almacena con una extensión `.php`. Un archivo que comienza con bytes mágicos GIF o JPEG puede pasar la validación `mimes:gif` o `mimes:jpg` y contener también una carga útil de PHP. Utilice siempre un nombre de archivo generado por el sistema (p. ej., `hashName()`) al almacenar archivos subidos y configure su servidor web para denegar la ejecución de PHP dentro de los directorios de almacenamiento.
+> Pasar la validación de imagen no impide que un archivo se ejecute como PHP si se almacena con una extensión `.php`. Un archivo que comienza con bytes mágicos GIF o JPEG puede pasar la validación `mimes:gif` o `mimes:jpg` y contener además código PHP malicioso. Utilice siempre un nombre de archivo generado por el sistema (p. ej., `hashName()`) al almacenar archivos subidos y configure su servidor web para denegar la ejecución de PHP dentro de los directorios de almacenamiento.
 
 <a name="rule-min"></a>
 #### min:_value_
@@ -2537,7 +2537,7 @@ Como alternativa, puede utilizar el método `Rule::timezone`, pasando cualquier 
 
 El campo que se está validando no debe existir dentro de la tabla de la base de datos indicada.
 
-**Especificación de un nombre de tabla / columna personalizado:**
+**Especificación de un nombre de tabla/columna personalizado:**
 
 En lugar de especificar directamente el nombre de la tabla, puede especificar el modelo Eloquent que debe utilizarse para determinar el nombre de la tabla:
 
@@ -2559,7 +2559,7 @@ En ocasiones, puede necesitar establecer una conexión personalizada para las co
 'email' => ['unique:connection.users,email_address']
 ```
 
-**Forzar que una regla única ignore un ID determinado:**
+**Forzar que la regla unique ignore un ID determinado:**
 
 A veces, puede desear ignorar un ID determinado durante la validación de unicidad. Por ejemplo, considere una pantalla de "actualizar perfil" que incluye el nombre, la dirección de correo electrónico y la ubicación del usuario. Probablemente querrá verificar que la dirección de correo electrónico sea única. Sin embargo, si el usuario solo cambia el campo de nombre y no el campo de correo electrónico, no querrá que se lance un error de validación porque el usuario ya es el propietario de la dirección de correo electrónico en cuestión.
 
@@ -2606,7 +2606,7 @@ Puede especificar condiciones de consulta adicionales personalizando la consulta
 'email' => Rule::unique('users')->where(fn (Builder $query) => $query->where('account_id', 1))
 ```
 
-**Ignoración de registros eliminados suavemente en las comprobaciones de unicidad:**
+**Ignoración de registros eliminados suavemente (soft-deleted) en las comprobaciones de unicidad:**
 
 De forma predeterminada, la regla de unicidad incluye los registros eliminados suavemente al determinar la unicidad. Para excluir los registros eliminados suavemente de la comprobación de unicidad, puede invocar el método `withoutTrashed`:
 
