@@ -1,27 +1,27 @@
-# HTTP Tests
+# Pruebas HTTP
 
-- [Introduction](#introduction)
-- [Making Requests](#making-requests)
-    - [Customizing Request Headers](#customizing-request-headers)
+- [Introducción](#introduction)
+- [Realizar solicitudes](#making-requests)
+    - [Personalizar los encabezados de la solicitud](#customizing-request-headers)
     - [Cookies](#cookies)
-    - [Session / Authentication](#session-and-authentication)
-    - [Debugging Responses](#debugging-responses)
-    - [Exception Handling](#exception-handling)
-- [Testing JSON APIs](#testing-json-apis)
-    - [Fluent JSON Testing](#fluent-json-testing)
-- [Testing File Uploads](#testing-file-uploads)
-- [Testing Views](#testing-views)
-    - [Rendering Blade and Components](#rendering-blade-and-components)
-- [Caching Routes](#caching-routes)
-- [Available Assertions](#available-assertions)
-    - [Response Assertions](#response-assertions)
-    - [Authentication Assertions](#authentication-assertions)
-    - [Validation Assertions](#validation-assertions)
+    - [Sesión / Autenticación](#session-and-authentication)
+    - [Depurar respuestas](#debugging-responses)
+    - [Manejo de excepciones](#exception-handling)
+- [Probar APIs JSON](#testing-json-apis)
+    - [Pruebas JSON fluidas](#fluent-json-testing)
+- [Probar la carga de archivos](#testing-file-uploads)
+- [Probar vistas](#testing-views)
+    - [Representación de Blade y componentes](#rendering-blade-and-components)
+- [Caché de rutas](#caching-routes)
+- [Aserciones disponibles](#available-assertions)
+    - [Aserciones de respuesta](#response-assertions)
+    - [Aserciones de autenticación](#authentication-assertions)
+    - [Aserciones de validación](#validation-assertions)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Laravel provides a very fluent API for making HTTP requests to your application and examining the responses. For example, take a look at the feature test defined below:
+Laravel proporciona una API muy fluida para realizar solicitudes HTTP a tu aplicación y examinar las respuestas. Por ejemplo, observa la prueba de funcionalidad definida a continuación:
 
 ```php tab=Pest
 <?php
@@ -54,14 +54,14 @@ class ExampleTest extends TestCase
 }
 ```
 
-The `get` method makes a `GET` request into the application, while the `assertStatus` method asserts that the returned response should have the given HTTP status code. In addition to this simple assertion, Laravel also contains a variety of assertions for inspecting the response headers, content, JSON structure, and more.
+El método `get` realiza una solicitud `GET` a la aplicación, mientras que el método `assertStatus` afirma que la respuesta devuelta debe tener el código de estado HTTP indicado. Además de esta afirmación sencilla, Laravel también incluye una variedad de afirmaciones para inspeccionar los encabezados, el contenido, la estructura JSON de la respuesta, y más.
 
 <a name="making-requests"></a>
-## Making Requests
+## Realizar solicitudes
 
-To make a request to your application, you may invoke the `get`, `post`, `put`, `patch`, or `delete` methods within your test. These methods do not actually issue a "real" HTTP request to your application. Instead, the entire network request is simulated internally.
+Para realizar una solicitud a tu aplicación, puedes invocar los métodos `get`, `post`, `put`, `patch` o `delete` dentro de tu prueba. Estos métodos no emiten una solicitud HTTP "real" a tu aplicación. En su lugar, toda la solicitud de red se simula internamente.
 
-Instead of returning an `Illuminate\Http\Response` instance, test request methods return an instance of `Illuminate\Testing\TestResponse`, which provides a [variety of helpful assertions](#available-assertions) that allow you to inspect your application's responses:
+En lugar de devolver una instancia de `Illuminate\Http\Response`, los métodos de solicitud de prueba devuelven una instancia de `Illuminate\Testing\TestResponse`, que proporciona una [variedad de afirmaciones útiles](#available-assertions) que te permiten inspeccionar las respuestas de tu aplicación:
 
 ```php tab=Pest
 <?php
@@ -94,15 +94,15 @@ class ExampleTest extends TestCase
 }
 ```
 
-In general, each of your tests should only make one request to your application. Unexpected behavior may occur if multiple requests are executed within a single test method.
+En general, cada una de tus pruebas debería realizar solo una solicitud a tu aplicación. Puede producirse un comportamiento inesperado si se ejecutan varias solicitudes dentro de un único método de prueba.
 
 > [!NOTE]
-> For convenience, the CSRF middleware is automatically disabled when running tests.
+> Para mayor comodidad, el middleware CSRF se desactiva automáticamente al ejecutar las pruebas.
 
 <a name="customizing-request-headers"></a>
-### Customizing Request Headers
+### Personalizar los encabezados de la solicitud
 
-You may use the `withHeaders` method to customize the request's headers before it is sent to the application. This method allows you to add any custom headers you would like to the request:
+Puedes usar el método `withHeaders` para personalizar los encabezados de la solicitud antes de enviarla a la aplicación. Este método te permite agregar a la solicitud cualquier encabezado personalizado que desees:
 
 ```php tab=Pest
 <?php
@@ -142,7 +142,7 @@ class ExampleTest extends TestCase
 <a name="cookies"></a>
 ### Cookies
 
-You may use the `withCookie` or `withCookies` methods to set cookie values before making a request. The `withCookie` method accepts a cookie name and value as its two arguments, while the `withCookies` method accepts an array of name / value pairs:
+Puedes usar los métodos `withCookie` o `withCookies` para establecer valores de cookies antes de realizar una solicitud. El método `withCookie` acepta un nombre y un valor de cookie como sus dos argumentos, mientras que el método `withCookies` acepta un arreglo de pares nombre / valor:
 
 ```php tab=Pest
 <?php
@@ -183,9 +183,9 @@ class ExampleTest extends TestCase
 ```
 
 <a name="session-and-authentication"></a>
-### Session / Authentication
+### Sesión / Autenticación
 
-Laravel provides several helpers for interacting with the session during HTTP testing. First, you may set the session data to a given array using the `withSession` method. This is useful for loading the session with data before issuing a request to your application:
+Laravel proporciona varios auxiliares para interactuar con la sesión durante las pruebas HTTP. Primero, puedes establecer los datos de la sesión en un arreglo dado usando el método `withSession`. Esto es útil para cargar la sesión con datos antes de emitir una solicitud a tu aplicación:
 
 ```php tab=Pest
 <?php
@@ -215,7 +215,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-Laravel's session is typically used to maintain state for the currently authenticated user. Therefore, the `actingAs` helper method provides a simple way to authenticate a given user as the current user. For example, we may use a [model factory](/docs/{{version}}/eloquent-factories) to generate and authenticate a user:
+La sesión de Laravel normalmente se usa para mantener el estado del usuario autenticado actualmente. Por lo tanto, el método auxiliar `actingAs` proporciona una forma sencilla de autenticar a un usuario dado como el usuario actual. Por ejemplo, podemos usar una [factoría de modelos](/docs/{{version}}/eloquent-factories) para generar y autenticar a un usuario:
 
 ```php tab=Pest
 <?php
@@ -256,22 +256,22 @@ class ExampleTest extends TestCase
 }
 ```
 
-You may also specify which guard should be used to authenticate the given user by passing the guard name as the second argument to the `actingAs` method. The guard that is provided to the `actingAs` method will also become the default guard for the duration of the test:
+También puedes especificar qué guard debe usarse para autenticar al usuario dado pasando el nombre del guard como segundo argumento al método `actingAs`. El guard proporcionado al método `actingAs` también se convertirá en el guard predeterminado durante la prueba:
 
 ```php
 $this->actingAs($user, 'web');
 ```
 
-If you would like to ensure the request is unauthenticated, you may use the `actingAsGuest` method:
+Si deseas asegurarte de que la solicitud no esté autenticada, puedes usar el método `actingAsGuest`:
 
 ```php
 $this->actingAsGuest();
 ```
 
 <a name="debugging-responses"></a>
-### Debugging Responses
+### Depurar respuestas
 
-After making a test request to your application, the `dump`, `dumpHeaders`, and `dumpSession` methods may be used to examine and debug the response contents:
+Después de realizar una solicitud de prueba a tu aplicación, puedes usar los métodos `dump`, `dumpHeaders` y `dumpSession` para examinar y depurar el contenido de la respuesta:
 
 ```php tab=Pest
 <?php
@@ -308,7 +308,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-Alternatively, you may use the `dd`, `ddHeaders`, `ddBody`, `ddJson`, and `ddSession` methods to dump information about the response and then stop execution:
+Alternativamente, puedes usar los métodos `dd`, `ddHeaders`, `ddBody`, `ddJson` y `ddSession` para mostrar información sobre la respuesta y luego detener la ejecución:
 
 ```php tab=Pest
 <?php
@@ -350,9 +350,9 @@ class ExampleTest extends TestCase
 ```
 
 <a name="exception-handling"></a>
-### Exception Handling
+### Manejo de excepciones
 
-Sometimes you may need to test that your application is throwing a specific exception. To accomplish this, you may "fake" the exception handler via the `Exceptions` facade. Once the exception handler has been faked, you may utilize the `assertReported` and `assertNotReported` methods to make assertions against exceptions that were thrown during the request:
+A veces es posible que necesites comprobar que tu aplicación está lanzando una excepción específica. Para lograrlo, puedes "falsificar" el manejador de excepciones a través de la fachada `Exceptions`. Una vez falsificado el manejador de excepciones, puedes utilizar los métodos `assertReported` y `assertNotReported` para hacer afirmaciones sobre las excepciones que se lanzaron durante la solicitud:
 
 ```php tab=Pest
 <?php
@@ -406,7 +406,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-The `assertNotReported` and `assertNothingReported` methods may be used to assert that a given exception was not thrown during the request or that no exceptions were thrown:
+Los métodos `assertNotReported` y `assertNothingReported` se pueden usar para afirmar que una excepción dada no se lanzó durante la solicitud o que no se lanzó ninguna excepción:
 
 ```php
 Exceptions::assertNotReported(InvalidOrderException::class);
@@ -414,19 +414,19 @@ Exceptions::assertNotReported(InvalidOrderException::class);
 Exceptions::assertNothingReported();
 ```
 
-You may totally disable exception handling for a given request by invoking the `withoutExceptionHandling` method before making your request:
+Puedes desactivar por completo el manejo de excepciones para una solicitud dada invocando el método `withoutExceptionHandling` antes de realizar tu solicitud:
 
 ```php
 $response = $this->withoutExceptionHandling()->get('/');
 ```
 
-In addition, if you would like to ensure that your application is not utilizing features that have been deprecated by the PHP language or the libraries your application is using, you may invoke the `withoutDeprecationHandling` method before making your request. When deprecation handling is disabled, deprecation warnings will be converted to exceptions, thus causing your test to fail:
+Además, si deseas asegurarte de que tu aplicación no está utilizando características que han quedado obsoletas en el lenguaje PHP o en las bibliotecas que utiliza tu aplicación, puedes invocar el método `withoutDeprecationHandling` antes de realizar tu solicitud. Cuando el manejo de obsolescencias está desactivado, las advertencias de obsolescencia se convertirán en excepciones, lo que hará que tu prueba falle:
 
 ```php
 $response = $this->withoutDeprecationHandling()->get('/');
 ```
 
-The `assertThrows` method may be used to assert that code within a given closure throws an exception of the specified type:
+El método `assertThrows` se puede usar para afirmar que el código dentro de una clausura dada lanza una excepción del tipo especificado:
 
 ```php
 $this->assertThrows(
@@ -435,7 +435,7 @@ $this->assertThrows(
 );
 ```
 
-If you would like to inspect and make assertions against the exception that is thrown, you may provide a closure as the second argument to the `assertThrows` method:
+Si deseas inspeccionar la excepción lanzada y hacer afirmaciones al respecto, puedes proporcionar una clausura como segundo argumento al método `assertThrows`:
 
 ```php
 $this->assertThrows(
@@ -444,16 +444,16 @@ $this->assertThrows(
 );
 ```
 
-The `assertDoesntThrow` method may be used to assert that the code within a given closure does not throw any exceptions:
+El método `assertDoesntThrow` se puede usar para afirmar que el código dentro de una clausura dada no lanza ninguna excepción:
 
 ```php
 $this->assertDoesntThrow(fn () => (new ProcessOrder)->execute());
 ```
 
 <a name="testing-json-apis"></a>
-## Testing JSON APIs
+## Probar APIs JSON
 
-Laravel also provides several helpers for testing JSON APIs and their responses. For example, the `json`, `getJson`, `postJson`, `putJson`, `patchJson`, `deleteJson`, and `optionsJson` methods may be used to issue JSON requests with various HTTP verbs. You may also easily pass data and headers to these methods. To get started, let's write a test to make a `POST` request to `/api/user` and assert that the expected JSON data was returned:
+Laravel también proporciona varios auxiliares para probar APIs JSON y sus respuestas. Por ejemplo, los métodos `json`, `getJson`, `postJson`, `putJson`, `patchJson`, `deleteJson` y `optionsJson` se pueden usar para emitir solicitudes JSON con varios verbos HTTP. También puedes pasar datos y encabezados fácilmente a estos métodos. Para empezar, escribamos una prueba para realizar una solicitud `POST` a `/api/user` y afirmar que se devolvieron los datos JSON esperados:
 
 ```php tab=Pest
 <?php
@@ -494,7 +494,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-In addition, JSON response data may be accessed as array variables on the response, making it convenient for you to inspect the individual values returned within a JSON response:
+Además, los datos de la respuesta JSON se pueden consultar como variables de arreglo en la respuesta, lo que te permite inspeccionar convenientemente los valores individuales devueltos dentro de una respuesta JSON:
 
 ```php tab=Pest
 expect($response['created'])->toBeTrue();
@@ -505,12 +505,12 @@ $this->assertTrue($response['created']);
 ```
 
 > [!NOTE]
-> The `assertJson` method converts the response to an array to verify that the given array exists within the JSON response returned by the application. So, if there are other properties in the JSON response, this test will still pass as long as the given fragment is present.
+> El método `assertJson` convierte la respuesta en un arreglo para verificar que el arreglo dado existe dentro de la respuesta JSON devuelta por la aplicación. Por lo tanto, si hay otras propiedades en la respuesta JSON, esta prueba seguirá pasando mientras esté presente el fragmento dado.
 
 <a name="verifying-exact-match"></a>
-#### Asserting Exact JSON Matches
+#### Confirmar coincidencias exactas de JSON
 
-As previously mentioned, the `assertJson` method may be used to assert that a fragment of JSON exists within the JSON response. If you would like to verify that a given array **exactly matches** the JSON returned by your application, you should use the `assertExactJson` method:
+Como se mencionó anteriormente, el método `assertJson` se puede usar para afirmar que un fragmento de JSON existe dentro de la respuesta JSON. Si deseas verificar que un arreglo dado **coincide exactamente** con el JSON devuelto por tu aplicación, debes usar el método `assertExactJson`:
 
 ```php tab=Pest
 <?php
@@ -552,9 +552,9 @@ class ExampleTest extends TestCase
 ```
 
 <a name="verifying-json-paths"></a>
-#### Asserting on JSON Paths
+#### Confirmar rutas JSON
 
-If you would like to verify that the JSON response contains the given data at a specified path, you should use the `assertJsonPath` method:
+Si deseas verificar que la respuesta JSON contiene los datos dados en una ruta especificada, debes usar el método `assertJsonPath`:
 
 ```php tab=Pest
 <?php
@@ -591,13 +591,13 @@ class ExampleTest extends TestCase
 }
 ```
 
-The `assertJsonPath` method also accepts a closure, which may be used to dynamically determine if the assertion should pass:
+El método `assertJsonPath` también acepta una clausura, que se puede usar para determinar dinámicamente si la afirmación debe pasar:
 
 ```php
 $response->assertJsonPath('team.owner.name', fn (string $name) => strlen($name) >= 3);
 ```
 
-If you need to assert multiple JSON paths at once, you may use the `assertJsonPaths` method. The expected value for each path may also be a closure:
+Si necesitas afirmar varias rutas JSON a la vez, puedes usar el método `assertJsonPaths`. El valor esperado para cada ruta también puede ser una clausura:
 
 ```php
 $response->assertJsonPaths([
@@ -607,7 +607,7 @@ $response->assertJsonPaths([
 ]);
 ```
 
-You may use the `assertJsonMissingPaths` method to assert that multiple JSON paths are missing from the response:
+Puedes usar el método `assertJsonMissingPaths` para afirmar que faltan varias rutas JSON en la respuesta:
 
 ```php
 $response->assertJsonMissingPaths([
@@ -617,9 +617,9 @@ $response->assertJsonMissingPaths([
 ```
 
 <a name="fluent-json-testing"></a>
-### Fluent JSON Testing
+### Pruebas JSON fluidas
 
-Laravel also offers a beautiful way to fluently test your application's JSON responses. To get started, pass a closure to the `assertJson` method. This closure will be invoked with an instance of `Illuminate\Testing\Fluent\AssertableJson` which can be used to make assertions against the JSON that was returned by your application. The `where` method may be used to make assertions against a particular attribute of the JSON, while the `missing` method may be used to assert that a particular attribute is missing from the JSON:
+Laravel también ofrece una forma elegante de probar de forma fluida las respuestas JSON de tu aplicación. Para empezar, pasa una clausura al método `assertJson`. Esta clausura se invocará con una instancia de `Illuminate\Testing\Fluent\AssertableJson` que se puede usar para hacer afirmaciones sobre el JSON devuelto por tu aplicación. El método `where` se puede usar para hacer afirmaciones sobre un atributo particular del JSON, mientras que el método `missing` se puede usar para afirmar que un atributo particular falta en el JSON:
 
 ```php tab=Pest
 use Illuminate\Testing\Fluent\AssertableJson;
@@ -661,18 +661,18 @@ public function test_fluent_json(): void
 }
 ```
 
-#### Understanding the `etc` Method
+#### Comprender el método `etc`
 
-In the example above, you may have noticed we invoked the `etc` method at the end of our assertion chain. This method informs Laravel that there may be other attributes present on the JSON object. If the `etc` method is not used, the test will fail if other attributes that you did not make assertions against exist on the JSON object.
+En el ejemplo anterior, quizás hayas notado que invocamos el método `etc` al final de nuestra cadena de afirmaciones. Este método informa a Laravel de que puede haber otros atributos presentes en el objeto JSON. Si no se usa el método `etc`, la prueba fallará si existen otros atributos sobre los que no hiciste afirmaciones en el objeto JSON.
 
-The intention behind this behavior is to protect you from unintentionally exposing sensitive information in your JSON responses by forcing you to either explicitly make an assertion against the attribute or explicitly allow additional attributes via the `etc` method.
+La intención detrás de este comportamiento es protegerte de exponer involuntariamente información sensible en tus respuestas JSON, obligándote a afirmar explícitamente el atributo o a permitir explícitamente atributos adicionales a través del método `etc`.
 
-However, you should be aware that not including the `etc` method in your assertion chain does not ensure that additional attributes are not being added to arrays that are nested within your JSON object. The `etc` method only ensures that no additional attributes exist at the nesting level in which the `etc` method is invoked.
+Sin embargo, debes ser consciente de que no incluir el método `etc` en tu cadena de afirmaciones no garantiza que no se estén agregando atributos adicionales a los arreglos anidados dentro de tu objeto JSON. El método `etc` solo garantiza que no existan atributos adicionales en el nivel de anidamiento en el que se invoca el método `etc`.
 
 <a name="asserting-json-attribute-presence-and-absence"></a>
-#### Asserting Attribute Presence / Absence
+#### Confirmar la presencia / ausencia de atributos
 
-To assert that an attribute is present or absent, you may use the `has` and `missing` methods:
+Para afirmar que un atributo está presente o ausente, puedes usar los métodos `has` y `missing`:
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -681,7 +681,7 @@ $response->assertJson(fn (AssertableJson $json) =>
 );
 ```
 
-In addition, the `hasAll` and `missingAll` methods allow asserting the presence or absence of multiple attributes simultaneously:
+Además, los métodos `hasAll` y `missingAll` permiten afirmar la presencia o ausencia de varios atributos simultáneamente:
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -690,7 +690,7 @@ $response->assertJson(fn (AssertableJson $json) =>
 );
 ```
 
-You may use the `hasAny` method to determine if at least one of a given list of attributes is present:
+Puedes usar el método `hasAny` para determinar si está presente al menos uno de una lista dada de atributos:
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -700,9 +700,9 @@ $response->assertJson(fn (AssertableJson $json) =>
 ```
 
 <a name="asserting-against-json-collections"></a>
-#### Asserting Against JSON Collections
+#### Confirmar colecciones JSON
 
-Often, your route will return a JSON response that contains multiple items, such as multiple users:
+A menudo, tu ruta devolverá una respuesta JSON que contiene varios elementos, como varios usuarios:
 
 ```php
 Route::get('/users', function () {
@@ -710,7 +710,7 @@ Route::get('/users', function () {
 });
 ```
 
-In these situations, we may use the fluent JSON object's `has` method to make assertions against the users included in the response. For example, let's assert that the JSON response contains three users. Next, we'll make some assertions about the first user in the collection using the `first` method. The `first` method accepts a closure which receives another assertable JSON string that we can use to make assertions about the first object in the JSON collection:
+En estas situaciones, podemos usar el método `has` del objeto JSON fluido para hacer afirmaciones sobre los usuarios incluidos en la respuesta. Por ejemplo, afirmemos que la respuesta JSON contiene tres usuarios. A continuación, haremos algunas afirmaciones sobre el primer usuario de la colección usando el método `first`. El método `first` acepta una clausura que recibe otra cadena JSON afirmable que podemos usar para hacer afirmaciones sobre el primer objeto de la colección JSON:
 
 ```php
 $response
@@ -726,7 +726,7 @@ $response
     );
 ```
 
-If you would like to make the same assertions against every item in a JSON collection, you may use the `each` method:
+Si deseas hacer las mismas afirmaciones sobre cada elemento de una colección JSON, puedes usar el método `each`:
 
 ```php
 $response
@@ -743,9 +743,9 @@ $response
 ```
 
 <a name="scoping-json-collection-assertions"></a>
-#### Scoping JSON Collection Assertions
+#### Delimitar las afirmaciones sobre colecciones JSON
 
-Sometimes, your application's routes will return JSON collections that are assigned named keys:
+A veces, las rutas de tu aplicación devolverán colecciones JSON a las que se asignan claves con nombre:
 
 ```php
 Route::get('/users', function () {
@@ -756,7 +756,7 @@ Route::get('/users', function () {
 });
 ```
 
-When testing these routes, you may use the `has` method to assert against the number of items in the collection. In addition, you may use the `has` method to scope a chain of assertions:
+Al probar estas rutas, puedes usar el método `has` para afirmar el número de elementos de la colección. Además, puedes usar el método `has` para delimitar una cadena de afirmaciones:
 
 ```php
 $response
@@ -773,7 +773,7 @@ $response
     );
 ```
 
-However, instead of making two separate calls to the `has` method to assert against the `users` collection, you may make a single call which provides a closure as its third parameter. When doing so, the closure will automatically be invoked and scoped to the first item in the collection:
+Sin embargo, en lugar de hacer dos llamadas separadas al método `has` para afirmar sobre la colección `users`, puedes hacer una sola llamada que proporcione una clausura como tercer parámetro. Al hacerlo, la clausura se invocará automáticamente y se delimitará al primer elemento de la colección:
 
 ```php
 $response
@@ -790,9 +790,9 @@ $response
 ```
 
 <a name="asserting-json-types"></a>
-#### Asserting JSON Types
+#### Confirmar tipos JSON
 
-You may only want to assert that the properties in the JSON response are of a certain type. The `Illuminate\Testing\Fluent\AssertableJson` class provides the `whereType` and `whereAllType` methods for doing just that:
+Es posible que solo desees afirmar que las propiedades de la respuesta JSON son de un determinado tipo. La clase `Illuminate\Testing\Fluent\AssertableJson` proporciona los métodos `whereType` y `whereAllType` para lograr precisamente eso:
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -804,7 +804,7 @@ $response->assertJson(fn (AssertableJson $json) =>
 );
 ```
 
-You may specify multiple types using the `|` character, or passing an array of types as the second parameter to the `whereType` method. The assertion will be successful if the response value is any of the listed types:
+Puedes especificar varios tipos usando el carácter `|`, o pasando un arreglo de tipos como segundo parámetro al método `whereType`. La afirmación tendrá éxito si el valor de la respuesta es cualquiera de los tipos enumerados:
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -813,12 +813,12 @@ $response->assertJson(fn (AssertableJson $json) =>
 );
 ```
 
-The `whereType` and `whereAllType` methods recognize the following types: `string`, `integer`, `double`, `boolean`, `array`, and `null`.
+Los métodos `whereType` y `whereAllType` reconocen los siguientes tipos: `string`, `integer`, `double`, `boolean`, `array` y `null`.
 
 <a name="testing-file-uploads"></a>
-## Testing File Uploads
+## Probar la carga de archivos
 
-The `Illuminate\Http\UploadedFile` class provides a `fake` method which may be used to generate dummy files or images for testing. This, combined with the `Storage` facade's `fake` method, greatly simplifies the testing of file uploads. For example, you may combine these two features to easily test an avatar upload form:
+La clase `Illuminate\Http\UploadedFile` proporciona un método `fake` que se puede usar para generar archivos o imágenes ficticios para pruebas. Esto, combinado con el método `fake` de la fachada `Storage`, simplifica en gran medida la prueba de la carga de archivos. Por ejemplo, puedes combinar estas dos características para probar fácilmente un formulario de carga de avatar:
 
 ```php tab=Pest
 <?php
@@ -865,7 +865,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-If you would like to assert that a given file does not exist, you may use the `assertMissing` method provided by the `Storage` facade:
+Si deseas afirmar que un archivo dado no existe, puedes usar el método `assertMissing` proporcionado por la fachada `Storage`:
 
 ```php
 Storage::fake('avatars');
@@ -876,21 +876,21 @@ Storage::disk('avatars')->assertMissing('missing.jpg');
 ```
 
 <a name="fake-file-customization"></a>
-#### Fake File Customization
+#### Personalizar archivos falsos
 
-When creating files using the `fake` method provided by the `UploadedFile` class, you may specify the width, height, and size of the image (in kilobytes) in order to better test your application's validation rules:
+Al crear archivos usando el método `fake` proporcionado por la clase `UploadedFile`, puedes especificar el ancho, el alto y el tamaño de la imagen (en kilobytes) para probar mejor las reglas de validación de tu aplicación:
 
 ```php
 UploadedFile::fake()->image('avatar.jpg', $width, $height)->size(100);
 ```
 
-In addition to creating images, you may create files of any other type using the `create` method:
+Además de crear imágenes, puedes crear archivos de cualquier otro tipo usando el método `create`:
 
 ```php
 UploadedFile::fake()->create('document.pdf', $sizeInKilobytes);
 ```
 
-If needed, you may pass a `$mimeType` argument to the method to explicitly define the MIME type that should be returned by the file:
+Si es necesario, puedes pasar un argumento `$mimeType` al método para definir explícitamente el tipo MIME que el archivo debe devolver:
 
 ```php
 UploadedFile::fake()->create(
@@ -899,9 +899,9 @@ UploadedFile::fake()->create(
 ```
 
 <a name="testing-views"></a>
-## Testing Views
+## Probar vistas
 
-Laravel also allows you to render a view without making a simulated HTTP request to the application. To accomplish this, you may call the `view` method within your test. The `view` method accepts the view name and an optional array of data. The method returns an instance of `Illuminate\Testing\TestView`, which offers several methods to conveniently make assertions about the view's contents:
+Laravel también te permite representar una vista sin realizar una solicitud HTTP simulada a la aplicación. Para lograrlo, puedes llamar al método `view` dentro de tu prueba. El método `view` acepta el nombre de la vista y un arreglo opcional de datos. El método devuelve una instancia de `Illuminate\Testing\TestView`, que ofrece varios métodos para hacer afirmaciones convenientes sobre el contenido de la vista:
 
 ```php tab=Pest
 <?php
@@ -931,18 +931,18 @@ class ExampleTest extends TestCase
 }
 ```
 
-The `TestView` class provides the following assertion methods: `assertSee`, `assertSeeHtml`, `assertSeeHtmlInOrder`, `assertSeeInOrder`, `assertSeeText`, `assertSeeTextInOrder`, `assertDontSee`, `assertDontSeeHtml`, and `assertDontSeeText`.
+La clase `TestView` proporciona los siguientes métodos de afirmación: `assertSee`, `assertSeeHtml`, `assertSeeHtmlInOrder`, `assertSeeInOrder`, `assertSeeText`, `assertSeeTextInOrder`, `assertDontSee`, `assertDontSeeHtml` y `assertDontSeeText`.
 
-If needed, you may get the raw, rendered view contents by casting the `TestView` instance to a string:
+Si es necesario, puedes obtener el contenido de la vista representado en bruto convirtiendo la instancia de `TestView` a una cadena:
 
 ```php
 $contents = (string) $this->view('welcome');
 ```
 
 <a name="sharing-errors"></a>
-#### Sharing Errors
+#### Compartir errores
 
-Some views may depend on errors shared in the [global error bag provided by Laravel](/docs/{{version}}/validation#quick-displaying-the-validation-errors). To hydrate the error bag with error messages, you may use the `withViewErrors` method:
+Algunas vistas pueden depender de los errores compartidos en la [bolsa de errores global proporcionada por Laravel](/docs/{{version}}/validation#quick-displaying-the-validation-errors). Para rellenar la bolsa de errores con mensajes de error, puedes usar el método `withViewErrors`:
 
 ```php
 $view = $this->withViewErrors([
@@ -953,9 +953,9 @@ $view->assertSee('Please provide a valid name.');
 ```
 
 <a name="rendering-blade-and-components"></a>
-### Rendering Blade and Components
+### Representar Blade y componentes
 
-If necessary, you may use the `blade` method to evaluate and render a raw [Blade](/docs/{{version}}/blade) string. Like the `view` method, the `blade` method returns an instance of `Illuminate\Testing\TestView`:
+Si es necesario, puedes usar el método `blade` para evaluar y representar una cadena [Blade](/docs/{{version}}/blade) en bruto. Al igual que el método `view`, el método `blade` devuelve una instancia de `Illuminate\Testing\TestView`:
 
 ```php
 $view = $this->blade(
@@ -966,7 +966,7 @@ $view = $this->blade(
 $view->assertSee('Taylor');
 ```
 
-You may use the `component` method to evaluate and render a [Blade component](/docs/{{version}}/blade#components). The `component` method returns an instance of `Illuminate\Testing\TestComponent`:
+Puedes usar el método `component` para evaluar y representar un [componente Blade](/docs/{{version}}/blade#components). El método `component` devuelve una instancia de `Illuminate\Testing\TestComponent`:
 
 ```php
 $view = $this->component(Profile::class, ['name' => 'Taylor']);
@@ -975,9 +975,9 @@ $view->assertSee('Taylor');
 ```
 
 <a name="caching-routes"></a>
-## Caching Routes
+## Caché de rutas
 
-Before a test runs, Laravel boots a fresh instance of the application, including collecting all defined routes. If your applications have many route files, you may wish to add the `Illuminate\Foundation\Testing\WithCachedRoutes` trait to your test cases. On tests which use this trait, routes are built once and stored in memory, meaning the route collection process is only run once for all tests in your suite:
+Antes de que se ejecute una prueba, Laravel arranca una instancia nueva de la aplicación, lo que incluye recopilar todas las rutas definidas. Si tus aplicaciones tienen muchos archivos de rutas, es posible que desees agregar el trait `Illuminate\Foundation\Testing\WithCachedRoutes` a tus casos de prueba. En las pruebas que usan este trait, las rutas se construyen una vez y se almacenan en memoria, lo que significa que el proceso de recopilación de rutas solo se ejecuta una vez para todas las pruebas de tu conjunto:
 
 ```php tab=Pest
 <?php
@@ -1020,12 +1020,12 @@ class BasicTest extends TestCase
 ```
 
 <a name="available-assertions"></a>
-## Available Assertions
+## Aserciones disponibles
 
 <a name="response-assertions"></a>
-### Response Assertions
+### Aserciones de respuesta
 
-Laravel's `Illuminate\Testing\TestResponse` class provides a variety of custom assertion methods that you may utilize when testing your application. These assertions may be accessed on the response that is returned by the `json`, `get`, `post`, `put`, and `delete` test methods:
+La clase `Illuminate\Testing\TestResponse` de Laravel proporciona una variedad de métodos de afirmación personalizados que puedes utilizar al probar tu aplicación. Se puede acceder a estas afirmaciones en la respuesta devuelta por los métodos de prueba `json`, `get`, `post`, `put` y `delete`:
 
 <style>
     .collection-method-list > p {
@@ -1134,7 +1134,7 @@ Laravel's `Illuminate\Testing\TestResponse` class provides a variety of custom a
 <a name="assert-accepted"></a>
 #### assertAccepted
 
-Assert that the response has an accepted (202) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de aceptado (202):
 
 ```php
 $response->assertAccepted();
@@ -1143,7 +1143,7 @@ $response->assertAccepted();
 <a name="assert-bad-request"></a>
 #### assertBadRequest
 
-Assert that the response has a bad request (400) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de solicitud incorrecta (400):
 
 ```php
 $response->assertBadRequest();
@@ -1152,7 +1152,7 @@ $response->assertBadRequest();
 <a name="assert-client-error"></a>
 #### assertClientError
 
-Assert that the response has a client error (>= 400, < 500) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de error del cliente (>= 400, < 500):
 
 ```php
 $response->assertClientError();
@@ -1161,7 +1161,7 @@ $response->assertClientError();
 <a name="assert-conflict"></a>
 #### assertConflict
 
-Assert that the response has a conflict (409) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de conflicto (409):
 
 ```php
 $response->assertConflict();
@@ -1170,7 +1170,7 @@ $response->assertConflict();
 <a name="assert-cookie"></a>
 #### assertCookie
 
-Assert that the response contains the given cookie:
+Afirma que la respuesta contiene la cookie dada:
 
 ```php
 $response->assertCookie($cookieName, $value = null);
@@ -1179,7 +1179,7 @@ $response->assertCookie($cookieName, $value = null);
 <a name="assert-cookie-expired"></a>
 #### assertCookieExpired
 
-Assert that the response contains the given cookie and it is expired:
+Afirma que la respuesta contiene la cookie dada y que ha caducado:
 
 ```php
 $response->assertCookieExpired($cookieName);
@@ -1188,7 +1188,7 @@ $response->assertCookieExpired($cookieName);
 <a name="assert-cookie-not-expired"></a>
 #### assertCookieNotExpired
 
-Assert that the response contains the given cookie and it is not expired:
+Afirma que la respuesta contiene la cookie dada y que no ha caducado:
 
 ```php
 $response->assertCookieNotExpired($cookieName);
@@ -1197,7 +1197,7 @@ $response->assertCookieNotExpired($cookieName);
 <a name="assert-cookie-missing"></a>
 #### assertCookieMissing
 
-Assert that the response does not contain the given cookie:
+Afirma que la respuesta no contiene la cookie dada:
 
 ```php
 $response->assertCookieMissing($cookieName);
@@ -1206,7 +1206,7 @@ $response->assertCookieMissing($cookieName);
 <a name="assert-created"></a>
 #### assertCreated
 
-Assert that the response has a 201 HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP 201:
 
 ```php
 $response->assertCreated();
@@ -1215,7 +1215,7 @@ $response->assertCreated();
 <a name="assert-dont-see"></a>
 #### assertDontSee
 
-Assert that the given string is not contained within the response returned by the application. This assertion will automatically escape the given string unless you pass a second argument of `false`:
+Afirma que la cadena dada no está contenida en la respuesta devuelta por la aplicación. Esta afirmación escapará automáticamente la cadena dada a menos que pases un segundo argumento de `false`:
 
 ```php
 $response->assertDontSee($value, $escape = true);
@@ -1224,7 +1224,7 @@ $response->assertDontSee($value, $escape = true);
 <a name="assert-dont-see-html"></a>
 #### assertDontSeeHtml
 
-Assert that the given HTML string is not contained within the response returned by the application. This assertion is an alias to `assertDontSee` with its escape argument set to `false`:
+Afirma que la cadena HTML dada no está contenida en la respuesta devuelta por la aplicación. Esta afirmación es un alias de `assertDontSee` con su argumento de escape establecido en `false`:
 
 ```php
 $response->assertDontSeeHtml($value);
@@ -1233,7 +1233,7 @@ $response->assertDontSeeHtml($value);
 <a name="assert-dont-see-text"></a>
 #### assertDontSeeText
 
-Assert that the given string is not contained within the response text. This assertion will automatically escape the given string unless you pass a second argument of `false`. This method will pass the response content to the `strip_tags` PHP function before making the assertion:
+Afirma que la cadena dada no está contenida en el texto de la respuesta. Esta afirmación escapará automáticamente la cadena dada a menos que pases un segundo argumento de `false`. Este método pasará el contenido de la respuesta a la función PHP `strip_tags` antes de hacer la afirmación:
 
 ```php
 $response->assertDontSeeText($value, $escape = true);
@@ -1242,13 +1242,13 @@ $response->assertDontSeeText($value, $escape = true);
 <a name="assert-download"></a>
 #### assertDownload
 
-Assert that the response is a "download". Typically, this means the invoked route that returned the response returned a `Response::download` response, `BinaryFileResponse`, or `Storage::download` response:
+Afirma que la respuesta es una "descarga". Normalmente, esto significa que la ruta invocada que devolvió la respuesta devolvió una respuesta `Response::download`, `BinaryFileResponse` o `Storage::download`:
 
 ```php
 $response->assertDownload();
 ```
 
-If you wish, you may assert that the downloadable file was assigned a given file name:
+Si lo deseas, puedes afirmar que al archivo descargable se le asignó un nombre de archivo dado:
 
 ```php
 $response->assertDownload('image.jpg');
@@ -1257,7 +1257,7 @@ $response->assertDownload('image.jpg');
 <a name="assert-exact-json"></a>
 #### assertExactJson
 
-Assert that the response contains an exact match of the given JSON data:
+Afirma que la respuesta contiene una coincidencia exacta de los datos JSON dados:
 
 ```php
 $response->assertExactJson(array $data);
@@ -1266,18 +1266,18 @@ $response->assertExactJson(array $data);
 <a name="assert-exact-json-structure"></a>
 #### assertExactJsonStructure
 
-Assert that the response contains an exact match of the given JSON structure:
+Afirma que la respuesta contiene una coincidencia exacta de la estructura JSON dada:
 
 ```php
 $response->assertExactJsonStructure(array $data);
 ```
 
-This method is a more strict variant of [assertJsonStructure](#assert-json-structure). In contrast with `assertJsonStructure`, this method will fail if the response contains any keys that aren't explicitly included in the expected JSON structure.
+Este método es una variante más estricta de [assertJsonStructure](#assert-json-structure). A diferencia de `assertJsonStructure`, este método fallará si la respuesta contiene alguna clave que no esté incluida explícitamente en la estructura JSON esperada.
 
 <a name="assert-failed-dependency"></a>
 #### assertFailedDependency
 
-Assert that the response has a failed dependency (424) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de dependencia fallida (424):
 
 ```php
 $response->assertFailedDependency();
@@ -1286,7 +1286,7 @@ $response->assertFailedDependency();
 <a name="assert-forbidden"></a>
 #### assertForbidden
 
-Assert that the response has a forbidden (403) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de prohibido (403):
 
 ```php
 $response->assertForbidden();
@@ -1295,7 +1295,7 @@ $response->assertForbidden();
 <a name="assert-found"></a>
 #### assertFound
 
-Assert that the response has a found (302) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de encontrado (302):
 
 ```php
 $response->assertFound();
@@ -1304,7 +1304,7 @@ $response->assertFound();
 <a name="assert-gone"></a>
 #### assertGone
 
-Assert that the response has a gone (410) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de desaparecido (410):
 
 ```php
 $response->assertGone();
@@ -1313,7 +1313,7 @@ $response->assertGone();
 <a name="assert-header"></a>
 #### assertHeader
 
-Assert that the given header and value is present on the response:
+Afirma que el encabezado y el valor dados están presentes en la respuesta:
 
 ```php
 $response->assertHeader($headerName, $value = null);
@@ -1322,7 +1322,7 @@ $response->assertHeader($headerName, $value = null);
 <a name="assert-header-contains"></a>
 #### assertHeaderContains
 
-Assert that the given header contains a given substring value:
+Afirma que el encabezado dado contiene un valor de subcadena dado:
 
 ```php
 $response->assertHeaderContains($headerName, $value);
@@ -1331,7 +1331,7 @@ $response->assertHeaderContains($headerName, $value);
 <a name="assert-header-missing"></a>
 #### assertHeaderMissing
 
-Assert that the given header is not present on the response:
+Afirma que el encabezado dado no está presente en la respuesta:
 
 ```php
 $response->assertHeaderMissing($headerName);
@@ -1340,7 +1340,7 @@ $response->assertHeaderMissing($headerName);
 <a name="assert-internal-server-error"></a>
 #### assertInternalServerError
 
-Assert that the response has an "Internal Server Error" (500) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de "Error interno del servidor" (500):
 
 ```php
 $response->assertInternalServerError();
@@ -1349,18 +1349,18 @@ $response->assertInternalServerError();
 <a name="assert-json"></a>
 #### assertJson
 
-Assert that the response contains the given JSON data:
+Afirma que la respuesta contiene los datos JSON dados:
 
 ```php
 $response->assertJson(array $data, $strict = false);
 ```
 
-The `assertJson` method converts the response to an array to verify that the given array exists within the JSON response returned by the application. So, if there are other properties in the JSON response, this test will still pass as long as the given fragment is present.
+El método `assertJson` convierte la respuesta en un arreglo para verificar que el arreglo dado existe dentro de la respuesta JSON devuelta por la aplicación. Por lo tanto, si hay otras propiedades en la respuesta JSON, esta prueba seguirá pasando mientras esté presente el fragmento dado.
 
 <a name="assert-json-count"></a>
 #### assertJsonCount
 
-Assert that the response JSON has an array with the expected number of items at the given key:
+Afirma que el JSON de la respuesta tiene un arreglo con el número esperado de elementos en la clave dada:
 
 ```php
 $response->assertJsonCount($count, $key = null);
@@ -1369,7 +1369,7 @@ $response->assertJsonCount($count, $key = null);
 <a name="assert-json-fragment"></a>
 #### assertJsonFragment
 
-Assert that the response contains the given JSON data anywhere in the response:
+Afirma que la respuesta contiene los datos JSON dados en cualquier lugar de la respuesta:
 
 ```php
 Route::get('/users', function () {
@@ -1388,7 +1388,7 @@ $response->assertJsonFragment(['name' => 'Taylor Otwell']);
 <a name="assert-json-is-array"></a>
 #### assertJsonIsArray
 
-Assert that the response JSON is an array:
+Afirma que el JSON de la respuesta es un arreglo:
 
 ```php
 $response->assertJsonIsArray();
@@ -1397,7 +1397,7 @@ $response->assertJsonIsArray();
 <a name="assert-json-is-object"></a>
 #### assertJsonIsObject
 
-Assert that the response JSON is an object:
+Afirma que el JSON de la respuesta es un objeto:
 
 ```php
 $response->assertJsonIsObject();
@@ -1406,7 +1406,7 @@ $response->assertJsonIsObject();
 <a name="assert-json-missing"></a>
 #### assertJsonMissing
 
-Assert that the response does not contain the given JSON data:
+Afirma que la respuesta no contiene los datos JSON dados:
 
 ```php
 $response->assertJsonMissing(array $data);
@@ -1415,7 +1415,7 @@ $response->assertJsonMissing(array $data);
 <a name="assert-json-missing-exact"></a>
 #### assertJsonMissingExact
 
-Assert that the response does not contain the exact JSON data:
+Afirma que la respuesta no contiene los datos JSON exactos:
 
 ```php
 $response->assertJsonMissingExact(array $data);
@@ -1424,25 +1424,25 @@ $response->assertJsonMissingExact(array $data);
 <a name="assert-json-missing-validation-errors"></a>
 #### assertJsonMissingValidationErrors
 
-Assert that the response has no JSON validation errors for the given keys:
+Afirma que la respuesta no tiene errores de validación JSON para las claves dadas:
 
 ```php
 $response->assertJsonMissingValidationErrors($keys);
 ```
 
 > [!NOTE]
-> The more generic [assertValid](#assert-valid) method may be used to assert that a response does not have validation errors that were returned as JSON **and** that no errors were flashed to session storage.
+> El método más genérico [assertValid](#assert-valid) se puede usar para afirmar que una respuesta no tiene errores de validación devueltos como JSON **y** que ningún error se almacenó en el almacenamiento de la sesión.
 
 <a name="assert-json-path"></a>
 #### assertJsonPath
 
-Assert that the response contains the given data at the specified path:
+Afirma que la respuesta contiene los datos dados en la ruta especificada:
 
 ```php
 $response->assertJsonPath($path, $expectedValue);
 ```
 
-For example, if the following JSON response is returned by your application:
+Por ejemplo, si tu aplicación devuelve la siguiente respuesta JSON:
 
 ```json
 {
@@ -1452,7 +1452,7 @@ For example, if the following JSON response is returned by your application:
 }
 ```
 
-You may assert that the `name` property of the `user` object matches a given value like so:
+Puedes afirmar que la propiedad `name` del objeto `user` coincide con un valor dado de la siguiente manera:
 
 ```php
 $response->assertJsonPath('user.name', 'Steve Schoger');
@@ -1461,13 +1461,13 @@ $response->assertJsonPath('user.name', 'Steve Schoger');
 <a name="assert-json-paths"></a>
 #### assertJsonPaths
 
-Assert that the response contains the given data at the specified paths:
+Afirma que la respuesta contiene los datos dados en las rutas especificadas:
 
 ```php
 $response->assertJsonPaths(array $paths);
 ```
 
-For example, you may assert multiple values within the response at once:
+Por ejemplo, puedes afirmar varios valores dentro de la respuesta a la vez:
 
 ```php
 $response->assertJsonPaths([
@@ -1479,13 +1479,13 @@ $response->assertJsonPaths([
 <a name="assert-json-missing-path"></a>
 #### assertJsonMissingPath
 
-Assert that the response does not contain the given path:
+Afirma que la respuesta no contiene la ruta dada:
 
 ```php
 $response->assertJsonMissingPath($path);
 ```
 
-For example, if the following JSON response is returned by your application:
+Por ejemplo, si tu aplicación devuelve la siguiente respuesta JSON:
 
 ```json
 {
@@ -1495,7 +1495,7 @@ For example, if the following JSON response is returned by your application:
 }
 ```
 
-You may assert that it does not contain the `email` property of the `user` object:
+Puedes afirmar que no contiene la propiedad `email` del objeto `user`:
 
 ```php
 $response->assertJsonMissingPath('user.email');
@@ -1504,13 +1504,13 @@ $response->assertJsonMissingPath('user.email');
 <a name="assert-json-missing-paths"></a>
 #### assertJsonMissingPaths
 
-Assert that the response does not contain the given paths:
+Afirma que la respuesta no contiene las rutas dadas:
 
 ```php
 $response->assertJsonMissingPaths($paths);
 ```
 
-For example, you may assert that multiple paths are missing from the response:
+Por ejemplo, puedes afirmar que faltan varias rutas en la respuesta:
 
 ```php
 $response->assertJsonMissingPaths([
@@ -1522,13 +1522,13 @@ $response->assertJsonMissingPaths([
 <a name="assert-json-structure"></a>
 #### assertJsonStructure
 
-Assert that the response has a given JSON structure:
+Afirma que la respuesta tiene una estructura JSON dada:
 
 ```php
 $response->assertJsonStructure(array $structure);
 ```
 
-For example, if the JSON response returned by your application contains the following data:
+Por ejemplo, si la respuesta JSON devuelta por tu aplicación contiene los siguientes datos:
 
 ```json
 {
@@ -1538,7 +1538,7 @@ For example, if the JSON response returned by your application contains the foll
 }
 ```
 
-You may assert that the JSON structure matches your expectations like so:
+Puedes afirmar que la estructura JSON coincide con tus expectativas de la siguiente manera:
 
 ```php
 $response->assertJsonStructure([
@@ -1548,7 +1548,7 @@ $response->assertJsonStructure([
 ]);
 ```
 
-Sometimes, JSON responses returned by your application may contain arrays of objects:
+A veces, las respuestas JSON devueltas por tu aplicación pueden contener arreglos de objetos:
 
 ```json
 {
@@ -1567,7 +1567,7 @@ Sometimes, JSON responses returned by your application may contain arrays of obj
 }
 ```
 
-In this situation, you may use the `*` character to assert against the structure of all of the objects in the array:
+En esta situación, puedes usar el carácter `*` para afirmar sobre la estructura de todos los objetos del arreglo:
 
 ```php
 $response->assertJsonStructure([
@@ -1584,19 +1584,19 @@ $response->assertJsonStructure([
 <a name="assert-json-validation-errors"></a>
 #### assertJsonValidationErrors
 
-Assert that the response has the given JSON validation errors for the given keys. This method should be used when asserting against responses where the validation errors are returned as a JSON structure instead of being flashed to the session:
+Afirma que la respuesta tiene los errores de validación JSON dados para las claves dadas. Este método debe usarse al afirmar sobre respuestas en las que los errores de validación se devuelven como una estructura JSON en lugar de almacenarse en la sesión:
 
 ```php
 $response->assertJsonValidationErrors(array $data, $responseKey = 'errors');
 ```
 
 > [!NOTE]
-> The more generic [assertInvalid](#assert-invalid) method may be used to assert that a response has validation errors returned as JSON **or** that errors were flashed to session storage.
+> El método más genérico [assertInvalid](#assert-invalid) se puede usar para afirmar que una respuesta tiene errores de validación devueltos como JSON **o** que se almacenaron errores en el almacenamiento de la sesión.
 
 <a name="assert-json-validation-error-for"></a>
 #### assertJsonValidationErrorFor
 
-Assert the response has any JSON validation errors for the given key:
+Afirma que la respuesta tiene algún error de validación JSON para la clave dada:
 
 ```php
 $response->assertJsonValidationErrorFor(string $key, $responseKey = 'errors');
@@ -1605,7 +1605,7 @@ $response->assertJsonValidationErrorFor(string $key, $responseKey = 'errors');
 <a name="assert-method-not-allowed"></a>
 #### assertMethodNotAllowed
 
-Assert that the response has a method not allowed (405) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de método no permitido (405):
 
 ```php
 $response->assertMethodNotAllowed();
@@ -1614,7 +1614,7 @@ $response->assertMethodNotAllowed();
 <a name="assert-moved-permanently"></a>
 #### assertMovedPermanently
 
-Assert that the response has a moved permanently (301) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de traslado permanente (301):
 
 ```php
 $response->assertMovedPermanently();
@@ -1623,7 +1623,7 @@ $response->assertMovedPermanently();
 <a name="assert-location"></a>
 #### assertLocation
 
-Assert that the response has the given URI value in the `Location` header:
+Afirma que la respuesta tiene el valor de URI dado en el encabezado `Location`:
 
 ```php
 $response->assertLocation($uri);
@@ -1632,7 +1632,7 @@ $response->assertLocation($uri);
 <a name="assert-content"></a>
 #### assertContent
 
-Assert that the given string matches the response content:
+Afirma que la cadena dada coincide con el contenido de la respuesta:
 
 ```php
 $response->assertContent($value);
@@ -1641,7 +1641,7 @@ $response->assertContent($value);
 <a name="assert-no-content"></a>
 #### assertNoContent
 
-Assert that the response has the given HTTP status code and no content:
+Afirma que la respuesta tiene el código de estado HTTP dado y ningún contenido:
 
 ```php
 $response->assertNoContent($status = 204);
@@ -1650,14 +1650,14 @@ $response->assertNoContent($status = 204);
 <a name="assert-streamed"></a>
 #### assertStreamed
 
-Assert that the response was a streamed response:
+Afirma que la respuesta fue una respuesta en flujo:
 
     $response->assertStreamed();
 
 <a name="assert-streamed-content"></a>
 #### assertStreamedContent
 
-Assert that the given string matches the streamed response content:
+Afirma que la cadena dada coincide con el contenido de la respuesta en flujo:
 
 ```php
 $response->assertStreamedContent($value);
@@ -1666,7 +1666,7 @@ $response->assertStreamedContent($value);
 <a name="assert-not-found"></a>
 #### assertNotFound
 
-Assert that the response has a not found (404) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de no encontrado (404):
 
 ```php
 $response->assertNotFound();
@@ -1675,7 +1675,7 @@ $response->assertNotFound();
 <a name="assert-ok"></a>
 #### assertOk
 
-Assert that the response has a 200 HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP 200:
 
 ```php
 $response->assertOk();
@@ -1684,7 +1684,7 @@ $response->assertOk();
 <a name="assert-payment-required"></a>
 #### assertPaymentRequired
 
-Assert that the response has a payment required (402) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de pago requerido (402):
 
 ```php
 $response->assertPaymentRequired();
@@ -1693,7 +1693,7 @@ $response->assertPaymentRequired();
 <a name="assert-plain-cookie"></a>
 #### assertPlainCookie
 
-Assert that the response contains the given unencrypted cookie:
+Afirma que la respuesta contiene la cookie dada sin cifrar:
 
 ```php
 $response->assertPlainCookie($cookieName, $value = null);
@@ -1702,7 +1702,7 @@ $response->assertPlainCookie($cookieName, $value = null);
 <a name="assert-redirect"></a>
 #### assertRedirect
 
-Assert that the response is a redirect to the given URI:
+Afirma que la respuesta es una redirección a la URI dada:
 
 ```php
 $response->assertRedirect($uri = null);
@@ -1711,7 +1711,7 @@ $response->assertRedirect($uri = null);
 <a name="assert-redirect-back"></a>
 #### assertRedirectBack
 
-Assert whether the response is redirecting back to the previous page:
+Afirma si la respuesta está redirigiendo a la página anterior:
 
 ```php
 $response->assertRedirectBack();
@@ -1720,7 +1720,7 @@ $response->assertRedirectBack();
 <a name="assert-redirect-back-with-errors"></a>
 #### assertRedirectBackWithErrors
 
-Assert whether the response is redirecting back to the previous page and the [session has the given errors](#assert-session-has-errors):
+Afirma si la respuesta está redirigiendo a la página anterior y la [sesión tiene los errores dados](#assert-session-has-errors):
 
 ```php
 $response->assertRedirectBackWithErrors(
@@ -1731,7 +1731,7 @@ $response->assertRedirectBackWithErrors(
 <a name="assert-redirect-back-without-errors"></a>
 #### assertRedirectBackWithoutErrors
 
-Assert whether the response is redirecting back to the previous page and the session does not contain any error messages:
+Afirma si la respuesta está redirigiendo a la página anterior y la sesión no contiene ningún mensaje de error:
 
 ```php
 $response->assertRedirectBackWithoutErrors();
@@ -1740,7 +1740,7 @@ $response->assertRedirectBackWithoutErrors();
 <a name="assert-redirect-contains"></a>
 #### assertRedirectContains
 
-Assert whether the response is redirecting to a URI that contains the given string:
+Afirma si la respuesta está redirigiendo a una URI que contiene la cadena dada:
 
 ```php
 $response->assertRedirectContains($string);
@@ -1749,7 +1749,7 @@ $response->assertRedirectContains($string);
 <a name="assert-redirect-to-route"></a>
 #### assertRedirectToRoute
 
-Assert that the response is a redirect to the given [named route](/docs/{{version}}/routing#named-routes):
+Afirma que la respuesta es una redirección a la [ruta con nombre](/docs/{{version}}/routing#named-routes) dada:
 
 ```php
 $response->assertRedirectToRoute($name, $parameters = []);
@@ -1758,7 +1758,7 @@ $response->assertRedirectToRoute($name, $parameters = []);
 <a name="assert-redirect-to-signed-route"></a>
 #### assertRedirectToSignedRoute
 
-Assert that the response is a redirect to the given [signed route](/docs/{{version}}/urls#signed-urls):
+Afirma que la respuesta es una redirección a la [ruta firmada](/docs/{{version}}/urls#signed-urls) dada:
 
 ```php
 $response->assertRedirectToSignedRoute($name = null, $parameters = []);
@@ -1767,7 +1767,7 @@ $response->assertRedirectToSignedRoute($name = null, $parameters = []);
 <a name="assert-request-timeout"></a>
 #### assertRequestTimeout
 
-Assert that the response has a request timeout (408) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de tiempo de espera de solicitud (408):
 
 ```php
 $response->assertRequestTimeout();
@@ -1776,7 +1776,7 @@ $response->assertRequestTimeout();
 <a name="assert-see"></a>
 #### assertSee
 
-Assert that the given string is contained within the response. This assertion will automatically escape the given string unless you pass a second argument of `false`:
+Afirma que la cadena dada está contenida en la respuesta. Esta afirmación escapará automáticamente la cadena dada a menos que pases un segundo argumento de `false`:
 
 ```php
 $response->assertSee($value, $escape = true);
@@ -1785,7 +1785,7 @@ $response->assertSee($value, $escape = true);
 <a name="assert-see-html"></a>
 #### assertSeeHtml
 
-Assert that the given HTML string or array of HTML strings are contained within the response. This assertion is an alias to `assertSee` with its escape argument set to `false`:
+Afirma que la cadena HTML dada o el arreglo de cadenas HTML dadas están contenidos en la respuesta. Esta afirmación es un alias de `assertSee` con su argumento de escape establecido en `false`:
 
 ```php
 $response->assertSeeHtml($value);
@@ -1794,7 +1794,7 @@ $response->assertSeeHtml($value);
 <a name="assert-see-html-in-order"></a>
 #### assertSeeHtmlInOrder
 
-Assert that the given HTML strings are contained in order within the response. This assertion is an alias to `assertSeeInOrder` with its escape argument set to `false`:
+Afirma que las cadenas HTML dadas están contenidas en orden dentro de la respuesta. Esta afirmación es un alias de `assertSeeInOrder` con su argumento de escape establecido en `false`:
 
 ```php
 $response->assertSeeHtmlInOrder(array $values);
@@ -1803,7 +1803,7 @@ $response->assertSeeHtmlInOrder(array $values);
 <a name="assert-see-in-order"></a>
 #### assertSeeInOrder
 
-Assert that the given strings are contained in order within the response. This assertion will automatically escape the given strings unless you pass a second argument of `false`:
+Afirma que las cadenas dadas están contenidas en orden dentro de la respuesta. Esta afirmación escapará automáticamente las cadenas dadas a menos que pases un segundo argumento de `false`:
 
 ```php
 $response->assertSeeInOrder(array $values, $escape = true);
@@ -1812,7 +1812,7 @@ $response->assertSeeInOrder(array $values, $escape = true);
 <a name="assert-see-text"></a>
 #### assertSeeText
 
-Assert that the given string is contained within the response text. This assertion will automatically escape the given string unless you pass a second argument of `false`. The response content will be passed to the `strip_tags` PHP function before the assertion is made:
+Afirma que la cadena dada está contenida en el texto de la respuesta. Esta afirmación escapará automáticamente la cadena dada a menos que pases un segundo argumento de `false`. El contenido de la respuesta se pasará a la función PHP `strip_tags` antes de hacer la afirmación:
 
 ```php
 $response->assertSeeText($value, $escape = true);
@@ -1821,7 +1821,7 @@ $response->assertSeeText($value, $escape = true);
 <a name="assert-see-text-in-order"></a>
 #### assertSeeTextInOrder
 
-Assert that the given strings are contained in order within the response text. This assertion will automatically escape the given strings unless you pass a second argument of `false`. The response content will be passed to the `strip_tags` PHP function before the assertion is made:
+Afirma que las cadenas dadas están contenidas en orden dentro del texto de la respuesta. Esta afirmación escapará automáticamente las cadenas dadas a menos que pases un segundo argumento de `false`. El contenido de la respuesta se pasará a la función PHP `strip_tags` antes de hacer la afirmación:
 
 ```php
 $response->assertSeeTextInOrder(array $values, $escape = true);
@@ -1830,7 +1830,7 @@ $response->assertSeeTextInOrder(array $values, $escape = true);
 <a name="assert-server-error"></a>
 #### assertServerError
 
-Assert that the response has a server error (>= 500 , < 600) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de error del servidor (>= 500 , < 600):
 
 ```php
 $response->assertServerError();
@@ -1839,7 +1839,7 @@ $response->assertServerError();
 <a name="assert-service-unavailable"></a>
 #### assertServiceUnavailable
 
-Assert that the response has a "Service Unavailable" (503) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de "Servicio no disponible" (503):
 
 ```php
 $response->assertServiceUnavailable();
@@ -1848,13 +1848,13 @@ $response->assertServiceUnavailable();
 <a name="assert-session-has"></a>
 #### assertSessionHas
 
-Assert that the session contains the given piece of data:
+Afirma que la sesión contiene un dato dado:
 
 ```php
 $response->assertSessionHas($key, $value = null);
 ```
 
-If needed, a closure can be provided as the second argument to the `assertSessionHas` method. The assertion will pass if the closure returns `true`:
+Si es necesario, se puede proporcionar una clausura como segundo argumento al método `assertSessionHas`. La afirmación pasará si la clausura devuelve `true`:
 
 ```php
 $response->assertSessionHas($key, function (User $value) {
@@ -1865,13 +1865,13 @@ $response->assertSessionHas($key, function (User $value) {
 <a name="assert-session-has-input"></a>
 #### assertSessionHasInput
 
-Assert that the session has a given value in the [flashed input array](/docs/{{version}}/responses#redirecting-with-flashed-session-data):
+Afirma que la sesión tiene un valor dado en el [arreglo de entrada temporal](/docs/{{version}}/responses#redirecting-with-flashed-session-data):
 
 ```php
 $response->assertSessionHasInput($key, $value = null);
 ```
 
-If needed, a closure can be provided as the second argument to the `assertSessionHasInput` method. The assertion will pass if the closure returns `true`:
+Si es necesario, se puede proporcionar una clausura como segundo argumento al método `assertSessionHasInput`. La afirmación pasará si la clausura devuelve `true`:
 
 ```php
 use Illuminate\Support\Facades\Crypt;
@@ -1884,13 +1884,13 @@ $response->assertSessionHasInput($key, function (string $value) {
 <a name="assert-session-has-all"></a>
 #### assertSessionHasAll
 
-Assert that the session contains a given array of key / value pairs:
+Afirma que la sesión contiene un arreglo dado de pares clave / valor:
 
 ```php
 $response->assertSessionHasAll(array $data);
 ```
 
-For example, if your application's session contains `name` and `status` keys, you may assert that both exist and have the specified values like so:
+Por ejemplo, si la sesión de tu aplicación contiene las claves `name` y `status`, puedes afirmar que ambas existen y tienen los valores especificados de la siguiente manera:
 
 ```php
 $response->assertSessionHasAll([
@@ -1902,7 +1902,7 @@ $response->assertSessionHasAll([
 <a name="assert-session-has-errors"></a>
 #### assertSessionHasErrors
 
-Assert that the session contains an error for the given `$keys`. If `$keys` is an associative array, assert that the session contains a specific error message (value) for each field (key). This method should be used when testing routes that flash validation errors to the session instead of returning them as a JSON structure:
+Afirma que la sesión contiene un error para las `$keys` dadas. Si `$keys` es un arreglo asociativo, afirma que la sesión contiene un mensaje de error específico (valor) para cada campo (clave). Este método debe usarse al probar rutas que almacenan errores de validación en la sesión en lugar de devolverlos como una estructura JSON:
 
 ```php
 $response->assertSessionHasErrors(
@@ -1910,13 +1910,13 @@ $response->assertSessionHasErrors(
 );
 ```
 
-For example, to assert that the `name` and `email` fields have validation error messages that were flashed to the session, you may invoke the `assertSessionHasErrors` method like so:
+Por ejemplo, para afirmar que los campos `name` y `email` tienen mensajes de error de validación que se almacenaron en la sesión, puedes invocar el método `assertSessionHasErrors` de la siguiente manera:
 
 ```php
 $response->assertSessionHasErrors(['name', 'email']);
 ```
 
-Or, you may assert that a given field has a particular validation error message:
+O bien, puedes afirmar que un campo dado tiene un mensaje de error de validación particular:
 
 ```php
 $response->assertSessionHasErrors([
@@ -1925,12 +1925,12 @@ $response->assertSessionHasErrors([
 ```
 
 > [!NOTE]
-> The more generic [assertInvalid](#assert-invalid) method may be used to assert that a response has validation errors returned as JSON **or** that errors were flashed to session storage.
+> El método más genérico [assertInvalid](#assert-invalid) se puede usar para afirmar que una respuesta tiene errores de validación devueltos como JSON **o** que se almacenaron errores en el almacenamiento de la sesión.
 
 <a name="assert-session-has-errors-in"></a>
 #### assertSessionHasErrorsIn
 
-Assert that the session contains an error for the given `$keys` within a specific [error bag](/docs/{{version}}/validation#named-error-bags). If `$keys` is an associative array, assert that the session contains a specific error message (value) for each field (key), within the error bag:
+Afirma que la sesión contiene un error para las `$keys` dadas dentro de una [bolsa de errores](/docs/{{version}}/validation#named-error-bags) específica. Si `$keys` es un arreglo asociativo, afirma que la sesión contiene un mensaje de error específico (valor) para cada campo (clave), dentro de la bolsa de errores:
 
 ```php
 $response->assertSessionHasErrorsIn($errorBag, $keys = [], $format = null);
@@ -1939,7 +1939,7 @@ $response->assertSessionHasErrorsIn($errorBag, $keys = [], $format = null);
 <a name="assert-session-has-no-errors"></a>
 #### assertSessionHasNoErrors
 
-Assert that the session has no validation errors:
+Afirma que la sesión no tiene errores de validación:
 
 ```php
 $response->assertSessionHasNoErrors();
@@ -1948,19 +1948,19 @@ $response->assertSessionHasNoErrors();
 <a name="assert-session-doesnt-have-errors"></a>
 #### assertSessionDoesntHaveErrors
 
-Assert that the session has no validation errors for the given keys:
+Afirma que la sesión no tiene errores de validación para las claves dadas:
 
 ```php
 $response->assertSessionDoesntHaveErrors($keys = [], $format = null, $errorBag = 'default');
 ```
 
 > [!NOTE]
-> The more generic [assertValid](#assert-valid) method may be used to assert that a response does not have validation errors that were returned as JSON **and** that no errors were flashed to session storage.
+> El método más genérico [assertValid](#assert-valid) se puede usar para afirmar que una respuesta no tiene errores de validación devueltos como JSON **y** que ningún error se almacenó en el almacenamiento de la sesión.
 
 <a name="assert-session-missing"></a>
 #### assertSessionMissing
 
-Assert that the session does not contain the given key:
+Afirma que la sesión no contiene la clave dada:
 
 ```php
 $response->assertSessionMissing($key);
@@ -1969,7 +1969,7 @@ $response->assertSessionMissing($key);
 <a name="assert-session-missing-input"></a>
 #### assertSessionMissingInput
 
-Assert that the session is missing the given input key in the flashed input array:
+Afirma que falta la clave de entrada dada en el arreglo de entrada temporal de la sesión:
 
 ```php
 $response->assertSessionMissingInput($key);
@@ -1978,7 +1978,7 @@ $response->assertSessionMissingInput($key);
 <a name="assert-status"></a>
 #### assertStatus
 
-Assert that the response has a given HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP dado:
 
 ```php
 $response->assertStatus($code);
@@ -1987,7 +1987,7 @@ $response->assertStatus($code);
 <a name="assert-successful"></a>
 #### assertSuccessful
 
-Assert that the response has a successful (>= 200 and < 300) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP exitoso (>= 200 y < 300):
 
 ```php
 $response->assertSuccessful();
@@ -1996,7 +1996,7 @@ $response->assertSuccessful();
 <a name="assert-too-many-requests"></a>
 #### assertTooManyRequests
 
-Assert that the response has a too many requests (429) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de demasiadas solicitudes (429):
 
 ```php
 $response->assertTooManyRequests();
@@ -2005,7 +2005,7 @@ $response->assertTooManyRequests();
 <a name="assert-unauthorized"></a>
 #### assertUnauthorized
 
-Assert that the response has an unauthorized (401) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de no autorizado (401):
 
 ```php
 $response->assertUnauthorized();
@@ -2014,7 +2014,7 @@ $response->assertUnauthorized();
 <a name="assert-unprocessable"></a>
 #### assertUnprocessable
 
-Assert that the response has an unprocessable entity (422) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de entidad no procesable (422):
 
 ```php
 $response->assertUnprocessable();
@@ -2023,7 +2023,7 @@ $response->assertUnprocessable();
 <a name="assert-unsupported-media-type"></a>
 #### assertUnsupportedMediaType
 
-Assert that the response has an unsupported media type (415) HTTP status code:
+Afirma que la respuesta tiene un código de estado HTTP de tipo de medio no admitido (415):
 
 ```php
 $response->assertUnsupportedMediaType();
@@ -2032,7 +2032,7 @@ $response->assertUnsupportedMediaType();
 <a name="assert-valid"></a>
 #### assertValid
 
-Assert that the response has no validation errors for the given keys. This method may be used for asserting against responses where the validation errors are returned as a JSON structure or where the validation errors have been flashed to the session:
+Afirma que la respuesta no tiene errores de validación para las claves dadas. Este método se puede usar para afirmar sobre respuestas en las que los errores de validación se devuelven como una estructura JSON o en las que los errores de validación se almacenaron en la sesión:
 
 ```php
 // Assert that no validation errors are present...
@@ -2045,13 +2045,13 @@ $response->assertValid(['name', 'email']);
 <a name="assert-invalid"></a>
 #### assertInvalid
 
-Assert that the response has validation errors for the given keys. This method may be used for asserting against responses where the validation errors are returned as a JSON structure or where the validation errors have been flashed to the session:
+Afirma que la respuesta tiene errores de validación para las claves dadas. Este método se puede usar para afirmar sobre respuestas en las que los errores de validación se devuelven como una estructura JSON o en las que los errores de validación se almacenaron en la sesión:
 
 ```php
 $response->assertInvalid(['name', 'email']);
 ```
 
-You may also assert that a given key has a particular validation error message. When doing so, you may provide the entire message or only a small portion of the message:
+También puedes afirmar que una clave dada tiene un mensaje de error de validación particular. Al hacerlo, puedes proporcionar el mensaje completo o solo una pequeña parte del mensaje:
 
 ```php
 $response->assertInvalid([
@@ -2060,7 +2060,7 @@ $response->assertInvalid([
 ]);
 ```
 
-If you would like to assert that the given fields are the only fields with validation errors, you may use the `assertOnlyInvalid` method:
+Si deseas afirmar que los campos dados son los únicos campos con errores de validación, puedes usar el método `assertOnlyInvalid`:
 
 ```php
 $response->assertOnlyInvalid(['name', 'email']);
@@ -2069,13 +2069,13 @@ $response->assertOnlyInvalid(['name', 'email']);
 <a name="assert-view-has"></a>
 #### assertViewHas
 
-Assert that the response view contains a given piece of data:
+Afirma que la vista de la respuesta contiene un dato dado:
 
 ```php
 $response->assertViewHas($key, $value = null);
 ```
 
-Passing a closure as the second argument to the `assertViewHas` method will allow you to inspect and make assertions against a particular piece of view data:
+Pasar una clausura como segundo argumento al método `assertViewHas` te permitirá inspeccionar un dato particular de la vista y hacer afirmaciones al respecto:
 
 ```php
 $response->assertViewHas('user', function (User $user) {
@@ -2083,7 +2083,7 @@ $response->assertViewHas('user', function (User $user) {
 });
 ```
 
-In addition, view data may be accessed as array variables on the response, allowing you to conveniently inspect it:
+Además, los datos de la vista se pueden consultar como variables de arreglo en la respuesta, lo que te permite inspeccionarlos convenientemente:
 
 ```php tab=Pest
 expect($response['name'])->toBe('Taylor');
@@ -2096,13 +2096,13 @@ $this->assertEquals('Taylor', $response['name']);
 <a name="assert-view-has-all"></a>
 #### assertViewHasAll
 
-Assert that the response view has a given list of data:
+Afirma que la vista de la respuesta tiene una lista dada de datos:
 
 ```php
 $response->assertViewHasAll(array $data);
 ```
 
-This method may be used to assert that the view simply contains data matching the given keys:
+Este método se puede usar para afirmar que la vista simplemente contiene datos que coinciden con las claves dadas:
 
 ```php
 $response->assertViewHasAll([
@@ -2111,7 +2111,7 @@ $response->assertViewHasAll([
 ]);
 ```
 
-Or, you may assert that the view data is present and has specific values:
+O bien, puedes afirmar que los datos de la vista están presentes y tienen valores específicos:
 
 ```php
 $response->assertViewHasAll([
@@ -2123,7 +2123,7 @@ $response->assertViewHasAll([
 <a name="assert-view-is"></a>
 #### assertViewIs
 
-Assert that the given view was returned by the route:
+Afirma que la ruta devolvió la vista dada:
 
 ```php
 $response->assertViewIs($value);
@@ -2132,21 +2132,21 @@ $response->assertViewIs($value);
 <a name="assert-view-missing"></a>
 #### assertViewMissing
 
-Assert that the given data key was not made available to the view returned in the application's response:
+Afirma que la clave de datos dada no se puso a disposición de la vista devuelta en la respuesta de la aplicación:
 
 ```php
 $response->assertViewMissing($key);
 ```
 
 <a name="authentication-assertions"></a>
-### Authentication Assertions
+### Aserciones de autenticación
 
-Laravel also provides a variety of authentication related assertions that you may utilize within your application's feature tests. Note that these methods are invoked on the test class itself and not the `Illuminate\Testing\TestResponse` instance returned by methods such as `get` and `post`.
+Laravel también proporciona una variedad de afirmaciones relacionadas con la autenticación que puedes utilizar en las pruebas de funcionalidad de tu aplicación. Ten en cuenta que estos métodos se invocan en la propia clase de prueba y no en la instancia de `Illuminate\Testing\TestResponse` devuelta por métodos como `get` y `post`.
 
 <a name="assert-authenticated"></a>
 #### assertAuthenticated
 
-Assert that a user is authenticated:
+Afirma que un usuario está autenticado:
 
 ```php
 $this->assertAuthenticated($guard = null);
@@ -2155,7 +2155,7 @@ $this->assertAuthenticated($guard = null);
 <a name="assert-guest"></a>
 #### assertGuest
 
-Assert that a user is not authenticated:
+Afirma que un usuario no está autenticado:
 
 ```php
 $this->assertGuest($guard = null);
@@ -2164,21 +2164,21 @@ $this->assertGuest($guard = null);
 <a name="assert-authenticated-as"></a>
 #### assertAuthenticatedAs
 
-Assert that a specific user is authenticated:
+Afirma que un usuario específico está autenticado:
 
 ```php
 $this->assertAuthenticatedAs($user, $guard = null);
 ```
 
 <a name="validation-assertions"></a>
-## Validation Assertions
+## Aserciones de validación
 
-Laravel provides two primary validation related assertions that you may use to ensure the data provided in your request was either valid or invalid.
+Laravel proporciona dos afirmaciones principales relacionadas con la validación que puedes usar para asegurarte de que los datos proporcionados en tu solicitud eran válidos o no válidos.
 
 <a name="validation-assert-valid"></a>
 #### assertValid
 
-Assert that the response has no validation errors for the given keys. This method may be used for asserting against responses where the validation errors are returned as a JSON structure or where the validation errors have been flashed to the session:
+Afirma que la respuesta no tiene errores de validación para las claves dadas. Este método se puede usar para afirmar sobre respuestas en las que los errores de validación se devuelven como una estructura JSON o en las que los errores de validación se almacenaron en la sesión:
 
 ```php
 // Assert that no validation errors are present...
@@ -2191,13 +2191,13 @@ $response->assertValid(['name', 'email']);
 <a name="validation-assert-invalid"></a>
 #### assertInvalid
 
-Assert that the response has validation errors for the given keys. This method may be used for asserting against responses where the validation errors are returned as a JSON structure or where the validation errors have been flashed to the session:
+Afirma que la respuesta tiene errores de validación para las claves dadas. Este método se puede usar para afirmar sobre respuestas en las que los errores de validación se devuelven como una estructura JSON o en las que los errores de validación se almacenaron en la sesión:
 
 ```php
 $response->assertInvalid(['name', 'email']);
 ```
 
-You may also assert that a given key has a particular validation error message. When doing so, you may provide the entire message or only a small portion of the message:
+También puedes afirmar que una clave dada tiene un mensaje de error de validación particular. Al hacerlo, puedes proporcionar el mensaje completo o solo una pequeña parte del mensaje:
 
 ```php
 $response->assertInvalid([

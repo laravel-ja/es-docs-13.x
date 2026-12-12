@@ -1,81 +1,81 @@
-# Eloquent: Relationships
+# Eloquent: Relaciones
 
-- [Introduction](#introduction)
-- [Defining Relationships](#defining-relationships)
-    - [One to One / Has One](#one-to-one)
-    - [One to Many / Has Many](#one-to-many)
-    - [One to Many (Inverse) / Belongs To](#one-to-many-inverse)
+- [Introducción](#introduction)
+- [Definición de relaciones](#defining-relationships)
+    - [Uno a uno / Has One](#one-to-one)
+    - [Uno a muchos / Has Many](#one-to-many)
+    - [Uno a muchos (inversa) / Belongs To](#one-to-many-inverse)
     - [Has One of Many](#has-one-of-many)
     - [Has One Through](#has-one-through)
     - [Has Many Through](#has-many-through)
-- [Scoped Relationships](#scoped-relationships)
-- [Many to Many Relationships](#many-to-many)
-    - [Retrieving Intermediate Table Columns](#retrieving-intermediate-table-columns)
-    - [Filtering Queries via Intermediate Table Columns](#filtering-queries-via-intermediate-table-columns)
-    - [Ordering Queries via Intermediate Table Columns](#ordering-queries-via-intermediate-table-columns)
-    - [Defining Custom Intermediate Table Models](#defining-custom-intermediate-table-models)
-        - [Automatically Hydrating Pivot Relationships](#automatically-hydrating-pivot-relationships)
-- [Polymorphic Relationships](#polymorphic-relationships)
-    - [One to One](#one-to-one-polymorphic-relations)
-    - [One to Many](#one-to-many-polymorphic-relations)
-    - [One of Many](#one-of-many-polymorphic-relations)
-    - [Many to Many](#many-to-many-polymorphic-relations)
-    - [Custom Polymorphic Types](#custom-polymorphic-types)
-- [Dynamic Relationships](#dynamic-relationships)
-- [Querying Relations](#querying-relations)
-    - [Relationship Methods vs. Dynamic Properties](#relationship-methods-vs-dynamic-properties)
-    - [Querying Relationship Existence](#querying-relationship-existence)
-    - [Querying Relationship Absence](#querying-relationship-absence)
-    - [Querying Morph To Relationships](#querying-morph-to-relationships)
-- [Aggregating Related Models](#aggregating-related-models)
-    - [Counting Related Models](#counting-related-models)
-    - [Other Aggregate Functions](#other-aggregate-functions)
-    - [Counting Related Models on Morph To Relationships](#counting-related-models-on-morph-to-relationships)
-- [Eager Loading](#eager-loading)
-    - [Constraining Eager Loads](#constraining-eager-loads)
-    - [Lazy Eager Loading](#lazy-eager-loading)
-    - [Automatic Eager Loading](#automatic-eager-loading)
-    - [Preventing Lazy Loading](#preventing-lazy-loading)
-- [Inserting and Updating Related Models](#inserting-and-updating-related-models)
-    - [The `save` Method](#the-save-method)
-    - [The `create` Method](#the-create-method)
-    - [Belongs To Relationships](#updating-belongs-to-relationships)
-    - [Many to Many Relationships](#updating-many-to-many-relationships)
-- [Touching Parent Timestamps](#touching-parent-timestamps)
+- [Relaciones acotadas](#scoped-relationships)
+- [Relaciones de muchos a muchos](#many-to-many)
+    - [Recuperación de columnas de la tabla intermedia](#retrieving-intermediate-table-columns)
+    - [Filtrado de consultas mediante columnas de la tabla intermedia](#filtering-queries-via-intermediate-table-columns)
+    - [Ordenación de consultas mediante columnas de la tabla intermedia](#ordering-queries-via-intermediate-table-columns)
+    - [Definición de modelos personalizados de la tabla intermedia](#defining-custom-intermediate-table-models)
+        - [Hidratación automática de relaciones pivot](#automatically-hydrating-pivot-relationships)
+- [Relaciones polimórficas](#polymorphic-relationships)
+    - [Uno a uno](#one-to-one-polymorphic-relations)
+    - [Uno a muchos](#one-to-many-polymorphic-relations)
+    - [Uno de muchos](#one-of-many-polymorphic-relations)
+    - [Muchos a muchos](#many-to-many-polymorphic-relations)
+    - [Tipos polimórficos personalizados](#custom-polymorphic-types)
+- [Relaciones dinámicas](#dynamic-relationships)
+- [Consulta de relaciones](#querying-relations)
+    - [Métodos de relación frente a propiedades dinámicas](#relationship-methods-vs-dynamic-properties)
+    - [Consulta de existencia de relaciones](#querying-relationship-existence)
+    - [Consulta de ausencia de relaciones](#querying-relationship-absence)
+    - [Consulta de relaciones morph to](#querying-morph-to-relationships)
+- [Agregación de modelos relacionados](#aggregating-related-models)
+    - [Conteo de modelos relacionados](#counting-related-models)
+    - [Otras funciones de agregación](#other-aggregate-functions)
+    - [Conteo de modelos relacionados en relaciones morph to](#counting-related-models-on-morph-to-relationships)
+- [Carga anticipada](#eager-loading)
+    - [Restricción de cargas anticipadas](#constraining-eager-loads)
+    - [Carga anticipada diferida](#lazy-eager-loading)
+    - [Carga anticipada automática](#automatic-eager-loading)
+    - [Prevención de la carga diferida](#preventing-lazy-loading)
+- [Inserción y actualización de modelos relacionados](#inserting-and-updating-related-models)
+    - [El método `save`](#the-save-method)
+    - [El método `create`](#the-create-method)
+    - [Relaciones Belongs To](#updating-belongs-to-relationships)
+    - [Relaciones de muchos a muchos](#updating-many-to-many-relationships)
+- [Actualización de las marcas de tiempo del modelo padre](#touching-parent-timestamps)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Database tables are often related to one another. For example, a blog post may have many comments or an order could be related to the user who placed it. Eloquent makes managing and working with these relationships easy, and supports a variety of common relationships:
+Las tablas de la base de datos suelen estar relacionadas entre sí. Por ejemplo, una publicación de blog puede tener muchos comentarios o un pedido puede estar relacionado con el usuario que lo realizó. Eloquent facilita la gestión y el trabajo con estas relaciones, y admite una variedad de relaciones comunes:
 
 <div class="content-list" markdown="1">
 
-- [One To One](#one-to-one)
-- [One To Many](#one-to-many)
-- [Many To Many](#many-to-many)
+- [Uno a uno](#one-to-one)
+- [Uno a muchos](#one-to-many)
+- [Muchos a muchos](#many-to-many)
 - [Has One Through](#has-one-through)
 - [Has Many Through](#has-many-through)
-- [One To One (Polymorphic)](#one-to-one-polymorphic-relations)
-- [One To Many (Polymorphic)](#one-to-many-polymorphic-relations)
-- [Many To Many (Polymorphic)](#many-to-many-polymorphic-relations)
+- [Uno a uno (polimórfica)](#one-to-one-polymorphic-relations)
+- [Uno a muchos (polimórfica)](#one-to-many-polymorphic-relations)
+- [Muchos a muchos (polimórfica)](#many-to-many-polymorphic-relations)
 
 </div>
 
 <a name="defining-relationships"></a>
-## Defining Relationships
+## Definición de relaciones
 
-Eloquent relationships are defined as methods on your Eloquent model classes. Since relationships also serve as powerful [query builders](/docs/{{version}}/queries), defining relationships as methods provides powerful method chaining and querying capabilities. For example, we may chain additional query constraints on this `posts` relationship:
+Las relaciones de Eloquent se definen como métodos en las clases de modelos de Eloquent. Como las relaciones también sirven como potentes [constructores de consultas](/docs/{{version}}/queries), definir las relaciones como métodos proporciona potentes capacidades de encadenamiento de métodos y de consulta. Por ejemplo, se pueden encadenar restricciones de consulta adicionales en esta relación `posts`:
 
 ```php
 $user->posts()->where('active', 1)->get();
 ```
 
-But, before diving too deep into using relationships, let's learn how to define each type of relationship supported by Eloquent.
+Pero, antes de profundizar demasiado en el uso de las relaciones, conviene aprender cómo definir cada tipo de relación admitido por Eloquent.
 
 <a name="one-to-one"></a>
-### One to One / Has One
+### Uno a uno / Has One
 
-A one-to-one relationship is a very basic type of database relationship. For example, a `User` model might be associated with one `Phone` model. To define this relationship, we will place a `phone` method on the `User` model. The `phone` method should call the `hasOne` method and return its result. The `hasOne` method is available to your model via the model's `Illuminate\Database\Eloquent\Model` base class:
+Una relación uno a uno es un tipo muy básico de relación de base de datos. Por ejemplo, un modelo `User` puede estar asociado a un modelo `Phone`. Para definir esta relación, se colocará un método `phone` en el modelo `User`. El método `phone` debe llamar al método `hasOne` y devolver su resultado. El método `hasOne` está disponible para el modelo a través de la clase base `Illuminate\Database\Eloquent\Model` del modelo:
 
 ```php
 <?php
@@ -97,28 +97,28 @@ class User extends Model
 }
 ```
 
-The first argument passed to the `hasOne` method is the name of the related model class. Once the relationship is defined, we may retrieve the related record using Eloquent's dynamic properties. Dynamic properties allow you to access relationship methods as if they were properties defined on the model:
+El primer argumento pasado al método `hasOne` es el nombre de la clase del modelo relacionado. Una vez definida la relación, se puede recuperar el registro relacionado mediante las propiedades dinámicas de Eloquent. Las propiedades dinámicas permiten acceder a los métodos de relación como si fueran propiedades definidas en el modelo:
 
 ```php
 $phone = User::find(1)->phone;
 ```
 
-Eloquent determines the foreign key of the relationship based on the parent model name. In this case, the `Phone` model is automatically assumed to have a `user_id` foreign key. If you wish to override this convention, you may pass a second argument to the `hasOne` method:
+Eloquent determina la clave externa de la relación según el nombre del modelo padre. En este caso, se asume automáticamente que el modelo `Phone` tiene una clave externa `user_id`. Si se desea anular esta convención, se puede pasar un segundo argumento al método `hasOne`:
 
 ```php
 return $this->hasOne(Phone::class, 'foreign_key');
 ```
 
-Additionally, Eloquent assumes that the foreign key should have a value matching the primary key column of the parent. In other words, Eloquent will look for the value of the user's `id` column in the `user_id` column of the `Phone` record. If you would like the relationship to use a primary key value other than `id` or your model's primary key, you may pass a third argument to the `hasOne` method:
+Además, Eloquent asume que la clave externa debe tener un valor que coincida con la columna de clave primaria del padre. En otras palabras, Eloquent buscará el valor de la columna `id` del usuario en la columna `user_id` del registro `Phone`. Si se desea que la relación use un valor de clave primaria distinto de `id` o de la clave primaria del modelo, se puede pasar un tercer argumento al método `hasOne`:
 
 ```php
 return $this->hasOne(Phone::class, 'foreign_key', 'local_key');
 ```
 
 <a name="one-to-one-defining-the-inverse-of-the-relationship"></a>
-#### Defining the Inverse of the Relationship
+#### Definición de la inversa de la relación
 
-So, we can access the `Phone` model from our `User` model. Next, let's define a relationship on the `Phone` model that will let us access the user that owns the phone. We can define the inverse of a `hasOne` relationship using the `belongsTo` method:
+Así, se puede acceder al modelo `Phone` desde el modelo `User`. A continuación, se definirá una relación en el modelo `Phone` que permitirá acceder al usuario propietario del teléfono. La inversa de una relación `hasOne` se puede definir mediante el método `belongsTo`:
 
 ```php
 <?php
@@ -140,9 +140,9 @@ class Phone extends Model
 }
 ```
 
-When invoking the `user` method, Eloquent will attempt to find a `User` model that has an `id` which matches the `user_id` column on the `Phone` model.
+Al invocar el método `user`, Eloquent intentará encontrar un modelo `User` que tenga un `id` coincidente con la columna `user_id` del modelo `Phone`.
 
-Eloquent determines the foreign key name by examining the name of the relationship method and suffixing the method name with `_id`. So, in this case, Eloquent assumes that the `Phone` model has a `user_id` column. However, if the foreign key on the `Phone` model is not `user_id`, you may pass a custom key name as the second argument to the `belongsTo` method:
+Eloquent determina el nombre de la clave externa examinando el nombre del método de relación y añadiendo el sufijo `_id` al nombre del método. En este caso, Eloquent asume que el modelo `Phone` tiene una columna `user_id`. Sin embargo, si la clave externa del modelo `Phone` no es `user_id`, se puede pasar un nombre de clave personalizado como segundo argumento al método `belongsTo`:
 
 ```php
 /**
@@ -154,7 +154,7 @@ public function user(): BelongsTo
 }
 ```
 
-If the parent model does not use `id` as its primary key, or you wish to find the associated model using a different column, you may pass a third argument to the `belongsTo` method specifying the parent table's custom key:
+Si el modelo padre no utiliza `id` como clave primaria, o si se desea encontrar el modelo asociado mediante una columna diferente, se puede pasar un tercer argumento al método `belongsTo` en el que se especifique la clave personalizada de la tabla padre:
 
 ```php
 /**
@@ -167,9 +167,9 @@ public function user(): BelongsTo
 ```
 
 <a name="one-to-many"></a>
-### One to Many / Has Many
+### Uno a muchos / Has Many
 
-A one-to-many relationship is used to define relationships where a single model is the parent to one or more child models. For example, a blog post may have an infinite number of comments. Like all other Eloquent relationships, one-to-many relationships are defined by defining a method on your Eloquent model:
+Una relación uno a muchos se utiliza para definir relaciones en las que un único modelo es el padre de uno o más modelos hijo. Por ejemplo, una publicación de blog puede tener un número infinito de comentarios. Como todas las demás relaciones de Eloquent, las relaciones uno a muchos se definen mediante un método en el modelo de Eloquent:
 
 ```php
 <?php
@@ -191,9 +191,9 @@ class Post extends Model
 }
 ```
 
-Remember, Eloquent will automatically determine the proper foreign key column for the `Comment` model. By convention, Eloquent will take the "snake case" name of the parent model and suffix it with `_id`. So, in this example, Eloquent will assume the foreign key column on the `Comment` model is `post_id`.
+Recuerde que Eloquent determinará automáticamente la columna de clave externa adecuada para el modelo `Comment`. Por convención, Eloquent tomará el nombre "snake case" del modelo padre y le añadirá el sufijo `_id`. En este ejemplo, Eloquent asumirá que la columna de clave externa del modelo `Comment` es `post_id`.
 
-Once the relationship method has been defined, we can access the [collection](/docs/{{version}}/eloquent-collections) of related comments by accessing the `comments` property. Remember, since Eloquent provides "dynamic relationship properties", we can access relationship methods as if they were defined as properties on the model:
+Una vez definido el método de relación, se puede acceder a la [colección](/docs/{{version}}/eloquent-collections) de comentarios relacionados accediendo a la propiedad `comments`. Recuerde que, como Eloquent proporciona "propiedades dinámicas de relación", se pueden acceder a los métodos de relación como si estuvieran definidos como propiedades en el modelo:
 
 ```php
 use App\Models\Post;
@@ -205,7 +205,7 @@ foreach ($comments as $comment) {
 }
 ```
 
-Since all relationships also serve as query builders, you may add further constraints to the relationship query by calling the `comments` method and continuing to chain conditions onto the query:
+Como todas las relaciones también sirven como constructores de consultas, se pueden añadir más restricciones a la consulta de relación llamando al método `comments` y continuando con el encadenamiento de condiciones en la consulta:
 
 ```php
 $comment = Post::find(1)->comments()
@@ -213,7 +213,7 @@ $comment = Post::find(1)->comments()
     ->first();
 ```
 
-Like the `hasOne` method, you may also override the foreign and local keys by passing additional arguments to the `hasMany` method:
+Al igual que el método `hasOne`, también se pueden anular las claves externa y local pasando argumentos adicionales al método `hasMany`:
 
 ```php
 return $this->hasMany(Comment::class, 'foreign_key');
@@ -222,9 +222,9 @@ return $this->hasMany(Comment::class, 'foreign_key', 'local_key');
 ```
 
 <a name="automatically-hydrating-parent-models-on-children"></a>
-#### Automatically Hydrating Parent Models on Children
+#### Hidratación automática de modelos padre en modelos hijo
 
-Even when utilizing Eloquent eager loading, "N + 1" query problems can arise if you try to access the parent model from a child model while looping through the child models:
+Incluso al utilizar la carga anticipada de Eloquent, pueden surgir problemas de consulta "N + 1" si se intenta acceder al modelo padre desde un modelo hijo mientras se recorren los modelos hijo en un bucle:
 
 ```php
 $posts = Post::with('comments')->get();
@@ -236,9 +236,9 @@ foreach ($posts as $post) {
 }
 ```
 
-In the example above, an "N + 1" query problem has been introduced because, even though comments were eager loaded for every `Post` model, Eloquent does not automatically hydrate the parent `Post` on each child `Comment` model.
+En el ejemplo anterior, se ha introducido un problema de consulta "N + 1" porque, aunque los comentarios se cargaron de forma anticipada para cada modelo `Post`, Eloquent no hidrata automáticamente el `Post` padre en cada modelo hijo `Comment`.
 
-If you would like Eloquent to automatically hydrate parent models onto their children, you may invoke the `chaperone` method when defining a `hasMany` relationship:
+Si se desea que Eloquent hidrate automáticamente los modelos padre en sus hijos, se puede invocar el método `chaperone` al definir una relación `hasMany`:
 
 ```php
 <?php
@@ -260,7 +260,7 @@ class Post extends Model
 }
 ```
 
-Or, if you would like to opt-in to automatic parent hydration at run time, you may invoke the `chaperone` model when eager loading the relationship:
+O bien, si se desea optar por la hidratación automática del modelo padre en tiempo de ejecución, se puede invocar el método `chaperone` al cargar la relación de forma anticipada:
 
 ```php
 use App\Models\Post;
@@ -271,9 +271,9 @@ $posts = Post::with([
 ```
 
 <a name="one-to-many-inverse"></a>
-### One to Many (Inverse) / Belongs To
+### Uno a muchos (inversa) / Belongs To
 
-Now that we can access all of a post's comments, let's define a relationship to allow a comment to access its parent post. To define the inverse of a `hasMany` relationship, define a relationship method on the child model which calls the `belongsTo` method:
+Ahora que se puede acceder a todos los comentarios de una publicación, se definirá una relación que permita que un comentario acceda a su publicación padre. Para definir la inversa de una relación `hasMany`, defina un método de relación en el modelo hijo que llame al método `belongsTo`:
 
 ```php
 <?php
@@ -295,7 +295,7 @@ class Comment extends Model
 }
 ```
 
-Once the relationship has been defined, we can retrieve a comment's parent post by accessing the `post` "dynamic relationship property":
+Una vez definida la relación, se puede recuperar la publicación padre de un comentario accediendo a la "propiedad dinámica de relación" `post`:
 
 ```php
 use App\Models\Comment;
@@ -305,11 +305,11 @@ $comment = Comment::find(1);
 return $comment->post->title;
 ```
 
-In the example above, Eloquent will attempt to find a `Post` model that has an `id` which matches the `post_id` column on the `Comment` model.
+En el ejemplo anterior, Eloquent intentará encontrar un modelo `Post` que tenga un `id` coincidente con la columna `post_id` del modelo `Comment`.
 
-Eloquent determines the default foreign key name by examining the name of the relationship method and suffixing the method name with a `_` followed by the name of the parent model's primary key column. So, in this example, Eloquent will assume the `Post` model's foreign key on the `comments` table is `post_id`.
+Eloquent determina el nombre predeterminado de la clave externa examinando el nombre del método de relación y añadiendo al nombre del método un `_` seguido del nombre de la columna de clave primaria del modelo padre. En este ejemplo, Eloquent asumirá que la clave externa del modelo `Post` en la tabla `comments` es `post_id`.
 
-However, if the foreign key for your relationship does not follow these conventions, you may pass a custom foreign key name as the second argument to the `belongsTo` method:
+Sin embargo, si la clave externa de la relación no sigue estas convenciones, se puede pasar un nombre de clave externa personalizado como segundo argumento al método `belongsTo`:
 
 ```php
 /**
@@ -321,7 +321,7 @@ public function post(): BelongsTo
 }
 ```
 
-If your parent model does not use `id` as its primary key, or you wish to find the associated model using a different column, you may pass a third argument to the `belongsTo` method specifying your parent table's custom key:
+Si el modelo padre no utiliza `id` como clave primaria, o si se desea encontrar el modelo asociado mediante una columna diferente, se puede pasar un tercer argumento al método `belongsTo` en el que se especifique la clave personalizada de la tabla padre:
 
 ```php
 /**
@@ -334,9 +334,9 @@ public function post(): BelongsTo
 ```
 
 <a name="default-models"></a>
-#### Default Models
+#### Modelos predeterminados
 
-The `belongsTo`, `hasOne`, `hasOneThrough`, and `morphOne` relationships allow you to define a default model that will be returned if the given relationship is `null`. This pattern is often referred to as the [Null Object pattern](https://en.wikipedia.org/wiki/Null_Object_pattern) and can help remove conditional checks in your code. In the following example, the `user` relation will return an empty `App\Models\User` model if no user is attached to the `Post` model:
+Las relaciones `belongsTo`, `hasOne`, `hasOneThrough` y `morphOne` permiten definir un modelo predeterminado que se devolverá si la relación indicada es `null`. Este patrón suele denominarse patrón [Null Object](https://en.wikipedia.org/wiki/Null_Object_pattern) y puede ayudar a eliminar comprobaciones condicionales en el código. En el siguiente ejemplo, la relación `user` devolverá un modelo `App\Models\User` vacío si no hay ningún usuario asociado al modelo `Post`:
 
 ```php
 /**
@@ -348,7 +348,7 @@ public function user(): BelongsTo
 }
 ```
 
-To populate the default model with attributes, you may pass an array or closure to the `withDefault` method:
+Para rellenar el modelo predeterminado con atributos, se puede pasar un array o una clausura al método `withDefault`:
 
 ```php
 /**
@@ -373,9 +373,9 @@ public function user(): BelongsTo
 ```
 
 <a name="querying-belongs-to-relationships"></a>
-#### Querying Belongs To Relationships
+#### Consulta de relaciones Belongs To
 
-When querying for the children of a "belongs to" relationship, you may manually build the `where` clause to retrieve the corresponding Eloquent models:
+Al consultar los hijos de una relación "belongs to", se puede construir manualmente la cláusula `where` para recuperar los modelos de Eloquent correspondientes:
 
 ```php
 use App\Models\Post;
@@ -383,13 +383,13 @@ use App\Models\Post;
 $posts = Post::where('user_id', $user->id)->get();
 ```
 
-However, you may find it more convenient to use the `whereBelongsTo` method, which will automatically determine the proper relationship and foreign key for the given model:
+Sin embargo, puede resultar más cómodo utilizar el método `whereBelongsTo`, que determinará automáticamente la relación y la clave externa adecuadas para el modelo indicado:
 
 ```php
 $posts = Post::whereBelongsTo($user)->get();
 ```
 
-You may also provide a [collection](/docs/{{version}}/eloquent-collections) instance to the `whereBelongsTo` method. When doing so, Laravel will retrieve models that belong to any of the parent models within the collection:
+También se puede proporcionar una instancia de [colección](/docs/{{version}}/eloquent-collections) al método `whereBelongsTo`. Al hacerlo, Laravel recuperará los modelos que pertenezcan a cualquiera de los modelos padre de la colección:
 
 ```php
 $users = User::where('vip', true)->get();
@@ -397,7 +397,7 @@ $users = User::where('vip', true)->get();
 $posts = Post::whereBelongsTo($users)->get();
 ```
 
-By default, Laravel will determine the relationship associated with the given model based on the class name of the model; however, you may specify the relationship name manually by providing it as the second argument to the `whereBelongsTo` method:
+De forma predeterminada, Laravel determinará la relación asociada al modelo indicado según el nombre de la clase del modelo; sin embargo, se puede especificar manualmente el nombre de la relación proporcionándolo como segundo argumento al método `whereBelongsTo`:
 
 ```php
 $posts = Post::whereBelongsTo($user, 'author')->get();
@@ -406,7 +406,7 @@ $posts = Post::whereBelongsTo($user, 'author')->get();
 <a name="has-one-of-many"></a>
 ### Has One of Many
 
-Sometimes a model may have many related models, yet you want to easily retrieve the "latest" or "oldest" related model of the relationship. For example, a `User` model may be related to many `Order` models, but you want to define a convenient way to interact with the most recent order the user has placed. You may accomplish this using the `hasOne` relationship type combined with the `ofMany` methods:
+A veces un modelo puede tener muchos modelos relacionados, pero se desea recuperar fácilmente el modelo relacionado "más reciente" o "más antiguo" de la relación. Por ejemplo, un modelo `User` puede estar relacionado con muchos modelos `Order`, pero se desea definir una forma cómoda de interactuar con el pedido más reciente realizado por el usuario. Esto puede lograrse utilizando el tipo de relación `hasOne` combinado con los métodos `ofMany`:
 
 ```php
 /**
@@ -418,7 +418,7 @@ public function latestOrder(): HasOne
 }
 ```
 
-Likewise, you may define a method to retrieve the "oldest", or first, related model of a relationship:
+Del mismo modo, se puede definir un método para recuperar el modelo relacionado "más antiguo", o primero, de una relación:
 
 ```php
 /**
@@ -430,9 +430,9 @@ public function oldestOrder(): HasOne
 }
 ```
 
-By default, the `latestOfMany` and `oldestOfMany` methods will retrieve the latest or oldest related model based on the model's primary key, which must be sortable. However, sometimes you may wish to retrieve a single model from a larger relationship using a different sorting criteria.
+De forma predeterminada, los métodos `latestOfMany` y `oldestOfMany` recuperarán el modelo relacionado más reciente o más antiguo según la clave primaria del modelo, que debe ser ordenable. Sin embargo, a veces puede desearse recuperar un único modelo de una relación mayor utilizando un criterio de ordenación diferente.
 
-For example, using the `ofMany` method, you may retrieve the user's most expensive order. The `ofMany` method accepts the sortable column as its first argument and which aggregate function (`min` or `max`) to apply when querying for the related model:
+Por ejemplo, utilizando el método `ofMany`, se puede recuperar el pedido más caro del usuario. El método `ofMany` acepta la columna ordenable como primer argumento y qué función de agregación (`min` o `max`) aplicar al consultar el modelo relacionado:
 
 ```php
 /**
@@ -445,12 +445,12 @@ public function largestOrder(): HasOne
 ```
 
 > [!WARNING]
-> Because PostgreSQL does not support executing the `MAX` function against UUID columns, it is not currently possible to use one-of-many relationships in combination with PostgreSQL UUID columns.
+> Como PostgreSQL no admite ejecutar la función `MAX` en columnas UUID, actualmente no es posible utilizar las relaciones uno de muchos en combinación con columnas UUID de PostgreSQL.
 
 <a name="converting-many-relationships-to-has-one-relationships"></a>
-#### Converting "Many" Relationships to Has One Relationships
+#### Conversión de relaciones "muchos" en relaciones Has One
 
-Often, when retrieving a single model using the `latestOfMany`, `oldestOfMany`, or `ofMany` methods, you already have a "has many" relationship defined for the same model. For convenience, Laravel allows you to easily convert this relationship into a "has one" relationship by invoking the `one` method on the relationship:
+Con frecuencia, al recuperar un único modelo mediante los métodos `latestOfMany`, `oldestOfMany` o `ofMany`, ya se tiene definida una relación "has many" para el mismo modelo. Para mayor comodidad, Laravel permite convertir fácilmente esta relación en una relación "has one" invocando el método `one` en la relación:
 
 ```php
 /**
@@ -470,7 +470,7 @@ public function largestOrder(): HasOne
 }
 ```
 
-You may also use the `one` method to convert `HasManyThrough` relationships to `HasOneThrough` relationships:
+También se puede utilizar el método `one` para convertir las relaciones `HasManyThrough` en relaciones `HasOneThrough`:
 
 ```php
 public function latestDeployment(): HasOneThrough
@@ -480,11 +480,11 @@ public function latestDeployment(): HasOneThrough
 ```
 
 <a name="advanced-has-one-of-many-relationships"></a>
-#### Advanced Has One of Many Relationships
+#### Relaciones avanzadas Has One of Many
 
-It is possible to construct more advanced "has one of many" relationships. For example, a `Product` model may have many associated `Price` models that are retained in the system even after new pricing is published. In addition, new pricing data for the product may be able to be published in advance to take effect at a future date via a `published_at` column.
+Es posible construir relaciones "has one of many" más avanzadas. Por ejemplo, un modelo `Product` puede tener muchos modelos `Price` asociados que se conservan en el sistema incluso después de publicarse un nuevo precio. Además, los nuevos datos de precios del producto pueden publicarse con antelación para que entren en vigor en una fecha futura mediante una columna `published_at`.
 
-So, in summary, we need to retrieve the latest published pricing where the published date is not in the future. In addition, if two prices have the same published date, we will prefer the price with the greatest ID. To accomplish this, we must pass an array to the `ofMany` method that contains the sortable columns which determine the latest price. In addition, a closure will be provided as the second argument to the `ofMany` method. This closure will be responsible for adding additional publish date constraints to the relationship query:
+En resumen, es necesario recuperar el precio publicado más reciente cuya fecha de publicación no esté en el futuro. Además, si dos precios tienen la misma fecha de publicación, se preferirá el precio con el ID mayor. Para lograrlo, se debe pasar un array al método `ofMany` que contenga las columnas ordenables que determinan el precio más reciente. Además, se proporcionará una clausura como segundo argumento al método `ofMany`. Esta clausura se encargará de añadir restricciones adicionales sobre la fecha de publicación a la consulta de relación:
 
 ```php
 /**
@@ -504,9 +504,9 @@ public function currentPricing(): HasOne
 <a name="has-one-through"></a>
 ### Has One Through
 
-The "has-one-through" relationship defines a one-to-one relationship with another model. However, this relationship indicates that the declaring model can be matched with one instance of another model by proceeding _through_ a third model.
+La relación "has-one-through" define una relación uno a uno con otro modelo. Sin embargo, esta relación indica que el modelo declarante puede coincidir con una instancia de otro modelo al pasar _a través de_ un tercer modelo.
 
-For example, in a vehicle repair shop application, each `Mechanic` model may be associated with one `Car` model, and each `Car` model may be associated with one `Owner` model. While the mechanic and the owner have no direct relationship within the database, the mechanic can access the owner _through_ the `Car` model. Let's look at the tables necessary to define this relationship:
+Por ejemplo, en una aplicación de taller de reparación de vehículos, cada modelo `Mechanic` puede estar asociado a un modelo `Car`, y cada modelo `Car` puede estar asociado a un modelo `Owner`. Aunque el mecánico y el propietario no tienen ninguna relación directa en la base de datos, el mecánico puede acceder al propietario _a través_ del modelo `Car`. Veamos las tablas necesarias para definir esta relación:
 
 ```text
 mechanics
@@ -524,7 +524,7 @@ owners
     car_id - integer
 ```
 
-Now that we have examined the table structure for the relationship, let's define the relationship on the `Mechanic` model:
+Ahora que se ha examinado la estructura de la tabla de la relación, se definirá la relación en el modelo `Mechanic`:
 
 ```php
 <?php
@@ -546,9 +546,9 @@ class Mechanic extends Model
 }
 ```
 
-The first argument passed to the `hasOneThrough` method is the name of the final model we wish to access, while the second argument is the name of the intermediate model.
+El primer argumento pasado al método `hasOneThrough` es el nombre del modelo final al que se desea acceder, mientras que el segundo argumento es el nombre del modelo intermedio.
 
-Or, if the relevant relationships have already been defined on all of the models involved in the relationship, you may fluently define a "has-one-through" relationship by invoking the `through` method and supplying the names of those relationships. For example, if the `Mechanic` model has a `cars` relationship and the `Car` model has an `owner` relationship, you may define a "has-one-through" relationship connecting the mechanic and the owner like so:
+O bien, si las relaciones correspondientes ya se han definido en todos los modelos implicados en la relación, se puede definir fluidamente una relación "has-one-through" invocando el método `through` y proporcionando los nombres de esas relaciones. Por ejemplo, si el modelo `Mechanic` tiene una relación `cars` y el modelo `Car` tiene una relación `owner`, se puede definir una relación "has-one-through" que conecte al mecánico y al propietario de la siguiente manera:
 
 ```php
 // String based syntax...
@@ -559,9 +559,9 @@ return $this->throughCars()->hasOwner();
 ```
 
 <a name="has-one-through-key-conventions"></a>
-#### Key Conventions
+#### Convenciones de claves
 
-Typical Eloquent foreign key conventions will be used when performing the relationship's queries. If you would like to customize the keys of the relationship, you may pass them as the third and fourth arguments to the `hasOneThrough` method. The third argument is the name of the foreign key on the intermediate model. The fourth argument is the name of the foreign key on the final model. The fifth argument is the local key, while the sixth argument is the local key of the intermediate model:
+Se utilizarán las convenciones típicas de claves externas de Eloquent al realizar las consultas de la relación. Si se desea personalizar las claves de la relación, se pueden pasar como tercer y cuarto argumentos al método `hasOneThrough`. El tercer argumento es el nombre de la clave externa en el modelo intermedio. El cuarto argumento es el nombre de la clave externa en el modelo final. El quinto argumento es la clave local, mientras que el sexto argumento es la clave local del modelo intermedio:
 
 ```php
 class Mechanic extends Model
@@ -583,7 +583,7 @@ class Mechanic extends Model
 }
 ```
 
-Or, as discussed earlier, if the relevant relationships have already been defined on all of the models involved in the relationship, you may fluently define a "has-one-through" relationship by invoking the `through` method and supplying the names of those relationships. This approach offers the advantage of reusing the key conventions already defined on the existing relationships:
+O bien, como se ha comentado anteriormente, si las relaciones correspondientes ya se han definido en todos los modelos implicados en la relación, se puede definir fluidamente una relación "has-one-through" invocando el método `through` y proporcionando los nombres de esas relaciones. Este enfoque ofrece la ventaja de reutilizar las convenciones de claves ya definidas en las relaciones existentes:
 
 ```php
 // String based syntax...
@@ -596,7 +596,7 @@ return $this->throughCars()->hasOwner();
 <a name="has-many-through"></a>
 ### Has Many Through
 
-The "has-many-through" relationship provides a convenient way to access distant relations via an intermediate relation. For example, let's assume we are building a deployment platform like [Laravel Cloud](https://cloud.laravel.com). An `Application` model might access many `Deployment` models through an intermediate `Environment` model. Using this example, you could easily gather all deployments for a given application. Let's look at the tables required to define this relationship:
+La relación "has-many-through" proporciona una forma cómoda de acceder a relaciones distantes a través de una relación intermedia. Por ejemplo, supongamos que se está construyendo una plataforma de despliegue como [Laravel Cloud](https://cloud.laravel.com). Un modelo `Application` puede acceder a muchos modelos `Deployment` a través de un modelo intermedio `Environment`. Utilizando este ejemplo, se pueden reunir fácilmente todos los despliegues de una aplicación determinada. Veamos las tablas necesarias para definir esta relación:
 
 ```text
 applications
@@ -614,7 +614,7 @@ deployments
     commit_hash - string
 ```
 
-Now that we have examined the table structure for the relationship, let's define the relationship on the `Application` model:
+Ahora que se ha examinado la estructura de la tabla de la relación, se definirá la relación en el modelo `Application`:
 
 ```php
 <?php
@@ -636,9 +636,9 @@ class Application extends Model
 }
 ```
 
-The first argument passed to the `hasManyThrough` method is the name of the final model we wish to access, while the second argument is the name of the intermediate model.
+El primer argumento pasado al método `hasManyThrough` es el nombre del modelo final al que se desea acceder, mientras que el segundo argumento es el nombre del modelo intermedio.
 
-Or, if the relevant relationships have already been defined on all of the models involved in the relationship, you may fluently define a "has-many-through" relationship by invoking the `through` method and supplying the names of those relationships. For example, if the `Application` model has a `environments` relationship and the `Environment` model has a `deployments` relationship, you may define a "has-many-through" relationship connecting the application and the deployments like so:
+O bien, si las relaciones correspondientes ya se han definido en todos los modelos implicados en la relación, se puede definir fluidamente una relación "has-many-through" invocando el método `through` y proporcionando los nombres de esas relaciones. Por ejemplo, si el modelo `Application` tiene una relación `environments` y el modelo `Environment` tiene una relación `deployments`, se puede definir una relación "has-many-through" que conecte la aplicación y los despliegues de la siguiente manera:
 
 ```php
 // String based syntax...
@@ -648,12 +648,12 @@ return $this->through('environments')->has('deployments');
 return $this->throughEnvironments()->hasDeployments();
 ```
 
-Though the `Deployment` model's table does not contain a `application_id` column, the `hasManyThrough` relation provides access to an application's deployments via `$application->deployments`. To retrieve these models, Eloquent inspects the `application_id` column on the intermediate `Environment` model's table. After finding the relevant environment IDs, they are used to query the `Deployment` model's table.
+Aunque la tabla del modelo `Deployment` no contiene una columna `application_id`, la relación `hasManyThrough` proporciona acceso a los despliegues de una aplicación mediante `$application->deployments`. Para recuperar estos modelos, Eloquent inspecciona la columna `application_id` en la tabla del modelo intermedio `Environment`. Tras encontrar los ID de entorno pertinentes, se utilizan para consultar la tabla del modelo `Deployment`.
 
 <a name="has-many-through-key-conventions"></a>
-#### Key Conventions
+#### Convenciones de claves
 
-Typical Eloquent foreign key conventions will be used when performing the relationship's queries. If you would like to customize the keys of the relationship, you may pass them as the third and fourth arguments to the `hasManyThrough` method. The third argument is the name of the foreign key on the intermediate model. The fourth argument is the name of the foreign key on the final model. The fifth argument is the local key, while the sixth argument is the local key of the intermediate model:
+Se utilizarán las convenciones típicas de claves externas de Eloquent al realizar las consultas de la relación. Si se desea personalizar las claves de la relación, se pueden pasar como tercer y cuarto argumentos al método `hasManyThrough`. El tercer argumento es el nombre de la clave externa en el modelo intermedio. El cuarto argumento es el nombre de la clave externa en el modelo final. El quinto argumento es la clave local, mientras que el sexto argumento es la clave local del modelo intermedio:
 
 ```php
 class Application extends Model
@@ -672,7 +672,7 @@ class Application extends Model
 }
 ```
 
-Or, as discussed earlier, if the relevant relationships have already been defined on all of the models involved in the relationship, you may fluently define a "has-many-through" relationship by invoking the `through` method and supplying the names of those relationships. This approach offers the advantage of reusing the key conventions already defined on the existing relationships:
+O bien, como se ha comentado anteriormente, si las relaciones correspondientes ya se han definido en todos los modelos implicados en la relación, se puede definir fluidamente una relación "has-many-through" invocando el método `through` y proporcionando los nombres de esas relaciones. Este enfoque ofrece la ventaja de reutilizar las convenciones de claves ya definidas en las relaciones existentes:
 
 ```php
 // String based syntax...
@@ -683,9 +683,9 @@ return $this->throughEnvironments()->hasDeployments();
 ```
 
 <a name="scoped-relationships"></a>
-### Scoped Relationships
+### Relaciones acotadas
 
-It's common to add additional methods to models that constrain relationships. For example, you might add a `featuredPosts` method to a `User` model which constrains the broader `posts` relationship with an additional `where` constraint:
+Es habitual añadir métodos adicionales a los modelos que restringen las relaciones. Por ejemplo, se puede añadir un método `featuredPosts` a un modelo `User` que restrinja la relación más amplia `posts` con una restricción `where` adicional:
 
 ```php
 <?php
@@ -715,7 +715,7 @@ class User extends Model
 }
 ```
 
-However, if you attempt to create a model via the `featuredPosts` method, its `featured` attribute would not be set to `true`. If you would like to create models via relationship methods and also specify attributes that should be added to all models created via that relationship, you may use the `withAttributes` method when building the relationship query:
+Sin embargo, si se intenta crear un modelo mediante el método `featuredPosts`, su atributo `featured` no se establecería en `true`. Si se desea crear modelos mediante métodos de relación y especificar también atributos que deben añadirse a todos los modelos creados mediante esa relación, se puede utilizar el método `withAttributes` al construir la consulta de relación:
 
 ```php
 /**
@@ -727,7 +727,7 @@ public function featuredPosts(): HasMany
 }
 ```
 
-The `withAttributes` method will add `where` conditions to the query using the given attributes, and it will also add the given attributes to any models created via the relationship method:
+El método `withAttributes` añadirá condiciones `where` a la consulta utilizando los atributos indicados, y también añadirá los atributos indicados a cualquier modelo creado mediante el método de relación:
 
 ```php
 $post = $user->featuredPosts()->create(['title' => 'Featured Post']);
@@ -735,23 +735,23 @@ $post = $user->featuredPosts()->create(['title' => 'Featured Post']);
 $post->featured; // true
 ```
 
-To instruct the `withAttributes` method to not add `where` conditions to the query, you may set the `asConditions` argument to `false`:
+Para indicar al método `withAttributes` que no añada condiciones `where` a la consulta, se puede establecer el argumento `asConditions` en `false`:
 
 ```php
 return $this->posts()->withAttributes(['featured' => true], asConditions: false);
 ```
 
 <a name="many-to-many"></a>
-## Many to Many Relationships
+## Relaciones de muchos a muchos
 
-Many-to-many relations are slightly more complicated than `hasOne` and `hasMany` relationships. An example of a many-to-many relationship is a user that has many roles and those roles are also shared by other users in the application. For example, a user may be assigned the role of "Author" and "Editor"; however, those roles may also be assigned to other users as well. So, a user has many roles and a role has many users.
+Las relaciones muchos a muchos son ligeramente más complicadas que las relaciones `hasOne` y `hasMany`. Un ejemplo de relación muchos a muchos es un usuario que tiene muchos roles y esos roles también son compartidos por otros usuarios de la aplicación. Por ejemplo, a un usuario se le puede asignar el rol de "Author" y "Editor"; sin embargo, esos roles también pueden asignarse a otros usuarios. Así, un usuario tiene muchos roles y un rol tiene muchos usuarios.
 
 <a name="many-to-many-table-structure"></a>
-#### Table Structure
+#### Estructura de la tabla
 
-To define this relationship, three database tables are needed: `users`, `roles`, and `role_user`. The `role_user` table is derived from the alphabetical order of the related model names and contains `user_id` and `role_id` columns. This table is used as an intermediate table linking the users and roles.
+Para definir esta relación, se necesitan tres tablas de la base de datos: `users`, `roles` y `role_user`. La tabla `role_user` se deriva del orden alfabético de los nombres de los modelos relacionados y contiene las columnas `user_id` y `role_id`. Esta tabla se utiliza como tabla intermedia que vincula a los usuarios y los roles.
 
-Remember, since a role can belong to many users, we cannot simply place a `user_id` column on the `roles` table. This would mean that a role could only belong to a single user. In order to provide support for roles being assigned to multiple users, the `role_user` table is needed. We can summarize the relationship's table structure like so:
+Recuerde que, como un rol puede pertenecer a muchos usuarios, no se puede simplemente colocar una columna `user_id` en la tabla `roles`. Esto significaría que un rol solo podría pertenecer a un único usuario. Para admitir la asignación de roles a varios usuarios, se necesita la tabla `role_user`. La estructura de tabla de la relación puede resumirse de la siguiente manera:
 
 ```text
 users
@@ -768,9 +768,9 @@ role_user
 ```
 
 <a name="many-to-many-model-structure"></a>
-#### Model Structure
+#### Estructura del modelo
 
-Many-to-many relationships are defined by writing a method that returns the result of the `belongsToMany` method. The `belongsToMany` method is provided by the `Illuminate\Database\Eloquent\Model` base class that is used by all of your application's Eloquent models. For example, let's define a `roles` method on our `User` model. The first argument passed to this method is the name of the related model class:
+Las relaciones muchos a muchos se definen escribiendo un método que devuelve el resultado del método `belongsToMany`. El método `belongsToMany` lo proporciona la clase base `Illuminate\Database\Eloquent\Model` utilizada por todos los modelos de Eloquent de la aplicación. Por ejemplo, se definirá un método `roles` en el modelo `User`. El primer argumento pasado a este método es el nombre de la clase del modelo relacionado:
 
 ```php
 <?php
@@ -792,7 +792,7 @@ class User extends Model
 }
 ```
 
-Once the relationship is defined, you may access the user's roles using the `roles` dynamic relationship property:
+Una vez definida la relación, se pueden acceder a los roles del usuario mediante la propiedad dinámica de relación `roles`:
 
 ```php
 use App\Models\User;
@@ -804,28 +804,28 @@ foreach ($user->roles as $role) {
 }
 ```
 
-Since all relationships also serve as query builders, you may add further constraints to the relationship query by calling the `roles` method and continuing to chain conditions onto the query:
+Como todas las relaciones también sirven como constructores de consultas, se pueden añadir más restricciones a la consulta de relación llamando al método `roles` y continuando con el encadenamiento de condiciones en la consulta:
 
 ```php
 $roles = User::find(1)->roles()->orderBy('name')->get();
 ```
 
-To determine the table name of the relationship's intermediate table, Eloquent will join the two related model names in alphabetical order. However, you are free to override this convention. You may do so by passing a second argument to the `belongsToMany` method:
+Para determinar el nombre de la tabla de la tabla intermedia de la relación, Eloquent unirá los dos nombres de los modelos relacionados en orden alfabético. Sin embargo, se puede anular esta convención libremente. Para ello, se puede pasar un segundo argumento al método `belongsToMany`:
 
 ```php
 return $this->belongsToMany(Role::class, 'role_user');
 ```
 
-In addition to customizing the name of the intermediate table, you may also customize the column names of the keys on the table by passing additional arguments to the `belongsToMany` method. The third argument is the foreign key name of the model on which you are defining the relationship, while the fourth argument is the foreign key name of the model that you are joining to:
+Además de personalizar el nombre de la tabla intermedia, también se pueden personalizar los nombres de las columnas de las claves en la tabla pasando argumentos adicionales al método `belongsToMany`. El tercer argumento es el nombre de la clave externa del modelo en el que se está definiendo la relación, mientras que el cuarto argumento es el nombre de la clave externa del modelo al que se está uniendo:
 
 ```php
 return $this->belongsToMany(Role::class, 'role_user', 'user_id', 'role_id');
 ```
 
 <a name="many-to-many-defining-the-inverse-of-the-relationship"></a>
-#### Defining the Inverse of the Relationship
+#### Definición de la inversa de la relación
 
-To define the "inverse" of a many-to-many relationship, you should define a method on the related model which also returns the result of the `belongsToMany` method. To complete our user / role example, let's define the `users` method on the `Role` model:
+Para definir la "inversa" de una relación muchos a muchos, debe definirse un método en el modelo relacionado que también devuelva el resultado del método `belongsToMany`. Para completar el ejemplo de usuario y rol, se definirá el método `users` en el modelo `Role`:
 
 ```php
 <?php
@@ -847,12 +847,12 @@ class Role extends Model
 }
 ```
 
-As you can see, the relationship is defined exactly the same as its `User` model counterpart with the exception of referencing the `App\Models\User` model. Since we're reusing the `belongsToMany` method, all of the usual table and key customization options are available when defining the "inverse" of many-to-many relationships.
+Como puede verse, la relación se define exactamente igual que su equivalente en el modelo `User`, con la excepción de que hace referencia al modelo `App\Models\User`. Como se está reutilizando el método `belongsToMany`, todas las opciones habituales de personalización de tablas y claves están disponibles al definir la "inversa" de las relaciones muchos a muchos.
 
 <a name="retrieving-intermediate-table-columns"></a>
-### Retrieving Intermediate Table Columns
+### Recuperación de columnas de la tabla intermedia
 
-As you have already learned, working with many-to-many relations requires the presence of an intermediate table. Eloquent provides some very helpful ways of interacting with this table. For example, let's assume our `User` model has many `Role` models that it is related to. After accessing this relationship, we may access the intermediate table using the `pivot` attribute on the models:
+Como ya se ha aprendido, trabajar con relaciones muchos a muchos requiere la presencia de una tabla intermedia. Eloquent proporciona algunas formas muy útiles de interactuar con esta tabla. Por ejemplo, supongamos que nuestro modelo `User` tiene muchos modelos `Role` con los que está relacionado. Tras acceder a esta relación, se puede acceder a la tabla intermedia mediante el atributo `pivot` en los modelos:
 
 ```php
 use App\Models\User;
@@ -864,29 +864,29 @@ foreach ($user->roles as $role) {
 }
 ```
 
-Notice that each `Role` model we retrieve is automatically assigned a `pivot` attribute. This attribute contains a model representing the intermediate table.
+Observe que a cada modelo `Role` recuperado se le asigna automáticamente un atributo `pivot`. Este atributo contiene un modelo que representa la tabla intermedia.
 
-By default, only the model keys will be present on the `pivot` model. If your intermediate table contains extra attributes, you must specify them when defining the relationship:
+De forma predeterminada, solo las claves del modelo estarán presentes en el modelo `pivot`. Si la tabla intermedia contiene atributos adicionales, deben especificarse al definir la relación:
 
 ```php
 return $this->belongsToMany(Role::class)->withPivot('active', 'created_by');
 ```
 
-If you would like your intermediate table to have `created_at` and `updated_at` timestamps that are automatically maintained by Eloquent, call the `withTimestamps` method when defining the relationship:
+Si se desea que la tabla intermedia tenga marcas de tiempo `created_at` y `updated_at` mantenidas automáticamente por Eloquent, llame al método `withTimestamps` al definir la relación:
 
 ```php
 return $this->belongsToMany(Role::class)->withTimestamps();
 ```
 
 > [!WARNING]
-> Intermediate tables that utilize Eloquent's automatically maintained timestamps are required to have both `created_at` and `updated_at` timestamp columns.
+> Las tablas intermedias que utilizan las marcas de tiempo mantenidas automáticamente por Eloquent deben tener ambas columnas de marca de tiempo `created_at` y `updated_at`.
 
 <a name="customizing-the-pivot-attribute-name"></a>
-#### Customizing the `pivot` Attribute Name
+#### Personalización del nombre del atributo `pivot`
 
-As noted previously, attributes from the intermediate table may be accessed on models via the `pivot` attribute. However, you are free to customize the name of this attribute to better reflect its purpose within your application.
+Como se ha señalado anteriormente, los atributos de la tabla intermedia pueden accederse en los modelos mediante el atributo `pivot`. Sin embargo, se puede personalizar libremente el nombre de este atributo para reflejar mejor su finalidad dentro de la aplicación.
 
-For example, if your application contains users that may subscribe to podcasts, you likely have a many-to-many relationship between users and podcasts. If this is the case, you may wish to rename your intermediate table attribute to `subscription` instead of `pivot`. This can be done using the `as` method when defining the relationship:
+Por ejemplo, si la aplicación contiene usuarios que pueden suscribirse a podcasts, probablemente exista una relación muchos a muchos entre usuarios y podcasts. En ese caso, puede desearse renombrar el atributo de la tabla intermedia a `subscription` en lugar de `pivot`. Esto puede hacerse utilizando el método `as` al definir la relación:
 
 ```php
 return $this->belongsToMany(Podcast::class)
@@ -894,7 +894,7 @@ return $this->belongsToMany(Podcast::class)
     ->withTimestamps();
 ```
 
-Once the custom intermediate table attribute has been specified, you may access the intermediate table data using the customized name:
+Una vez especificado el atributo personalizado de la tabla intermedia, se puede acceder a los datos de la tabla intermedia utilizando el nombre personalizado:
 
 ```php
 $users = User::with('podcasts')->get();
@@ -905,9 +905,9 @@ foreach ($users->flatMap->podcasts as $podcast) {
 ```
 
 <a name="filtering-queries-via-intermediate-table-columns"></a>
-### Filtering Queries via Intermediate Table Columns
+### Filtrado de consultas mediante columnas de la tabla intermedia
 
-You can also filter the results returned by `belongsToMany` relationship queries using the `wherePivot`, `wherePivotIn`, `wherePivotNotIn`, `wherePivotBetween`, `wherePivotNotBetween`, `wherePivotNull`, and `wherePivotNotNull` methods when defining the relationship:
+También se pueden filtrar los resultados devueltos por las consultas de relaciones `belongsToMany` utilizando los métodos `wherePivot`, `wherePivotIn`, `wherePivotNotIn`, `wherePivotBetween`, `wherePivotNotBetween`, `wherePivotNull` y `wherePivotNotNull` al definir la relación:
 
 ```php
 return $this->belongsToMany(Role::class)
@@ -936,7 +936,7 @@ return $this->belongsToMany(Podcast::class)
     ->wherePivotNotNull('expired_at');
 ```
 
-The `wherePivot` adds a where clause constraint to the query, but does not add the specified value when creating new models via the defined relationship. If you need to both query and create relationships with a particular pivot value, you may use the `withPivotValue` method:
+El método `wherePivot` añade una restricción de cláusula where a la consulta, pero no añade el valor especificado al crear nuevos modelos mediante la relación definida. Si es necesario consultar y crear relaciones con un valor pivot concreto, se puede utilizar el método `withPivotValue`:
 
 ```php
 return $this->belongsToMany(Role::class)
@@ -944,9 +944,9 @@ return $this->belongsToMany(Role::class)
 ```
 
 <a name="ordering-queries-via-intermediate-table-columns"></a>
-### Ordering Queries via Intermediate Table Columns
+### Ordenación de consultas mediante columnas de la tabla intermedia
 
-You can order the results returned by `belongsToMany` relationship queries using the `orderByPivot` and `orderByPivotDesc` methods. In the following example, we will retrieve all of the latest badges for the user:
+Se pueden ordenar los resultados devueltos por las consultas de relaciones `belongsToMany` utilizando los métodos `orderByPivot` y `orderByPivotDesc`. En el siguiente ejemplo, se recuperarán todas las insignias más recientes del usuario:
 
 ```php
 return $this->belongsToMany(Badge::class)
@@ -955,11 +955,11 @@ return $this->belongsToMany(Badge::class)
 ```
 
 <a name="defining-custom-intermediate-table-models"></a>
-### Defining Custom Intermediate Table Models
+### Definición de modelos personalizados de la tabla intermedia
 
-If you would like to define a custom model to represent the intermediate table of your many-to-many relationship, you may call the `using` method when defining the relationship. Custom pivot models give you the opportunity to define additional behavior on the pivot model, such as methods and casts.
+Si se desea definir un modelo personalizado para representar la tabla intermedia de la relación muchos a muchos, se puede llamar al método `using` al definir la relación. Los modelos pivot personalizados ofrecen la oportunidad de definir un comportamiento adicional en el modelo pivot, como métodos y casts.
 
-Custom many-to-many pivot models should extend the `Illuminate\Database\Eloquent\Relations\Pivot` class while custom polymorphic many-to-many pivot models should extend the `Illuminate\Database\Eloquent\Relations\MorphPivot` class. For example, we may define a `Role` model which uses a custom `RoleUser` pivot model:
+Los modelos pivot personalizados muchos a muchos deben extender la clase `Illuminate\Database\Eloquent\Relations\Pivot`, mientras que los modelos pivot personalizados polimórficos muchos a muchos deben extender la clase `Illuminate\Database\Eloquent\Relations\MorphPivot`. Por ejemplo, se puede definir un modelo `Role` que utilice un modelo pivot personalizado `RoleUser`:
 
 ```php
 <?php
@@ -981,7 +981,7 @@ class Role extends Model
 }
 ```
 
-When defining the `RoleUser` model, you should extend the `Illuminate\Database\Eloquent\Relations\Pivot` class:
+Al definir el modelo `RoleUser`, debe extenderse la clase `Illuminate\Database\Eloquent\Relations\Pivot`:
 
 ```php
 <?php
@@ -997,12 +997,12 @@ class RoleUser extends Pivot
 ```
 
 > [!WARNING]
-> Pivot models may not use the `SoftDeletes` trait. If you need to soft delete pivot records consider converting your pivot model to an actual Eloquent model.
+> Los modelos pivot no pueden utilizar el trait `SoftDeletes`. Si es necesario eliminar de forma lógica registros pivot, considere convertir el modelo pivot en un modelo de Eloquent real.
 
 <a name="custom-pivot-models-and-incrementing-ids"></a>
-#### Custom Pivot Models and Incrementing IDs
+#### Modelos pivot personalizados e ID incrementales
 
-If you have defined a many-to-many relationship that uses a custom pivot model, and that pivot model has an auto-incrementing primary key, you should ensure your custom pivot model class uses the `Table` attribute with `incrementing` set to `true`:
+Si se ha definido una relación muchos a muchos que utiliza un modelo pivot personalizado, y ese modelo pivot tiene una clave primaria autoincremental, debe asegurarse de que la clase del modelo pivot personalizado utilice el atributo `Table` con `incrementing` establecido en `true`:
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -1016,9 +1016,9 @@ class RoleUser extends Pivot
 ```
 
 <a name="automatically-hydrating-pivot-relationships"></a>
-#### Automatically Hydrating Pivot Relationships
+#### Hidratación automática de relaciones pivot
 
-When a custom pivot model defines `belongsTo` relationships for the declaring and related models, you may invoke `chaperone` to automatically hydrate those relationships on each pivot model. This avoids additional queries when accessing the models through the pivot:
+Cuando un modelo pivot personalizado define relaciones `belongsTo` para los modelos declarante y relacionado, se puede invocar `chaperone` para hidratar automáticamente esas relaciones en cada modelo pivot. Esto evita consultas adicionales al acceder a los modelos a través del pivot:
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -1050,7 +1050,7 @@ class Role extends Model
 }
 ```
 
-Eloquent will attempt to infer the pivot relationship names. If your pivot model uses non-standard names, pass the declaring and related relationship names to `chaperone`:
+Eloquent intentará inferir los nombres de las relaciones pivot. Si el modelo pivot utiliza nombres no estándar, pase los nombres de las relaciones declarante y relacionada a `chaperone`:
 
 ```php
 return $this->belongsToMany(User::class)
@@ -1059,17 +1059,17 @@ return $this->belongsToMany(User::class)
 ```
 
 <a name="polymorphic-relationships"></a>
-## Polymorphic Relationships
+## Relaciones polimórficas
 
-A polymorphic relationship allows the child model to belong to more than one type of model using a single association. For example, imagine you are building an application that allows users to share blog posts and videos. In such an application, a `Comment` model might belong to both the `Post` and `Video` models.
+Una relación polimórfica permite que el modelo hijo pertenezca a más de un tipo de modelo utilizando una única asociación. Por ejemplo, imagine que se está construyendo una aplicación que permite a los usuarios compartir publicaciones de blog y videos. En tal aplicación, un modelo `Comment` podría pertenecer tanto a los modelos `Post` como a `Video`.
 
 <a name="one-to-one-polymorphic-relations"></a>
-### One to One (Polymorphic)
+### Uno a uno (polimórfica)
 
 <a name="one-to-one-polymorphic-table-structure"></a>
-#### Table Structure
+#### Estructura de la tabla
 
-A one-to-one polymorphic relation is similar to a typical one-to-one relation; however, the child model can belong to more than one type of model using a single association. For example, a blog `Post` and a `User` may share a polymorphic relation to an `Image` model. Using a one-to-one polymorphic relation allows you to have a single table of unique images that may be associated with posts and users. First, let's examine the table structure:
+Una relación polimórfica uno a uno es similar a una relación uno a uno típica; sin embargo, el modelo hijo puede pertenecer a más de un tipo de modelo utilizando una única asociación. Por ejemplo, una publicación de blog `Post` y un `User` pueden compartir una relación polimórfica con un modelo `Image`. Utilizar una relación polimórfica uno a uno permite tener una única tabla de imágenes únicas que pueden asociarse con publicaciones y usuarios. Primero, examinemos la estructura de la tabla:
 
 ```text
 posts
@@ -1087,12 +1087,12 @@ images
     imageable_id - integer
 ```
 
-Note the `imageable_id` and `imageable_type` columns on the `images` table. The `imageable_id` column will contain the ID value of the post or user, while the `imageable_type` column will contain the class name of the parent model. The `imageable_type` column is used by Eloquent to determine which "type" of parent model to return when accessing the `imageable` relation. In this case, the column would contain either `App\Models\Post` or `App\Models\User`.
+Observe las columnas `imageable_id` e `imageable_type` en la tabla `images`. La columna `imageable_id` contendrá el valor de ID de la publicación o del usuario, mientras que la columna `imageable_type` contendrá el nombre de la clase del modelo padre. La columna `imageable_type` es utilizada por Eloquent para determinar qué "tipo" de modelo padre devolver al acceder a la relación `imageable`. En este caso, la columna contendría `App\Models\Post` o `App\Models\User`.
 
 <a name="one-to-one-polymorphic-model-structure"></a>
-#### Model Structure
+#### Estructura del modelo
 
-Next, let's examine the model definitions needed to build this relationship:
+A continuación, examinemos las definiciones de modelos necesarias para construir esta relación:
 
 ```php
 <?php
@@ -1143,9 +1143,9 @@ class User extends Model
 ```
 
 <a name="one-to-one-polymorphic-retrieving-the-relationship"></a>
-#### Retrieving the Relationship
+#### Recuperación de la relación
 
-Once your database table and models are defined, you may access the relationships via your models. For example, to retrieve the image for a post, we can access the `image` dynamic relationship property:
+Una vez definidos la tabla de la base de datos y los modelos, se puede acceder a las relaciones mediante los modelos. Por ejemplo, para recuperar la imagen de una publicación, se puede acceder a la propiedad dinámica de relación `image`:
 
 ```php
 use App\Models\Post;
@@ -1155,7 +1155,7 @@ $post = Post::find(1);
 $image = $post->image;
 ```
 
-You may retrieve the parent of the polymorphic model by accessing the name of the method that performs the call to `morphTo`. In this case, that is the `imageable` method on the `Image` model. So, we will access that method as a dynamic relationship property:
+Se puede recuperar el padre del modelo polimórfico accediendo al nombre del método que realiza la llamada a `morphTo`. En este caso, es el método `imageable` en el modelo `Image`. Por lo tanto, se accederá a ese método como propiedad dinámica de relación:
 
 ```php
 use App\Models\Image;
@@ -1165,12 +1165,12 @@ $image = Image::find(1);
 $imageable = $image->imageable;
 ```
 
-The `imageable` relation on the `Image` model will return either a `Post` or `User` instance, depending on which type of model owns the image.
+La relación `imageable` en el modelo `Image` devolverá una instancia de `Post` o de `User`, dependiendo de qué tipo de modelo sea propietario de la imagen.
 
 <a name="morph-one-to-one-key-conventions"></a>
-#### Key Conventions
+#### Convenciones de claves
 
-If necessary, you may specify the name of the "id" and "type" columns utilized by your polymorphic child model. If you do so, ensure that you always pass the name of the relationship as the first argument to the `morphTo` method. Typically, this value should match the method name, so you may use PHP's `__FUNCTION__` constant:
+Si es necesario, se puede especificar el nombre de las columnas "id" y "type" utilizadas por el modelo hijo polimórfico. Si se hace así, asegúrese de pasar siempre el nombre de la relación como primer argumento al método `morphTo`. Normalmente, este valor debe coincidir con el nombre del método, por lo que se puede utilizar la constante `__FUNCTION__` de PHP:
 
 ```php
 /**
@@ -1183,12 +1183,12 @@ public function imageable(): MorphTo
 ```
 
 <a name="one-to-many-polymorphic-relations"></a>
-### One to Many (Polymorphic)
+### Uno a muchos (polimórfica)
 
 <a name="one-to-many-polymorphic-table-structure"></a>
-#### Table Structure
+#### Estructura de la tabla
 
-A one-to-many polymorphic relation is similar to a typical one-to-many relation; however, the child model can belong to more than one type of model using a single association. For example, imagine users of your application can "comment" on posts and videos. Using polymorphic relationships, you may use a single `comments` table to contain comments for both posts and videos. First, let's examine the table structure required to build this relationship:
+Una relación polimórfica uno a muchos es similar a una relación uno a muchos típica; sin embargo, el modelo hijo puede pertenecer a más de un tipo de modelo utilizando una única asociación. Por ejemplo, imagine que los usuarios de la aplicación pueden "comentar" publicaciones y videos. Utilizando relaciones polimórficas, se puede utilizar una única tabla `comments` para contener comentarios tanto de publicaciones como de videos. Primero, examinemos la estructura de la tabla necesaria para construir esta relación:
 
 ```text
 posts
@@ -1209,9 +1209,9 @@ comments
 ```
 
 <a name="one-to-many-polymorphic-model-structure"></a>
-#### Model Structure
+#### Estructura del modelo
 
-Next, let's examine the model definitions needed to build this relationship:
+A continuación, examinemos las definiciones de modelos necesarias para construir esta relación:
 
 ```php
 <?php
@@ -1262,9 +1262,9 @@ class Video extends Model
 ```
 
 <a name="one-to-many-polymorphic-retrieving-the-relationship"></a>
-#### Retrieving the Relationship
+#### Recuperación de la relación
 
-Once your database table and models are defined, you may access the relationships via your model's dynamic relationship properties. For example, to access all of the comments for a post, we can use the `comments` dynamic property:
+Una vez definidos la tabla de la base de datos y los modelos, se puede acceder a las relaciones mediante las propiedades dinámicas de relación del modelo. Por ejemplo, para acceder a todos los comentarios de una publicación, se puede utilizar la propiedad dinámica `comments`:
 
 ```php
 use App\Models\Post;
@@ -1276,7 +1276,7 @@ foreach ($post->comments as $comment) {
 }
 ```
 
-You may also retrieve the parent of a polymorphic child model by accessing the name of the method that performs the call to `morphTo`. In this case, that is the `commentable` method on the `Comment` model. So, we will access that method as a dynamic relationship property in order to access the comment's parent model:
+También se puede recuperar el padre de un modelo hijo polimórfico accediendo al nombre del método que realiza la llamada a `morphTo`. En este caso, es el método `commentable` en el modelo `Comment`. Por lo tanto, se accederá a ese método como propiedad dinámica de relación para acceder al modelo padre del comentario:
 
 ```php
 use App\Models\Comment;
@@ -1286,12 +1286,12 @@ $comment = Comment::find(1);
 $commentable = $comment->commentable;
 ```
 
-The `commentable` relation on the `Comment` model will return either a `Post` or `Video` instance, depending on which type of model is the comment's parent.
+La relación `commentable` en el modelo `Comment` devolverá una instancia de `Post` o de `Video`, dependiendo de qué tipo de modelo sea el padre del comentario.
 
 <a name="polymorphic-automatically-hydrating-parent-models-on-children"></a>
-#### Automatically Hydrating Parent Models on Children
+#### Hidratación automática de modelos padre en modelos hijo
 
-Even when utilizing Eloquent eager loading, "N + 1" query problems can arise if you try to access the parent model from a child model while looping through the child models:
+Incluso al utilizar la carga anticipada de Eloquent, pueden surgir problemas de consulta "N + 1" si se intenta acceder al modelo padre desde un modelo hijo mientras se recorren los modelos hijo en un bucle:
 
 ```php
 $posts = Post::with('comments')->get();
@@ -1303,9 +1303,9 @@ foreach ($posts as $post) {
 }
 ```
 
-In the example above, an "N + 1" query problem has been introduced because, even though comments were eager loaded for every `Post` model, Eloquent does not automatically hydrate the parent `Post` on each child `Comment` model.
+En el ejemplo anterior, se ha introducido un problema de consulta "N + 1" porque, aunque los comentarios se cargaron de forma anticipada para cada modelo `Post`, Eloquent no hidrata automáticamente el `Post` padre en cada modelo hijo `Comment`.
 
-If you would like Eloquent to automatically hydrate parent models onto their children, you may invoke the `chaperone` method when defining a `morphMany` relationship:
+Si se desea que Eloquent hidrate automáticamente los modelos padre en sus hijos, se puede invocar el método `chaperone` al definir una relación `morphMany`:
 
 ```php
 class Post extends Model
@@ -1320,7 +1320,7 @@ class Post extends Model
 }
 ```
 
-Or, if you would like to opt-in to automatic parent hydration at run time, you may invoke the `chaperone` model when eager loading the relationship:
+O bien, si se desea optar por la hidratación automática del modelo padre en tiempo de ejecución, se puede invocar el método `chaperone` al cargar la relación de forma anticipada:
 
 ```php
 use App\Models\Post;
@@ -1331,9 +1331,9 @@ $posts = Post::with([
 ```
 
 <a name="one-of-many-polymorphic-relations"></a>
-### One of Many (Polymorphic)
+### Uno de muchos (polimórfica)
 
-Sometimes a model may have many related models, yet you want to easily retrieve the "latest" or "oldest" related model of the relationship. For example, a `User` model may be related to many `Image` models, but you want to define a convenient way to interact with the most recent image the user has uploaded. You may accomplish this using the `morphOne` relationship type combined with the `ofMany` methods:
+A veces un modelo puede tener muchos modelos relacionados, pero se desea recuperar fácilmente el modelo relacionado "más reciente" o "más antiguo" de la relación. Por ejemplo, un modelo `User` puede estar relacionado con muchos modelos `Image`, pero se desea definir una forma cómoda de interactuar con la imagen más reciente subida por el usuario. Esto puede lograrse utilizando el tipo de relación `morphOne` combinado con los métodos `ofMany`:
 
 ```php
 /**
@@ -1345,7 +1345,7 @@ public function latestImage(): MorphOne
 }
 ```
 
-Likewise, you may define a method to retrieve the "oldest", or first, related model of a relationship:
+Del mismo modo, se puede definir un método para recuperar el modelo relacionado "más antiguo", o primero, de una relación:
 
 ```php
 /**
@@ -1357,9 +1357,9 @@ public function oldestImage(): MorphOne
 }
 ```
 
-By default, the `latestOfMany` and `oldestOfMany` methods will retrieve the latest or oldest related model based on the model's primary key, which must be sortable. However, sometimes you may wish to retrieve a single model from a larger relationship using a different sorting criteria.
+De forma predeterminada, los métodos `latestOfMany` y `oldestOfMany` recuperarán el modelo relacionado más reciente o más antiguo según la clave primaria del modelo, que debe ser ordenable. Sin embargo, a veces puede desearse recuperar un único modelo de una relación mayor utilizando un criterio de ordenación diferente.
 
-For example, using the `ofMany` method, you may retrieve the user's most "liked" image. The `ofMany` method accepts the sortable column as its first argument and which aggregate function (`min` or `max`) to apply when querying for the related model:
+Por ejemplo, utilizando el método `ofMany`, se puede recuperar la imagen con más "me gusta" del usuario. El método `ofMany` acepta la columna ordenable como primer argumento y qué función de agregación (`min` o `max`) aplicar al consultar el modelo relacionado:
 
 ```php
 /**
@@ -1372,15 +1372,15 @@ public function bestImage(): MorphOne
 ```
 
 > [!NOTE]
-> It is possible to construct more advanced "one of many" relationships. For more information, please consult the [has one of many documentation](#advanced-has-one-of-many-relationships).
+> Es posible construir relaciones "uno de muchos" más avanzadas. Para obtener más información, consulte la [documentación de has one of many](#advanced-has-one-of-many-relationships).
 
 <a name="many-to-many-polymorphic-relations"></a>
-### Many to Many (Polymorphic)
+### Muchos a muchos (polimórfica)
 
 <a name="many-to-many-polymorphic-table-structure"></a>
-#### Table Structure
+#### Estructura de la tabla
 
-Many-to-many polymorphic relations are slightly more complicated than "morph one" and "morph many" relationships. For example, a `Post` model and `Video` model could share a polymorphic relation to a `Tag` model. Using a many-to-many polymorphic relation in this situation would allow your application to have a single table of unique tags that may be associated with posts or videos. First, let's examine the table structure required to build this relationship:
+Las relaciones polimórficas muchos a muchos son ligeramente más complicadas que las relaciones "morph one" y "morph many". Por ejemplo, un modelo `Post` y un modelo `Video` podrían compartir una relación polimórfica con un modelo `Tag`. Utilizar una relación polimórfica muchos a muchos en esta situación permitiría que la aplicación tenga una única tabla de etiquetas únicas que pueden asociarse con publicaciones o videos. Primero, examinemos la estructura de la tabla necesaria para construir esta relación:
 
 ```text
 posts
@@ -1402,14 +1402,14 @@ taggables
 ```
 
 > [!NOTE]
-> Before diving into polymorphic many-to-many relationships, you may benefit from reading the documentation on typical [many-to-many relationships](#many-to-many).
+> Antes de profundizar en las relaciones polimórficas muchos a muchos, puede resultar beneficioso leer la documentación sobre las [relaciones típicas de muchos a muchos](#many-to-many).
 
 <a name="many-to-many-polymorphic-model-structure"></a>
-#### Model Structure
+#### Estructura del modelo
 
-Next, we're ready to define the relationships on the models. The `Post` and `Video` models will both contain a `tags` method that calls the `morphToMany` method provided by the base Eloquent model class.
+A continuación, ya se puede definir las relaciones en los modelos. Los modelos `Post` y `Video` contendrán ambos un método `tags` que llama al método `morphToMany` proporcionado por la clase base del modelo de Eloquent.
 
-The `morphToMany` method accepts the name of the related model as well as the "relationship name". Based on the name we assigned to our intermediate table name and the keys it contains, we will refer to the relationship as "taggable":
+El método `morphToMany` acepta el nombre del modelo relacionado, así como el "nombre de la relación". Según el nombre que asignamos a nuestra tabla intermedia y las claves que contiene, nos referiremos a la relación como "taggable":
 
 ```php
 <?php
@@ -1432,11 +1432,11 @@ class Post extends Model
 ```
 
 <a name="many-to-many-polymorphic-defining-the-inverse-of-the-relationship"></a>
-#### Defining the Inverse of the Relationship
+#### Definición de la inversa de la relación
 
-Next, on the `Tag` model, you should define a method for each of its possible parent models. So, in this example, we will define a `posts` method and a `videos` method. Both of these methods should return the result of the `morphedByMany` method.
+A continuación, en el modelo `Tag`, debe definirse un método para cada uno de sus posibles modelos padre. En este ejemplo, se definirán un método `posts` y un método `videos`. Ambos métodos deben devolver el resultado del método `morphedByMany`.
 
-The `morphedByMany` method accepts the name of the related model as well as the "relationship name". Based on the name we assigned to our intermediate table name and the keys it contains, we will refer to the relationship as "taggable":
+El método `morphedByMany` acepta el nombre del modelo relacionado, así como el "nombre de la relación". Según el nombre que asignamos a nuestra tabla intermedia y las claves que contiene, nos referiremos a la relación como "taggable":
 
 ```php
 <?php
@@ -1467,9 +1467,9 @@ class Tag extends Model
 ```
 
 <a name="many-to-many-polymorphic-retrieving-the-relationship"></a>
-#### Retrieving the Relationship
+#### Recuperación de la relación
 
-Once your database table and models are defined, you may access the relationships via your models. For example, to access all of the tags for a post, you may use the `tags` dynamic relationship property:
+Una vez definidos la tabla de la base de datos y los modelos, se puede acceder a las relaciones mediante los modelos. Por ejemplo, para acceder a todas las etiquetas de una publicación, se puede utilizar la propiedad dinámica de relación `tags`:
 
 ```php
 use App\Models\Post;
@@ -1481,7 +1481,7 @@ foreach ($post->tags as $tag) {
 }
 ```
 
-You may retrieve the parent of a polymorphic relation from the polymorphic child model by accessing the name of the method that performs the call to `morphedByMany`. In this case, that is the `posts` or `videos` methods on the `Tag` model:
+Se puede recuperar el padre de una relación polimórfica desde el modelo hijo polimórfico accediendo al nombre del método que realiza la llamada a `morphedByMany`. En este caso, son los métodos `posts` o `videos` en el modelo `Tag`:
 
 ```php
 use App\Models\Tag;
@@ -1498,11 +1498,11 @@ foreach ($tag->videos as $video) {
 ```
 
 <a name="custom-polymorphic-types"></a>
-### Custom Polymorphic Types
+### Tipos polimórficos personalizados
 
-By default, Laravel will use the fully qualified class name to store the "type" of the related model. For instance, given the one-to-many relationship example above where a `Comment` model may belong to a `Post` or a `Video` model, the default `commentable_type` would be either `App\Models\Post` or `App\Models\Video`, respectively. However, you may wish to decouple these values from your application's internal structure.
+De forma predeterminada, Laravel utilizará el nombre de clase completamente cualificado para almacenar el "tipo" del modelo relacionado. Por ejemplo, dada la relación uno a muchos anterior en la que un modelo `Comment` puede pertenecer a un modelo `Post` o a un modelo `Video`, el `commentable_type` predeterminado sería `App\Models\Post` o `App\Models\Video`, respectivamente. Sin embargo, puede desearse desacoplar estos valores de la estructura interna de la aplicación.
 
-For example, instead of using the model names as the "type", we may use simple strings such as `post` and `video`. By doing so, the polymorphic "type" column values in our database will remain valid even if the models are renamed:
+Por ejemplo, en lugar de utilizar los nombres de los modelos como "tipo", se pueden utilizar cadenas sencillas como `post` y `video`. Al hacerlo, los valores de la columna "tipo" polimórfica en la base de datos seguirán siendo válidos incluso si se renombran los modelos:
 
 ```php
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -1513,9 +1513,9 @@ Relation::enforceMorphMap([
 ]);
 ```
 
-You may call the `enforceMorphMap` method in the `boot` method of your `App\Providers\AppServiceProvider` class or create a separate service provider if you wish.
+Se puede llamar al método `enforceMorphMap` en el método `boot` de la clase `App\Providers\AppServiceProvider` o crear un proveedor de servicios independiente si se desea.
 
-You may determine the morph alias of a given model at runtime using the model's `getMorphClass` method. Conversely, you may determine the fully-qualified class name associated with a morph alias using the `Relation::getMorphedModel` method:
+Se puede determinar el alias morph de un modelo indicado en tiempo de ejecución utilizando el método `getMorphClass` del modelo. Por el contrario, se puede determinar el nombre de clase completamente cualificado asociado a un alias morph utilizando el método `Relation::getMorphedModel`:
 
 ```php
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -1526,14 +1526,14 @@ $class = Relation::getMorphedModel($alias);
 ```
 
 > [!WARNING]
-> When adding a "morph map" to your existing application, every morphable `*_type` column value in your database that still contains a fully-qualified class will need to be converted to its "map" name.
+> Al añadir un "morph map" a la aplicación existente, cada valor de columna `*_type` morfable de la base de datos que siga conteniendo una clase completamente cualificada deberá convertirse a su nombre del "map".
 
 <a name="dynamic-relationships"></a>
-### Dynamic Relationships
+### Relaciones dinámicas
 
-You may use the `resolveRelationUsing` method to define relations between Eloquent models at runtime. While not typically recommended for normal application development, this may occasionally be useful when developing Laravel packages.
+Se puede utilizar el método `resolveRelationUsing` para definir relaciones entre modelos de Eloquent en tiempo de ejecución. Aunque normalmente no se recomienda para el desarrollo habitual de aplicaciones, esto puede resultar útil ocasionalmente al desarrollar paquetes de Laravel.
 
-The `resolveRelationUsing` method accepts the desired relationship name as its first argument. The second argument passed to the method should be a closure that accepts the model instance and returns a valid Eloquent relationship definition. Typically, you should configure dynamic relationships within the boot method of a [service provider](/docs/{{version}}/providers):
+El método `resolveRelationUsing` acepta el nombre de relación deseado como primer argumento. El segundo argumento pasado al método debe ser una clausura que acepte la instancia del modelo y devuelva una definición válida de relación de Eloquent. Normalmente, las relaciones dinámicas deben configurarse dentro del método boot de un [proveedor de servicios](/docs/{{version}}/providers):
 
 ```php
 use App\Models\Order;
@@ -1545,14 +1545,14 @@ Order::resolveRelationUsing('customer', function (Order $orderModel) {
 ```
 
 > [!WARNING]
-> When defining dynamic relationships, always provide explicit key name arguments to the Eloquent relationship methods.
+> Al definir relaciones dinámicas, proporcione siempre argumentos explícitos con los nombres de las claves a los métodos de relación de Eloquent.
 
 <a name="querying-relations"></a>
-## Querying Relations
+## Consulta de relaciones
 
-Since all Eloquent relationships are defined via methods, you may call those methods to obtain an instance of the relationship without actually executing a query to load the related models. In addition, all types of Eloquent relationships also serve as [query builders](/docs/{{version}}/queries), allowing you to continue to chain constraints onto the relationship query before finally executing the SQL query against your database.
+Como todas las relaciones de Eloquent se definen mediante métodos, se pueden llamar a esos métodos para obtener una instancia de la relación sin ejecutar realmente una consulta para cargar los modelos relacionados. Además, todos los tipos de relaciones de Eloquent también sirven como [constructores de consultas](/docs/{{version}}/queries), lo que permite continuar encadenando restricciones en la consulta de relación antes de ejecutar finalmente la consulta SQL en la base de datos.
 
-For example, imagine a blog application in which a `User` model has many associated `Post` models:
+Por ejemplo, imagine una aplicación de blog en la que un modelo `User` tiene muchos modelos `Post` asociados:
 
 ```php
 <?php
@@ -1574,7 +1574,7 @@ class User extends Model
 }
 ```
 
-You may query the `posts` relationship and add additional constraints to the relationship like so:
+Se puede consultar la relación `posts` y añadir restricciones adicionales a la relación de la siguiente manera:
 
 ```php
 use App\Models\User;
@@ -1584,12 +1584,12 @@ $user = User::find(1);
 $user->posts()->where('active', 1)->get();
 ```
 
-You are able to use any of the Laravel [query builder's](/docs/{{version}}/queries) methods on the relationship, so be sure to explore the query builder documentation to learn about all of the methods that are available to you.
+Se puede utilizar cualquiera de los métodos del [constructor de consultas](/docs/{{version}}/queries) de Laravel en la relación, así que asegúrese de explorar la documentación del constructor de consultas para conocer todos los métodos disponibles.
 
 <a name="chaining-orwhere-clauses-after-relationships"></a>
-#### Chaining `orWhere` Clauses After Relationships
+#### Encadenamiento de cláusulas `orWhere` después de las relaciones
 
-As demonstrated in the example above, you are free to add additional constraints to relationships when querying them. However, use caution when chaining `orWhere` clauses onto a relationship, as the `orWhere` clauses will be logically grouped at the same level as the relationship constraint:
+Como se ha demostrado en el ejemplo anterior, se pueden añadir restricciones adicionales a las relaciones al consultarlas. Sin embargo, tenga cuidado al encadenar cláusulas `orWhere` en una relación, ya que las cláusulas `orWhere` se agruparán lógicamente al mismo nivel que la restricción de la relación:
 
 ```php
 $user->posts()
@@ -1598,7 +1598,7 @@ $user->posts()
     ->get();
 ```
 
-The example above will generate the following SQL. As you can see, the `or` clause instructs the query to return _any_ post with greater than 100 votes. The query is no longer constrained to a specific user:
+El ejemplo anterior generará el siguiente SQL. Como puede verse, la cláusula `or` indica a la consulta que devuelva _cualquier_ publicación con más de 100 votos. La consulta ya no está restringida a un usuario concreto:
 
 ```sql
 select *
@@ -1606,7 +1606,7 @@ from posts
 where user_id = ? and active = 1 or votes >= 100
 ```
 
-In most situations, you should use [logical groups](/docs/{{version}}/queries#logical-grouping) to group the conditional checks between parentheses:
+En la mayoría de las situaciones, deben utilizarse [grupos lógicos](/docs/{{version}}/queries#logical-grouping) para agrupar las comprobaciones condicionales entre paréntesis:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1619,7 +1619,7 @@ $user->posts()
     ->get();
 ```
 
-The example above will produce the following SQL. Note that the logical grouping has properly grouped the constraints and the query remains constrained to a specific user:
+El ejemplo anterior producirá el siguiente SQL. Observe que la agrupación lógica ha agrupado correctamente las restricciones y la consulta permanece restringida a un usuario concreto:
 
 ```sql
 select *
@@ -1628,9 +1628,9 @@ where user_id = ? and (active = 1 or votes >= 100)
 ```
 
 <a name="relationship-methods-vs-dynamic-properties"></a>
-### Relationship Methods vs. Dynamic Properties
+### Métodos de relación frente a propiedades dinámicas
 
-If you do not need to add additional constraints to an Eloquent relationship query, you may access the relationship as if it were a property. For example, continuing to use our `User` and `Post` example models, we may access all of a user's posts like so:
+Si no es necesario añadir restricciones adicionales a una consulta de relación de Eloquent, se puede acceder a la relación como si fuera una propiedad. Por ejemplo, siguiendo con nuestros modelos de ejemplo `User` y `Post`, se puede acceder a todas las publicaciones de un usuario de la siguiente manera:
 
 ```php
 use App\Models\User;
@@ -1642,12 +1642,12 @@ foreach ($user->posts as $post) {
 }
 ```
 
-Dynamic relationship properties perform "lazy loading", meaning they will only load their relationship data when you actually access them. Because of this, developers often use [eager loading](#eager-loading) to pre-load relationships they know will be accessed after loading the model. Eager loading provides a significant reduction in SQL queries that must be executed to load a model's relations.
+Las propiedades dinámicas de relación realizan una "carga diferida", lo que significa que solo cargarán sus datos de relación cuando realmente se acceda a ellas. Debido a esto, los desarrolladores suelen utilizar la [carga anticipada](#eager-loading) para precargar las relaciones que saben que se accederán después de cargar el modelo. La carga anticipada proporciona una reducción significativa de las consultas SQL que deben ejecutarse para cargar las relaciones de un modelo.
 
 <a name="querying-relationship-existence"></a>
-### Querying Relationship Existence
+### Consulta de existencia de relaciones
 
-When retrieving model records, you may wish to limit your results based on the existence of a relationship. For example, imagine you want to retrieve all blog posts that have at least one comment. To do so, you may pass the name of the relationship to the `has` and `orHas` methods:
+Al recuperar registros de modelos, puede desearse limitar los resultados según la existencia de una relación. Por ejemplo, imagine que se desea recuperar todas las publicaciones de blog que tengan al menos un comentario. Para ello, se puede pasar el nombre de la relación a los métodos `has` y `orHas`:
 
 ```php
 use App\Models\Post;
@@ -1656,21 +1656,21 @@ use App\Models\Post;
 $posts = Post::has('comments')->get();
 ```
 
-You may also specify an operator and count value to further customize the query:
+También se puede especificar un operador y un valor de conteo para personalizar aún más la consulta:
 
 ```php
 // Retrieve all posts that have three or more comments...
 $posts = Post::has('comments', '>=', 3)->get();
 ```
 
-Nested `has` statements may be constructed using "dot" notation. For example, you may retrieve all posts that have at least one comment that has at least one image:
+Pueden construirse sentencias `has` anidadas utilizando notación de "punto". Por ejemplo, se pueden recuperar todas las publicaciones que tengan al menos un comentario que tenga al menos una imagen:
 
 ```php
 // Retrieve posts that have at least one comment with images...
 $posts = Post::has('comments.images')->get();
 ```
 
-If you need even more power, you may use the `whereHas` and `orWhereHas` methods to define additional query constraints on your `has` queries, such as inspecting the content of a comment:
+Si se necesita aún más potencia, se pueden utilizar los métodos `whereHas` y `orWhereHas` para definir restricciones de consulta adicionales en las consultas `has`, como inspeccionar el contenido de un comentario:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1687,18 +1687,18 @@ $posts = Post::whereHas('comments', function (Builder $query) {
 ```
 
 > [!WARNING]
-> Eloquent does not currently support querying for relationship existence across databases. The relationships must exist within the same database.
+> Eloquent actualmente no admite consultar la existencia de relaciones entre bases de datos. Las relaciones deben existir dentro de la misma base de datos.
 
 <a name="many-to-many-relationship-existence-queries"></a>
-#### Many to Many Relationship Existence Queries
+#### Consultas de existencia de relaciones muchos a muchos
 
-The `whereAttachedTo` method may be used to query for models that have a many to many attachment to a model or collection of models:
+El método `whereAttachedTo` puede utilizarse para consultar modelos que tengan una vinculación muchos a muchos con un modelo o una colección de modelos:
 
 ```php
 $users = User::whereAttachedTo($role)->get();
 ```
 
-You may also provide a [collection](/docs/{{version}}/eloquent-collections) instance to the `whereAttachedTo` method. When doing so, Laravel will retrieve models that are attached to any of the models within the collection:
+También se puede proporcionar una instancia de [colección](/docs/{{version}}/eloquent-collections) al método `whereAttachedTo`. Al hacerlo, Laravel recuperará los modelos vinculados a cualquiera de los modelos de la colección:
 
 ```php
 $tags = Tag::whereLike('name', '%laravel%')->get();
@@ -1707,9 +1707,9 @@ $posts = Post::whereAttachedTo($tags)->get();
 ```
 
 <a name="inline-relationship-existence-queries"></a>
-#### Inline Relationship Existence Queries
+#### Consultas inline de existencia de relaciones
 
-If you would like to query for a relationship's existence with a single, simple where condition attached to the relationship query, you may find it more convenient to use the `whereRelation`, `orWhereRelation`, `whereMorphRelation`, and `orWhereMorphRelation` methods. For example, we may query for all posts that have unapproved comments:
+Si se desea consultar la existencia de una relación con una única y sencilla condición where adjunta a la consulta de relación, puede resultar más cómodo utilizar los métodos `whereRelation`, `orWhereRelation`, `whereMorphRelation` y `orWhereMorphRelation`. Por ejemplo, se pueden consultar todas las publicaciones que tengan comentarios no aprobados:
 
 ```php
 use App\Models\Post;
@@ -1717,7 +1717,7 @@ use App\Models\Post;
 $posts = Post::whereRelation('comments', 'is_approved', false)->get();
 ```
 
-Of course, like calls to the query builder's `where` method, you may also specify an operator:
+Por supuesto, al igual que las llamadas al método `where` del constructor de consultas, también se puede especificar un operador:
 
 ```php
 $posts = Post::whereRelation(
@@ -1726,9 +1726,9 @@ $posts = Post::whereRelation(
 ```
 
 <a name="querying-relationship-absence"></a>
-### Querying Relationship Absence
+### Consulta de ausencia de relaciones
 
-When retrieving model records, you may wish to limit your results based on the absence of a relationship. For example, imagine you want to retrieve all blog posts that **don't** have any comments. To do so, you may pass the name of the relationship to the `doesntHave` and `orDoesntHave` methods:
+Al recuperar registros de modelos, puede desearse limitar los resultados según la ausencia de una relación. Por ejemplo, imagine que se desea recuperar todas las publicaciones de blog que **no** tengan ningún comentario. Para ello, se puede pasar el nombre de la relación a los métodos `doesntHave` y `orDoesntHave`:
 
 ```php
 use App\Models\Post;
@@ -1736,7 +1736,7 @@ use App\Models\Post;
 $posts = Post::doesntHave('comments')->get();
 ```
 
-If you need even more power, you may use the `whereDoesntHave` and `orWhereDoesntHave` methods to add additional query constraints to your `doesntHave` queries, such as inspecting the content of a comment:
+Si se necesita aún más potencia, se pueden utilizar los métodos `whereDoesntHave` y `orWhereDoesntHave` para añadir restricciones de consulta adicionales a las consultas `doesntHave`, como inspeccionar el contenido de un comentario:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1746,7 +1746,7 @@ $posts = Post::whereDoesntHave('comments', function (Builder $query) {
 })->get();
 ```
 
-You may use "dot" notation to execute a query against a nested relationship. For example, the following query will retrieve all posts that do not have comments as well as posts that have comments where none of the comments are from banned users:
+Se puede utilizar notación de "punto" para ejecutar una consulta sobre una relación anidada. Por ejemplo, la siguiente consulta recuperará todas las publicaciones sin comentarios, así como las publicaciones cuyos comentarios no provengan de usuarios bloqueados:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1757,9 +1757,9 @@ $posts = Post::whereDoesntHave('comments.author', function (Builder $query) {
 ```
 
 <a name="querying-morph-to-relationships"></a>
-### Querying Morph To Relationships
+### Consulta de relaciones morph to
 
-To query the existence of "morph to" relationships, you may use the `whereHasMorph` and `whereDoesntHaveMorph` methods. These methods accept the name of the relationship as their first argument. Next, the methods accept the names of the related models that you wish to include in the query. Finally, you may provide a closure which customizes the relationship query:
+Para consultar la existencia de relaciones "morph to", se pueden utilizar los métodos `whereHasMorph` y `whereDoesntHaveMorph`. Estos métodos aceptan el nombre de la relación como primer argumento. A continuación, los métodos aceptan los nombres de los modelos relacionados que se desea incluir en la consulta. Por último, se puede proporcionar una clausura que personalice la consulta de relación:
 
 ```php
 use App\Models\Comment;
@@ -1786,7 +1786,7 @@ $comments = Comment::whereDoesntHaveMorph(
 )->get();
 ```
 
-You may occasionally need to add query constraints based on the "type" of the related polymorphic model. The closure passed to the `whereHasMorph` method may receive a `$type` value as its second argument. This argument allows you to inspect the "type" of the query that is being built:
+En ocasiones puede ser necesario añadir restricciones de consulta basadas en el "tipo" del modelo polimórfico relacionado. La clausura pasada al método `whereHasMorph` puede recibir un valor `$type` como segundo argumento. Este argumento permite inspeccionar el "tipo" de la consulta que se está construyendo:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1802,7 +1802,7 @@ $comments = Comment::whereHasMorph(
 )->get();
 ```
 
-Sometimes you may want to query for the children of a "morph to" relationship's parent. You may accomplish this using the `whereMorphedTo` and `whereNotMorphedTo` methods, which will automatically determine the proper morph type mapping for the given model. These methods accept the name of the `morphTo` relationship as their first argument and the related parent model as their second argument:
+A veces se puede desear consultar los hijos del padre de una relación "morph to". Esto puede lograrse utilizando los métodos `whereMorphedTo` y `whereNotMorphedTo`, que determinarán automáticamente la asignación de tipo morph adecuada para el modelo indicado. Estos métodos aceptan el nombre de la relación `morphTo` como primer argumento y el modelo padre relacionado como segundo argumento:
 
 ```php
 $comments = Comment::whereMorphedTo('commentable', $post)
@@ -1811,9 +1811,9 @@ $comments = Comment::whereMorphedTo('commentable', $post)
 ```
 
 <a name="querying-all-morph-to-related-models"></a>
-#### Querying All Related Models
+#### Consulta de todos los modelos relacionados
 
-Instead of passing an array of possible polymorphic models, you may provide `*` as a wildcard value. This will instruct Laravel to retrieve all of the possible polymorphic types from the database. Laravel will execute an additional query in order to perform this operation:
+En lugar de pasar un array de posibles modelos polimórficos, se puede proporcionar `*` como valor comodín. Esto indicará a Laravel que recupere todos los tipos polimórficos posibles de la base de datos. Laravel ejecutará una consulta adicional para realizar esta operación:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1824,12 +1824,12 @@ $comments = Comment::whereHasMorph('commentable', '*', function (Builder $query)
 ```
 
 <a name="aggregating-related-models"></a>
-## Aggregating Related Models
+## Agregación de modelos relacionados
 
 <a name="counting-related-models"></a>
-### Counting Related Models
+### Conteo de modelos relacionados
 
-Sometimes you may want to count the number of related models for a given relationship without actually loading the models. To accomplish this, you may use the `withCount` method. The `withCount` method will place a `{relation}_count` attribute on the resulting models:
+A veces puede desearse contar el número de modelos relacionados de una relación determinada sin cargar realmente los modelos. Para lograrlo, se puede utilizar el método `withCount`. El método `withCount` colocará un atributo `{relation}_count` en los modelos resultantes:
 
 ```php
 use App\Models\Post;
@@ -1841,7 +1841,7 @@ foreach ($posts as $post) {
 }
 ```
 
-By passing an array to the `withCount` method, you may add the "counts" for multiple relations as well as add additional constraints to the queries:
+Pasando un array al método `withCount`, se pueden añadir los "conteos" de múltiples relaciones, así como añadir restricciones adicionales a las consultas:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1854,7 +1854,7 @@ echo $posts[0]->votes_count;
 echo $posts[0]->comments_count;
 ```
 
-You may also alias the relationship count result, allowing multiple counts on the same relationship:
+También se puede crear un alias para el resultado del conteo de la relación, lo que permite múltiples conteos en la misma relación:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1871,9 +1871,9 @@ echo $posts[0]->pending_comments_count;
 ```
 
 <a name="deferred-count-loading"></a>
-#### Deferred Count Loading
+#### Carga diferida del conteo
 
-Using the `loadCount` method, you may load a relationship count after the parent model has already been retrieved:
+Utilizando el método `loadCount`, se puede cargar el conteo de una relación después de que el modelo padre ya se haya recuperado:
 
 ```php
 $book = Book::first();
@@ -1881,7 +1881,7 @@ $book = Book::first();
 $book->loadCount('genres');
 ```
 
-If you need to set additional query constraints on the count query, you may pass an array keyed by the relationships you wish to count. The array values should be closures which receive the query builder instance:
+Si es necesario establecer restricciones de consulta adicionales en la consulta de conteo, se puede pasar un array indexado por las relaciones que se desea contar. Los valores del array deben ser clausuras que reciban la instancia del constructor de consultas:
 
 ```php
 $book->loadCount(['reviews' => function (Builder $query) {
@@ -1890,9 +1890,9 @@ $book->loadCount(['reviews' => function (Builder $query) {
 ```
 
 <a name="relationship-counting-and-custom-select-statements"></a>
-#### Relationship Counting and Custom Select Statements
+#### Conteo de relaciones y sentencias select personalizadas
 
-If you're combining `withCount` with a `select` statement, ensure that you call `withCount` after the `select` method:
+Si se combina `withCount` con una sentencia `select`, asegúrese de llamar a `withCount` después del método `select`:
 
 ```php
 $posts = Post::select(['title', 'body'])
@@ -1901,9 +1901,9 @@ $posts = Post::select(['title', 'body'])
 ```
 
 <a name="other-aggregate-functions"></a>
-### Other Aggregate Functions
+### Otras funciones de agregación
 
-In addition to the `withCount` method, Eloquent provides `withMin`, `withMax`, `withAvg`, `withSum`, and `withExists` methods. These methods will place a `{relation}_{function}_{column}` attribute on your resulting models:
+Además del método `withCount`, Eloquent proporciona los métodos `withMin`, `withMax`, `withAvg`, `withSum` y `withExists`. Estos métodos colocarán un atributo `{relation}_{function}_{column}` en los modelos resultantes:
 
 ```php
 use App\Models\Post;
@@ -1915,7 +1915,7 @@ foreach ($posts as $post) {
 }
 ```
 
-If you wish to access the result of the aggregate function using another name, you may specify your own alias:
+Si se desea acceder al resultado de la función de agregación utilizando otro nombre, se puede especificar un alias propio:
 
 ```php
 $posts = Post::withSum('comments as total_comments', 'votes')->get();
@@ -1925,7 +1925,7 @@ foreach ($posts as $post) {
 }
 ```
 
-Like the `loadCount` method, deferred versions of these methods are also available. These additional aggregate operations may be performed on Eloquent models that have already been retrieved:
+Al igual que el método `loadCount`, también están disponibles versiones diferidas de estos métodos. Estas operaciones de agregación adicionales pueden realizarse en modelos de Eloquent que ya se han recuperado:
 
 ```php
 $post = Post::first();
@@ -1933,7 +1933,7 @@ $post = Post::first();
 $post->loadSum('comments', 'votes');
 ```
 
-If you're combining these aggregate methods with a `select` statement, ensure that you call the aggregate methods after the `select` method:
+Si se combinan estos métodos de agregación con una sentencia `select`, asegúrese de llamar a los métodos de agregación después del método `select`:
 
 ```php
 $posts = Post::select(['title', 'body'])
@@ -1942,13 +1942,13 @@ $posts = Post::select(['title', 'body'])
 ```
 
 <a name="counting-related-models-on-morph-to-relationships"></a>
-### Counting Related Models on Morph To Relationships
+### Conteo de modelos relacionados en relaciones morph to
 
-If you would like to eager load a "morph to" relationship, as well as related model counts for the various entities that may be returned by that relationship, you may utilize the `with` method in combination with the `morphTo` relationship's `morphWithCount` method.
+Si se desea cargar de forma anticipada una relación "morph to", así como los conteos de modelos relacionados de las distintas entidades que esa relación puede devolver, se puede utilizar el método `with` en combinación con el método `morphWithCount` de la relación `morphTo`.
 
-In this example, let's assume that `Photo` and `Post` models may create `ActivityFeed` models. We will assume the `ActivityFeed` model defines a "morph to" relationship named `parentable` that allows us to retrieve the parent `Photo` or `Post` model for a given `ActivityFeed` instance. Additionally, let's assume that `Photo` models "have many" `Tag` models and `Post` models "have many" `Comment` models.
+En este ejemplo, supongamos que los modelos `Photo` y `Post` pueden crear modelos `ActivityFeed`. Asumiremos que el modelo `ActivityFeed` define una relación "morph to" denominada `parentable` que permite recuperar el modelo padre `Photo` o `Post` para una instancia determinada de `ActivityFeed`. Además, supongamos que los modelos `Photo` "tienen muchos" modelos `Tag` y los modelos `Post` "tienen muchos" modelos `Comment`.
 
-Now, let's imagine we want to retrieve `ActivityFeed` instances and eager load the `parentable` parent models for each `ActivityFeed` instance. In addition, we want to retrieve the number of tags that are associated with each parent photo and the number of comments that are associated with each parent post:
+Ahora, imaginemos que se desea recuperar instancias de `ActivityFeed` y cargar de forma anticipada los modelos padre `parentable` de cada instancia de `ActivityFeed`. Además, se desea recuperar el número de etiquetas asociadas a cada foto padre y el número de comentarios asociados a cada publicación padre:
 
 ```php
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -1963,9 +1963,9 @@ $activities = ActivityFeed::with([
 ```
 
 <a name="morph-to-deferred-count-loading"></a>
-#### Deferred Count Loading
+#### Carga diferida del conteo
 
-Let's assume we have already retrieved a set of `ActivityFeed` models and now we would like to load the nested relationship counts for the various `parentable` models associated with the activity feeds. You may use the `loadMorphCount` method to accomplish this:
+Supongamos que ya se han recuperado un conjunto de modelos `ActivityFeed` y ahora se desea cargar los conteos de relaciones anidadas de los distintos modelos `parentable` asociados a los feeds de actividad. Se puede utilizar el método `loadMorphCount` para lograrlo:
 
 ```php
 $activities = ActivityFeed::with('parentable')->get();
@@ -1977,9 +1977,9 @@ $activities->loadMorphCount('parentable', [
 ```
 
 <a name="eager-loading"></a>
-## Eager Loading
+## Carga anticipada
 
-When accessing Eloquent relationships as properties, the related models are "lazy loaded". This means the relationship data is not actually loaded until you first access the property. However, Eloquent can "eager load" relationships at the time you query the parent model. Eager loading alleviates the "N + 1" query problem. To illustrate the N + 1 query problem, consider a `Book` model that "belongs to" to an `Author` model:
+Al acceder a las relaciones de Eloquent como propiedades, los modelos relacionados se "cargan de forma diferida". Esto significa que los datos de la relación no se cargan realmente hasta que se accede por primera vez a la propiedad. Sin embargo, Eloquent puede "cargar de forma anticipada" las relaciones en el momento en que se consulta el modelo padre. La carga anticipada alivia el problema de consulta "N + 1". Para ilustrar el problema de consulta N + 1, considere un modelo `Book` que "pertenece a" un modelo `Author`:
 
 ```php
 <?php
@@ -2001,7 +2001,7 @@ class Book extends Model
 }
 ```
 
-Now, let's retrieve all books and their authors:
+Ahora, recuperemos todos los libros y sus autores:
 
 ```php
 use App\Models\Book;
@@ -2013,9 +2013,9 @@ foreach ($books as $book) {
 }
 ```
 
-This loop will execute one query to retrieve all of the books within the database table, then another query for each book in order to retrieve the book's author. So, if we have 25 books, the code above would run 26 queries: one for the original book, and 25 additional queries to retrieve the author of each book.
+Este bucle ejecutará una consulta para recuperar todos los libros de la tabla de la base de datos, y luego otra consulta por cada libro para recuperar el autor del libro. Así, si hay 25 libros, el código anterior ejecutaría 26 consultas: una para el libro original y 25 consultas adicionales para recuperar el autor de cada libro.
 
-Thankfully, we can use eager loading to reduce this operation to just two queries. When building a query, you may specify which relationships should be eager loaded using the `with` method:
+Afortunadamente, se puede utilizar la carga anticipada para reducir esta operación a solo dos consultas. Al construir una consulta, se puede especificar qué relaciones deben cargarse de forma anticipada utilizando el método `with`:
 
 ```php
 $books = Book::with('author')->get();
@@ -2025,7 +2025,7 @@ foreach ($books as $book) {
 }
 ```
 
-For this operation, only two queries will be executed - one query to retrieve all of the books and one query to retrieve all of the authors for all of the books:
+Para esta operación, se ejecutarán solo dos consultas: una consulta para recuperar todos los libros y una consulta para recuperar todos los autores de todos los libros:
 
 ```sql
 select * from books
@@ -2034,24 +2034,24 @@ select * from authors where id in (1, 2, 3, 4, 5, ...)
 ```
 
 <a name="eager-loading-multiple-relationships"></a>
-#### Eager Loading Multiple Relationships
+#### Carga anticipada de múltiples relaciones
 
-Sometimes you may need to eager load several different relationships. To do so, just pass an array of relationships to the `with` method:
+A veces puede ser necesario cargar de forma anticipada varias relaciones diferentes. Para ello, basta con pasar un array de relaciones al método `with`:
 
 ```php
 $books = Book::with(['author', 'publisher'])->get();
 ```
 
 <a name="nested-eager-loading"></a>
-#### Nested Eager Loading
+#### Carga anticipada anidada
 
-To eager load a relationship's relationships, you may use "dot" syntax. For example, let's eager load all of the book's authors and all of the author's personal contacts:
+Para cargar de forma anticipada las relaciones de una relación, se puede utilizar la sintaxis de "punto". Por ejemplo, carguemos de forma anticipada todos los autores del libro y todos los contactos personales del autor:
 
 ```php
 $books = Book::with('author.contacts')->get();
 ```
 
-Alternatively, you may specify nested eager loaded relationships by providing a nested array to the `with` method, which can be convenient when eager loading multiple nested relationships:
+Alternativamente, se pueden especificar relaciones cargadas de forma anticipada anidadas proporcionando un array anidado al método `with`, lo que puede resultar cómodo al cargar de forma anticipada múltiples relaciones anidadas:
 
 ```php
 $books = Book::with([
@@ -2063,9 +2063,9 @@ $books = Book::with([
 ```
 
 <a name="nested-eager-loading-morphto-relationships"></a>
-#### Nested Eager Loading `morphTo` Relationships
+#### Carga anticipada anidada de relaciones `morphTo`
 
-If you would like to eager load a `morphTo` relationship, as well as nested relationships on the various entities that may be returned by that relationship, you may use the `with` method in combination with the `morphTo` relationship's `morphWith` method. To help illustrate this method, let's consider the following model:
+Si se desea cargar de forma anticipada una relación `morphTo`, así como las relaciones anidadas en las distintas entidades que esa relación puede devolver, se puede utilizar el método `with` en combinación con el método `morphWith` de la relación `morphTo`. Para ayudar a ilustrar este método, considere el siguiente modelo:
 
 ```php
 <?php
@@ -2085,9 +2085,9 @@ class ActivityFeed extends Model
 }
 ```
 
-In this example, let's assume `Event`, `Photo`, and `Post` models may create `ActivityFeed` models. Additionally, let's assume that `Event` models belong to a `Calendar` model, `Photo` models are associated with `Tag` models, and `Post` models belong to an `Author` model.
+En este ejemplo, supongamos que los modelos `Event`, `Photo` y `Post` pueden crear modelos `ActivityFeed`. Además, supongamos que los modelos `Event` pertenecen a un modelo `Calendar`, los modelos `Photo` están asociados con modelos `Tag` y los modelos `Post` pertenecen a un modelo `Author`.
 
-Using these model definitions and relationships, we may retrieve `ActivityFeed` model instances and eager load all `parentable` models and their respective nested relationships:
+Utilizando estas definiciones de modelos y relaciones, se pueden recuperar instancias del modelo `ActivityFeed` y cargar de forma anticipada todos los modelos `parentable` y sus respectivas relaciones anidadas:
 
 ```php
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -2103,21 +2103,21 @@ $activities = ActivityFeed::query()
 ```
 
 <a name="eager-loading-specific-columns"></a>
-#### Eager Loading Specific Columns
+#### Carga anticipada de columnas concretas
 
-You may not always need every column from the relationships you are retrieving. For this reason, Eloquent allows you to specify which columns of the relationship you would like to retrieve:
+No siempre puede ser necesario obtener todas las columnas de las relaciones que se recuperan. Por este motivo, Eloquent permite especificar qué columnas de la relación se desea recuperar:
 
 ```php
 $books = Book::with('author:id,name,book_id')->get();
 ```
 
 > [!WARNING]
-> When using this feature, you should always include the `id` column and any relevant foreign key columns in the list of columns you wish to retrieve.
+> Al utilizar esta característica, siempre debe incluirse la columna `id` y cualquier columna de clave externa relevante en la lista de columnas que se desea recuperar.
 
 <a name="eager-loading-by-default"></a>
-#### Eager Loading by Default
+#### Carga anticipada predeterminada
 
-Sometimes you might want to always load some relationships when retrieving a model. To accomplish this, you may define a `$with` property on the model:
+A veces puede desearse cargar siempre algunas relaciones al recuperar un modelo. Para lograrlo, se puede definir una propiedad `$with` en el modelo:
 
 ```php
 <?php
@@ -2154,22 +2154,22 @@ class Book extends Model
 }
 ```
 
-If you would like to remove an item from the `$with` property for a single query, you may use the `without` method:
+Si se desea eliminar un elemento de la propiedad `$with` para una sola consulta, se puede utilizar el método `without`:
 
 ```php
 $books = Book::without('author')->get();
 ```
 
-If you would like to override all items within the `$with` property for a single query, you may use the `withOnly` method:
+Si se desea anular todos los elementos dentro de la propiedad `$with` para una sola consulta, se puede utilizar el método `withOnly`:
 
 ```php
 $books = Book::withOnly('genre')->get();
 ```
 
 <a name="constraining-eager-loads"></a>
-### Constraining Eager Loads
+### Restricción de cargas anticipadas
 
-Sometimes you may wish to eager load a relationship but also specify additional query conditions for the eager loading query. You can accomplish this by passing an array of relationships to the `with` method where the array key is a relationship name and the array value is a closure that adds additional constraints to the eager loading query:
+A veces puede desearse cargar una relación de forma anticipada, pero especificar también condiciones de consulta adicionales para la consulta de carga anticipada. Esto puede lograrse pasando un array de relaciones al método `with` donde la clave del array es un nombre de relación y el valor del array es una clausura que añade restricciones adicionales a la consulta de carga anticipada:
 
 ```php
 use App\Models\User;
@@ -2179,7 +2179,7 @@ $users = User::with(['posts' => function ($query) {
 }])->get();
 ```
 
-In this example, Eloquent will only eager load posts where the post's `title` column contains the word `code`. You may call other [query builder](/docs/{{version}}/queries) methods to further customize the eager loading operation:
+En este ejemplo, Eloquent solo cargará de forma anticipada las publicaciones cuya columna `title` contenga la palabra `code`. Se pueden llamar a otros métodos del [constructor de consultas](/docs/{{version}}/queries) para personalizar aún más la operación de carga anticipada:
 
 ```php
 $users = User::with(['posts' => function ($query) {
@@ -2188,9 +2188,9 @@ $users = User::with(['posts' => function ($query) {
 ```
 
 <a name="constraining-eager-loading-of-morph-to-relationships"></a>
-#### Constraining Eager Loading of `morphTo` Relationships
+#### Restricción de la carga anticipada de relaciones `morphTo`
 
-If you are eager loading a `morphTo` relationship, Eloquent will run multiple queries to fetch each type of related model. You may add additional constraints to each of these queries using the `MorphTo` relation's `constrain` method:
+Si se está cargando de forma anticipada una relación `morphTo`, Eloquent ejecutará múltiples consultas para obtener cada tipo de modelo relacionado. Se pueden añadir restricciones adicionales a cada una de estas consultas utilizando el método `constrain` de la relación `MorphTo`:
 
 ```php
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -2207,12 +2207,12 @@ $comments = Comment::with(['commentable' => function (MorphTo $morphTo) {
 }])->get();
 ```
 
-In this example, Eloquent will only eager load posts that have not been hidden and videos that have a `type` value of "educational".
+En este ejemplo, Eloquent solo cargará de forma anticipada las publicaciones que no hayan sido ocultadas y los videos que tengan un valor `type` de "educational".
 
 <a name="constraining-eager-loads-with-relationship-existence"></a>
-#### Constraining Eager Loads With Relationship Existence
+#### Restricción de cargas anticipadas con existencia de relaciones
 
-You may sometimes find yourself needing to check for the existence of a relationship while simultaneously loading the relationship based on the same conditions. For example, you may wish to only retrieve `User` models that have child `Post` models matching a given query condition while also eager loading the matching posts. You may accomplish this using the `withWhereHas` method:
+A veces puede ser necesario comprobar la existencia de una relación mientras se carga simultáneamente la relación con las mismas condiciones. Por ejemplo, puede desearse recuperar solo modelos `User` que tengan modelos `Post` hijo coincidentes con una condición de consulta determinada, al tiempo que se cargan de forma anticipada las publicaciones coincidentes. Esto puede lograrse utilizando el método `withWhereHas`:
 
 ```php
 use App\Models\User;
@@ -2223,9 +2223,9 @@ $users = User::withWhereHas('posts', function ($query) {
 ```
 
 <a name="lazy-eager-loading"></a>
-### Lazy Eager Loading
+### Carga anticipada diferida
 
-Sometimes you may need to eager load a relationship after the parent model has already been retrieved. For example, this may be useful if you need to dynamically decide whether to load related models:
+A veces puede ser necesario cargar una relación de forma anticipada después de que el modelo padre ya se haya recuperado. Por ejemplo, esto puede resultar útil si es necesario decidir dinámicamente si se cargan los modelos relacionados:
 
 ```php
 use App\Models\Book;
@@ -2237,7 +2237,7 @@ if ($condition) {
 }
 ```
 
-If you need to set additional query constraints on the eager loading query, you may pass an array keyed by the relationships you wish to load. The array values should be closure instances which receive the query instance:
+Si es necesario establecer restricciones de consulta adicionales en la consulta de carga anticipada, se puede pasar un array indexado por las relaciones que se desea cargar. Los valores del array deben ser instancias de clausuras que reciban la instancia de la consulta:
 
 ```php
 $author->load(['books' => function ($query) {
@@ -2245,18 +2245,18 @@ $author->load(['books' => function ($query) {
 }]);
 ```
 
-To load a relationship only when it has not already been loaded, use the `loadMissing` method:
+Para cargar una relación solo cuando aún no se haya cargado, utilice el método `loadMissing`:
 
 ```php
 $book->loadMissing('author');
 ```
 
 <a name="nested-lazy-eager-loading-morphto"></a>
-#### Nested Lazy Eager Loading and `morphTo`
+#### Carga anticipada diferida anidada y `morphTo`
 
-If you would like to eager load a `morphTo` relationship, as well as nested relationships on the various entities that may be returned by that relationship, you may use the `loadMorph` method.
+Si se desea cargar de forma anticipada una relación `morphTo`, así como las relaciones anidadas en las distintas entidades que esa relación puede devolver, se puede utilizar el método `loadMorph`.
 
-This method accepts the name of the `morphTo` relationship as its first argument, and an array of model / relationship pairs as its second argument. To help illustrate this method, let's consider the following model:
+Este método acepta el nombre de la relación `morphTo` como primer argumento, y un array de pares modelo / relación como segundo argumento. Para ayudar a ilustrar este método, considere el siguiente modelo:
 
 ```php
 <?php
@@ -2276,9 +2276,9 @@ class ActivityFeed extends Model
 }
 ```
 
-In this example, let's assume `Event`, `Photo`, and `Post` models may create `ActivityFeed` models. Additionally, let's assume that `Event` models belong to a `Calendar` model, `Photo` models are associated with `Tag` models, and `Post` models belong to an `Author` model.
+En este ejemplo, supongamos que los modelos `Event`, `Photo` y `Post` pueden crear modelos `ActivityFeed`. Además, supongamos que los modelos `Event` pertenecen a un modelo `Calendar`, los modelos `Photo` están asociados con modelos `Tag` y los modelos `Post` pertenecen a un modelo `Author`.
 
-Using these model definitions and relationships, we may retrieve `ActivityFeed` model instances and eager load all `parentable` models and their respective nested relationships:
+Utilizando estas definiciones de modelos y relaciones, se pueden recuperar instancias del modelo `ActivityFeed` y cargar de forma anticipada todos los modelos `parentable` y sus respectivas relaciones anidadas:
 
 ```php
 $activities = ActivityFeed::with('parentable')
@@ -2291,9 +2291,9 @@ $activities = ActivityFeed::with('parentable')
 ```
 
 <a name="automatic-eager-loading"></a>
-### Automatic Eager Loading
+### Carga anticipada automática
 
-In many cases, Laravel can automatically eager load the relationships you access. To enable automatic eager loading, you should invoke the `Model::automaticallyEagerLoadRelationships` method within the `boot` method of your application's `AppServiceProvider`:
+En muchos casos, Laravel puede cargar automáticamente de forma anticipada las relaciones a las que se accede. Para habilitar la carga anticipada automática, debe invocarse el método `Model::automaticallyEagerLoadRelationships` dentro del método `boot` del `AppServiceProvider` de la aplicación:
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -2307,7 +2307,7 @@ public function boot(): void
 }
 ```
 
-When this feature is enabled, Laravel will attempt to automatically load any relationships you access that have not been previously loaded. For example, consider the following scenario:
+Cuando esta característica está habilitada, Laravel intentará cargar automáticamente cualquier relación a la que se acceda y que no se haya cargado anteriormente. Por ejemplo, considere el siguiente escenario:
 
 ```php
 use App\Models\User;
@@ -2323,9 +2323,9 @@ foreach ($users as $user) {
 }
 ```
 
-Typically, the code above would execute a query for each user in order to retrieve their posts, as well as a query for each post to retrieve its comments. However, when the `automaticallyEagerLoadRelationships` feature has been enabled, Laravel will automatically [lazy eager load](#lazy-eager-loading) the posts for all users in the user collection when you attempt to access the posts on any of the retrieved users. Likewise, when you attempt to access the comments for any retrieved post, all comments will be lazy eager loaded for all posts that were originally retrieved.
+Normalmente, el código anterior ejecutaría una consulta por cada usuario para recuperar sus publicaciones, así como una consulta por cada publicación para recuperar sus comentarios. Sin embargo, cuando se ha habilitado la característica `automaticallyEagerLoadRelationships`, Laravel [cargará de forma anticipada diferida](#lazy-eager-loading) automáticamente las publicaciones de todos los usuarios de la colección de usuarios cuando se intente acceder a las publicaciones en cualquiera de los usuarios recuperados. Del mismo modo, cuando se intente acceder a los comentarios de cualquier publicación recuperada, todos los comentarios se cargarán de forma anticipada diferida para todas las publicaciones que se recuperaron originalmente.
 
-If you do not want to globally enable automatic eager loading, you can still enable this feature for a single Eloquent collection instance by invoking the `withRelationshipAutoloading` method on the collection:
+Si no se desea habilitar globalmente la carga anticipada automática, aún se puede habilitar esta característica para una sola instancia de colección de Eloquent invocando el método `withRelationshipAutoloading` en la colección:
 
 ```php
 $users = User::where('vip', true)->get();
@@ -2334,11 +2334,11 @@ return $users->withRelationshipAutoloading();
 ```
 
 <a name="preventing-lazy-loading"></a>
-### Preventing Lazy Loading
+### Prevención de la carga diferida
 
-As previously discussed, eager loading relationships can often provide significant performance benefits to your application. Therefore, if you would like, you may instruct Laravel to always prevent the lazy loading of relationships. To accomplish this, you may invoke the `preventLazyLoading` method offered by the base Eloquent model class. Typically, you should call this method within the `boot` method of your application's `AppServiceProvider` class.
+Como se ha comentado anteriormente, la carga anticipada de relaciones puede proporcionar con frecuencia beneficios significativos de rendimiento a la aplicación. Por lo tanto, si se desea, se puede indicar a Laravel que siempre prevenga la carga diferida de relaciones. Para lograrlo, se puede invocar el método `preventLazyLoading` ofrecido por la clase base del modelo de Eloquent. Normalmente, este método debe llamarse dentro del método `boot` de la clase `AppServiceProvider` de la aplicación.
 
-The `preventLazyLoading` method accepts an optional boolean argument that indicates if lazy loading should be prevented. For example, you may wish to only disable lazy loading in non-production environments so that your production environment will continue to function normally even if a lazy loaded relationship is accidentally present in production code:
+El método `preventLazyLoading` acepta un argumento booleano opcional que indica si debe prevenirse la carga diferida. Por ejemplo, puede desearse deshabilitar la carga diferida solo en entornos que no sean de producción, para que el entorno de producción continúe funcionando normalmente incluso si una relación cargada de forma diferida aparece accidentalmente en el código de producción:
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -2352,9 +2352,9 @@ public function boot(): void
 }
 ```
 
-After preventing lazy loading, Eloquent will throw a `Illuminate\Database\LazyLoadingViolationException` exception when your application attempts to lazy load any Eloquent relationship.
+Después de prevenir la carga diferida, Eloquent lanzará una excepción `Illuminate\Database\LazyLoadingViolationException` cuando la aplicación intente cargar de forma diferida cualquier relación de Eloquent.
 
-You may customize the behavior of lazy loading violations using the `handleLazyLoadingViolationUsing` method. For example, using this method, you may instruct lazy loading violations to only be logged instead of interrupting the application's execution with exceptions:
+Se puede personalizar el comportamiento de las violaciones de carga diferida utilizando el método `handleLazyLoadingViolationUsing`. Por ejemplo, utilizando este método, se puede indicar que las violaciones de carga diferida solo se registren en lugar de interrumpir la ejecución de la aplicación con excepciones:
 
 ```php
 Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
@@ -2365,12 +2365,12 @@ Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation)
 ```
 
 <a name="inserting-and-updating-related-models"></a>
-## Inserting and Updating Related Models
+## Inserción y actualización de modelos relacionados
 
 <a name="the-save-method"></a>
-### The `save` Method
+### El método `save`
 
-Eloquent provides convenient methods for adding new models to relationships. For example, perhaps you need to add a new comment to a post. Instead of manually setting the `post_id` attribute on the `Comment` model you may insert the comment using the relationship's `save` method:
+Eloquent proporciona métodos cómodos para añadir nuevos modelos a las relaciones. Por ejemplo, tal vez sea necesario añadir un nuevo comentario a una publicación. En lugar de establecer manualmente el atributo `post_id` en el modelo `Comment`, se puede insertar el comentario utilizando el método `save` de la relación:
 
 ```php
 use App\Models\Comment;
@@ -2383,9 +2383,9 @@ $post = Post::find(1);
 $post->comments()->save($comment);
 ```
 
-Note that we did not access the `comments` relationship as a dynamic property. Instead, we called the `comments` method to obtain an instance of the relationship. The `save` method will automatically add the appropriate `post_id` value to the new `Comment` model.
+Observe que no accedimos a la relación `comments` como propiedad dinámica. En su lugar, llamamos al método `comments` para obtener una instancia de la relación. El método `save` añadirá automáticamente el valor `post_id` adecuado al nuevo modelo `Comment`.
 
-If you need to save multiple related models, you may use the `saveMany` method:
+Si es necesario guardar múltiples modelos relacionados, se puede utilizar el método `saveMany`:
 
 ```php
 $post = Post::find(1);
@@ -2396,7 +2396,7 @@ $post->comments()->saveMany([
 ]);
 ```
 
-The `save` and `saveMany` methods will persist the given model instances, but will not add the newly persisted models to any in-memory relationships that are already loaded onto the parent model. If you plan on accessing the relationship after using the `save` or `saveMany` methods, you may wish to use the `refresh` method to reload the model and its relationships:
+Los métodos `save` y `saveMany` persistirán las instancias de modelo indicadas, pero no añadirán los modelos recién persistidos a ninguna relación en memoria que ya esté cargada en el modelo padre. Si se planea acceder a la relación después de utilizar los métodos `save` o `saveMany`, puede desearse utilizar el método `refresh` para recargar el modelo y sus relaciones:
 
 ```php
 $post->comments()->save($comment);
@@ -2408,9 +2408,9 @@ $post->comments;
 ```
 
 <a name="the-push-method"></a>
-#### Recursively Saving Models and Relationships
+#### Guardado recursivo de modelos y relaciones
 
-If you would like to `save` your model and all of its associated relationships, you may use the `push` method. In this example, the `Post` model will be saved as well as its comments and the comment's authors:
+Si se desea guardar el modelo y todas sus relaciones asociadas con `save`, se puede utilizar el método `push`. En este ejemplo, el modelo `Post` se guardará, así como sus comentarios y los autores de los comentarios:
 
 ```php
 $post = Post::find(1);
@@ -2421,16 +2421,16 @@ $post->comments[0]->author->name = 'Author Name';
 $post->push();
 ```
 
-The `pushQuietly` method may be used to save a model and its associated relationships without raising any events:
+El método `pushQuietly` puede utilizarse para guardar un modelo y sus relaciones asociadas sin generar ningún evento:
 
 ```php
 $post->pushQuietly();
 ```
 
 <a name="the-create-method"></a>
-### The `create` Method
+### El método `create`
 
-In addition to the `save` and `saveMany` methods, you may also use the `create` method, which accepts an array of attributes, creates a model, and inserts it into the database. The difference between `save` and `create` is that `save` accepts a full Eloquent model instance while `create` accepts a plain PHP `array`. The newly created model will be returned by the `create` method:
+Además de los métodos `save` y `saveMany`, también se puede utilizar el método `create`, que acepta un array de atributos, crea un modelo y lo inserta en la base de datos. La diferencia entre `save` y `create` es que `save` acepta una instancia completa de modelo de Eloquent, mientras que `create` acepta un `array` de PHP simple. El modelo recién creado será devuelto por el método `create`:
 
 ```php
 use App\Models\Post;
@@ -2442,7 +2442,7 @@ $comment = $post->comments()->create([
 ]);
 ```
 
-You may use the `createMany` method to create multiple related models:
+Se puede utilizar el método `createMany` para crear múltiples modelos relacionados:
 
 ```php
 $post = Post::find(1);
@@ -2453,7 +2453,7 @@ $post->comments()->createMany([
 ]);
 ```
 
-The `createQuietly` and `createManyQuietly` methods may be used to create a model(s) without dispatching any events:
+Los métodos `createQuietly` y `createManyQuietly` pueden utilizarse para crear un modelo (o modelos) sin despachar ningún evento:
 
 ```php
 $user = User::find(1);
@@ -2468,15 +2468,15 @@ $user->posts()->createManyQuietly([
 ]);
 ```
 
-You may also use the `findOrNew`, `firstOrNew`, `firstOrCreate`, and `updateOrCreate` methods to [create and update models on relationships](/docs/{{version}}/eloquent#upserts).
+También se pueden utilizar los métodos `findOrNew`, `firstOrNew`, `firstOrCreate` y `updateOrCreate` para [crear y actualizar modelos en relaciones](/docs/{{version}}/eloquent#upserts).
 
 > [!NOTE]
-> Before using the `create` method, be sure to review the [mass assignment](/docs/{{version}}/eloquent#mass-assignment) documentation.
+> Antes de utilizar el método `create`, asegúrese de revisar la documentación sobre [asignación masiva](/docs/{{version}}/eloquent#mass-assignment).
 
 <a name="updating-belongs-to-relationships"></a>
-### Belongs To Relationships
+### Relaciones Belongs To
 
-If you would like to assign a child model to a new parent model, you may use the `associate` method. In this example, the `User` model defines a `belongsTo` relationship to the `Account` model. This `associate` method will set the foreign key on the child model:
+Si se desea asignar un modelo hijo a un nuevo modelo padre, se puede utilizar el método `associate`. En este ejemplo, el modelo `User` define una relación `belongsTo` con el modelo `Account`. Este método `associate` establecerá la clave externa en el modelo hijo:
 
 ```php
 use App\Models\Account;
@@ -2488,7 +2488,7 @@ $user->account()->associate($account);
 $user->save();
 ```
 
-To remove a parent model from a child model, you may use the `dissociate` method. This method will set the relationship's foreign key to `null`:
+Para eliminar un modelo padre de un modelo hijo, se puede utilizar el método `dissociate`. Este método establecerá la clave externa de la relación en `null`:
 
 ```php
 $user->account()->dissociate();
@@ -2497,12 +2497,12 @@ $user->save();
 ```
 
 <a name="updating-many-to-many-relationships"></a>
-### Many to Many Relationships
+### Relaciones de muchos a muchos
 
 <a name="attaching-detaching"></a>
-#### Attaching / Detaching
+#### Vincular / desvincular
 
-Eloquent also provides methods to make working with many-to-many relationships more convenient. For example, let's imagine a user can have many roles and a role can have many users. You may use the `attach` method to attach a role to a user by inserting a record in the relationship's intermediate table:
+Eloquent también proporciona métodos para trabajar con relaciones muchos a muchos de forma más cómoda. Por ejemplo, imaginemos que un usuario puede tener muchos roles y un rol puede tener muchos usuarios. Se puede utilizar el método `attach` para vincular un rol a un usuario insertando un registro en la tabla intermedia de la relación:
 
 ```php
 use App\Models\User;
@@ -2512,13 +2512,13 @@ $user = User::find(1);
 $user->roles()->attach($roleId);
 ```
 
-When attaching a relationship to a model, you may also pass an array of additional data to be inserted into the intermediate table:
+Al vincular una relación a un modelo, también se puede pasar un array de datos adicionales para insertarlos en la tabla intermedia:
 
 ```php
 $user->roles()->attach($roleId, ['expires' => $expires]);
 ```
 
-Sometimes it may be necessary to remove a role from a user. To remove a many-to-many relationship record, use the `detach` method. The `detach` method will delete the appropriate record out of the intermediate table; however, both models will remain in the database:
+A veces puede ser necesario eliminar un rol de un usuario. Para eliminar un registro de relación muchos a muchos, utilice el método `detach`. El método `detach` eliminará el registro adecuado de la tabla intermedia; sin embargo, ambos modelos permanecerán en la base de datos:
 
 ```php
 // Detach a single role from the user...
@@ -2528,7 +2528,7 @@ $user->roles()->detach($roleId);
 $user->roles()->detach();
 ```
 
-For convenience, `attach` and `detach` also accept arrays of IDs as input:
+Por conveniencia, `attach` y `detach` también aceptan arrays de ID como entrada:
 
 ```php
 $user = User::find(1);
@@ -2542,42 +2542,42 @@ $user->roles()->attach([
 ```
 
 <a name="syncing-associations"></a>
-#### Syncing Associations
+#### Sincronización de asociaciones
 
-You may also use the `sync` method to construct many-to-many associations. The `sync` method accepts an array of IDs to place on the intermediate table. Any IDs that are not in the given array will be removed from the intermediate table. So, after this operation is complete, only the IDs in the given array will exist in the intermediate table:
+También se puede utilizar el método `sync` para construir asociaciones muchos a muchos. El método `sync` acepta un array de ID que se colocarán en la tabla intermedia. Cualquier ID que no esté en el array indicado se eliminará de la tabla intermedia. Así, tras completar esta operación, solo existirán en la tabla intermedia los ID del array indicado:
 
 ```php
 $user->roles()->sync([1, 2, 3]);
 ```
 
-You may also pass additional intermediate table values with the IDs:
+También se pueden pasar valores adicionales de la tabla intermedia junto con los ID:
 
 ```php
 $user->roles()->sync([1 => ['expires' => true], 2, 3]);
 ```
 
-If you would like to insert the same intermediate table values with each of the synced model IDs, you may use the `syncWithPivotValues` method:
+Si se desea insertar los mismos valores de la tabla intermedia con cada uno de los ID de modelo sincronizados, se puede utilizar el método `syncWithPivotValues`:
 
 ```php
 $user->roles()->syncWithPivotValues([1, 2, 3], ['active' => true]);
 ```
 
-If you do not want to detach existing IDs that are missing from the given array, you may use the `syncWithoutDetaching` method:
+Si no se desea desvincular los ID existentes que falten en el array indicado, se puede utilizar el método `syncWithoutDetaching`:
 
 ```php
 $user->roles()->syncWithoutDetaching([1, 2, 3]);
 ```
 
 <a name="toggling-associations"></a>
-#### Toggling Associations
+#### Alternancia de asociaciones
 
-The many-to-many relationship also provides a `toggle` method which "toggles" the attachment status of the given related model IDs. If the given ID is currently attached, it will be detached. Likewise, if it is currently detached, it will be attached:
+La relación muchos a muchos también proporciona un método `toggle` que "alterna" el estado de vinculación de los ID de modelos relacionados indicados. Si el ID indicado está actualmente vinculado, se desvinculará. Del mismo modo, si está actualmente desvinculado, se vinculará:
 
 ```php
 $user->roles()->toggle([1, 2, 3]);
 ```
 
-You may also pass additional intermediate table values with the IDs:
+También se pueden pasar valores adicionales de la tabla intermedia junto con los ID:
 
 ```php
 $user->roles()->toggle([
@@ -2587,9 +2587,9 @@ $user->roles()->toggle([
 ```
 
 <a name="transactional-pivot-operations"></a>
-#### Transactional Pivot Operations
+#### Operaciones pivot transaccionales
 
-Each of the pivot operations discussed above also has an `OrFail` variant (`attachOrFail`, `detachOrFail`, `syncOrFail`, `syncWithoutDetachingOrFail`, and `toggleOrFail`) that wraps the operation within a database transaction, so that all changes are automatically rolled back if an exception is thrown:
+Cada una de las operaciones pivot comentadas anteriormente también tiene una variante `OrFail` (`attachOrFail`, `detachOrFail`, `syncOrFail`, `syncWithoutDetachingOrFail` y `toggleOrFail`) que envuelve la operación dentro de una transacción de base de datos, de modo que todos los cambios se reviertan automáticamente si se lanza una excepción:
 
 ```php
 $user->roles()->attachOrFail([1, 2, 3]);
@@ -2598,9 +2598,9 @@ $user->roles()->syncOrFail([1, 2, 3]);
 ```
 
 <a name="updating-a-record-on-the-intermediate-table"></a>
-#### Updating a Record on the Intermediate Table
+#### Actualización de un registro en la tabla intermedia
 
-If you need to update an existing row in your relationship's intermediate table, you may use the `updateExistingPivot` method. This method accepts the intermediate record foreign key and an array of attributes to update:
+Si es necesario actualizar una fila existente en la tabla intermedia de la relación, se puede utilizar el método `updateExistingPivot`. Este método acepta la clave externa del registro intermedio y un array de atributos para actualizar:
 
 ```php
 $user = User::find(1);
@@ -2611,11 +2611,11 @@ $user->roles()->updateExistingPivot($roleId, [
 ```
 
 <a name="touching-parent-timestamps"></a>
-## Touching Parent Timestamps
+## Actualización de las marcas de tiempo del modelo padre
 
-When a model defines a `belongsTo` or `belongsToMany` relationship to another model, such as a `Comment` which belongs to a `Post`, it is sometimes helpful to update the parent's timestamp when the child model is updated.
+Cuando un modelo define una relación `belongsTo` o `belongsToMany` con otro modelo, como un `Comment` que pertenece a un `Post`, a veces resulta útil actualizar la marca de tiempo del padre cuando se actualiza el modelo hijo.
 
-For example, when a `Comment` model is updated, you may want to automatically "touch" the `updated_at` timestamp of the owning `Post` so that it is set to the current date and time. To accomplish this, you may use the `Touches` attribute on your child model containing the names of the relationships that should have their `updated_at` timestamps updated when the child model is updated:
+Por ejemplo, cuando se actualiza un modelo `Comment`, puede desearse actualizar automáticamente ("touch") la marca de tiempo `updated_at` del `Post` propietario para que se establezca en la fecha y hora actuales. Para lograrlo, se puede utilizar el atributo `Touches` en el modelo hijo con los nombres de las relaciones cuyas marcas de tiempo `updated_at` deben actualizarse cuando se actualiza el modelo hijo:
 
 ```php
 <?php
@@ -2640,4 +2640,4 @@ class Comment extends Model
 ```
 
 > [!WARNING]
-> Parent model timestamps will only be updated if the child model is updated using Eloquent's `save` method.
+> Las marcas de tiempo del modelo padre solo se actualizarán si el modelo hijo se actualiza utilizando el método `save` de Eloquent.
