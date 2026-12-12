@@ -1,28 +1,28 @@
-# Email Verification
+# Verificación de correo electrónico
 
-- [Introduction](#introduction)
-    - [Model Preparation](#model-preparation)
-    - [Database Preparation](#database-preparation)
-- [Routing](#verification-routing)
-    - [The Email Verification Notice](#the-email-verification-notice)
-    - [The Email Verification Handler](#the-email-verification-handler)
-    - [Resending the Verification Email](#resending-the-verification-email)
-    - [Protecting Routes](#protecting-routes)
-- [Customization](#customization)
-- [Events](#events)
+- [Introducción](#introduction)
+    - [Preparación del modelo](#model-preparation)
+    - [Preparación de la base de datos](#database-preparation)
+- [Enrutamiento](#verification-routing)
+    - [El aviso de verificación de correo electrónico](#the-email-verification-notice)
+    - [El manejador de verificación de correo electrónico](#the-email-verification-handler)
+    - [Reenvío del correo electrónico de verificación](#resending-the-verification-email)
+    - [Protección de rutas](#protecting-routes)
+- [Personalización](#customization)
+- [Eventos](#events)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Many web applications require users to verify their email addresses before using the application. Rather than forcing you to re-implement this feature by hand for each application you create, Laravel provides convenient built-in services for sending and verifying email verification requests.
+Muchas aplicaciones web exigen que los usuarios verifiquen sus direcciones de correo electrónico antes de usar la aplicación. En lugar de obligarte a reimplementar esta funcionalidad manualmente para cada aplicación que crees, Laravel ofrece servicios integrados prácticos para enviar y verificar las solicitudes de verificación de correo electrónico.
 
 > [!NOTE]
-> Want to get started fast? Install one of the [Laravel application starter kits](/docs/{{version}}/starter-kits) in a fresh Laravel application. The starter kits will take care of scaffolding your entire authentication system, including email verification support.
+> ¿Quieres empezar rápidamente? Instala uno de los [kits iniciales de aplicaciones de Laravel](/docs/{{version}}/starter-kits) en una aplicación de Laravel nueva. Los kits iniciales se encargarán de generar todo tu sistema de autenticación, incluido el soporte para la verificación de correo electrónico.
 
 <a name="model-preparation"></a>
-### Model Preparation
+### Preparación del modelo
 
-Before getting started, verify that your `App\Models\User` model implements the `Illuminate\Contracts\Auth\MustVerifyEmail` contract:
+Antes de empezar, verifica que tu modelo `App\Models\User` implementa el contrato `Illuminate\Contracts\Auth\MustVerifyEmail`:
 
 ```php
 <?php
@@ -41,9 +41,9 @@ class User extends Authenticatable implements MustVerifyEmail
 }
 ```
 
-Once this interface has been added to your model, newly registered users will automatically be sent an email containing an email verification link. This happens seamlessly because Laravel automatically registers the `Illuminate\Auth\Listeners\SendEmailVerificationNotification` [listener](/docs/{{version}}/events) for the `Illuminate\Auth\Events\Registered` event.
+Una vez que esta interfaz se haya añadido a tu modelo, los usuarios recién registrados recibirán automáticamente un correo electrónico con un enlace de verificación de correo electrónico. Esto sucede de forma transparente porque Laravel registra automáticamente el `Illuminate\Auth\Listeners\SendEmailVerificationNotification` [listener](/docs/{{version}}/events) para el evento `Illuminate\Auth\Events\Registered`.
 
-If you are manually implementing registration within your application instead of using [a starter kit](/docs/{{version}}/starter-kits), you should ensure that you are dispatching the `Illuminate\Auth\Events\Registered` event after a user's registration is successful:
+Si estás implementando manualmente el registro dentro de tu aplicación en lugar de usar [un kit inicial](/docs/{{version}}/starter-kits), debes asegurarte de enviar el evento `Illuminate\Auth\Events\Registered` después de que el registro de un usuario se complete correctamente:
 
 ```php
 use Illuminate\Auth\Events\Registered;
@@ -52,23 +52,23 @@ event(new Registered($user));
 ```
 
 <a name="database-preparation"></a>
-### Database Preparation
+### Preparación de la base de datos
 
-Next, your `users` table must contain an `email_verified_at` column to store the date and time that the user's email address was verified. Typically, this is included in Laravel's default `0001_01_01_000000_create_users_table.php` database migration.
+A continuación, tu tabla `users` debe contener una columna `email_verified_at` para almacenar la fecha y hora en que se verificó la dirección de correo electrónico del usuario. Normalmente, esta columna se incluye en la migración de base de datos predeterminada de Laravel `0001_01_01_000000_create_users_table.php`.
 
 <a name="verification-routing"></a>
-## Routing
+## Enrutamiento
 
-To properly implement email verification, three routes will need to be defined. First, a route will be needed to display a notice to the user that they should click the email verification link in the verification email that Laravel sent them after registration.
+Para implementar correctamente la verificación de correo electrónico, deberán definirse tres rutas. Primero, será necesaria una ruta para mostrar al usuario un aviso de que debe hacer clic en el enlace de verificación de correo electrónico contenido en el correo electrónico de verificación que Laravel le envió después del registro.
 
-Second, a route will be needed to handle requests generated when the user clicks the email verification link in the email.
+En segundo lugar, será necesaria una ruta para gestionar las solicitudes generadas cuando el usuario haga clic en el enlace de verificación de correo electrónico del correo electrónico.
 
-Third, a route will be needed to resend a verification link if the user accidentally loses the first verification link.
+En tercer lugar, será necesaria una ruta para reenviar un enlace de verificación si el usuario pierde accidentalmente el primer enlace de verificación.
 
 <a name="the-email-verification-notice"></a>
-### The Email Verification Notice
+### El aviso de verificación de correo electrónico
 
-As mentioned previously, a route should be defined that will return a view instructing the user to click the email verification link that was emailed to them by Laravel after registration. This view will be displayed to users when they try to access other parts of the application without verifying their email address first. Remember, the link is automatically emailed to the user as long as your `App\Models\User` model implements the `MustVerifyEmail` interface:
+Como se mencionó anteriormente, debe definirse una ruta que devuelva una vista que indique al usuario que haga clic en el enlace de verificación de correo electrónico que Laravel le envió tras el registro. Esta vista se mostrará a los usuarios cuando intenten acceder a otras partes de la aplicación sin haber verificado antes su dirección de correo electrónico. Recuerda que el enlace se envía automáticamente al usuario por correo electrónico siempre que tu modelo `App\Models\User` implemente la interfaz `MustVerifyEmail`:
 
 ```php
 Route::get('/email/verify', function () {
@@ -76,15 +76,15 @@ Route::get('/email/verify', function () {
 })->middleware('auth')->name('verification.notice');
 ```
 
-The route that returns the email verification notice should be named `verification.notice`. It is important that the route is assigned this exact name since the `verified` middleware [included with Laravel](#protecting-routes) will automatically redirect to this route name if a user has not verified their email address.
+La ruta que devuelve el aviso de verificación de correo electrónico debe denominarse `verification.notice`. Es importante que a la ruta se le asigne exactamente ese nombre, ya que el middleware `verified` [incluido en Laravel](#protecting-routes) redirigirá automáticamente a este nombre de ruta si un usuario no ha verificado su dirección de correo electrónico.
 
 > [!NOTE]
-> When manually implementing email verification, you are required to define the contents of the verification notice view yourself. If you would like scaffolding that includes all necessary authentication and verification views, check out the [Laravel application starter kits](/docs/{{version}}/starter-kits).
+> Cuando implementes manualmente la verificación de correo electrónico, deberás definir tú mismo el contenido de la vista del aviso de verificación. Si deseas un andamiaje que incluya todas las vistas necesarias de autenticación y verificación, consulta los [kits iniciales de aplicaciones de Laravel](/docs/{{version}}/starter-kits).
 
 <a name="the-email-verification-handler"></a>
-### The Email Verification Handler
+### El manejador de verificación de correo electrónico
 
-Next, we need to define a route that will handle requests generated when the user clicks the email verification link that was emailed to them. This route should be named `verification.verify` and be assigned the `auth` and `signed` middlewares:
+A continuación, necesitamos definir una ruta que gestione las solicitudes generadas cuando el usuario haga clic en el enlace de verificación de correo electrónico que se le envió. Esta ruta debe denominarse `verification.verify` y tener asignados los middlewares `auth` y `signed`:
 
 ```php
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
@@ -96,14 +96,14 @@ Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $requ
 })->middleware(['auth', 'signed'])->name('verification.verify');
 ```
 
-Before moving on, let's take a closer look at this route. First, you'll notice we are using an `EmailVerificationRequest` request type instead of the typical `Illuminate\Http\Request` instance. The `EmailVerificationRequest` is a [form request](/docs/{{version}}/validation#form-request-validation) that is included with Laravel. This request will automatically take care of validating the request's `id` and `hash` parameters.
+Antes de continuar, examinemos esta ruta más de cerca. Primero, notarás que estamos usando un tipo de solicitud `EmailVerificationRequest` en lugar de la instancia típica de `Illuminate\Http\Request`. `EmailVerificationRequest` es una [solicitud de formulario](/docs/{{version}}/validation#form-request-validation) incluida en Laravel. Esta solicitud se encargará automáticamente de validar los parámetros `id` y `hash` de la solicitud.
 
-Next, we can proceed directly to calling the `fulfill` method on the request. This method will call the `markEmailAsVerified` method on the authenticated user and dispatch the `Illuminate\Auth\Events\Verified` event. The `markEmailAsVerified` method is available to the default `App\Models\User` model via the `Illuminate\Foundation\Auth\User` base class. Once the user's email address has been verified, you may redirect them wherever you wish.
+A continuación, podemos proceder directamente a llamar al método `fulfill` en la solicitud. Este método llamará al método `markEmailAsVerified` en el usuario autenticado y enviará el evento `Illuminate\Auth\Events\Verified`. El método `markEmailAsVerified` está disponible para el modelo predeterminado `App\Models\User` a través de la clase base `Illuminate\Foundation\Auth\User`. Una vez verificada la dirección de correo electrónico del usuario, puedes redirigirlo a donde desees.
 
 <a name="resending-the-verification-email"></a>
-### Resending the Verification Email
+### Reenvío del correo electrónico de verificación
 
-Sometimes a user may misplace or accidentally delete the email address verification email. To accommodate this, you may wish to define a route to allow the user to request that the verification email be resent. You may then make a request to this route by placing a simple form submission button within your [verification notice view](#the-email-verification-notice):
+A veces un usuario puede extraviar o eliminar accidentalmente el correo electrónico de verificación de la dirección de correo electrónico. Para facilitar esto, es posible que desees definir una ruta que permita al usuario solicitar que se reenvíe el correo electrónico de verificación. Luego puedes hacer una solicitud a esta ruta colocando un botón simple de envío de formulario dentro de tu [vista de aviso de verificación](#the-email-verification-notice):
 
 ```php
 use Illuminate\Http\Request;
@@ -116,9 +116,9 @@ Route::post('/email/verification-notification', function (Request $request) {
 ```
 
 <a name="protecting-routes"></a>
-### Protecting Routes
+### Protección de rutas
 
-[Route middleware](/docs/{{version}}/middleware) may be used to only allow verified users to access a given route. Laravel includes a `verified` [middleware alias](/docs/{{version}}/middleware#middleware-aliases), which is an alias for the `Illuminate\Auth\Middleware\EnsureEmailIsVerified` middleware class. Since this alias is already automatically registered by Laravel, all you need to do is attach the `verified` middleware to a route definition. Typically, this middleware is paired with the `auth` middleware:
+El [middleware de ruta](/docs/{{version}}/middleware) puede utilizarse para permitir que solo los usuarios verificados accedan a una ruta determinada. Laravel incluye un `verified` [alias de middleware](/docs/{{version}}/middleware#middleware-aliases), que es un alias de la clase de middleware `Illuminate\Auth\Middleware\EnsureEmailIsVerified`. Como este alias ya lo registra Laravel automáticamente, todo lo que necesitas hacer es adjuntar el middleware `verified` a la definición de una ruta. Normalmente, este middleware se combina con el middleware `auth`:
 
 ```php
 Route::get('/profile', function () {
@@ -126,17 +126,17 @@ Route::get('/profile', function () {
 })->middleware(['auth', 'verified']);
 ```
 
-If an unverified user attempts to access a route that has been assigned this middleware, they will automatically be redirected to the `verification.notice` [named route](/docs/{{version}}/routing#named-routes).
+Si un usuario no verificado intenta acceder a una ruta a la que se le haya asignado este middleware, será redirigido automáticamente a la `verification.notice` [ruta con nombre](/docs/{{version}}/routing#named-routes).
 
 <a name="customization"></a>
-## Customization
+## Personalización
 
 <a name="verification-email-customization"></a>
-#### Verification Email Customization
+#### Personalización del correo electrónico de verificación
 
-Although the default email verification notification should satisfy the requirements of most applications, Laravel allows you to customize how the email verification mail message is constructed.
+Aunque la notificación predeterminada de verificación de correo electrónico debería satisfacer los requisitos de la mayoría de las aplicaciones, Laravel te permite personalizar cómo se construye el mensaje de correo electrónico de verificación.
 
-To get started, pass a closure to the `toMailUsing` method provided by the `Illuminate\Auth\Notifications\VerifyEmail` notification. The closure will receive the notifiable model instance that is receiving the notification as well as the signed email verification URL that the user must visit to verify their email address. The closure should return an instance of `Illuminate\Notifications\Messages\MailMessage`. Typically, you should call the `toMailUsing` method from the `boot` method of your application's `AppServiceProvider` class:
+Para empezar, pasa un closure al método `toMailUsing` proporcionado por la notificación `Illuminate\Auth\Notifications\VerifyEmail`. El closure recibirá la instancia del modelo notificable que está recibiendo la notificación, así como la URL firmada de verificación de correo electrónico que el usuario debe visitar para verificar su dirección de correo electrónico. El closure debe devolver una instancia de `Illuminate\Notifications\Messages\MailMessage`. Normalmente, debes llamar al método `toMailUsing` desde el método `boot` de la clase `AppServiceProvider` de tu aplicación:
 
 ```php
 use Illuminate\Auth\Notifications\VerifyEmail;
@@ -159,9 +159,9 @@ public function boot(): void
 ```
 
 > [!NOTE]
-> To learn more about mail notifications, please consult the [mail notification documentation](/docs/{{version}}/notifications#mail-notifications).
+> Para obtener más información sobre las notificaciones de correo electrónico, consulta la [documentación de notificaciones de correo](/docs/{{version}}/notifications#mail-notifications).
 
 <a name="events"></a>
-## Events
+## Eventos
 
-When using the [Laravel application starter kits](/docs/{{version}}/starter-kits), Laravel dispatches an `Illuminate\Auth\Events\Verified` [event](/docs/{{version}}/events) during the email verification process. If you are manually handling email verification for your application, you may wish to manually dispatch these events after verification is completed.
+Cuando utilizas los [kits iniciales de aplicaciones de Laravel](/docs/{{version}}/starter-kits), Laravel envía el `Illuminate\Auth\Events\Verified` [evento](/docs/{{version}}/events) durante el proceso de verificación de correo electrónico. Si manejas manualmente la verificación de correo electrónico para tu aplicación, es posible que desees enviar manualmente estos eventos una vez completada la verificación.
