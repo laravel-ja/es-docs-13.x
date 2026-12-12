@@ -1,0 +1,29 @@
+#!/bin/bash
+
+# 引数:
+#
+# generate-en-pt-translate-sed original-en translation-pt
+#
+#  $1: オリジナル英文ディレクトリ(original-enなど)
+#  $2: ポルトガル語訳ディレクトリ(translation-ptなど)
+# ※パス名の最後に/を付けない
+#
+# 翻訳バージョンアップ時用、sed生成シェル（ポルトガル語版）
+#
+# ポルトガル語翻訳mdとオリジナル英語mdから、変換sedスクリプトを生成する
+#
+# バージョンアップ時に既存の翻訳を生かすため、英文→ポルトガル語変換を行う
+# sedファイルを生成する
+#
+# 生成結果はtrans-sedフォルダーに設置。
+
+mkdir -p trans-sed
+
+find "${1}" -name '*.md' | awk -v original="${1}" -v translation="${2}" -e '
+  {
+    pt=gensub(original, translation, "1")
+    sed=gensub(original, "trans-sed", "1")
+    sed=gensub(".md", ".sed", "1", sed)
+    print "generate-sed-replace", $1, pt, ">", sed
+  }
+' | bash

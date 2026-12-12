@@ -1,0 +1,17 @@
+#
+# スペイン語（中立スペイン語）の用語を統一するための定義ファイルです。
+#
+# 行形式： 統一用語 : バリエーション１, バリエーション２，…
+# 空白は検査時に除去されるため、複数語の禁止表現は空白なしのパターンになる点に注意（親が本文へ直接 grep して0件を確認する）。
+#
+# 標準用語（種。翻訳中に積み上げて確定していく）
+# route = ruta / routing = enrutamiento / request = solicitud / response = respuesta
+# controller = controlador / session = sesión / validation = validación
+# database = base de datos / table = tabla / column = columna / migration = migración
+# queue = cola / authentication = autenticación / authorization = autorización
+# directory = directorio / file = archivo / user = usuario / password = contraseña
+# email = correo electrónico / screen = pantalla
+#
+# 禁止表現の種（地域差のある言い回しや混同しやすい訳語）
+# ordenador, movil, vale, vosotros系の形は使わない（方向性は中立スペイン語）
+#
