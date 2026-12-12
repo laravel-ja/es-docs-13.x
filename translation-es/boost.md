@@ -1,62 +1,62 @@
 # Laravel Boost
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Set Up Your Agents](#set-up-your-agents)
-    - [Keeping Boost Resources Updated](#keeping-boost-resources-updated)
-- [MCP Server](#mcp-server)
-    - [Available MCP Tools](#available-mcp-tools)
-    - [Manually Registering the MCP Server](#manually-registering-the-mcp-server)
-- [AI Guidelines](#ai-guidelines)
-    - [Available AI Guidelines](#available-ai-guidelines)
-    - [Adding Custom AI Guidelines](#adding-custom-ai-guidelines)
-    - [Overriding Boost AI Guidelines](#overriding-boost-ai-guidelines)
-    - [Third-Party Package AI Guidelines](#third-party-package-ai-guidelines)
-- [Agent Skills](#agent-skills)
-    - [Available Skills](#available-skills)
-    - [Custom Skills](#custom-skills)
-    - [Overriding Skills](#overriding-skills)
-    - [Third-Party Package Skills](#third-party-package-skills)
-- [Guidelines vs. Skills](#guidelines-vs-skills)
-- [Project Rules](#project-rules)
-    - [Recording Rules](#recording-rules)
-    - [Inferring Your Application's Conventions](#inferring-your-applications-conventions)
-    - [Disabling Project Rules](#disabling-project-rules)
-- [Documentation API](#documentation-api)
-- [Extending Boost](#extending-boost)
-    - [Adding Support for Other IDEs / AI Agents](#adding-support-for-other-ides-ai-agents)
+- [Introducción](#introduction)
+- [Instalación](#installation)
+    - [Configuración de tus agentes](#set-up-your-agents)
+    - [Mantener actualizados los recursos de Boost](#keeping-boost-resources-updated)
+- [Servidor MCP](#mcp-server)
+    - [Herramientas MCP disponibles](#available-mcp-tools)
+    - [Registro manual del servidor MCP](#manually-registering-the-mcp-server)
+- [Guías de IA](#ai-guidelines)
+    - [Guías de IA disponibles](#available-ai-guidelines)
+    - [Agregar guías de IA personalizadas](#adding-custom-ai-guidelines)
+    - [Reemplazar las guías de IA de Boost](#overriding-boost-ai-guidelines)
+    - [Guías de IA de paquetes de terceros](#third-party-package-ai-guidelines)
+- [Habilidades de agente](#agent-skills)
+    - [Habilidades disponibles](#available-skills)
+    - [Habilidades personalizadas](#custom-skills)
+    - [Reemplazar habilidades](#overriding-skills)
+    - [Habilidades de paquetes de terceros](#third-party-package-skills)
+- [Guías frente a habilidades](#guidelines-vs-skills)
+- [Reglas del proyecto](#project-rules)
+    - [Registrar reglas](#recording-rules)
+    - [Inferir las convenciones de tu aplicación](#inferring-your-applications-conventions)
+    - [Deshabilitar las reglas del proyecto](#disabling-project-rules)
+- [API de documentación](#documentation-api)
+- [Extender Boost](#extending-boost)
+    - [Agregar compatibilidad con otros IDE / agentes de IA](#adding-support-for-other-ides-ai-agents)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Laravel Boost accelerates AI-assisted development by providing the essential guidelines and agent skills that help AI agents write high-quality Laravel applications that adhere to Laravel best practices.
+Laravel Boost acelera el desarrollo asistido por IA al proporcionar las guías esenciales y las habilidades de agente que ayudan a los agentes de IA a escribir aplicaciones de Laravel de alta calidad que cumplen las prácticas recomendadas de Laravel.
 
-Boost also provides a powerful Laravel ecosystem documentation API that combines a built-in MCP tool with an extensive knowledge base containing over 17,000 pieces of Laravel-specific information, all enhanced by semantic search capabilities using embeddings for precise, context-aware results. Boost instructs AI agents like Claude Code and Cursor to use this API to learn about the latest Laravel features and best practices.
+Boost también proporciona una potente API de documentación del ecosistema de Laravel que combina una herramienta MCP integrada con una amplia base de conocimiento con más de 17,000 fragmentos de información específica de Laravel, todo ello mejorado con capacidades de búsqueda semántica mediante embeddings para obtener resultados precisos y con reconocimiento del contexto. Boost instruye a agentes de IA como Claude Code y Cursor para que utilicen esta API con el fin de conocer las funciones más recientes de Laravel y las prácticas recomendadas.
 
 <a name="installation"></a>
-## Installation
+## Instalación
 
-Laravel Boost can be installed via Composer:
+Laravel Boost se puede instalar mediante Composer:
 
 ```shell
 composer require laravel/boost --dev
 ```
 
-Next, install the MCP server and coding guidelines:
+A continuación, instala el servidor MCP y las guías de codificación:
 
 ```shell
 php artisan boost:install
 ```
 
-The `boost:install` command will generate the relevant agent guideline and skill files for the coding agents you selected during the installation process. If a guideline file such as `CLAUDE.md` or `AGENTS.md` already exists, Boost only replaces the content inside its `<laravel-boost-guidelines>` block, so anything you have written outside of that block is preserved.
+El comando `boost:install` generará los archivos de guías y habilidades de agente correspondientes para los agentes de codificación que seleccionaste durante el proceso de instalación. Si ya existe un archivo de guía como `CLAUDE.md` o `AGENTS.md`, Boost solo reemplaza el contenido dentro de su bloque `<laravel-boost-guidelines>`, por lo que todo lo que hayas escrito fuera de ese bloque se conserva.
 
-Once Laravel Boost has been installed, you're ready to start coding with Cursor, Claude Code, or your AI agent of choice.
+Una vez instalado Laravel Boost, ya estás listo para empezar a codificar con Cursor, Claude Code o el agente de IA que prefieras.
 
 > [!NOTE]
-> Feel free to add the generated MCP configuration file (`.mcp.json`), guideline files (`CLAUDE.md`, `AGENTS.md`, `junie/`, etc.), and the `boost.json` configuration file to your application's `.gitignore`, as these files are automatically regenerated when running `boost:install` and `boost:update`.
+> Siéntete libre de agregar el archivo de configuración MCP generado (`.mcp.json`), los archivos de guía (`CLAUDE.md`, `AGENTS.md`, `junie/`, etc.), y el archivo de configuración `boost.json` al `.gitignore` de tu aplicación, ya que estos archivos se regeneran automáticamente al ejecutar `boost:install` y `boost:update`.
 
 <a name="set-up-your-agents"></a>
-### Set Up Your Agents
+### Configuración de tus agentes
 
 ```text tab=Cursor
 1. Open the command palette (`Cmd+Shift+P` or `Ctrl+Shift+P`)
@@ -91,15 +91,15 @@ codex mcp add laravel-boost -- php "artisan" "boost:mcp"
 ```
 
 <a name="keeping-boost-resources-updated"></a>
-### Keeping Boost Resources Updated
+### Mantener actualizados los recursos de Boost
 
-You may want to periodically update your local Boost resources (AI guidelines and skills) to ensure they reflect the latest versions of the Laravel ecosystem packages you have installed. To do so, you can use the `boost:update` Artisan command.
+Es posible que quieras actualizar periódicamente tus recursos locales de Boost (guías de IA y habilidades) para asegurarte de que reflejan las versiones más recientes de los paquetes del ecosistema de Laravel que tienes instalados. Para ello, puedes utilizar el comando de Artisan `boost:update`.
 
 ```shell
 php artisan boost:update
 ```
 
-You may also automate this process by adding it to your Composer "post-update-cmd" scripts:
+También puedes automatizar este proceso agregándolo a tus scripts "post-update-cmd" de Composer:
 
 ```json
 {
@@ -111,48 +111,48 @@ You may also automate this process by adding it to your Composer "post-update-cm
 }
 ```
 
-By default, the `boost:update` command will also scan your application for any newly installed packages and offer to publish their corresponding guidelines and skills. This prompt is skipped when the command runs non-interactively, such as from a Composer script. If you would like Boost to only update the existing Boost resources already published within your application, you may use the `--no-discover` option:
+De forma predeterminada, el comando `boost:update` también examinará tu aplicación en busca de paquetes recién instalados y te ofrecerá publicar sus guías y habilidades correspondientes. Esta pregunta se omite cuando el comando se ejecuta de forma no interactiva, por ejemplo, desde un script de Composer. Si quieres que Boost actualice únicamente los recursos de Boost existentes ya publicados dentro de tu aplicación, puedes usar la opción `--no-discover`:
 
 ```shell
 php artisan boost:update --no-discover
 ```
 
 <a name="mcp-server"></a>
-## MCP Server
+## Servidor MCP
 
-Laravel Boost provides an MCP (Model Context Protocol) server that exposes tools for AI agents to interact with your Laravel application. These tools give agents the ability to inspect your application's structure, query the database, execute code, and more.
+Laravel Boost proporciona un servidor MCP (Model Context Protocol) que expone herramientas para que los agentes de IA interactúen con tu aplicación de Laravel. Estas herramientas permiten a los agentes inspeccionar la estructura de tu aplicación, consultar la base de datos, ejecutar código y más.
 
 <a name="available-mcp-tools"></a>
-### Available MCP Tools
+### Herramientas MCP disponibles
 
 <div class="overflow-auto">
 
-| Name                 | Notes                                                                                                       |
+| Nombre                 | Notas                                                                                                       |
 | -------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Application Info     | Read PHP & Laravel versions, database engine, list of ecosystem packages with versions, and Eloquent models |
-| Browser Logs         | Read logs and errors from the browser                                                                       |
-| Database Connections | Inspect available database connections, including the default connection                                    |
-| Database Query       | Execute a query against the database                                                                        |
-| Database Schema      | Read the database schema                                                                                    |
-| Get Absolute URL     | Convert relative path URIs to absolute so agents generate valid URLs                                        |
-| Last Error           | Read the last error from the application's log files                                                        |
-| Read Log Entries     | Read the last N log entries                                                                                 |
-| Record Rule          | Record a durable [project rule](#project-rules) into `.ai/rules` so future agents inherit it                |
-| Search Docs          | Query the Laravel hosted documentation API service to retrieve documentation based on installed packages    |
+| Información de la aplicación     | Leer las versiones de PHP y Laravel, el motor de base de datos, la lista de paquetes del ecosistema con sus versiones y los modelos de Eloquent |
+| Registros del navegador         | Leer registros y errores del navegador                                                                       |
+| Conexiones de base de datos | Inspeccionar las conexiones de base de datos disponibles, incluida la conexión predeterminada                                    |
+| Consulta de base de datos       | Ejecutar una consulta en la base de datos                                                                        |
+| Esquema de la base de datos      | Leer el esquema de la base de datos                                                                                    |
+| Obtener URL absoluta     | Convertir URI de rutas relativas en absolutas para que los agentes generen URL válidas                                        |
+| Último error           | Leer el último error de los archivos de registro de la aplicación                                                        |
+| Leer entradas del registro     | Leer las últimas N entradas del registro                                                                                 |
+| Registrar regla          | Registrar una [regla del proyecto](#project-rules) duradera en `.ai/rules` para que los agentes futuros la hereden                |
+| Buscar documentación          | Consultar el servicio de API de documentación alojado de Laravel para recuperar documentación según los paquetes instalados    |
 
 </div>
 
 <a name="manually-registering-the-mcp-server"></a>
-### Manually Registering the MCP Server
+### Registro manual del servidor MCP
 
-Sometimes you may need to manually register the Laravel Boost MCP server with your editor of choice. You should register the MCP server using the following details:
+A veces puede que necesites registrar manualmente el servidor MCP de Laravel Boost en el editor que prefieras. Debes registrar el servidor MCP con los siguientes datos:
 
 <table>
 <tr><td><strong>Command</strong></td><td><code>php</code></td></tr>
 <tr><td><strong>Args</strong></td><td><code>artisan boost:mcp</code></td></tr>
 </table>
 
-JSON example:
+Ejemplo de JSON:
 
 ```json
 {
@@ -166,18 +166,18 @@ JSON example:
 ```
 
 <a name="ai-guidelines"></a>
-## AI Guidelines
+## Guías de IA
 
-AI guidelines are composable instruction files that are loaded upfront to provide AI agents with essential context about Laravel ecosystem packages. These guidelines contain core conventions, best practices, and framework-specific patterns that help agents generate consistent, high-quality code.
+Las guías de IA son archivos de instrucciones combinables que se cargan por anticipado para proporcionar a los agentes de IA el contexto esencial sobre los paquetes del ecosistema de Laravel. Estas guías contienen convenciones principales, prácticas recomendadas y patrones específicos del framework que ayudan a los agentes a generar código coherente y de alta calidad.
 
 <a name="available-ai-guidelines"></a>
-### Available AI Guidelines
+### Guías de IA disponibles
 
-Laravel Boost includes AI guidelines for the following packages and frameworks. The `core` guidelines provide generic, generalized advice to the AI for the given package that is applicable across all versions.
+Laravel Boost incluye guías de IA para los siguientes paquetes y frameworks. Las guías `core` proporcionan consejos genéricos y generalizados a la IA para el paquete indicado, aplicables a todas las versiones.
 
 <div class="overflow-auto">
 
-| Package           | Versions Supported     |
+| Paquete           | Versiones compatibles     |
 | ----------------- | ---------------------- |
 | Core & Boost      | core                   |
 | Laravel Framework | core, 10.x, 11.x, 12.x, 13.x |
@@ -198,30 +198,30 @@ Laravel Boost includes AI guidelines for the following packages and frameworks. 
 | Tailwind CSS      | core, 3.x, 4.x         |
 | Livewire Volt     | core                   |
 | Wayfinder         | core                   |
-| Enforce Tests     | conditional            |
+| Aplicación de pruebas     | condicional            |
 
 </div>
 
-> **Note:** To keep your AI guidelines up-to-date, see the [Keeping Boost Resources Updated](#keeping-boost-resources-updated) section.
+> **Nota:** Para mantener tus guías de IA actualizadas, consulta la sección [Mantener actualizados los recursos de Boost](#keeping-boost-resources-updated).
 
 <a name="adding-custom-ai-guidelines"></a>
-### Adding Custom AI Guidelines
+### Agregar guías de IA personalizadas
 
-To augment Laravel Boost with your own custom AI guidelines, add `.blade.php` or `.md` files to your application's `.ai/guidelines/*` directory. These files will automatically be included with Laravel Boost's guidelines when you run `boost:install`.
+Para ampliar Laravel Boost con tus propias guías de IA personalizadas, agrega archivos `.blade.php` o `.md` al directorio `.ai/guidelines/*` de tu aplicación. Estos archivos se incluirán automáticamente con las guías de Laravel Boost cuando ejecutes `boost:install`.
 
 <a name="overriding-boost-ai-guidelines"></a>
-### Overriding Boost AI Guidelines
+### Reemplazar las guías de IA de Boost
 
-You can override Boost's built-in AI guidelines by creating your own custom guidelines with matching file paths. When you create a custom guideline that matches an existing Boost guideline path, Boost will use your custom version instead of the built-in one.
+Puedes reemplazar las guías de IA integradas de Boost creando tus propias guías personalizadas con rutas de archivo coincidentes. Cuando creas una guía personalizada que coincide con la ruta de una guía existente de Boost, Boost utilizará tu versión personalizada en lugar de la integrada.
 
-For example, to override Boost's "Inertia React v2 Form Guidance" guidelines, create a file at `.ai/guidelines/inertia-react/2/forms.blade.php`. When you run `boost:install`, Boost will include your custom guideline instead of the default one.
+Por ejemplo, para reemplazar las guías "Inertia React v2 Form Guidance" de Boost, crea un archivo en `.ai/guidelines/inertia-react/2/forms.blade.php`. Cuando ejecutes `boost:install`, Boost incluirá tu guía personalizada en lugar de la predeterminada.
 
 <a name="third-party-package-ai-guidelines"></a>
-### Third-Party Package AI Guidelines
+### Guías de IA de paquetes de terceros
 
-If you maintain a third-party package and would like Boost to include AI guidelines for it, you can do so by adding a `resources/boost/guidelines/core.blade.php` file to your package. When users of your package run `php artisan boost:install`, Boost will automatically load your guidelines.
+Si mantienes un paquete de terceros y quieres que Boost incluya guías de IA para él, puedes hacerlo agregando un archivo `resources/boost/guidelines/core.blade.php` a tu paquete. Cuando los usuarios de tu paquete ejecuten `php artisan boost:install`, Boost cargará automáticamente tus guías.
 
-AI guidelines should provide a short overview of what your package does, outline any required file structure or conventions, and explain how to create or use its main features (with example commands or code snippets). Keep them concise, actionable, and focused on best practices so AI can generate correct code for your users. Here is an example:
+Las guías de IA deben proporcionar una breve descripción de lo que hace tu paquete, describir cualquier estructura de archivos o convenciones necesarias y explicar cómo crear o utilizar sus funciones principales (con comandos de ejemplo o fragmentos de código). Mantenlas concisas, accionables y centradas en las prácticas recomendadas para que la IA pueda generar código correcto para tus usuarios. He aquí un ejemplo:
 
 ```markdown
 ## Package Name
@@ -241,18 +241,18 @@ $result = PackageName::featureTwo($param1, $param2);
 ```
 
 <a name="agent-skills"></a>
-## Agent Skills
+## Habilidades de agente
 
-[Agent Skills](https://agentskills.io/home) are lightweight, targeted knowledge modules that agents can activate on-demand when working on specific domains. Unlike guidelines, which are loaded upfront, skills allow detailed patterns and best practices to be loaded only when relevant, reducing context bloat and improving the relevance of AI-generated code.
+Las [Habilidades de agente](https://agentskills.io/home) son módulos de conocimiento ligeros y específicos que los agentes pueden activar bajo demanda cuando trabajan en dominios concretos. A diferencia de las guías, que se cargan por anticipado, las habilidades permiten cargar patrones detallados y prácticas recomendadas solo cuando son relevantes, lo que reduce la sobrecarga de contexto y mejora la relevancia del código generado por IA.
 
-When you run `boost:install` and select skills as a feature, skills are automatically installed based on the packages detected in your `composer.json`. For example, if your project includes `livewire/livewire`, the `livewire-development` skill will be installed automatically. Skills included with Boost, such as `infer-conventions`, are installed regardless of which packages you have.
+Cuando ejecutes `boost:install` y selecciones las habilidades como función, las habilidades se instalarán automáticamente en función de los paquetes detectados en tu `composer.json`. Por ejemplo, si tu proyecto incluye `livewire/livewire`, la habilidad `livewire-development` se instalará automáticamente. Las habilidades incluidas con Boost, como `infer-conventions`, se instalan independientemente de los paquetes que tengas.
 
 <a name="available-skills"></a>
-### Available Skills
+### Habilidades disponibles
 
 <div class="overflow-auto">
 
-| Skill                      | Package        |
+| Habilidad                      | Paquete        |
 | -------------------------- | -------------- |
 | fluxui-development         | Flux UI        |
 | folio-routing              | Folio          |
@@ -270,34 +270,34 @@ When you run `boost:install` and select skills as a feature, skills are automati
 
 </div>
 
-> **Note:** To keep your skills up-to-date, see the [Keeping Boost Resources Updated](#keeping-boost-resources-updated) section.
+> **Nota:** Para mantener tus habilidades actualizadas, consulta la sección [Mantener actualizados los recursos de Boost](#keeping-boost-resources-updated).
 
 <a name="custom-skills"></a>
-### Custom Skills
+### Habilidades personalizadas
 
-To create your own custom skills, add a `SKILL.md` file to your application's `.ai/skills/{skill-name}/` directory. When you run `boost:update`, your custom skills will be installed alongside Boost's built-in skills.
+Para crear tus propias habilidades personalizadas, agrega un archivo `SKILL.md` al directorio `.ai/skills/{skill-name}/` de tu aplicación. Cuando ejecutes `boost:update`, tus habilidades personalizadas se instalarán junto con las habilidades integradas de Boost.
 
-For example, to create a custom skill for your application's domain logic:
+Por ejemplo, para crear una habilidad personalizada para la lógica de dominio de tu aplicación:
 
 ```
 .ai/skills/creating-invoices/SKILL.md
 ```
 
 <a name="overriding-skills"></a>
-### Overriding Skills
+### Reemplazar habilidades
 
-You can override Boost's built-in skills by creating your own custom skills with matching names. When you create a custom skill that matches an existing Boost skill name, Boost will use your custom version instead of the built-in one.
+Puedes reemplazar las habilidades integradas de Boost creando tus propias habilidades personalizadas con nombres coincidentes. Cuando creas una habilidad personalizada que coincide con el nombre de una habilidad existente de Boost, Boost utilizará tu versión personalizada en lugar de la integrada.
 
-For example, to override Boost's `livewire-development` skill, create a file at `.ai/skills/livewire-development/SKILL.md`. When you run `boost:update`, Boost will include your custom skill instead of the default one.
+Por ejemplo, para reemplazar la habilidad `livewire-development` de Boost, crea un archivo en `.ai/skills/livewire-development/SKILL.md`. Cuando ejecutes `boost:update`, Boost incluirá tu habilidad personalizada en lugar de la predeterminada.
 
 <a name="third-party-package-skills"></a>
-### Third-Party Package Skills
+### Habilidades de paquetes de terceros
 
-If you maintain a third-party package and would like Boost to include skills for it, you can do so by adding a `resources/boost/skills/{skill-name}/SKILL.md` file to your package. When users of your package run `php artisan boost:install`, Boost will automatically install your skills based on user preference.
+Si mantienes un paquete de terceros y quieres que Boost incluya habilidades para él, puedes hacerlo agregando un archivo `resources/boost/skills/{skill-name}/SKILL.md` a tu paquete. Cuando los usuarios de tu paquete ejecuten `php artisan boost:install`, Boost instalará automáticamente tus habilidades según la preferencia del usuario.
 
-Boost Skills support the [Agent Skills format](https://agentskills.io/what-are-skills) and should be structured as a folder containing a `SKILL.md` file with YAML frontmatter and Markdown instructions. The `SKILL.md` file must include required frontmatter (`name` and `description`) and can optionally include scripts, templates, and reference materials.
+Las habilidades de Boost admiten el [formato Agent Skills](https://agentskills.io/what-are-skills) y deben estructurarse como una carpeta que contiene un archivo `SKILL.md` con frontmatter YAML e instrucciones en Markdown. El archivo `SKILL.md` debe incluir el frontmatter obligatorio (`name` y `description`) y puede incluir opcionalmente scripts, plantillas y materiales de referencia.
 
-Skills should outline any required file structure or conventions, and explain how to create or use its main features (with example commands or code snippets). Keep them concise, actionable, and focused on best practices so AI can generate correct code for your users:
+Las habilidades deben describir cualquier estructura de archivos o convenciones necesarias y explicar cómo crear o utilizar sus funciones principales (con comandos de ejemplo o fragmentos de código). Mantenlas concisas, accionables y centradas en las prácticas recomendadas para que la IA pueda generar código correcto para tus usuarios:
 
 ```markdown
 ---
@@ -319,42 +319,42 @@ $result = PackageName::featureTwo($param1, $param2);
 ```
 
 <a name="guidelines-vs-skills"></a>
-## Guidelines vs. Skills
+## Guías frente a habilidades
 
-Laravel Boost provides two distinct ways to give AI agents context about your application: **guidelines** and **skills**.
+Laravel Boost proporciona dos formas distintas de dar contexto a los agentes de IA sobre tu aplicación: **guías** y **habilidades**.
 
-**Guidelines** are loaded upfront when the AI agent starts, providing essential context about Laravel conventions and best practices that apply broadly across your codebase.
+Las **guías** se cargan por anticipado cuando el agente de IA se inicia, y proporcionan el contexto esencial sobre las convenciones y prácticas recomendadas de Laravel que se aplican de forma general a todo tu código.
 
-**Skills** are activated on-demand when working on specific tasks, containing detailed patterns for particular domains (like Livewire components or Pest tests). Loading skills only when relevant reduces context bloat and improves code quality.
+Las **habilidades** se activan bajo demanda cuando se trabaja en tareas concretas y contienen patrones detallados para dominios particulares (como componentes de Livewire o pruebas de Pest). Cargar las habilidades solo cuando son relevantes reduce la sobrecarga de contexto y mejora la calidad del código.
 
 <div class="overflow-auto">
 
-| Aspect      | Guidelines                        | Skills                           |
+| Aspecto      | Guías                        | Habilidades                           |
 | ----------- | --------------------------------- | -------------------------------- |
-| **Loaded**  | Upfront, always present           | On-demand, when relevant         |
-| **Scope**   | Broad, foundational               | Focused, task-specific           |
-| **Purpose** | Core conventions & best practices | Detailed implementation patterns |
+| **Carga**  | Por anticipado, siempre presente           | Bajo demanda, cuando es relevante         |
+| **Alcance**   | Amplio, fundamental               | Concentrado, específico por tarea           |
+| **Propósito** | Convenciones principales y prácticas recomendadas | Patrones de implementación detallados |
 
 </div>
 
-Both guidelines and skills describe the Laravel ecosystem. To capture the conventions of your own application, you should use [project rules](#project-rules).
+Tanto las guías como las habilidades describen el ecosistema de Laravel. Para capturar las convenciones de tu propia aplicación, debes utilizar las [reglas del proyecto](#project-rules).
 
 <a name="project-rules"></a>
-## Project Rules
+## Reglas del proyecto
 
-While guidelines and skills teach agents how to write Laravel, project rules teach them how to write your application. A rule is anything you would otherwise need to explain again in every new session:
+Aunque las guías y las habilidades enseñan a los agentes cómo escribir Laravel, las reglas del proyecto les enseñan cómo escribir tu aplicación. Una regla es cualquier cosa que tendrías que volver a explicar en cada sesión nueva:
 
 <div class="content-list" markdown="1">
 
-- Decisions made along the way by you, your agents, or your teammates.
-- Style guidelines and preferences that are difficult to get an agent to follow.
-- Traps and constraints that can't be inferred from the surrounding code.
+- Decisiones tomadas a lo largo del camino por ti, tus agentes o tus compañeros de equipo.
+- Guías de estilo y preferencias que es difícil conseguir que un agente siga.
+- Trampas y restricciones que no se pueden inferir del código circundante.
 
 </div>
 
-Rules are stored as Markdown files within your application's `.ai/rules` directory and should be committed to source control. Unlike an agent's own memory, which is personal and session-scoped, your rules are shared with your team and with every agent that works on your application.
+Las reglas se almacenan como archivos Markdown dentro del directorio `.ai/rules` de tu aplicación y deben incluirse en el control de versiones. A diferencia de la memoria propia de un agente, que es personal y está limitada a la sesión, tus reglas se comparten con tu equipo y con cada agente que trabaje en tu aplicación.
 
-Each rule file declares the file globs it applies to within its frontmatter:
+Cada archivo de reglas declara los globs de archivos a los que se aplica dentro de su frontmatter:
 
 ```markdown
 ---
@@ -371,7 +371,7 @@ current tenant's query scope. Extending Laravel's base controller directly will 
 data across tenants.
 ```
 
-In addition, Boost maintains an `.ai/rules/index.md` file which maps globs to their rule files. Agents are instructed to consult this index before planning or editing any file, so a rule is only loaded when it is relevant:
+Además, Boost mantiene un archivo `.ai/rules/index.md` que asigna globs a sus archivos de reglas. Se instruye a los agentes para que consulten este índice antes de planificar o editar cualquier archivo, de modo que una regla solo se cargue cuando es relevante:
 
 ```markdown
 # Project Rules Index
@@ -385,53 +385,53 @@ Before planning or editing, find the row whose globs match the file's path and r
 ```
 
 > [!NOTE]
-> Unlike the `.mcp.json` and generated guideline files, the `.ai/rules` directory should be committed to source control so that your rules are shared with your team.
+> A diferencia de `.mcp.json` y los archivos de guía generados, el directorio `.ai/rules` debe incluirse en el control de versiones para que tus reglas se compartan con tu equipo.
 
 <a name="recording-rules"></a>
-### Recording Rules
+### Registrar reglas
 
-To record a rule, you may simply ask your agent to remember it:
+Para registrar una regla, simplemente puedes pedirle a tu agente que la recuerde:
 
 ```text
 Remember that all money values are stored as integer cents, never as floats.
 ```
 
-The agent will invoke Boost's `record-rule` MCP tool with a `glob`, a short `title`, and a `note`. Boost will then file the rule under the matching area, creating the rule file if needed, and update the index.
+El agente invocará la herramienta MCP `record-rule` de Boost con un `glob`, un `title` breve y una `note`. Boost archivará entonces la regla en el área coincidente, creando el archivo de reglas si es necesario, y actualizará el índice.
 
-You should always record rules using the `record-rule` tool rather than creating rule files by hand. Boost regenerates `.ai/rules/index.md` as part of recording a rule, and agents rely on that index to discover which rules apply to the file they are working on. A rule file that is added manually will not be discovered until the index is next regenerated.
+Siempre debes registrar las reglas utilizando la herramienta `record-rule` en lugar de crear archivos de reglas manualmente. Boost regenera `.ai/rules/index.md` como parte del registro de una regla, y los agentes dependen de ese índice para descubrir qué reglas se aplican al archivo en el que están trabajando. Un archivo de reglas agregado manualmente no se descubrirá hasta que el índice se regenere la próxima vez.
 
 <a name="inferring-your-applications-conventions"></a>
-### Inferring Your Application's Conventions
+### Inferir las convenciones de tu aplicación
 
-Recording rules one at a time works well going forward; however, an existing application already contains years of conventions. The `infer-conventions` skill will bootstrap your rules from the code you have already written. To get started, ask your agent to use the skill:
+Registrar reglas de una en una funciona bien en adelante; sin embargo, una aplicación existente ya contiene años de convenciones. La habilidad `infer-conventions` pondrá en marcha tus reglas a partir del código que ya hayas escrito. Para empezar, pide a tu agente que utilice la habilidad:
 
 ```text
 Use the infer-conventions skill
 ```
 
-The skill will sweep your application across a checklist of Laravel convention dimensions, including validation, controllers, authorization, models, architecture, testing, frontend, database, and console, followed by an open-ended pass for patterns such as base classes, shared traits, and module layouts.
+La habilidad examinará tu aplicación a través de una lista de comprobación de dimensiones de convenciones de Laravel, incluidas validación, controladores, autorización, modelos, arquitectura, pruebas, frontend, base de datos y consola, seguida de una pasada abierta para patrones como clases base, traits compartidos y estructuras de módulos.
 
-The skill documents what your code actually does rather than what it should do. It records only well-supported, non-default conventions, skips framework defaults and anything Pint or Rector already enforces, and reports genuinely mixed patterns instead of recording them. Before writing any rules, the skill will present each convention it discovered, along with its supporting evidence, for your approval. If you would like the skill to record all discovered conventions without confirmation, you may tell it to "yolo".
+La habilidad documenta lo que tu código hace realmente, en lugar de lo que debería hacer. Registra solo convenciones bien respaldadas y no predeterminadas, omite los valores predeterminados del framework y cualquier cosa que Pint o Rector ya apliquen, e informa de patrones realmente mixtos en lugar de registrarlos. Antes de escribir cualquier regla, la habilidad presentará cada convención descubierta, junto con su evidencia de respaldo, para tu aprobación. Si quieres que la habilidad registre todas las convenciones descubiertas sin confirmación, puedes decirle "yolo".
 
 <a name="disabling-project-rules"></a>
-### Disabling Project Rules
+### Deshabilitar las reglas del proyecto
 
-Project rules are enabled by default. To disable them entirely, define the following environment variable. This removes the `record-rule` MCP tool and stops Boost from managing the `.ai/rules` directory:
+Las reglas del proyecto están habilitadas de forma predeterminada. Para deshabilitarlas por completo, define la siguiente variable de entorno. Esto elimina la herramienta MCP `record-rule` e impide que Boost administre el directorio `.ai/rules`:
 
 ```ini
 BOOST_RULES_ENABLED=false
 ```
 
 <a name="documentation-api"></a>
-## Documentation API
+## API de documentación
 
-Laravel Boost includes a Documentation API that provides AI agents with access to an extensive knowledge base containing over 17,000 pieces of Laravel-specific information. The API uses semantic search with embeddings to deliver precise, context-aware results.
+Laravel Boost incluye una API de documentación que proporciona a los agentes de IA acceso a una amplia base de conocimiento con más de 17,000 fragmentos de información específica de Laravel. La API utiliza búsqueda semántica con embeddings para ofrecer resultados precisos y con reconocimiento del contexto.
 
-The `Search Docs` MCP tool allows agents to query the Laravel hosted documentation API service to retrieve documentation based on your installed packages. Boost's AI guidelines and skills will automatically instruct your coding agent to use this API.
+La herramienta MCP `Search Docs` permite a los agentes consultar el servicio de API de documentación alojado de Laravel para recuperar documentación según tus paquetes instalados. Las guías de IA y las habilidades de Boost instruirán automáticamente a tu agente de codificación para que utilice esta API.
 
 <div class="overflow-auto">
 
-| Package           | Versions Supported |
+| Paquete           | Versiones compatibles |
 | ----------------- | ------------------ |
 | Laravel Framework | 10.x, 11.x, 12.x, 13.x |
 | Filament          | 2.x, 3.x, 4.x, 5.x |
@@ -445,21 +445,21 @@ The `Search Docs` MCP tool allows agents to query the Laravel hosted documentati
 </div>
 
 <a name="extending-boost"></a>
-## Extending Boost
+## Extender Boost
 
-Boost works with many popular IDEs and AI agents out of the box. If your coding tool isn't supported yet, you can create your own agent and integrate it with Boost.
+Boost funciona desde el primer momento con muchos IDE y agentes de IA populares. Si tu herramienta de codificación aún no es compatible, puedes crear tu propio agente e integrarlo con Boost.
 
 <a name="adding-support-for-other-ides-ai-agents"></a>
-### Adding Support for Other IDEs / AI Agents
+### Agregar compatibilidad con otros IDE / agentes de IA
 
-To add support for a new IDE or AI agent, create a class that extends `Laravel\Boost\Install\Agents\Agent` and implement one or more of the following contracts depending on what you need:
+Para agregar compatibilidad con un nuevo IDE o agente de IA, crea una clase que extienda `Laravel\Boost\Install\Agents\Agent` e implementa uno o más de los siguientes contratos según lo que necesites:
 
-- `Laravel\Boost\Contracts\SupportsGuidelines` - Adds support for AI guidelines.
-- `Laravel\Boost\Contracts\SupportsMcp` - Adds support for MCP.
-- `Laravel\Boost\Contracts\SupportsSkills` - Adds support for Agent Skills.
+- `Laravel\Boost\Contracts\SupportsGuidelines` - Agrega compatibilidad con las guías de IA.
+- `Laravel\Boost\Contracts\SupportsMcp` - Agrega compatibilidad con MCP.
+- `Laravel\Boost\Contracts\SupportsSkills` - Agrega compatibilidad con las habilidades de agente.
 
 <a name="writing-the-agent"></a>
-#### Writing the Agent
+#### Escribir el agente
 
 ```php
 <?php
@@ -479,12 +479,12 @@ class CustomAgent extends Agent implements SupportsGuidelines, SupportsMcp, Supp
 }
 ```
 
-For an example implementation, see [ClaudeCode.php](https://github.com/laravel/boost/blob/main/src/Install/Agents/ClaudeCode.php).
+Para ver un ejemplo de implementación, consulta [ClaudeCode.php](https://github.com/laravel/boost/blob/main/src/Install/Agents/ClaudeCode.php).
 
 <a name="registering-the-agent"></a>
-#### Registering the Agent
+#### Registrar el agente
 
-Register your custom agent in the `boot` method of your application's `App\Providers\AppServiceProvider`:
+Registra tu agente personalizado en el método `boot` de `App\Providers\AppServiceProvider` de tu aplicación:
 
 ```php
 use Laravel\Boost\Boost;
@@ -495,4 +495,4 @@ public function boot(): void
 }
 ```
 
-Once registered, your agent will be available for selection when running `php artisan boost:install`.
+Una vez registrado, tu agente estará disponible para seleccionarlo al ejecutar `php artisan boost:install`.

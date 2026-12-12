@@ -1,106 +1,106 @@
-# Upgrade Guide
+# Guía de actualización
 
-- [Upgrading To 13.0 From 12.x](#upgrade-13.0)
-    - [Upgrading Using AI](#upgrading-using-ai)
+- [Actualización a 13.0 desde 12.x](#upgrade-13.0)
+    - [Actualización con IA](#upgrading-using-ai)
 
 <a name="high-impact-changes"></a>
-## High Impact Changes
+## Cambios de alto impacto
 
 <div class="content-list" markdown="1">
 
-- [Updating Dependencies](#updating-dependencies)
-- [Updating the Laravel Installer](#updating-the-laravel-installer)
-- [Request Forgery Protection](#request-forgery-protection)
+- [Actualización de dependencias](#updating-dependencies)
+- [Actualización del instalador de Laravel](#updating-the-laravel-installer)
+- [Protección contra falsificación de solicitudes](#request-forgery-protection)
 
 </div>
 
 <a name="medium-impact-changes"></a>
-## Medium Impact Changes
+## Cambios de impacto medio
 
 <div class="content-list" markdown="1">
 
-- [Cache `serializable_classes` Configuration](#cache-serializable_classes-configuration)
-- [Database `upsert` With MySQL or MariaDB](#database-upsert-mariadb-mysql)
+- [Configuración de caché `serializable_classes`](#cache-serializable_classes-configuration)
+- [Base de datos `upsert` con MySQL o MariaDB](#database-upsert-mariadb-mysql)
 
 </div>
 
 <a name="low-impact-changes"></a>
-## Low Impact Changes
+## Cambios de bajo impacto
 
 <div class="content-list" markdown="1">
 
-- [Cache Prefixes and Session Cookie Names](#cache-prefixes-and-session-cookie-names)
-- [Collection Model Serialization Restores Eager-Loaded Relations](#collection-model-serialization-restores-eager-loaded-relations)
-- [`Container::call` and Nullable Class Defaults](#containercall-and-nullable-class-defaults)
-- [Domain Route Registration Precedence](#domain-route-registration-precedence)
-- [Global Scope Removal in Nested Where Conditions](#global-scope-removal-in-nested-where-conditions)
-- [`JobAttempted` Event Exception Payload](#jobattempted-event-exception-payload)
-- [Manager `extend` Callback Binding](#manager-extend-callback-binding)
-- [MySQL `DELETE` Queries With `JOIN`, `ORDER BY`, and `LIMIT`](#mysql-delete-queries-with-join-order-by-and-limit)
-- [Pagination Bootstrap View Names](#pagination-bootstrap-view-names)
-- [Polymorphic Pivot Table Name Generation](#polymorphic-pivot-table-name-generation)
-- [`QueueBusy` Event Property Rename](#queuebusy-event-property-rename)
-- [Session `serialization` Configuration](#session-serialization-configuration)
-- [`Str` Factories Reset Between Tests](#str-factories-reset-between-tests)
+- [Prefijos de caché y nombres de cookies de sesión](#cache-prefixes-and-session-cookie-names)
+- [La serialización de modelos de colección restaura las relaciones cargadas anticipadamente](#collection-model-serialization-restores-eager-loaded-relations)
+- [`Container::call` y valores predeterminados de clase anulables](#containercall-and-nullable-class-defaults)
+- [Prioridad en el registro de rutas por dominio](#domain-route-registration-precedence)
+- [Eliminación de alcances globales en condiciones `where` anidadas](#global-scope-removal-in-nested-where-conditions)
+- [Carga útil de excepción del evento `JobAttempted`](#jobattempted-event-exception-payload)
+- [Enlace del callback `extend` del manager](#manager-extend-callback-binding)
+- [Consultas `DELETE` de MySQL con `JOIN`, `ORDER BY` y `LIMIT`](#mysql-delete-queries-with-join-order-by-and-limit)
+- [Nombres de vistas de paginación de Bootstrap](#pagination-bootstrap-view-names)
+- [Generación de nombres de tablas pivote polimórficas](#polymorphic-pivot-table-name-generation)
+- [Cambio de nombre de la propiedad del evento `QueueBusy`](#queuebusy-event-property-rename)
+- [Configuración de `serialization` de sesión](#session-serialization-configuration)
+- [Restablecimiento de las factorías `Str` entre pruebas](#str-factories-reset-between-tests)
 
 </div>
 
 <a name="upgrade-13.0"></a>
-## Upgrading To 13.0 From 12.x
+## Actualización a 13.0 desde 12.x
 
-#### Estimated Upgrade Time: 10 Minutes
+#### Tiempo estimado de actualización: 10 minutos
 
 > [!NOTE]
-> We attempt to document every possible breaking change. Since some of these breaking changes are in obscure parts of the framework only a portion of these changes may actually affect your application. To save time, you may use [Shift](https://laravelshift.com). Shift is a community-maintained service that automates Laravel upgrades.
+> Intentamos documentar todos los posibles cambios incompatibles. Como algunos de estos cambios incompatibles se encuentran en partes poco comunes del framework, es posible que solo una parte de ellos afecte realmente a tu aplicación. Para ahorrar tiempo, puedes usar [Shift](https://laravelshift.com). Shift es un servicio mantenido por la comunidad que automatiza las actualizaciones de Laravel.
 
 <a name="upgrading-using-ai"></a>
-### Upgrading Using AI
+### Actualización con IA
 
-You can automate your upgrade using [Laravel Boost](https://github.com/laravel/boost). Boost is a first-party MCP server that provides your AI assistant with guided upgrade prompts — once installed in any Laravel 12 application, use the `/upgrade-laravel-v13` slash command in Claude Code, Cursor, OpenCode, Gemini, or VS Code to begin the upgrade to Laravel 13. This command requires Laravel Boost `^2.0`.
+Puedes automatizar tu actualización usando [Laravel Boost](https://github.com/laravel/boost). Boost es un servidor MCP oficial que proporciona a tu asistente de IA prompts guiados de actualización — una vez instalado en cualquier aplicación Laravel 12, usa el comando con barra diagonal `/upgrade-laravel-v13` en Claude Code, Cursor, OpenCode, Gemini o VS Code para comenzar la actualización a Laravel 13. Este comando requiere Laravel Boost `^2.0`.
 
 <a name="updating-dependencies"></a>
-### Updating Dependencies
+### Actualización de dependencias
 
-**Likelihood Of Impact: High**
+**Probabilidad de impacto: alta**
 
-You should update the following dependencies in your application's `composer.json` file:
+Debes actualizar las siguientes dependencias en el archivo `composer.json` de tu aplicación:
 
 <div class="content-list" markdown="1">
 
-- `laravel/framework` to `^13.0`
-- `laravel/boost` to `^2.0`
-- `laravel/tinker` to `^3.0`
-- `phpunit/phpunit` to `^12.0`
-- `pestphp/pest` to `^4.0`
+- `laravel/framework` a `^13.0`
+- `laravel/boost` a `^2.0`
+- `laravel/tinker` a `^3.0`
+- `phpunit/phpunit` a `^12.0`
+- `pestphp/pest` a `^4.0`
 
 </div>
 
 <a name="updating-the-laravel-installer"></a>
-### Updating the Laravel Installer
+### Actualización del instalador de Laravel
 
-If you are using the Laravel installer CLI tool to create new Laravel applications, you should update your installer installation for Laravel 13.x compatibility.
+Si usas la herramienta CLI del instalador de Laravel para crear nuevas aplicaciones Laravel, debes actualizar tu instalación del instalador para que sea compatible con Laravel 13.x.
 
-If you installed the Laravel installer via `composer global require`, you may update the installer using `composer global update`:
+Si instalaste el instalador de Laravel mediante `composer global require`, puedes actualizar el instalador usando `composer global update`:
 
 ```shell
 composer global update laravel/installer
 ```
 
-Or, if you are using [Laravel Herd's](https://herd.laravel.com) bundled copy of the Laravel installer, you should update your Herd installation to the latest release.
+O bien, si usas la copia incluida del instalador de Laravel en [Laravel Herd](https://herd.laravel.com), debes actualizar tu instalación de Herd a la versión más reciente.
 
 <a name="cache"></a>
-### Cache
+### Caché
 
 <a name="cache-prefixes-and-session-cookie-names"></a>
-#### Cache Prefixes and Session Cookie Names
+#### Prefijos de caché y nombres de cookies de sesión
 
-**Likelihood Of Impact: Low**
+**Probabilidad de impacto: baja**
 
-Laravel's default cache and Redis key prefixes now use hyphenated suffixes.
+Los prefijos predeterminados de caché de Laravel y de claves de Redis ahora usan sufijos separados por guiones.
 
-In most applications, this change will not apply because application-level configuration files already define these values. This primarily affects applications that rely on framework-level fallback configuration when corresponding application config values are not present.
+En la mayoría de las aplicaciones, este cambio no se aplicará porque los archivos de configuración a nivel de aplicación ya definen estos valores. Afecta principalmente a las aplicaciones que dependen de la configuración de reserva a nivel de framework cuando no hay valores de configuración de aplicación correspondientes.
 
-If your application relies on these generated defaults, cache keys and session cookie names may change after upgrading:
+Si tu aplicación depende de estos valores predeterminados generados, las claves de caché y los nombres de cookies de sesión pueden cambiar después de la actualización:
 
 ```php
 // Laravel <= 12.x
@@ -114,14 +114,14 @@ Str::slug((string) env('APP_NAME', 'laravel')).'-database-';
 Str::slug((string) env('APP_NAME', 'laravel')).'-session';
 ```
 
-To retain previous behavior, explicitly configure `CACHE_PREFIX`, `REDIS_PREFIX`, and `SESSION_COOKIE` in your environment.
+Para conservar el comportamiento anterior, configura explícitamente `CACHE_PREFIX`, `REDIS_PREFIX` y `SESSION_COOKIE` en tu entorno.
 
 <a name="store-and-repository-contracts-touch"></a>
-#### `Store` and `Repository` Contracts: `touch`
+#### Contratos `Store` y `Repository`: `touch`
 
-**Likelihood Of Impact: Very Low**
+**Probabilidad de impacto: muy baja**
 
-The cache contracts now include a `touch` method for extending item TTLs. If you maintain custom cache store implementations, you should add this method:
+Los contratos de caché ahora incluyen un método `touch` para extender el TTL de los elementos. Si mantienes implementaciones personalizadas de almacenes de caché, debes agregar este método:
 
 ```php
 // Illuminate\Contracts\Cache\Store
@@ -129,11 +129,11 @@ public function touch($key, $seconds);
 ```
 
 <a name="cache-serializable_classes-configuration"></a>
-#### Cache `serializable_classes` Configuration
+#### Configuración de caché `serializable_classes`
 
-**Likelihood Of Impact: Medium**
+**Probabilidad de impacto: media**
 
-The default application `cache` configuration now includes a `serializable_classes` option set to `false`. This hardens cache unserialization behavior to help prevent PHP deserialization gadget chain attacks if your application's `APP_KEY` is leaked. If your application intentionally stores PHP objects in cache, you should explicitly list the classes that may be unserialized:
+La configuración predeterminada de aplicación `cache` ahora incluye una opción `serializable_classes` establecida en `false`. Esto refuerza el comportamiento de deserialización de la caché para ayudar a prevenir ataques mediante cadenas de gadgets de deserialización de PHP si tu `APP_KEY` se filtra. Si tu aplicación almacena intencionalmente objetos PHP en caché, debes enumerar explícitamente las clases que pueden deserializarse:
 
 ```php
 'serializable_classes' => [
@@ -142,17 +142,17 @@ The default application `cache` configuration now includes a `serializable_class
 ],
 ```
 
-If your application previously relied on unserializing arbitrary cached objects, you will need to migrate that usage to explicit class allow-lists or to non-object cache payloads (such as arrays).
+Si tu aplicación anteriormente dependía de deserializar objetos en caché arbitrarios, deberás migrar ese uso a listas permitidas explícitas de clases o a cargas útiles de caché que no sean objetos (como arreglos).
 
 <a name="container"></a>
 ### Container
 
 <a name="containercall-and-nullable-class-defaults"></a>
-#### `Container::call` and Nullable Class Defaults
+#### `Container::call` y valores predeterminados de clase anulables
 
-**Likelihood Of Impact: Low**
+**Probabilidad de impacto: baja**
 
-`Container::call` now respects nullable class parameter defaults when no binding exists, matching constructor injection behavior introduced in Laravel 12:
+`Container::call` ahora respeta los valores predeterminados anulables de parámetros de clase cuando no existe ningún enlace, en coincidencia con el comportamiento de inyección por constructor introducido en Laravel 12:
 
 ```php
 $container->call(function (?Carbon $date = null) {
@@ -163,70 +163,70 @@ $container->call(function (?Carbon $date = null) {
 // Laravel >= 13.x: null
 ```
 
-If your method-call injection logic depended on the previous behavior, you may need to update it.
+Si tu lógica de inyección por llamada a métodos dependía del comportamiento anterior, es posible que debas actualizarla.
 
 <a name="contracts"></a>
-### Contracts
+### Contratos
 
 <a name="dispatcher-contract-dispatchafterresponse"></a>
-#### `Dispatcher` Contract: `dispatchAfterResponse`
+#### Contrato `Dispatcher`: `dispatchAfterResponse`
 
-**Likelihood Of Impact: Very Low**
+**Probabilidad de impacto: muy baja**
 
-The `Illuminate\Contracts\Bus\Dispatcher` contract now includes the `dispatchAfterResponse($command, $handler = null)` method.
+El contrato `Illuminate\Contracts\Bus\Dispatcher` ahora incluye el método `dispatchAfterResponse($command, $handler = null)`.
 
-If you maintain a custom dispatcher implementation, add this method to your class.
+Si mantienes una implementación personalizada del dispatcher, agrega este método a tu clase.
 
 <a name="responsefactory-contract-eventstream"></a>
-#### `ResponseFactory` Contract: `eventStream`
+#### Contrato `ResponseFactory`: `eventStream`
 
-**Likelihood Of Impact: Very Low**
+**Probabilidad de impacto: muy baja**
 
-The `Illuminate\Contracts\Routing\ResponseFactory` contract now includes an `eventStream` signature.
+El contrato `Illuminate\Contracts\Routing\ResponseFactory` ahora incluye una firma `eventStream`.
 
-If you maintain a custom implementation of this contract, you should add this method.
+Si mantienes una implementación personalizada de este contrato, debes agregar este método.
 
 <a name="mustverifyemail-contract-markemailasunverified"></a>
-#### `MustVerifyEmail` Contract: `markEmailAsUnverified`
+#### Contrato `MustVerifyEmail`: `markEmailAsUnverified`
 
-**Likelihood Of Impact: Very Low**
+**Probabilidad de impacto: muy baja**
 
-The `Illuminate\Contracts\Auth\MustVerifyEmail` contract now includes `markEmailAsUnverified()`.
+El contrato `Illuminate\Contracts\Auth\MustVerifyEmail` ahora incluye `markEmailAsUnverified()`.
 
-If you provide a custom implementation of this contract, add this method to remain compatible.
+Si proporcionas una implementación personalizada de este contrato, agrega este método para mantener la compatibilidad.
 
 <a name="database"></a>
-### Database
+### Base de datos
 
 <a name="database-upsert-mariadb-mysql"></a>
-#### Database `upsert` With MySQL or MariaDB
+#### `upsert` de base de datos con MySQL o MariaDB
 
-**Likelihood Of Impact: Medium**
+**Probabilidad de impacto: media**
 
-Laravel now validates that the caller provides a non-empty value for `uniqueBy`, and will throw an `InvalidArgumentException` instead of generating invalid SQL.
+Laravel ahora valida que quien llama proporcione un valor no vacío para `uniqueBy`, y lanzará una `InvalidArgumentException` en lugar de generar SQL no válido.
 
-Although the MariaDB and MySQL database drivers ignore the `uniqueBy` value and always use the table's primary and unique indexes to detect existing records, the validation still applies. An `InvalidArgumentException` will be thrown if `uniqueBy` is empty.
+Aunque los drivers de base de datos de MariaDB y MySQL ignoran el valor de `uniqueBy` y siempre usan los índices primario y únicos de la tabla para detectar registros existentes, la validación sigue aplicándose. Se lanzará una `InvalidArgumentException` si `uniqueBy` está vacío.
 
 <a name="mysql-delete-queries-with-join-order-by-and-limit"></a>
-#### MySQL `DELETE` Queries With `JOIN`, `ORDER BY`, and `LIMIT`
+#### Consultas `DELETE` de MySQL con `JOIN`, `ORDER BY` y `LIMIT`
 
-**Likelihood Of Impact: Low**
+**Probabilidad de impacto: baja**
 
-Laravel now compiles full `DELETE ... JOIN` queries including `ORDER BY` and `LIMIT` for MySQL grammar.
+Laravel ahora compila consultas completas `DELETE ... JOIN` que incluyen `ORDER BY` y `LIMIT` para la gramática de MySQL.
 
-In previous versions, `ORDER BY` / `LIMIT` clauses could be silently ignored on joined deletes. In Laravel 13, these clauses are included in the generated SQL. As a result, database engines that do not support this syntax (MySQL, and MariaDB before 11.8.1) may now throw a `QueryException` instead of executing an unbounded delete.
+En versiones anteriores, las cláusulas `ORDER BY` / `LIMIT` podían ignorarse silenciosamente en eliminaciones con JOIN. En Laravel 13, estas cláusulas se incluyen en el SQL generado. Como resultado, los motores de base de datos que no admiten esta sintaxis (MySQL, y MariaDB antes de 11.8.1) ahora pueden lanzar una `QueryException` en lugar de ejecutar una eliminación sin límites.
 
 <a name="eloquent"></a>
 ### Eloquent
 
 <a name="model-booting-and-nested-instantiation"></a>
-#### Model Booting and Nested Instantiation
+#### Arranque del modelo e instanciación anidada
 
-**Likelihood Of Impact: Very Low**
+**Probabilidad de impacto: muy baja**
 
-Creating a new model instance while that model is still booting is now disallowed and throws a `LogicException`.
+Crear una nueva instancia de modelo mientras ese modelo aún se está arrancando ahora está prohibido y lanza una `LogicException`.
 
-This affects code that instantiates models from inside model `boot` methods or trait `boot*` methods:
+Esto afecta al código que instancia modelos desde dentro de métodos `boot` del modelo o métodos `boot*` de traits:
 
 ```php
 protected static function boot()
@@ -238,52 +238,52 @@ protected static function boot()
 }
 ```
 
-Move this logic outside the boot cycle to avoid nested booting.
+Mueve esta lógica fuera del ciclo de arranque para evitar el arranque anidado.
 
 <a name="polymorphic-pivot-table-name-generation"></a>
-#### Polymorphic Pivot Table Name Generation
+#### Generación de nombres de tablas pivote polimórficas
 
-**Likelihood Of Impact: Low**
+**Probabilidad de impacto: baja**
 
-When table names are inferred for polymorphic pivot models using custom pivot model classes, Laravel now generates pluralized names.
+Cuando se infieren nombres de tablas para modelos pivote polimórficos usando clases personalizadas de modelo pivote, Laravel ahora genera nombres en plural.
 
-If your application depended on the previous singular inferred names for morph pivot tables and used custom pivot classes, you should explicitly define the table name on your pivot model.
+Si tu aplicación dependía de los nombres inferidos anteriores en singular para las tablas pivote morfológicas y usaba clases pivote personalizadas, debes definir explícitamente el nombre de la tabla en tu modelo pivote.
 
 <a name="collection-model-serialization-restores-eager-loaded-relations"></a>
-#### Collection Model Serialization Restores Eager-Loaded Relations
+#### La serialización de modelos de colección restaura las relaciones cargadas anticipadamente
 
-**Likelihood Of Impact: Low**
+**Probabilidad de impacto: baja**
 
-When Eloquent model collections are serialized and restored (such as in queued jobs), eager-loaded relations are now restored for the collection's models.
+Cuando las colecciones de modelos de Eloquent se serializan y restauran (como en trabajos en cola), las relaciones cargadas anticipadamente ahora se restauran para los modelos de la colección.
 
-If your code depended on relations not being present after deserialization, you may need to adjust that logic.
+Si tu código dependía de que las relaciones no estuvieran presentes después de la deserialización, es posible que debas ajustar esa lógica.
 
 <a name="http-client"></a>
-### HTTP Client
+### Cliente HTTP
 
 <a name="http-client-response-throw-and-throwif-signatures"></a>
-#### HTTP Client `Response::throw` and `throwIf` Signatures
+#### Firmas de `Response::throw` y `throwIf` del cliente HTTP
 
-**Likelihood Of Impact: Very Low**
+**Probabilidad de impacto: muy baja**
 
-The HTTP client response methods now declare their callback parameters in the method signatures:
+Los métodos de respuesta del cliente HTTP ahora declaran sus parámetros de callback en las firmas de los métodos:
 
 ```php
 public function throw($callback = null);
 public function throwIf($condition, $callback = null);
 ```
 
-If you override these methods in custom response classes, ensure your method signatures are compatible.
+Si sobrescribes estos métodos en clases personalizadas de respuesta, asegúrate de que tus firmas de métodos sean compatibles.
 
 <a name="notifications"></a>
-### Notifications
+### Notificaciones
 
 <a name="default-password-reset-subject"></a>
-#### Default Password Reset Subject
+#### Asunto predeterminado de restablecimiento de contraseña
 
-**Likelihood Of Impact: Very Low**
+**Probabilidad de impacto: muy baja**
 
-Laravel's default password reset mail subject has changed:
+El asunto predeterminado del correo electrónico de restablecimiento de contraseña de Laravel ha cambiado:
 
 ```text
 // Laravel <= 12.x
@@ -293,26 +293,26 @@ Reset Password Notification
 Reset your password
 ```
 
-If your tests, assertions, or translation overrides depend on the previous default string, update them accordingly.
+Si tus pruebas, aserciones o anulaciones de traducción dependían de la cadena predeterminada anterior, actualízalas en consecuencia.
 
 <a name="queued-notifications-and-missing-models"></a>
-#### Queued Notifications and Missing Models
+#### Notificaciones en cola y modelos faltantes
 
-**Likelihood Of Impact: Very Low**
+**Probabilidad de impacto: muy baja**
 
-Queued notifications now respect the `#[DeleteWhenMissingModels]` attribute and `$deleteWhenMissingModels` property defined on the notification class.
+Las notificaciones en cola ahora respetan el atributo `#[DeleteWhenMissingModels]` y la propiedad `$deleteWhenMissingModels` definida en la clase de notificación.
 
-In previous versions, missing models could still cause queued notification jobs to fail in cases where you expected them to be deleted.
+En versiones anteriores, los modelos faltantes aún podían hacer que los trabajos de notificación en cola fallaran en casos en los que esperabas que se eliminaran.
 
 <a name="queue"></a>
-### Queue
+### Cola
 
 <a name="jobattempted-event-exception-payload"></a>
-#### `JobAttempted` Event Exception Payload
+#### Carga útil de excepción del evento `JobAttempted`
 
-**Likelihood Of Impact: Low**
+**Probabilidad de impacto: baja**
 
-The `Illuminate\Queue\Events\JobAttempted` event now exposes the exception object (or `null`) via `$exception`, replacing the previous boolean `$exceptionOccurred` property:
+El evento `Illuminate\Queue\Events\JobAttempted` ahora expone el objeto de excepción (o `null`) mediante `$exception`, reemplazando la propiedad booleana anterior `$exceptionOccurred`:
 
 ```php
 // Laravel <= 12.x
@@ -322,25 +322,25 @@ $event->exceptionOccurred;
 $event->exception;
 ```
 
-If you listen for this event, update your listener code accordingly.
+Si escuchas este evento, actualiza el código de tu listener en consecuencia.
 
 <a name="queuebusy-event-property-rename"></a>
-#### `QueueBusy` Event Property Rename
+#### Cambio de nombre de la propiedad del evento `QueueBusy`
 
-**Likelihood Of Impact: Low**
+**Probabilidad de impacto: baja**
 
-The `Illuminate\Queue\Events\QueueBusy` event property `$connection` has been renamed to `$connectionName` for consistency with other queue events.
+La propiedad `$connection` del evento `Illuminate\Queue\Events\QueueBusy` ha sido renombrada a `$connectionName` para mantener coherencia con otros eventos de cola.
 
-If your listeners reference `$connection`, update them to `$connectionName`.
+Si tus listeners hacen referencia a `$connection`, actualízalos a `$connectionName`.
 
 <a name="queue-contract-method-additions"></a>
-#### `Queue` Contract Method Additions
+#### Adiciones de métodos al contrato `Queue`
 
-**Likelihood Of Impact: Very Low**
+**Probabilidad de impacto: muy baja**
 
-The `Illuminate\Contracts\Queue\Queue` contract now includes queue size inspection methods that were previously only declared in docblocks.
+El contrato `Illuminate\Contracts\Queue\Queue` ahora incluye métodos de inspección del tamaño de la cola que antes solo se declaraban en docblocks.
 
-If you maintain custom queue driver implementations of this contract, add implementations for:
+Si mantienes implementaciones personalizadas de drivers de cola de este contrato, agrega implementaciones para:
 
 <div class="content-list" markdown="1">
 
@@ -352,54 +352,54 @@ If you maintain custom queue driver implementations of this contract, add implem
 </div>
 
 <a name="routing"></a>
-### Routing
+### Enrutamiento
 
 <a name="domain-route-registration-precedence"></a>
-#### Domain Route Registration Precedence
+#### Prioridad en el registro de rutas por dominio
 
-**Likelihood Of Impact: Low**
+**Probabilidad de impacto: baja**
 
-Routes with an explicit domain are now prioritized before non-domain routes in route matching.
+Las rutas con un dominio explícito ahora tienen prioridad antes que las rutas sin dominio en la coincidencia de rutas.
 
-This allows catch-all subdomain routes to behave consistently even when non-domain routes are registered earlier. If your application relied on previous registration precedence between domain and non-domain routes, review route matching behavior.
+Esto permite que las rutas comodín de subdominio se comporten de forma coherente incluso cuando las rutas sin dominio se registran antes. Si tu aplicación dependía de la prioridad de registro anterior entre rutas con dominio y sin dominio, revisa el comportamiento de coincidencia de rutas.
 
 <a name="session"></a>
-### Session
+### Sesión
 
 <a name="session-serialization-configuration"></a>
-#### Session `serialization` Configuration
+#### Configuración de `serialization` de sesión
 
-**Likelihood Of Impact: Low**
+**Probabilidad de impacto: baja**
 
-To help prevent PHP deserialization gadget chain attacks, the default application skeleton now sets the session `serialization` option to `json` in the `config/session.php` file.
+Para ayudar a prevenir ataques mediante cadenas de gadgets de deserialización de PHP, el esqueleto predeterminado de aplicación ahora establece la opción `serialization` de sesión en `json` en el archivo `config/session.php`.
 
-If you are upgrading an existing application and syncing your configuration files with the Laravel 13 skeleton, updating this value from `php` to `json` will invalidate all active user sessions.
+Si estás actualizando una aplicación existente y sincronizando tus archivos de configuración con el esqueleto de Laravel 13, actualizar este valor de `php` a `json` invalidará todas las sesiones activas de usuario.
 
-If you wish to seamlessly maintain active sessions during your upgrade, you should ensure this value remains set to `php`. However, if your application does not store PHP objects in the session and you are comfortable requiring your users to re-authenticate, we recommend updating this value to `json` for improved security.
+Si deseas mantener sin interrupciones las sesiones activas durante tu actualización, debes asegurarte de que este valor permanezca establecido en `php`. Sin embargo, si tu aplicación no almacena objetos PHP en la sesión y te sientes cómodo requiriendo que tus usuarios vuelvan a autenticarse, recomendamos actualizar este valor a `json` para mejorar la seguridad.
 
 <a name="scheduling"></a>
-### Scheduling
+### Programación
 
 <a name="withscheduling-registration-timing"></a>
-#### `withScheduling` Registration Timing
+#### Momento de registro de `withScheduling`
 
-**Likelihood Of Impact: Very Low**
+**Probabilidad de impacto: muy baja**
 
-Schedules registered via `ApplicationBuilder::withScheduling()` are now deferred until `Schedule` is resolved.
+Las programaciones registradas mediante `ApplicationBuilder::withScheduling()` ahora se difieren hasta que se resuelve `Schedule`.
 
-If your application relied on immediate schedule registration timing during bootstrap, you may need to adjust that logic.
+Si tu aplicación dependía del momento inmediato de registro de la programación durante el arranque, es posible que debas ajustar esa lógica.
 
 <a name="security"></a>
-### Security
+### Seguridad
 
 <a name="request-forgery-protection"></a>
-#### Request Forgery Protection
+#### Protección contra falsificación de solicitudes
 
-**Likelihood Of Impact: High**
+**Probabilidad de impacto: alta**
 
-Laravel's CSRF middleware has been renamed from `VerifyCsrfToken` to `PreventRequestForgery`, and now includes request-origin verification using the `Sec-Fetch-Site` header.
+El middleware CSRF de Laravel ha sido renombrado de `VerifyCsrfToken` a `PreventRequestForgery`, y ahora incluye verificación del origen de la solicitud usando el encabezado `Sec-Fetch-Site`.
 
-`VerifyCsrfToken` and `ValidateCsrfToken` remain as deprecated aliases, but direct references should be updated to `PreventRequestForgery`, especially when excluding middleware in tests or route definitions:
+`VerifyCsrfToken` y `ValidateCsrfToken` permanecen como alias obsoletos, pero las referencias directas deben actualizarse a `PreventRequestForgery`, especialmente al excluir middleware en pruebas o definiciones de rutas:
 
 ```php
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -412,51 +412,51 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 ->withoutMiddleware([PreventRequestForgery::class]);
 ```
 
-The middleware configuration API now also provides `preventRequestForgery(...)`.
+La API de configuración del middleware ahora también proporciona `preventRequestForgery(...)`.
 
 <a name="support"></a>
-### Support
+### Soporte
 
 <a name="manager-extend-callback-binding"></a>
-#### Manager `extend` Callback Binding
+#### Enlace del callback `extend` del manager
 
-**Likelihood Of Impact: Low**
+**Probabilidad de impacto: baja**
 
-Custom driver closures registered via manager `extend` methods are now bound to the manager instance.
+Los closures de drivers personalizados registrados mediante los métodos `extend` del manager ahora están enlazados a la instancia del manager.
 
-If you previously relied on another bound object (such as a service provider instance) as `$this` inside these callbacks, you should move those values into closure captures using `use (...)`.
+Si anteriormente dependías de otro objeto enlazado (como una instancia de proveedor de servicios) como `$this` dentro de estos callbacks, debes mover esos valores a capturas de closure usando `use (...)`.
 
 <a name="str-factories-reset-between-tests"></a>
-#### `Str` Factories Reset Between Tests
+#### Restablecimiento de las factorías `Str` entre pruebas
 
-**Likelihood Of Impact: Low**
+**Probabilidad de impacto: baja**
 
-Laravel now resets custom `Str` factories during test teardown.
+Laravel ahora restablece las factorías personalizadas de `Str` durante la finalización de las pruebas.
 
-If your tests depended on custom UUID / ULID / random string factories persisting between test methods, you should set them in each relevant test or setup hook.
+Si tus pruebas dependían de que las factorías personalizadas de UUID / ULID / cadenas aleatorias persistieran entre métodos de prueba, debes establecerlas en cada prueba relevante o hook de configuración.
 
 <a name="jsfrom-uses-unescaped-unicode-by-default"></a>
-#### `Js::from` Uses Unescaped Unicode By Default
+#### `Js::from` usa Unicode sin escapar de forma predeterminada
 
-**Likelihood Of Impact: Very Low**
+**Probabilidad de impacto: muy baja**
 
-`Illuminate\Support\Js::from` now uses `JSON_UNESCAPED_UNICODE` by default.
+`Illuminate\Support\Js::from` ahora usa `JSON_UNESCAPED_UNICODE` de forma predeterminada.
 
-If your tests or frontend output comparisons depended on escaped Unicode sequences (for example `\u00e8`), update your expectations.
+Si tus pruebas o comparaciones de salida del frontend dependían de secuencias Unicode escapadas (por ejemplo `\u00e8`), actualiza tus expectativas.
 
 <a name="utilities"></a>
-### Utilities
+### Utilidades
 
 <a name="symfony-polyfill"></a>
-#### Symfony PHP 8.5 Polyfill and Global Function Conflicts
+#### Polyfill de Symfony para PHP 8.5 y conflictos de funciones globales
 
-**Likelihood Of Impact: Low**
+**Probabilidad de impacto: baja**
 
-Laravel 13 introduces a dependency on `symfony/polyfill-php85`. On PHP versions below 8.5, this polyfill defines global functions such as `array_first()` and `array_last()` unless they have already been defined earlier during bootstrap.
+Laravel 13 introduce una dependencia de `symfony/polyfill-php85`. En versiones de PHP inferiores a 8.5, este polyfill define funciones globales como `array_first()` y `array_last()` a menos que ya se hayan definido anteriormente durante el arranque.
 
-These functions may conflict with legacy helper packages like `laravel/helpers` or custom global helpers using the same names. For example, the historical `array_first()` helper accepted a callback to return the first matching element, while the polyfilled version only returns the first element of the array.
+Estas funciones pueden entrar en conflicto con paquetes auxiliares heredados como `laravel/helpers` o con auxiliares globales personalizados que usan los mismos nombres. Por ejemplo, el auxiliar histórico `array_first()` aceptaba un callback para devolver el primer elemento coincidente, mientras que la versión con polyfill solo devuelve el primer elemento del arreglo.
 
-To avoid conflicts and ensure consistent behavior across PHP versions, you should prefer the `Illuminate\Support\Arr` methods:
+Para evitar conflictos y garantizar un comportamiento coherente entre versiones de PHP, debes preferir los métodos de `Illuminate\Support\Arr`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -467,14 +467,14 @@ Arr::first($array, function ($value) {
 ```
 
 <a name="views"></a>
-### Views
+### Vistas
 
 <a name="pagination-bootstrap-view-names"></a>
-#### Pagination Bootstrap View Names
+#### Nombres de vistas de paginación de Bootstrap
 
-**Likelihood Of Impact: Low**
+**Probabilidad de impacto: baja**
 
-The internal pagination view names for Bootstrap 3 defaults are now explicit:
+Los nombres internos de vistas de paginación para los valores predeterminados de Bootstrap 3 ahora son explícitos:
 
 ```text
 // Laravel <= 12.x
@@ -486,17 +486,17 @@ pagination::bootstrap-3
 pagination::simple-bootstrap-3
 ```
 
-If your application references the old pagination view names directly, update those references.
+Si tu aplicación hace referencia directamente a los nombres antiguos de vistas de paginación, actualiza esas referencias.
 
 <a name="eloquent-global-scopes"></a>
-### Eloquent Global Scopes
+### Alcances globales de Eloquent
 
 <a name="global-scope-removal-in-nested-where-conditions"></a>
-#### Global Scope Removal in Nested Where Conditions
+#### Eliminación de alcances globales en condiciones `where` anidadas
 
-**Likelihood Of Impact: Low**
+**Probabilidad de impacto: baja**
 
-Global scopes removed inside a nested `where` closure now apply to the whole query. In previous versions, Laravel silently ignored them and still applied the scope to the outer query. This affects closures passed to `where`, `orWhere`, `whereNot`, and `orWhereNot` that call `withoutGlobalScope`, `withoutGlobalScopes`, or a local scope that removes a global scope, such as `onlyTrashed`:
+Los alcances globales eliminados dentro de un closure `where` anidado ahora se aplican a toda la consulta. En versiones anteriores, Laravel los ignoraba silenciosamente y seguía aplicando el alcance a la consulta externa. Esto afecta a los closures pasados a `where`, `orWhere`, `whereNot` y `orWhereNot` que llaman a `withoutGlobalScope`, `withoutGlobalScopes` o a un alcance local que elimina un alcance global, como `onlyTrashed`:
 
 ```php
 User::where(function ($query) {
@@ -507,9 +507,9 @@ User::where(function ($query) {
 // Laravel >= 13.x: the "active" scope is removed from the entire query
 ```
 
-Because the scope is no longer applied to the outer query, these queries may now return records they previously excluded. If your application relied on the old behavior, remove the scope removal from the nested closure. If you meant to remove the scope, call it on the outer builder instead, for example `User::withoutGlobalScope('active')->where(...)`.
+Porque el alcance ya no se aplica a la consulta externa, estas consultas ahora pueden devolver registros que antes excluían. Si tu aplicación dependía del comportamiento antiguo, elimina la eliminación del alcance del closure anidado. Si querías eliminar el alcance, llámalo en el builder externo en su lugar, por ejemplo `User::withoutGlobalScope('active')->where(...)`.
 
 <a name="miscellaneous"></a>
-### Miscellaneous
+### Varios
 
-We also encourage you to view the changes in the `laravel/laravel` [GitHub repository](https://github.com/laravel/laravel). While many of these changes are not required, you may wish to keep these files in sync with your application. Some of these changes will be covered in this upgrade guide, but others, such as changes to configuration files or comments, will not be. You can easily view the changes with the [GitHub comparison tool](https://github.com/laravel/laravel/compare/12.x...13.x) and choose which updates are important to you.
+También te recomendamos consultar los cambios en el [repositorio de GitHub](https://github.com/laravel/laravel) de `laravel/laravel`. Si bien muchos de estos cambios no son obligatorios, es posible que desees mantener estos archivos sincronizados con tu aplicación. Algunos de estos cambios se tratarán en esta guía de actualización, pero otros, como los cambios en archivos de configuración o comentarios, no se tratarán. Puedes consultar fácilmente los cambios con la [herramienta de comparación de GitHub](https://github.com/laravel/laravel/compare/12.x...13.x) y elegir qué actualizaciones son importantes para ti.

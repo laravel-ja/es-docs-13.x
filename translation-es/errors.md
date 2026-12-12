@@ -1,43 +1,43 @@
-# Error Handling
+# Manejo de errores
 
-- [Introduction](#introduction)
-- [Configuration](#configuration)
-- [Handling Exceptions](#handling-exceptions)
-    - [Reporting Exceptions](#reporting-exceptions)
-    - [Exception Log Levels](#exception-log-levels)
-    - [Ignoring Exceptions by Type](#ignoring-exceptions-by-type)
-    - [Rendering Exceptions](#rendering-exceptions)
-    - [Reportable and Renderable Exceptions](#renderable-exceptions)
-- [Throttling Reported Exceptions](#throttling-reported-exceptions)
-- [HTTP Exceptions](#http-exceptions)
-    - [Custom HTTP Error Pages](#custom-http-error-pages)
+- [Introducción](#introduction)
+- [Configuración](#configuration)
+- [Manejo de excepciones](#handling-exceptions)
+    - [Reporte de excepciones](#reporting-exceptions)
+    - [Niveles de registro de excepciones](#exception-log-levels)
+    - [Ignorar excepciones por tipo](#ignoring-exceptions-by-type)
+    - [Renderización de excepciones](#rendering-exceptions)
+    - [Excepciones reportables y renderizables](#renderable-exceptions)
+- [Limitación de excepciones reportadas](#throttling-reported-exceptions)
+- [Excepciones HTTP](#http-exceptions)
+    - [Páginas de error HTTP personalizadas](#custom-http-error-pages)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-When you start a new Laravel project, error and exception handling is already configured for you; however, at any point, you may use the `withExceptions` method in your application's `bootstrap/app.php` to manage how exceptions are reported and rendered by your application.
+Cuando inicias un nuevo proyecto de Laravel, el manejo de errores y excepciones ya está configurado para ti; sin embargo, en cualquier momento puedes usar el método `withExceptions` en el archivo `bootstrap/app.php` de tu aplicación para gestionar cómo tu aplicación reporta y renderiza las excepciones.
 
-The `$exceptions` object provided to the `withExceptions` closure is an instance of `Illuminate\Foundation\Configuration\Exceptions` and is responsible for managing exception handling in your application. We'll dive deeper into this object throughout this documentation.
+El objeto `$exceptions` proporcionado al closure de `withExceptions` es una instancia de `Illuminate\Foundation\Configuration\Exceptions` y se encarga de gestionar el manejo de excepciones en tu aplicación. Profundizaremos en este objeto a lo largo de esta documentación.
 
 <a name="configuration"></a>
-## Configuration
+## Configuración
 
-The `debug` option in your `config/app.php` configuration file determines how much information about an error is actually displayed to the user. By default, this option is set to respect the value of the `APP_DEBUG` environment variable, which is stored in your `.env` file.
+La opción `debug` en tu archivo de configuración `config/app.php` determina cuánta información sobre un error se muestra realmente al usuario. De forma predeterminada, esta opción está configurada para respetar el valor de la variable de entorno `APP_DEBUG`, que se almacena en tu archivo `.env`.
 
-During local development, you should set the `APP_DEBUG` environment variable to `true`.
+Durante el desarrollo local, debes establecer la variable de entorno `APP_DEBUG` en `true`.
 
 > [!WARNING]
-> In your production environment, the value of `APP_DEBUG` should always be `false`. If the value is set to `true` in production, you risk exposing sensitive configuration values to your application's end users.
+> En tu entorno de producción, el valor de `APP_DEBUG` siempre debe ser `false`. Si el valor es `true` en producción, corres el riesgo de exponer valores de configuración confidenciales a los usuarios finales de tu aplicación.
 
 <a name="handling-exceptions"></a>
-## Handling Exceptions
+## Manejo de excepciones
 
 <a name="reporting-exceptions"></a>
-### Reporting Exceptions
+### Reporte de excepciones
 
-In Laravel, exception reporting is used to log exceptions or send them to an external service like [Laravel Nightwatch](https://nightwatch.laravel.com), [Sentry](https://github.com/getsentry/sentry-laravel), or [Flare](https://flareapp.io). By default, exceptions will be logged based on your [logging](/docs/{{version}}/logging) configuration. However, you are free to log exceptions however you wish.
+En Laravel, el reporte de excepciones se utiliza para registrar excepciones o enviarlas a un servicio externo como [Laravel Nightwatch](https://nightwatch.laravel.com), [Sentry](https://github.com/getsentry/sentry-laravel) o [Flare](https://flareapp.io). De forma predeterminada, las excepciones se registrarán según tu configuración de [registro](/docs/{{version}}/logging). Sin embargo, eres libre de registrar las excepciones como desees.
 
-If you need to report different types of exceptions in different ways, you may use the `report` exception method in your application's `bootstrap/app.php` to register a closure that should be executed when an exception of a given type needs to be reported. Laravel will determine what type of exception the closure reports by examining the type-hint of the closure:
+Si necesitas reportar diferentes tipos de excepciones de diferentes maneras, puedes usar el método de excepción `report` en el archivo `bootstrap/app.php` de tu aplicación para registrar un closure que debe ejecutarse cuando sea necesario reportar una excepción de un tipo determinado. Laravel determinará qué tipo de excepción reporta el closure examinando la anotación de tipo del closure:
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -49,7 +49,7 @@ use App\Exceptions\InvalidOrderException;
 })
 ```
 
-When you register a custom exception reporting callback using the `report` method, Laravel will still log the exception using the default logging configuration for the application. If you wish to stop the propagation of the exception to the default logging stack, you may use the `stop` method when defining your reporting callback or return `false` from the callback:
+Cuando registras un callback personalizado de reporte de excepciones usando el método `report`, Laravel seguirá registrando la excepción usando la configuración de registro predeterminada de la aplicación. Si deseas detener la propagación de la excepción a la pila de registro predeterminada, puedes usar el método `stop` al definir tu callback de reporte o devolver `false` desde el callback:
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -66,12 +66,12 @@ use App\Exceptions\InvalidOrderException;
 ```
 
 > [!NOTE]
-> To customize the exception reporting for a given exception, you may also utilize [reportable exceptions](/docs/{{version}}/errors#renderable-exceptions).
+> Para personalizar el reporte de excepciones de una excepción determinada, también puedes utilizar las [excepciones reportables](/docs/{{version}}/errors#renderable-exceptions).
 
 <a name="global-log-context"></a>
-#### Global Log Context
+#### Contexto de registro global
 
-If available, Laravel automatically adds the current user's ID to every exception's log message as contextual data. You may define your own global contextual data using the `context` exception method in your application's `bootstrap/app.php` file. This information will be included in every exception's log message written by your application:
+Si está disponible, Laravel agrega automáticamente el ID del usuario actual al mensaje de registro de cada excepción como datos contextuales. Puedes definir tus propios datos contextuales globales usando el método de excepción `context` en el archivo `bootstrap/app.php` de tu aplicación. Esta información se incluirá en cada mensaje de registro de excepciones escrito por tu aplicación:
 
 ```php
 ->withExceptions(function (Exceptions $exceptions): void {
@@ -82,9 +82,9 @@ If available, Laravel automatically adds the current user's ID to every exceptio
 ```
 
 <a name="exception-log-context"></a>
-#### Exception Log Context
+#### Contexto de registro de excepciones
 
-While adding context to every log message can be useful, sometimes a particular exception may have unique context that you would like to include in your logs. By defining a `context` method on one of your application's exceptions, you may specify any data relevant to that exception that should be added to the exception's log entry:
+Aunque agregar contexto a cada mensaje de registro puede ser útil, a veces una excepción particular puede tener un contexto único que deseas incluir en tus registros. Al definir un método `context` en una de las excepciones de tu aplicación, puedes especificar cualquier dato relevante para esa excepción que deba agregarse a la entrada de registro de la excepción:
 
 ```php
 <?php
@@ -110,9 +110,9 @@ class InvalidOrderException extends Exception
 ```
 
 <a name="the-report-helper"></a>
-#### The `report` Helper
+#### El helper `report`
 
-Sometimes you may need to report an exception but continue handling the current request. The `report` helper function allows you to quickly report an exception without rendering an error page to the user:
+A veces puedes necesitar reportar una excepción pero continuar manejando la solicitud actual. La función helper `report` te permite reportar rápidamente una excepción sin mostrar una página de error al usuario:
 
 ```php
 public function isValid(string $value): bool
@@ -128,11 +128,11 @@ public function isValid(string $value): bool
 ```
 
 <a name="deduplicating-reported-exceptions"></a>
-#### Deduplicating Reported Exceptions
+#### Deduplicación de excepciones reportadas
 
-If you are using the `report` function throughout your application, you may occasionally report the same exception multiple times, creating duplicate entries in your logs.
+Si usas la función `report` en toda tu aplicación, ocasionalmente puedes reportar la misma excepción varias veces, creando entradas duplicadas en tus registros.
 
-If you would like to ensure that a single instance of an exception is only ever reported once, you may invoke the `dontReportDuplicates` exception method in your application's `bootstrap/app.php` file:
+Si deseas asegurarte de que una sola instancia de una excepción solo se reporte una vez, puedes invocar el método de excepción `dontReportDuplicates` en el archivo `bootstrap/app.php` de tu aplicación:
 
 ```php
 ->withExceptions(function (Exceptions $exceptions): void {
@@ -140,7 +140,7 @@ If you would like to ensure that a single instance of an exception is only ever 
 })
 ```
 
-Now, when the `report` helper is called with the same instance of an exception, only the first call will be reported:
+Ahora, cuando el helper `report` se llama con la misma instancia de una excepción, solo se reportará la primera llamada:
 
 ```php
 $original = new RuntimeException('Whoops!');
@@ -158,13 +158,13 @@ report($caught); // ignored
 ```
 
 <a name="exception-log-levels"></a>
-### Exception Log Levels
+### Niveles de registro de excepciones
 
-When messages are written to your application's [logs](/docs/{{version}}/logging), the messages are written at a specified [log level](/docs/{{version}}/logging#log-levels), which indicates the severity or importance of the message being logged.
+Cuando los mensajes se escriben en los [registros](/docs/{{version}}/logging) de tu aplicación, se escriben en un [nivel de registro](/docs/{{version}}/logging#log-levels) especificado, que indica la gravedad o importancia del mensaje que se está registrando.
 
-As noted above, even when you register a custom exception reporting callback using the `report` method, Laravel will still log the exception using the default logging configuration for the application; however, since the log level can sometimes influence the channels on which a message is logged, you may wish to configure the log level that certain exceptions are logged at.
+Como se señaló anteriormente, incluso cuando registras un callback personalizado de reporte de excepciones usando el método `report`, Laravel seguirá registrando la excepción usando la configuración de registro predeterminada de la aplicación; sin embargo, dado que el nivel de registro a veces puede influir en los canales en los que se registra un mensaje, es posible que desees configurar el nivel de registro en el que se registran determinadas excepciones.
 
-To accomplish this, you may use the `level` exception method in your application's `bootstrap/app.php` file. This method receives the exception type as its first argument and the log level as its second argument:
+Para lograr esto, puedes usar el método de excepción `level` en el archivo `bootstrap/app.php` de tu aplicación. Este método recibe el tipo de excepción como su primer argumento y el nivel de registro como su segundo argumento:
 
 ```php
 use PDOException;
@@ -176,9 +176,9 @@ use Psr\Log\LogLevel;
 ```
 
 <a name="ignoring-exceptions-by-type"></a>
-### Ignoring Exceptions by Type
+### Ignorar excepciones por tipo
 
-When building your application, there will be some types of exceptions you never want to report. To ignore these exceptions, you may use the `dontReport` exception method in your application's `bootstrap/app.php` file. Any class provided to this method will never be reported; however, they may still have custom rendering logic:
+Al construir tu aplicación, habrá algunos tipos de excepciones que nunca querrás reportar. Para ignorar estas excepciones, puedes usar el método de excepción `dontReport` en el archivo `bootstrap/app.php` de tu aplicación. Cualquier clase proporcionada a este método nunca se reportará; sin embargo, aún pueden tener una lógica de renderización personalizada:
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -190,7 +190,7 @@ use App\Exceptions\InvalidOrderException;
 })
 ```
 
-Alternatively, you may simply "mark" an exception class with the `Illuminate\Contracts\Debug\ShouldntReport` interface. When an exception is marked with this interface, it will never be reported by Laravel's exception handler:
+Alternativamente, puedes simplemente "marcar" una clase de excepción con la interfaz `Illuminate\Contracts\Debug\ShouldntReport`. Cuando una excepción se marca con esta interfaz, nunca será reportada por el manejador de excepciones de Laravel:
 
 ```php
 <?php
@@ -206,7 +206,7 @@ class PodcastProcessingException extends Exception implements ShouldntReport
 }
 ```
 
-If you need even more control over when a particular type of exception is ignored, you may provide a closure to the `dontReportWhen` method:
+Si necesitas aún más control sobre cuándo se ignora un tipo particular de excepción, puedes proporcionar un closure al método `dontReportWhen`:
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -220,7 +220,7 @@ use Throwable;
 })
 ```
 
-Internally, Laravel already ignores some types of errors for you, such as exceptions resulting from 404 HTTP errors, 403 HTTP responses generated by origin mismatches, or 419 HTTP responses generated by invalid CSRF tokens. If you would like to instruct Laravel to stop ignoring a given type of exception, you may use the `stopIgnoring` exception method in your application's `bootstrap/app.php` file:
+Internamente, Laravel ya ignora algunos tipos de errores por ti, como las excepciones resultantes de errores HTTP 404, las respuestas HTTP 403 generadas por desajustes de origen o las respuestas HTTP 419 generadas por tokens CSRF no válidos. Si deseas instruir a Laravel para que deje de ignorar un determinado tipo de excepción, puedes usar el método de excepción `stopIgnoring` en el archivo `bootstrap/app.php` de tu aplicación:
 
 ```php
 use Symfony\Component\HttpKernel\Exception\HttpException;
@@ -231,11 +231,11 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 ```
 
 <a name="rendering-exceptions"></a>
-### Rendering Exceptions
+### Renderización de excepciones
 
-By default, the Laravel exception handler will convert exceptions into an HTTP response for you. However, you are free to register a custom rendering closure for exceptions of a given type. You may accomplish this by using the `render` exception method in your application's `bootstrap/app.php` file.
+De forma predeterminada, el manejador de excepciones de Laravel convertirá las excepciones en una respuesta HTTP por ti. Sin embargo, eres libre de registrar un closure de renderización personalizado para excepciones de un tipo determinado. Puedes lograrlo usando el método de excepción `render` en el archivo `bootstrap/app.php` de tu aplicación.
 
-The closure passed to the `render` method should return an instance of `Illuminate\Http\Response`, which may be generated via the `response` helper. Laravel will determine what type of exception the closure renders by examining the type-hint of the closure:
+El closure pasado al método `render` debe devolver una instancia de `Illuminate\Http\Response`, que puede generarse mediante el helper `response`. Laravel determinará qué tipo de excepción renderiza el closure examinando la anotación de tipo del closure:
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -248,7 +248,7 @@ use Illuminate\Http\Request;
 })
 ```
 
-You may also use the `render` method to override the rendering behavior for built-in Laravel or Symfony exceptions such as `NotFoundHttpException`. If the closure given to the `render` method does not return a value, Laravel's default exception rendering will be utilized:
+También puedes usar el método `render` para anular el comportamiento de renderización de excepciones integradas de Laravel o Symfony, como `NotFoundHttpException`. Si el closure proporcionado al método `render` no devuelve un valor, se utilizará la renderización de excepciones predeterminada de Laravel:
 
 ```php
 use Illuminate\Http\Request;
@@ -266,9 +266,9 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 ```
 
 <a name="rendering-exceptions-as-json"></a>
-#### Rendering Exceptions as JSON
+#### Renderización de excepciones como JSON
 
-When rendering an exception, Laravel will automatically determine if the exception should be rendered as an HTML or JSON response based on the `Accept` header of the request. If you would like to customize how Laravel determines whether to render HTML or JSON exception responses, you may utilize the `shouldRenderJsonWhen` method:
+Al renderizar una excepción, Laravel determinará automáticamente si la excepción debe renderizarse como una respuesta HTML o JSON basándose en el encabezado `Accept` de la solicitud. Si deseas personalizar cómo Laravel determina si debe renderizar respuestas de excepción en HTML o JSON, puedes utilizar el método `shouldRenderJsonWhen`:
 
 ```php
 use Illuminate\Http\Request;
@@ -286,9 +286,9 @@ use Throwable;
 ```
 
 <a name="customizing-the-exception-response"></a>
-#### Customizing the Exception Response
+#### Personalizar la respuesta de excepción
 
-Rarely, you may need to customize the entire HTTP response rendered by Laravel's exception handler. To accomplish this, you may register a response customization closure using the `respond` method:
+En raras ocasiones, es posible que necesites personalizar toda la respuesta HTTP renderizada por el manejador de excepciones de Laravel. Para lograr esto, puedes registrar un closure de personalización de respuesta usando el método `respond`:
 
 ```php
 use Symfony\Component\HttpFoundation\Response;
@@ -307,9 +307,9 @@ use Symfony\Component\HttpFoundation\Response;
 ```
 
 <a name="renderable-exceptions"></a>
-### Reportable and Renderable Exceptions
+### Excepciones reportables y renderizables
 
-Instead of defining custom reporting and rendering behavior in your application's `bootstrap/app.php` file, you may define `report` and `render` methods directly on your application's exceptions. When these methods exist, they will automatically be called by the framework:
+En lugar de definir el comportamiento personalizado de reporte y renderización en el archivo `bootstrap/app.php` de tu aplicación, puedes definir métodos `report` y `render` directamente en las excepciones de tu aplicación. Cuando estos métodos existen, el framework los llamará automáticamente:
 
 ```php
 <?php
@@ -340,7 +340,7 @@ class InvalidOrderException extends Exception
 }
 ```
 
-If your exception extends an exception that is already renderable, such as a built-in Laravel or Symfony exception, you may return `false` from the exception's `render` method to render the exception's default HTTP response:
+Si tu excepción extiende una excepción que ya es renderizable, como una excepción integrada de Laravel o Symfony, puedes devolver `false` desde el método `render` de la excepción para renderizar la respuesta HTTP predeterminada de la excepción:
 
 ```php
 /**
@@ -357,7 +357,7 @@ public function render(Request $request): Response|bool
 }
 ```
 
-If your exception contains custom reporting logic that is only necessary when certain conditions are met, you may need to instruct Laravel to sometimes report the exception using the default exception handling configuration. To accomplish this, you may return `false` from the exception's `report` method:
+Si tu excepción contiene una lógica de reporte personalizada que solo es necesaria cuando se cumplen determinadas condiciones, es posible que necesites instruir a Laravel para que a veces reporte la excepción utilizando la configuración de manejo de excepciones predeterminada. Para lograr esto, puedes devolver `false` desde el método `report` de la excepción:
 
 ```php
 /**
@@ -377,14 +377,14 @@ public function report(): bool
 ```
 
 > [!NOTE]
-> You may type-hint any required dependencies of the `report` method and they will automatically be injected into the method by Laravel's [service container](/docs/{{version}}/container).
+> Puedes indicar el tipo de cualquier dependencia requerida del método `report` y Laravel las inyectará automáticamente en el método mediante el [contenedor de servicios](/docs/{{version}}/container) de Laravel.
 
 <a name="throttling-reported-exceptions"></a>
-### Throttling Reported Exceptions
+### Limitación de excepciones reportadas
 
-If your application reports a very large number of exceptions, you may want to throttle how many exceptions are actually logged or sent to your application's external error tracking service.
+Si tu aplicación reporta una cantidad muy grande de excepciones, es posible que desees limitar cuántas excepciones se registran realmente o se envían al servicio externo de seguimiento de errores de tu aplicación.
 
-To take a random sample rate of exceptions, you may use the `throttle` exception method in your application's `bootstrap/app.php` file. The `throttle` method receives a closure that should return a `Lottery` instance:
+Para tomar una tasa de muestreo aleatorio de las excepciones, puedes usar el método de excepción `throttle` en el archivo `bootstrap/app.php` de tu aplicación. El método `throttle` recibe un closure que debe devolver una instancia de `Lottery`:
 
 ```php
 use Illuminate\Support\Lottery;
@@ -397,7 +397,7 @@ use Throwable;
 })
 ```
 
-It is also possible to conditionally sample based on the exception type. If you would like to only sample instances of a specific exception class, you may return a `Lottery` instance only for that class:
+También es posible muestrear condicionalmente según el tipo de excepción. Si deseas muestrear solo las instancias de una clase de excepción específica, puedes devolver una instancia de `Lottery` solo para esa clase:
 
 ```php
 use App\Exceptions\ApiMonitoringException;
@@ -413,7 +413,7 @@ use Throwable;
 })
 ```
 
-You may also rate limit exceptions logged or sent to an external error tracking service by returning a `Limit` instance instead of a `Lottery`. This is useful if you want to protect against sudden bursts of exceptions flooding your logs, for example, when a third-party service used by your application is down:
+También puedes limitar la tasa de las excepciones registradas o enviadas a un servicio externo de seguimiento de errores devolviendo una instancia de `Limit` en lugar de una de `Lottery`. Esto es útil si deseas protegerte contra ráfagas repentinas de excepciones que inundan tus registros, por ejemplo, cuando un servicio de terceros utilizado por tu aplicación está caído:
 
 ```php
 use Illuminate\Broadcasting\BroadcastException;
@@ -429,7 +429,7 @@ use Throwable;
 })
 ```
 
-By default, limits will use the exception's class as the rate limit key. You can customize this by specifying your own key using the `by` method on the `Limit`:
+De forma predeterminada, los límites usarán la clase de la excepción como clave de límite de tasa. Puedes personalizar esto especificando tu propia clave usando el método `by` en `Limit`:
 
 ```php
 use Illuminate\Broadcasting\BroadcastException;
@@ -445,7 +445,7 @@ use Throwable;
 })
 ```
 
-Of course, you may return a mixture of `Lottery` and `Limit` instances for different exceptions:
+Por supuesto, puedes devolver una mezcla de instancias de `Lottery` y `Limit` para diferentes excepciones:
 
 ```php
 use App\Exceptions\ApiMonitoringException;
@@ -466,32 +466,32 @@ use Throwable;
 ```
 
 <a name="http-exceptions"></a>
-## HTTP Exceptions
+## Excepciones HTTP
 
-Some exceptions describe HTTP error codes from the server. For example, this may be a "page not found" error (404), an "unauthorized error" (401), or even a developer generated 500 error. In order to generate such a response from anywhere in your application, you may use the `abort` helper:
+Algunas excepciones describen códigos de error HTTP del servidor. Por ejemplo, puede ser un error de "página no encontrada" (404), un "error de no autorizado" (401) o incluso un error 500 generado por el desarrollador. Para generar una respuesta de este tipo desde cualquier lugar de tu aplicación, puedes usar el helper `abort`:
 
 ```php
 abort(404);
 ```
 
 <a name="custom-http-error-pages"></a>
-### Custom HTTP Error Pages
+### Páginas de error HTTP personalizadas
 
-Laravel makes it easy to display custom error pages for various HTTP status codes. For example, to customize the error page for 404 HTTP status codes, create a `resources/views/errors/404.blade.php` view template. This view will be rendered for all 404 errors generated by your application. The views within this directory should be named to match the HTTP status code they correspond to. The `Symfony\Component\HttpKernel\Exception\HttpException` instance raised by the `abort` function will be passed to the view as an `$exception` variable:
+Laravel facilita mostrar páginas de error personalizadas para diversos códigos de estado HTTP. Por ejemplo, para personalizar la página de error para los códigos de estado HTTP 404, crea una plantilla de vista `resources/views/errors/404.blade.php`. Esta vista se renderizará para todos los errores 404 generados por tu aplicación. Las vistas dentro de este directorio deben nombrarse para que coincidan con el código de estado HTTP al que corresponden. La instancia de `Symfony\Component\HttpKernel\Exception\HttpException` lanzada por la función `abort` se pasará a la vista como una variable `$exception`:
 
 ```blade
 <h2>{{ $exception->getMessage() }}</h2>
 ```
 
-You may publish Laravel's default error page templates using the `vendor:publish` Artisan command. Once the templates have been published, you may customize them to your liking:
+Puedes publicar las plantillas de página de error predeterminadas de Laravel usando el comando Artisan `vendor:publish`. Una vez que las plantillas se hayan publicado, puedes personalizarlas a tu gusto:
 
 ```shell
 php artisan vendor:publish --tag=laravel-errors
 ```
 
 <a name="fallback-http-error-pages"></a>
-#### Fallback HTTP Error Pages
+#### Páginas de error HTTP de respaldo
 
-You may also define a "fallback" error page for a given series of HTTP status codes. This page will be rendered if there is not a corresponding page for the specific HTTP status code that occurred. To accomplish this, define a `4xx.blade.php` template and a `5xx.blade.php` template in your application's `resources/views/errors` directory.
+También puedes definir una página de error de "respaldo" (fallback) para una determinada serie de códigos de estado HTTP. Esta página se renderizará si no hay una página correspondiente para el código de estado HTTP específico que ocurrió. Para lograr esto, define una plantilla `4xx.blade.php` y una plantilla `5xx.blade.php` en el directorio `resources/views/errors` de tu aplicación.
 
-When defining fallback error pages, the fallback pages will not affect `401`, `402`, `403`, `404`, `419`, `429`, `500`, and `503` error responses since Laravel has internal, dedicated pages for these status codes. To customize the pages rendered for these status codes, you should define a custom error page for each of them individually.
+Al definir páginas de error de respaldo, estas no afectarán a las respuestas de error `401`, `402`, `403`, `404`, `419`, `429`, `500` y `503`, ya que Laravel tiene páginas internas y dedicadas para estos códigos de estado. Para personalizar las páginas renderizadas para estos códigos de estado, debes definir una página de error personalizada para cada uno de ellos por separado.
