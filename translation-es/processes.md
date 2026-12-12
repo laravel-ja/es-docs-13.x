@@ -1,34 +1,34 @@
-# Processes
+# Procesos
 
-- [Introduction](#introduction)
-- [Invoking Processes](#invoking-processes)
-    - [Process Options](#process-options)
-    - [Process Output](#process-output)
-    - [Pipelines](#process-pipelines)
-- [Asynchronous Processes](#asynchronous-processes)
-    - [Process IDs and Signals](#process-ids-and-signals)
-    - [Asynchronous Process Output](#asynchronous-process-output)
-    - [Asynchronous Process Timeouts](#asynchronous-process-timeouts)
-- [Concurrent Processes](#concurrent-processes)
-    - [Naming Pool Processes](#naming-pool-processes)
-    - [Pool Process IDs and Signals](#pool-process-ids-and-signals)
-- [Testing](#testing)
-    - [Faking Processes](#faking-processes)
-    - [Faking Specific Processes](#faking-specific-processes)
-    - [Faking Process Sequences](#faking-process-sequences)
-    - [Faking Asynchronous Process Lifecycles](#faking-asynchronous-process-lifecycles)
-    - [Available Assertions](#available-assertions)
-    - [Preventing Stray Processes](#preventing-stray-processes)
+- [Introducción](#introduction)
+- [Invocación de procesos](#invoking-processes)
+    - [Opciones del proceso](#process-options)
+    - [Salida del proceso](#process-output)
+    - [Canalizaciones](#process-pipelines)
+- [Procesos asíncronos](#asynchronous-processes)
+    - [ID de procesos y señales](#process-ids-and-signals)
+    - [Salida de procesos asíncronos](#asynchronous-process-output)
+    - [Tiempos de espera de procesos asíncronos](#asynchronous-process-timeouts)
+- [Procesos concurrentes](#concurrent-processes)
+    - [Nombrar procesos del grupo](#naming-pool-processes)
+    - [ID de procesos del grupo y señales](#pool-process-ids-and-signals)
+- [Pruebas](#testing)
+    - [Simulación de procesos](#faking-processes)
+    - [Simulación de procesos específicos](#faking-specific-processes)
+    - [Simulación de secuencias de procesos](#faking-process-sequences)
+    - [Simulación de ciclos de vida de procesos asíncronos](#faking-asynchronous-process-lifecycles)
+    - [Aserciones disponibles](#available-assertions)
+    - [Prevención de procesos no controlados](#preventing-stray-processes)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Laravel provides an expressive, minimal API around the [Symfony Process component](https://symfony.com/doc/current/components/process.html), allowing you to conveniently invoke external processes from your Laravel application. Laravel's process features are focused on the most common use cases and a wonderful developer experience.
+Laravel proporciona una API expresiva y mínima alrededor del [componente Process de Symfony](https://symfony.com/doc/current/components/process.html), lo que te permite invocar procesos externos desde tu aplicación de Laravel de forma práctica. Las funciones de procesos de Laravel se centran en los casos de uso más comunes y en una excelente experiencia para desarrolladores.
 
 <a name="invoking-processes"></a>
-## Invoking Processes
+## Invocación de procesos
 
-To invoke a process, you may use the `run` and `start` methods offered by the `Process` facade. The `run` method will invoke a process and wait for the process to finish executing, while the `start` method is used for asynchronous process execution. We'll examine both approaches within this documentation. First, let's examine how to invoke a basic, synchronous process and inspect its result:
+Para invocar un proceso, puedes utilizar los métodos `run` y `start` que ofrece la fachada `Process`. El método `run` invocará un proceso y esperará a que termine su ejecución, mientras que el método `start` se utiliza para la ejecución asíncrona de procesos. Examinaremos ambos enfoques en esta documentación. Primero, veamos cómo invocar un proceso síncrono básico e inspeccionar su resultado:
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -38,7 +38,7 @@ $result = Process::run('ls -la');
 return $result->output();
 ```
 
-Of course, the `Illuminate\Contracts\Process\ProcessResult` instance returned by the `run` method offers a variety of helpful methods that may be used to inspect the process result:
+Por supuesto, la instancia de `Illuminate\Contracts\Process\ProcessResult` que devuelve el método `run` ofrece una variedad de métodos útiles que pueden utilizarse para inspeccionar el resultado del proceso:
 
 ```php
 $result = Process::run('ls -la');
@@ -52,9 +52,9 @@ $result->exitCode();
 ```
 
 <a name="throwing-exceptions"></a>
-#### Throwing Exceptions
+#### Lanzar excepciones
 
-If you have a process result and would like to throw an instance of `Illuminate\Process\Exceptions\ProcessFailedException` if the exit code is greater than zero (thus indicating failure), you may use the `throw` and `throwIf` methods. If the process did not fail, the `ProcessResult` instance will be returned:
+Si tienes un resultado de proceso y deseas lanzar una instancia de `Illuminate\Process\Exceptions\ProcessFailedException` si el código de salida es mayor que cero (lo que indica un fallo), puedes utilizar los métodos `throw` y `throwIf`. Si el proceso no falló, se devolverá la instancia de `ProcessResult`:
 
 ```php
 $result = Process::run('ls -la')->throw();
@@ -63,38 +63,38 @@ $result = Process::run('ls -la')->throwIf($condition);
 ```
 
 <a name="process-options"></a>
-### Process Options
+### Opciones del proceso
 
-Of course, you may need to customize the behavior of a process before invoking it. Thankfully, Laravel allows you to tweak a variety of process features, such as the working directory, timeout, and environment variables.
+Por supuesto, es posible que necesites personalizar el comportamiento de un proceso antes de invocarlo. Afortunadamente, Laravel te permite ajustar una variedad de funciones de procesos, como el directorio de trabajo, el tiempo de espera y las variables de entorno.
 
 <a name="working-directory-path"></a>
-#### Working Directory Path
+#### Ruta del directorio de trabajo
 
-You may use the `path` method to specify the working directory of the process. If this method is not invoked, the process will inherit the working directory of the currently executing PHP script:
+Puedes utilizar el método `path` para especificar el directorio de trabajo del proceso. Si este método no se invoca, el proceso heredará el directorio de trabajo del script PHP que se está ejecutando actualmente:
 
 ```php
 $result = Process::path(__DIR__)->run('ls -la');
 ```
 
 <a name="input"></a>
-#### Input
+#### Entrada
 
-You may provide input via the "standard input" of the process using the `input` method:
+Puedes proporcionar entrada a través de la "entrada estándar" del proceso utilizando el método `input`:
 
 ```php
 $result = Process::input('Hello World')->run('cat');
 ```
 
 <a name="timeouts"></a>
-#### Timeouts
+#### Tiempos de espera
 
-By default, processes will throw an instance of `Illuminate\Process\Exceptions\ProcessTimedOutException` after executing for more than 60 seconds. However, you can customize this behavior via the `timeout` method:
+Por defecto, los procesos lanzarán una instancia de `Illuminate\Process\Exceptions\ProcessTimedOutException` después de ejecutarse durante más de 60 segundos. Sin embargo, puedes personalizar este comportamiento mediante el método `timeout`:
 
 ```php
 $result = Process::timeout(120)->run('bash import.sh');
 ```
 
-The `timeout` and `idleTimeout` methods also accept `CarbonInterval` instances:
+Los métodos `timeout` e `idleTimeout` también aceptan instancias de `CarbonInterval`:
 
 ```php
 use function Illuminate\Support\minutes;
@@ -102,22 +102,22 @@ use function Illuminate\Support\minutes;
 $result = Process::timeout(minutes(2))->run('bash import.sh');
 ```
 
-Or, if you would like to disable the process timeout entirely, you may invoke the `forever` method:
+O bien, si deseas desactivar por completo el tiempo de espera del proceso, puedes invocar el método `forever`:
 
 ```php
 $result = Process::forever()->run('bash import.sh');
 ```
 
-The `idleTimeout` method may be used to specify the maximum number of seconds the process may run without returning any output:
+El método `idleTimeout` puede utilizarse para especificar el número máximo de segundos que el proceso puede ejecutarse sin devolver ninguna salida:
 
 ```php
 $result = Process::timeout(60)->idleTimeout(30)->run('bash import.sh');
 ```
 
 <a name="environment-variables"></a>
-#### Environment Variables
+#### Variables de entorno
 
-Environment variables may be provided to the process via the `env` method. The invoked process will also inherit all of the environment variables defined by your system:
+Las variables de entorno pueden proporcionarse al proceso mediante el método `env`. El proceso invocado también heredará todas las variables de entorno definidas por tu sistema:
 
 ```php
 $result = Process::forever()
@@ -125,7 +125,7 @@ $result = Process::forever()
     ->run('bash import.sh');
 ```
 
-If you wish to remove an inherited environment variable from the invoked process, you may provide that environment variable with a value of `false`:
+Si deseas eliminar una variable de entorno heredada del proceso invocado, puedes proporcionar esa variable de entorno con un valor de `false`:
 
 ```php
 $result = Process::forever()
@@ -134,21 +134,21 @@ $result = Process::forever()
 ```
 
 <a name="tty-mode"></a>
-#### TTY Mode
+#### Modo TTY
 
-The `tty` method may be used to enable TTY mode for your process. TTY mode connects the input and output of the process to the input and output of your program, allowing your process to open an editor like Vim or Nano as a process:
+El método `tty` puede utilizarse para habilitar el modo TTY para tu proceso. El modo TTY conecta la entrada y la salida del proceso con la entrada y la salida de tu programa, lo que permite que tu proceso abra un editor como Vim o Nano como un proceso:
 
 ```php
 Process::forever()->tty()->run('vim');
 ```
 
 > [!WARNING]
-> TTY mode is not supported on Windows.
+> El modo TTY no es compatible con Windows.
 
 <a name="process-output"></a>
-### Process Output
+### Salida del proceso
 
-As previously discussed, process output may be accessed using the `output` (stdout) and `errorOutput` (stderr) methods on a process result:
+Como se explicó anteriormente, la salida del proceso puede accederse utilizando los métodos `output` (stdout) y `errorOutput` (stderr) en un resultado de proceso:
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -159,7 +159,7 @@ echo $result->output();
 echo $result->errorOutput();
 ```
 
-However, output may also be gathered in real-time by passing a closure as the second argument to the `run` method. The closure will receive two arguments: the "type" of output (`stdout` or `stderr`) and the output string itself:
+Sin embargo, la salida también puede recopilarse en tiempo real pasando una closure como segundo argumento al método `run`. La closure recibirá dos argumentos: el "tipo" de salida (`stdout` o `stderr`) y la propia cadena de salida:
 
 ```php
 $result = Process::run('ls -la', function (string $type, string $output) {
@@ -167,7 +167,7 @@ $result = Process::run('ls -la', function (string $type, string $output) {
 });
 ```
 
-Laravel also offers the `seeInOutput` and `seeInErrorOutput` methods, which provide a convenient way to determine if a given string was contained in the process' output:
+Laravel también ofrece los métodos `seeInOutput` y `seeInErrorOutput`, que proporcionan una forma práctica de determinar si una cadena determinada estaba contenida en la salida del proceso:
 
 ```php
 if (Process::run('ls -la')->seeInOutput('laravel')) {
@@ -176,9 +176,9 @@ if (Process::run('ls -la')->seeInOutput('laravel')) {
 ```
 
 <a name="disabling-process-output"></a>
-#### Disabling Process Output
+#### Desactivar la salida del proceso
 
-If your process is writing a significant amount of output that you are not interested in, you can conserve memory by disabling output retrieval entirely. To accomplish this, invoke the `quietly` method while building the process:
+Si tu proceso está escribiendo una cantidad significativa de salida que no te interesa, puedes ahorrar memoria desactivando por completo la recuperación de la salida. Para lograrlo, invoca el método `quietly` mientras construyes el proceso:
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -187,9 +187,9 @@ $result = Process::quietly()->run('bash import.sh');
 ```
 
 <a name="process-pipelines"></a>
-### Pipelines
+### Canalizaciones
 
-Sometimes you may want to make the output of one process the input of another process. This is often referred to as "piping" the output of a process into another. The `pipe` method provided by the `Process` facades makes this easy to accomplish. The `pipe` method will execute the piped processes synchronously and return the process result for the last process in the pipeline:
+A veces es posible que quieras convertir la salida de un proceso en la entrada de otro proceso. Esto se conoce a menudo como "canalizar" la salida de un proceso hacia otro. El método `pipe` que proporcionan las fachadas `Process` facilita su realización. El método `pipe` ejecutará los procesos canalizados de forma síncrona y devolverá el resultado del proceso para el último proceso de la canalización:
 
 ```php
 use Illuminate\Process\Pipe;
@@ -205,7 +205,7 @@ if ($result->successful()) {
 }
 ```
 
-If you do not need to customize the individual processes that make up the pipeline, you may simply pass an array of command strings to the `pipe` method:
+Si no necesitas personalizar los procesos individuales que conforman la canalización, puedes simplemente pasar un arreglo de cadenas de comandos al método `pipe`:
 
 ```php
 $result = Process::pipe([
@@ -214,7 +214,7 @@ $result = Process::pipe([
 ]);
 ```
 
-The process output may be gathered in real-time by passing a closure as the second argument to the `pipe` method. The closure will receive two arguments: the "type" of output (`stdout` or `stderr`) and the output string itself:
+La salida del proceso puede recopilarse en tiempo real pasando una closure como segundo argumento al método `pipe`. La closure recibirá dos argumentos: el "tipo" de salida (`stdout` o `stderr`) y la propia cadena de salida:
 
 ```php
 $result = Process::pipe(function (Pipe $pipe) {
@@ -225,7 +225,7 @@ $result = Process::pipe(function (Pipe $pipe) {
 });
 ```
 
-Laravel also allows you to assign string keys to each process within a pipeline via the `as` method. This key will also be passed to the output closure provided to the `pipe` method, allowing you to determine which process the output belongs to:
+Laravel también te permite asignar claves de cadena a cada proceso dentro de una canalización mediante el método `as`. Esta clave también se pasará a la closure de salida proporcionada al método `pipe`, lo que te permitirá determinar a qué proceso pertenece la salida:
 
 ```php
 $result = Process::pipe(function (Pipe $pipe) {
@@ -237,9 +237,9 @@ $result = Process::pipe(function (Pipe $pipe) {
 ```
 
 <a name="asynchronous-processes"></a>
-## Asynchronous Processes
+## Procesos asíncronos
 
-While the `run` method invokes processes synchronously, the `start` method may be used to invoke a process asynchronously. This allows your application to continue performing other tasks while the process runs in the background. Once the process has been invoked, you may utilize the `running` method to determine if the process is still running:
+Mientras que el método `run` invoca procesos de forma síncrona, el método `start` puede utilizarse para invocar un proceso de forma asíncrona. Esto permite que tu aplicación siga realizando otras tareas mientras el proceso se ejecuta en segundo plano. Una vez que el proceso ha sido invocado, puedes utilizar el método `running` para determinar si el proceso sigue en ejecución:
 
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
@@ -251,7 +251,7 @@ while ($process->running()) {
 $result = $process->wait();
 ```
 
-As you may have noticed, you may invoke the `wait` method to wait until the process is finished executing and retrieve the `ProcessResult` instance:
+Como habrás notado, puedes invocar el método `wait` para esperar hasta que el proceso termine su ejecución y recuperar la instancia de `ProcessResult`:
 
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
@@ -262,9 +262,9 @@ $result = $process->wait();
 ```
 
 <a name="process-ids-and-signals"></a>
-### Process IDs and Signals
+### ID de procesos y señales
 
-The `id` method may be used to retrieve the operating system assigned process ID of the running process:
+El método `id` puede utilizarse para recuperar el ID de proceso asignado por el sistema operativo del proceso en ejecución:
 
 ```php
 $process = Process::start('bash import.sh');
@@ -272,16 +272,16 @@ $process = Process::start('bash import.sh');
 return $process->id();
 ```
 
-You may use the `signal` method to send a "signal" to the running process. A list of predefined signal constants can be found within the [PHP documentation](https://www.php.net/manual/en/pcntl.constants.php):
+Puedes utilizar el método `signal` para enviar una "señal" al proceso en ejecución. Puedes encontrar una lista de constantes de señales predefinidas en la [documentación de PHP](https://www.php.net/manual/en/pcntl.constants.php):
 
 ```php
 $process->signal(SIGUSR2);
 ```
 
 <a name="asynchronous-process-output"></a>
-### Asynchronous Process Output
+### Salida de procesos asíncronos
 
-While an asynchronous process is running, you may access its entire current output using the `output` and `errorOutput` methods; however, you may utilize the `latestOutput` and `latestErrorOutput` to access the output from the process that has occurred since the output was last retrieved:
+Mientras un proceso asíncrono se está ejecutando, puedes acceder a toda su salida actual utilizando los métodos `output` y `errorOutput`; sin embargo, puedes utilizar `latestOutput` y `latestErrorOutput` para acceder a la salida del proceso que ha ocurrido desde la última vez que se recuperó la salida:
 
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
@@ -294,7 +294,7 @@ while ($process->running()) {
 }
 ```
 
-Like the `run` method, output may also be gathered in real-time from asynchronous processes by passing a closure as the second argument to the `start` method. The closure will receive two arguments: the "type" of output (`stdout` or `stderr`) and the output string itself:
+Al igual que el método `run`, la salida también puede recopilarse en tiempo real desde procesos asíncronos pasando una closure como segundo argumento al método `start`. La closure recibirá dos argumentos: el "tipo" de salida (`stdout` o `stderr`) y la propia cadena de salida:
 
 ```php
 $process = Process::start('bash import.sh', function (string $type, string $output) {
@@ -304,7 +304,7 @@ $process = Process::start('bash import.sh', function (string $type, string $outp
 $result = $process->wait();
 ```
 
-Instead of waiting until the process has finished, you may use the `waitUntil` method to stop waiting based on the output of the process. Laravel will stop waiting for the process to finish when the closure given to the `waitUntil` method returns `true`:
+En lugar de esperar hasta que el proceso haya terminado, puedes utilizar el método `waitUntil` para dejar de esperar según la salida del proceso. Laravel dejará de esperar a que el proceso termine cuando la closure proporcionada al método `waitUntil` devuelva `true`:
 
 ```php
 $process = Process::start('bash import.sh');
@@ -315,9 +315,9 @@ $process->waitUntil(function (string $type, string $output) {
 ```
 
 <a name="asynchronous-process-timeouts"></a>
-### Asynchronous Process Timeouts
+### Tiempos de espera de procesos asíncronos
 
-While an asynchronous process is running, you may verify that the process has not timed out using the `ensureNotTimedOut` method. This method will throw a [timeout exception](#timeouts) if the process has timed out:
+Mientras un proceso asíncrono se está ejecutando, puedes verificar que el proceso no haya agotado su tiempo de espera utilizando el método `ensureNotTimedOut`. Este método lanzará una [excepción por tiempo de espera agotado](#timeouts) si el proceso ha agotado su tiempo de espera:
 
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
@@ -332,11 +332,11 @@ while ($process->running()) {
 ```
 
 <a name="concurrent-processes"></a>
-## Concurrent Processes
+## Procesos concurrentes
 
-Laravel also makes it a breeze to manage a pool of concurrent, asynchronous processes, allowing you to easily execute many tasks simultaneously. To get started, invoke the `pool` method, which accepts a closure that receives an instance of `Illuminate\Process\Pool`.
+Laravel también facilita enormemente la gestión de un grupo de procesos concurrentes y asíncronos, lo que te permite ejecutar fácilmente muchas tareas simultáneamente. Para empezar, invoca el método `pool`, que acepta una closure que recibe una instancia de `Illuminate\Process\Pool`.
 
-Within this closure, you may define the processes that belong to the pool. Once a process pool is started via the `start` method, you may access the [collection](/docs/{{version}}/collections) of running processes via the `running` method:
+Dentro de esta closure, puedes definir los procesos que pertenecen al grupo. Una vez que un grupo de procesos se haya iniciado mediante el método `start`, puedes acceder a la [colección](/docs/{{version}}/collections) de procesos en ejecución mediante el método `running`:
 
 ```php
 use Illuminate\Process\Pool;
@@ -357,7 +357,7 @@ while ($pool->running()->isNotEmpty()) {
 $results = $pool->wait();
 ```
 
-As you can see, you may wait for all of the pool processes to finish executing and resolve their results via the `wait` method. The `wait` method returns an array accessible object that allows you to access the `ProcessResult` instance of each process in the pool by its key:
+Como puedes ver, puedes esperar a que todos los procesos del grupo terminen su ejecución y resolver sus resultados mediante el método `wait`. El método `wait` devuelve un objeto accesible como arreglo que te permite acceder a la instancia de `ProcessResult` de cada proceso en el grupo mediante su clave:
 
 ```php
 $results = $pool->wait();
@@ -365,7 +365,7 @@ $results = $pool->wait();
 echo $results[0]->output();
 ```
 
-Or, for convenience, the `concurrently` method may be used to start an asynchronous process pool and immediately wait on its results. This can provide particularly expressive syntax when combined with PHP's array destructuring capabilities:
+O bien, por conveniencia, el método `concurrently` puede utilizarse para iniciar un grupo de procesos asíncronos y esperar inmediatamente sus resultados. Esto puede proporcionar una sintaxis particularmente expresiva cuando se combina con las capacidades de desestructuración de arreglos de PHP:
 
 ```php
 [$first, $second, $third] = Process::concurrently(function (Pool $pool) {
@@ -378,9 +378,9 @@ echo $first->output();
 ```
 
 <a name="naming-pool-processes"></a>
-### Naming Pool Processes
+### Nombrar procesos del grupo
 
-Accessing process pool results via a numeric key is not very expressive; therefore, Laravel allows you to assign string keys to each process within a pool via the `as` method. This key will also be passed to the closure provided to the `start` method, allowing you to determine which process the output belongs to:
+Acceder a los resultados del grupo de procesos mediante una clave numérica no es muy expresivo; por lo tanto, Laravel te permite asignar claves de cadena a cada proceso dentro de un grupo mediante el método `as`. Esta clave también se pasará a la closure proporcionada al método `start`, lo que te permitirá determinar a qué proceso pertenece la salida:
 
 ```php
 $pool = Process::pool(function (Pool $pool) {
@@ -397,29 +397,29 @@ return $results['first']->output();
 ```
 
 <a name="pool-process-ids-and-signals"></a>
-### Pool Process IDs and Signals
+### ID de procesos del grupo y señales
 
-Since the process pool's `running` method provides a collection of all invoked processes within the pool, you may easily access the underlying pool process IDs:
+Dado que el método `running` del grupo de procesos proporciona una colección de todos los procesos invocados dentro del grupo, puedes acceder fácilmente a los ID de procesos subyacentes del grupo:
 
 ```php
 $processIds = $pool->running()->map->id();
 ```
 
-And, for convenience, you may invoke the `signal` method on a process pool to send a signal to every process within the pool:
+Y, por conveniencia, puedes invocar el método `signal` en un grupo de procesos para enviar una señal a cada proceso dentro del grupo:
 
 ```php
 $pool->signal(SIGUSR2);
 ```
 
 <a name="testing"></a>
-## Testing
+## Pruebas
 
-Many Laravel services provide functionality to help you easily and expressively write tests, and Laravel's process service is no exception. The `Process` facade's `fake` method allows you to instruct Laravel to return stubbed / dummy results when processes are invoked.
+Muchos servicios de Laravel proporcionan funcionalidad para ayudarte a escribir pruebas de forma fácil y expresiva, y el servicio de procesos de Laravel no es una excepción. El método `fake` de la fachada `Process` te permite indicar a Laravel que devuelva resultados simulados / ficticios cuando se invocan procesos.
 
 <a name="faking-processes"></a>
-### Faking Processes
+### Simulación de procesos
 
-To explore Laravel's ability to fake processes, let's imagine a route that invokes a process:
+Para explorar la capacidad de Laravel para simular procesos, imaginemos una ruta que invoca un proceso:
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -432,7 +432,7 @@ Route::get('/import', function () {
 });
 ```
 
-When testing this route, we can instruct Laravel to return a fake, successful process result for every invoked process by calling the `fake` method on the `Process` facade with no arguments. In addition, we can even [assert](#available-assertions) that a given process was "run":
+Al probar esta ruta, podemos indicar a Laravel que devuelva un resultado de proceso simulado y exitoso para cada proceso invocado llamando al método `fake` en la fachada `Process` sin argumentos. Además, incluso podemos [comprobar](#available-assertions) que un proceso determinado fue "ejecutado":
 
 ```php tab=Pest
 <?php
@@ -487,7 +487,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-As discussed, invoking the `fake` method on the `Process` facade will instruct Laravel to always return a successful process result with no output. However, you may easily specify the output and exit code for faked processes using the `Process` facade's `result` method:
+Como se explicó, invocar el método `fake` en la fachada `Process` indicará a Laravel que siempre devuelva un resultado de proceso exitoso sin salida. Sin embargo, puedes especificar fácilmente la salida y el código de salida para los procesos simulados utilizando el método `result` de la fachada `Process`:
 
 ```php
 Process::fake([
@@ -500,11 +500,11 @@ Process::fake([
 ```
 
 <a name="faking-specific-processes"></a>
-### Faking Specific Processes
+### Simulación de procesos específicos
 
-As you may have noticed in a previous example, the `Process` facade allows you to specify different fake results per process by passing an array to the `fake` method.
+Como habrás notado en un ejemplo anterior, la fachada `Process` te permite especificar diferentes resultados simulados por proceso pasando un arreglo al método `fake`.
 
-The array's keys should represent command patterns that you wish to fake and their associated results. The `*` character may be used as a wildcard character. Any process commands that have not been faked will actually be invoked. You may use the `Process` facade's `result` method to construct stub / fake results for these commands:
+Las claves del arreglo deben representar los patrones de comandos que deseas simular y sus resultados asociados. El carácter `*` puede utilizarse como carácter comodín. Cualquier comando de proceso que no haya sido simulado se invocará realmente. Puedes utilizar el método `result` de la fachada `Process` para construir resultados simulados / ficticios para estos comandos:
 
 ```php
 Process::fake([
@@ -517,7 +517,7 @@ Process::fake([
 ]);
 ```
 
-If you do not need to customize the exit code or error output of a faked process, you may find it more convenient to specify the fake process results as simple strings:
+Si no necesitas personalizar el código de salida o la salida de error de un proceso simulado, puede que te resulte más práctico especificar los resultados de procesos simulados como cadenas simples:
 
 ```php
 Process::fake([
@@ -527,9 +527,9 @@ Process::fake([
 ```
 
 <a name="faking-process-sequences"></a>
-### Faking Process Sequences
+### Simulación de secuencias de procesos
 
-If the code you are testing invokes multiple processes with the same command, you may wish to assign a different fake process result to each process invocation. You may accomplish this via the `Process` facade's `sequence` method:
+Si el código que estás probando invoca múltiples procesos con el mismo comando, es posible que desees asignar un resultado de proceso simulado diferente a cada invocación de proceso. Puedes lograrlo mediante el método `sequence` de la fachada `Process`:
 
 ```php
 Process::fake([
@@ -540,11 +540,11 @@ Process::fake([
 ```
 
 <a name="faking-asynchronous-process-lifecycles"></a>
-### Faking Asynchronous Process Lifecycles
+### Simulación de ciclos de vida de procesos asíncronos
 
-Thus far, we have primarily discussed faking processes which are invoked synchronously using the `run` method. However, if you are attempting to test code that interacts with asynchronous processes invoked via `start`, you may need a more sophisticated approach to describing your fake processes.
+Hasta ahora, hemos hablado principalmente de simular procesos que se invocan de forma síncrona utilizando el método `run`. Sin embargo, si intentas probar código que interactúa con procesos asíncronos invocados mediante `start`, es posible que necesites un enfoque más sofisticado para describir tus procesos simulados.
 
-For example, let's imagine the following route which interacts with an asynchronous process:
+Por ejemplo, imaginemos la siguiente ruta que interactúa con un proceso asíncrono:
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -562,7 +562,7 @@ Route::get('/import', function () {
 });
 ```
 
-To properly fake this process, we need to be able to describe how many times the `running` method should return `true`. In addition, we may want to specify multiple lines of output that should be returned in sequence. To accomplish this, we can use the `Process` facade's `describe` method:
+Para simular correctamente este proceso, necesitamos poder describir cuántas veces el método `running` debería devolver `true`. Además, es posible que queramos especificar múltiples líneas de salida que deberían devolverse en secuencia. Para lograrlo, podemos utilizar el método `describe` de la fachada `Process`:
 
 ```php
 Process::fake([
@@ -575,17 +575,17 @@ Process::fake([
 ]);
 ```
 
-Let's dig into the example above. Using the `output` and `errorOutput` methods, we may specify multiple lines of output that will be returned in sequence. The `exitCode` method may be used to specify the final exit code of the fake process. Finally, the `iterations` method may be used to specify how many times the `running` method should return `true`.
+Examinemos el ejemplo anterior en detalle. Utilizando los métodos `output` y `errorOutput`, podemos especificar múltiples líneas de salida que se devolverán en secuencia. El método `exitCode` puede utilizarse para especificar el código de salida final del proceso simulado. Por último, el método `iterations` puede utilizarse para especificar cuántas veces el método `running` debería devolver `true`.
 
 <a name="available-assertions"></a>
-### Available Assertions
+### Aserciones disponibles
 
-As [previously discussed](#faking-processes), Laravel provides several process assertions for your feature tests. We'll discuss each of these assertions below.
+Como [se trató anteriormente](#faking-processes), Laravel proporciona varias aserciones de procesos para tus pruebas de características. A continuación discutiremos cada una de estas aserciones.
 
 <a name="assert-process-ran"></a>
 #### assertRan
 
-Assert that a given process was invoked:
+Comprueba que un proceso determinado fue invocado:
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -593,15 +593,15 @@ use Illuminate\Support\Facades\Process;
 Process::assertRan('ls -la');
 ```
 
-When the process was invoked with an array of arguments, you may pass the same array to the assertion:
+Cuando el proceso fue invocado con un arreglo de argumentos, puedes pasar el mismo arreglo a la aserción:
 
 ```php
 Process::assertRan(['php', 'artisan', 'migrate']);
 ```
 
-The `assertRanTimes` and `assertDidntRun` methods also accept array commands.
+Los métodos `assertRanTimes` y `assertDidntRun` también aceptan comandos en forma de arreglo.
 
-The `assertRan` method also accepts a closure, which will receive an instance of a process and a process result, allowing you to inspect the process' configured options. If this closure returns `true`, the assertion will "pass":
+El método `assertRan` también acepta una closure, que recibirá una instancia de un proceso y un resultado de proceso, lo que te permitirá inspeccionar las opciones configuradas del proceso. Si esta closure devuelve `true`, la aserción se considerará "aprobada":
 
 ```php
 Process::assertRan(fn ($process, $result) =>
@@ -611,12 +611,12 @@ Process::assertRan(fn ($process, $result) =>
 );
 ```
 
-The `$process` passed to the `assertRan` closure is an instance of `Illuminate\Process\PendingProcess`, while the `$result` is an instance of `Illuminate\Contracts\Process\ProcessResult`.
+El `$process` pasado a la closure de `assertRan` es una instancia de `Illuminate\Process\PendingProcess`, mientras que el `$result` es una instancia de `Illuminate\Contracts\Process\ProcessResult`.
 
 <a name="assert-process-didnt-run"></a>
 #### assertDidntRun
 
-Assert that a given process was not invoked:
+Comprueba que un proceso determinado no fue invocado:
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -624,7 +624,7 @@ use Illuminate\Support\Facades\Process;
 Process::assertDidntRun('ls -la');
 ```
 
-Like the `assertRan` method, the `assertDidntRun` method also accepts a closure, which will receive an instance of a process and a process result, allowing you to inspect the process' configured options. If this closure returns `true`, the assertion will "fail":
+Al igual que el método `assertRan`, el método `assertDidntRun` también acepta una closure, que recibirá una instancia de un proceso y un resultado de proceso, lo que te permitirá inspeccionar las opciones configuradas del proceso. Si esta closure devuelve `true`, la aserción se considerará "fallida":
 
 ```php
 Process::assertDidntRun(fn (PendingProcess $process, ProcessResult $result) =>
@@ -635,7 +635,7 @@ Process::assertDidntRun(fn (PendingProcess $process, ProcessResult $result) =>
 <a name="assert-process-ran-times"></a>
 #### assertRanTimes
 
-Assert that a given process was invoked a given number of times:
+Comprueba que un proceso determinado fue invocado un número determinado de veces:
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -643,7 +643,7 @@ use Illuminate\Support\Facades\Process;
 Process::assertRanTimes('ls -la', times: 3);
 ```
 
-The `assertRanTimes` method also accepts a closure, which will receive an instance of `PendingProcess` and `ProcessResult`, allowing you to inspect the process' configured options. If this closure returns `true` and the process was invoked the specified number of times, the assertion will "pass":
+El método `assertRanTimes` también acepta una closure, que recibirá una instancia de `PendingProcess` y `ProcessResult`, lo que te permitirá inspeccionar las opciones configuradas del proceso. Si esta closure devuelve `true` y el proceso fue invocado el número de veces especificado, la aserción se considerará "aprobada":
 
 ```php
 Process::assertRanTimes(function (PendingProcess $process, ProcessResult $result) {
@@ -654,7 +654,7 @@ Process::assertRanTimes(function (PendingProcess $process, ProcessResult $result
 <a name="assert-processes-ran-in-order"></a>
 #### assertRanInOrder
 
-Assert that processes were invoked in a given order:
+Comprueba que los procesos fueron invocados en un orden determinado:
 
 ```php
 Process::assertRanInOrder([
@@ -663,12 +663,12 @@ Process::assertRanInOrder([
 ]);
 ```
 
-The `assertRanInOrder` method accepts command strings, arrays of command arguments, or closures like the other process assertions.
+El método `assertRanInOrder` acepta cadenas de comandos, arreglos de argumentos de comandos o closures como las demás aserciones de procesos.
 
 <a name="preventing-stray-processes"></a>
-### Preventing Stray Processes
+### Prevención de procesos no controlados
 
-If you would like to ensure that all invoked processes have been faked throughout your individual test or complete test suite, you can call the `preventStrayProcesses` method. After calling this method, any processes that do not have a corresponding fake result will throw an exception rather than starting an actual process:
+Si deseas asegurarte de que todos los procesos invocados hayan sido simulados en tu prueba individual o en tu conjunto completo de pruebas, puedes llamar al método `preventStrayProcesses`. Después de llamar a este método, cualquier proceso que no tenga un resultado simulado correspondiente lanzará una excepción en lugar de iniciar un proceso real:
 
 ```php
 use Illuminate\Support\Facades\Process;
