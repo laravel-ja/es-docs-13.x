@@ -1,92 +1,92 @@
-# Database: Getting Started
+# Base de datos: Primeros pasos
 
-- [Introduction](#introduction)
-    - [Configuration](#configuration)
-    - [Read and Write Connections](#read-and-write-connections)
-    - [Pooled PostgreSQL Connections](#pooled-postgresql-connections)
-- [Running SQL Queries](#running-queries)
-    - [Using Multiple Database Connections](#using-multiple-database-connections)
-    - [Running Analytical Queries on Vitess](#running-analytical-queries-on-vitess)
-    - [Listening for Query Events](#listening-for-query-events)
-    - [Monitoring Cumulative Query Time](#monitoring-cumulative-query-time)
-- [Database Transactions](#database-transactions)
-- [Connecting to the Database CLI](#connecting-to-the-database-cli)
-- [Inspecting Your Databases](#inspecting-your-databases)
-- [Monitoring Your Databases](#monitoring-your-databases)
+- [Introducción](#introduction)
+    - [Configuración](#configuration)
+    - [Conexiones de lectura y escritura](#read-and-write-connections)
+    - [Conexiones PostgreSQL agrupadas](#pooled-postgresql-connections)
+- [Ejecución de consultas SQL](#running-queries)
+    - [Uso de varias conexiones de base de datos](#using-multiple-database-connections)
+    - [Ejecución de consultas analíticas en Vitess](#running-analytical-queries-on-vitess)
+    - [Escucha de eventos de consulta](#listening-for-query-events)
+    - [Supervisión del tiempo acumulado de consulta](#monitoring-cumulative-query-time)
+- [Transacciones de base de datos](#database-transactions)
+- [Conexión a la CLI de la base de datos](#connecting-to-the-database-cli)
+- [Inspección de tus bases de datos](#inspecting-your-databases)
+- [Supervisión de tus bases de datos](#monitoring-your-databases)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Almost every modern web application interacts with a database. Laravel makes interacting with databases extremely simple across a variety of supported databases using raw SQL, a [fluent query builder](/docs/{{version}}/queries), and the [Eloquent ORM](/docs/{{version}}/eloquent). Currently, Laravel provides first-party support for five databases:
+Casi todas las aplicaciones web modernas interactúan con una base de datos. Laravel hace que interactuar con bases de datos sea extremadamente sencillo en una amplia variedad de bases de datos compatibles mediante SQL sin procesar, un [constructor de consultas fluido](/docs/{{version}}/queries) y el [ORM Eloquent](/docs/{{version}}/eloquent). Actualmente, Laravel ofrece compatibilidad oficial con cinco bases de datos:
 
 <div class="content-list" markdown="1">
 
-- MariaDB 10.3+ ([Version Policy](https://mariadb.org/about/#maintenance-policy))
-- MySQL 5.7+ ([Version Policy](https://en.wikipedia.org/wiki/MySQL#Release_history))
-- PostgreSQL 10.0+ ([Version Policy](https://www.postgresql.org/support/versioning/))
+- MariaDB 10.3+ ([Política de versiones](https://mariadb.org/about/#maintenance-policy))
+- MySQL 5.7+ ([Política de versiones](https://en.wikipedia.org/wiki/MySQL#Release_history))
+- PostgreSQL 10.0+ ([Política de versiones](https://www.postgresql.org/support/versioning/))
 - SQLite 3.26.0+
-- SQL Server 2017+ ([Version Policy](https://docs.microsoft.com/en-us/lifecycle/products/?products=sql-server))
+- SQL Server 2017+ ([Política de versiones](https://docs.microsoft.com/en-us/lifecycle/products/?products=sql-server))
 
 </div>
 
-Additionally, MongoDB is supported via the `mongodb/laravel-mongodb` package, which is officially maintained by MongoDB. Check out the [Laravel MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/) documentation for more information.
+Además, MongoDB es compatible mediante el paquete `mongodb/laravel-mongodb`, mantenido oficialmente por MongoDB. Consulta la documentación de [Laravel MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/) para obtener más información.
 
 <a name="configuration"></a>
-### Configuration
+### Configuración
 
-The configuration for Laravel's database services is located in your application's `config/database.php` configuration file. In this file, you may define all of your database connections, as well as specify which connection should be used by default. Most of the configuration options within this file are driven by the values of your application's environment variables. Examples for most of Laravel's supported database systems are provided in this file.
+La configuración de los servicios de base de datos de Laravel se encuentra en el archivo de configuración `config/database.php` de tu aplicación. En este archivo, puedes definir todas tus conexiones de base de datos, así como especificar qué conexión debe usarse de forma predeterminada. La mayoría de las opciones de configuración de este archivo se basan en los valores de las variables de entorno de tu aplicación. En este archivo se ofrecen ejemplos para la mayoría de los sistemas de base de datos compatibles con Laravel.
 
-By default, Laravel's sample [environment configuration](/docs/{{version}}/configuration#environment-configuration) is ready to use with [Laravel Sail](/docs/{{version}}/sail), which is a Docker configuration for developing Laravel applications on your local machine. However, you are free to modify your database configuration as needed for your local database.
+De forma predeterminada, la [configuración de entorno](/docs/{{version}}/configuration#environment-configuration) de ejemplo de Laravel está lista para usarse con [Laravel Sail](/docs/{{version}}/sail), que es una configuración de Docker para desarrollar aplicaciones de Laravel en tu equipo local. Sin embargo, puedes modificar tu configuración de base de datos según sea necesario para tu base de datos local.
 
 <a name="sqlite-configuration"></a>
-#### SQLite Configuration
+#### Configuración de SQLite
 
-SQLite databases are contained within a single file on your filesystem. You can create a new SQLite database using the `touch` command in your terminal: `touch database/database.sqlite`. After the database has been created, you may easily configure your environment variables to point to this database by placing the absolute path to the database in the `DB_DATABASE` environment variable:
+Las bases de datos de SQLite se guardan en un solo archivo en tu sistema de archivos. Puedes crear una nueva base de datos de SQLite con el comando `touch` en tu terminal: `touch database/database.sqlite`. Una vez creada la base de datos, puedes configurar fácilmente tus variables de entorno para que apunten a esta base de datos colocando la ruta absoluta de la base de datos en la variable de entorno `DB_DATABASE`:
 
 ```ini
 DB_CONNECTION=sqlite
 DB_DATABASE=/absolute/path/to/database.sqlite
 ```
 
-By default, foreign key constraints are enabled for SQLite connections. If you would like to disable them, you should set the `DB_FOREIGN_KEYS` environment variable to `false`:
+De forma predeterminada, las restricciones de clave externa están habilitadas para las conexiones de SQLite. Si quieres deshabilitarlas, debes establecer la variable de entorno `DB_FOREIGN_KEYS` en `false`:
 
 ```ini
 DB_FOREIGN_KEYS=false
 ```
 
 > [!NOTE]
-> If you use the [Laravel installer](/docs/{{version}}/installation#creating-a-laravel-project) to create your Laravel application and select SQLite as your database, Laravel will automatically create a `database/database.sqlite` file and run the default [database migrations](/docs/{{version}}/migrations) for you.
+> Si utilizas el [instalador de Laravel](/docs/{{version}}/installation#creating-a-laravel-project) para crear tu aplicación de Laravel y seleccionas SQLite como tu base de datos, Laravel creará automáticamente un archivo `database/database.sqlite` y ejecutará las [migraciones de base de datos](/docs/{{version}}/migrations) predeterminadas por ti.
 
 <a name="mssql-configuration"></a>
-#### Microsoft SQL Server Configuration
+#### Configuración de Microsoft SQL Server
 
-To use a Microsoft SQL Server database, you should ensure that you have the `sqlsrv` and `pdo_sqlsrv` PHP extensions installed as well as any dependencies they may require such as the Microsoft SQL ODBC driver.
+Para usar una base de datos de Microsoft SQL Server, debes asegurarte de tener instaladas las extensiones de PHP `sqlsrv` y `pdo_sqlsrv`, así como cualquier dependencia que puedan requerir, como el controlador ODBC de Microsoft SQL.
 
 <a name="configuration-using-urls"></a>
-#### Configuration Using URLs
+#### Configuración mediante URL
 
-Typically, database connections are configured using multiple configuration values such as `host`, `database`, `username`, `password`, etc. Each of these configuration values has its own corresponding environment variable. This means that when configuring your database connection information on a production server, you need to manage several environment variables.
+Normalmente, las conexiones de base de datos se configuran con varios valores de configuración, como `host`, `database`, `username`, `password`, etc. Cada uno de estos valores de configuración tiene su propia variable de entorno correspondiente. Esto significa que, al configurar la información de conexión de tu base de datos en un servidor de producción, debes administrar varias variables de entorno.
 
-Some managed database providers such as AWS and Heroku provide a single database "URL" that contains all of the connection information for the database in a single string. An example database URL may look something like the following:
+Algunos proveedores de bases de datos administradas, como AWS y Heroku, ofrecen una única "URL" de base de datos que contiene toda la información de conexión de la base de datos en una sola cadena. Un ejemplo de URL de base de datos podría tener un aspecto como el siguiente:
 
 ```html
 mysql://root:password@127.0.0.1/forge?charset=UTF-8
 ```
 
-These URLs typically follow a standard schema convention:
+Estas URL suelen seguir una convención de esquema estándar:
 
 ```html
 driver://username:password@host:port/database?options
 ```
 
-For convenience, Laravel supports these URLs as an alternative to configuring your database with multiple configuration options. If the `url` (or corresponding `DB_URL` environment variable) configuration option is present, it will be used to extract the database connection and credential information.
+Por comodidad, Laravel admite estas URL como alternativa a configurar tu base de datos con varias opciones de configuración. Si está presente la opción de configuración `url` (o la variable de entorno correspondiente `DB_URL`), se utilizará para extraer la información de conexión y las credenciales de la base de datos.
 
 <a name="read-and-write-connections"></a>
-### Read and Write Connections
+### Conexiones de lectura y escritura
 
-Sometimes you may wish to use one database connection for SELECT statements, and another for INSERT, UPDATE, and DELETE statements. Laravel makes this a breeze, and the proper connections will always be used whether you are using raw queries, the query builder, or the Eloquent ORM.
+A veces es posible que quieras usar una conexión de base de datos para las sentencias SELECT y otra para las sentencias INSERT, UPDATE y DELETE. Laravel hace que esto sea muy sencillo, y siempre se usarán las conexiones adecuadas, tanto si utilizas consultas sin procesar, el constructor de consultas como el ORM Eloquent.
 
-To see how read / write connections should be configured, let's look at this example:
+Para ver cómo se deben configurar las conexiones de lectura y escritura, veamos este ejemplo:
 
 ```php
 'mysql' => [
@@ -122,16 +122,16 @@ To see how read / write connections should be configured, let's look at this exa
 ],
 ```
 
-Note that three keys have been added to the configuration array: `read`, `write` and `sticky`. The `read` and `write` keys have array values containing a single key: `host`. The rest of the database options for the `read` and `write` connections will be merged from the main `mysql` configuration array.
+Ten en cuenta que se han agregado tres claves al arreglo de configuración: `read`, `write` y `sticky`. Las claves `read` y `write` tienen valores de arreglo que contienen una sola clave: `host`. El resto de las opciones de base de datos para las conexiones `read` y `write` se combinarán desde el arreglo principal de configuración `mysql`.
 
-You only need to place items in the `read` and `write` arrays if you wish to override the values from the main `mysql` array. So, in this case, `192.168.1.1` will be used as the host for the "read" connection, while `192.168.1.3` will be used for the "write" connection. The database credentials, prefix, character set, and all other options in the main `mysql` array will be shared across both connections. When multiple values exist in the `host` configuration array, a database host will be randomly chosen for each request.
+Solo necesitas colocar elementos en los arreglos `read` y `write` si quieres reemplazar los valores del arreglo principal `mysql`. Por lo tanto, en este caso, `192.168.1.1` se usará como host para la conexión de "lectura", mientras que `192.168.1.3` se usará para la conexión de "escritura". Las credenciales de la base de datos, el prefijo, el juego de caracteres y todas las demás opciones del arreglo principal `mysql` se compartirán entre ambas conexiones. Cuando existan varios valores en el arreglo de configuración `host`, se elegirá aleatoriamente un host de base de datos para cada solicitud.
 
 <a name="the-sticky-option"></a>
-#### The `sticky` Option
+#### La opción `sticky`
 
-The `sticky` option is an *optional* value that can be used to allow the immediate reading of records that have been written to the database during the current request cycle. If the `sticky` option is enabled and a "write" operation has been performed against the database during the current request cycle, any further "read" operations will use the "write" connection. This ensures that any data written during the request cycle can be immediately read back from the database during that same request. It is up to you to decide if this is the desired behavior for your application.
+La opción `sticky` es un valor *opcional* que se puede usar para permitir la lectura inmediata de los registros que se han escrito en la base de datos durante el ciclo de la solicitud actual. Si la opción `sticky` está habilitada y se ha realizado una operación de "escritura" en la base de datos durante el ciclo de la solicitud actual, cualquier operación adicional de "lectura" usará la conexión de "escritura". Esto garantiza que cualquier dato escrito durante el ciclo de la solicitud pueda leerse de inmediato desde la base de datos durante esa misma solicitud. Tú decides si este es el comportamiento deseado para tu aplicación.
 
-If you need to perform write operations without triggering stickiness for subsequent reads (for example, updating job progress or recording audit timestamps), you may execute the operations within the `withoutAffectingStickiness` method:
+Si necesitas realizar operaciones de escritura sin activar la adherencia para las lecturas posteriores (por ejemplo, actualizar el progreso de un trabajo o registrar marcas de tiempo de auditoría), puedes ejecutar las operaciones dentro del método `withoutAffectingStickiness`:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -144,11 +144,11 @@ DB::withoutAffectingStickiness(function () {
 ```
 
 <a name="preventing-stale-database-reads"></a>
-#### Preventing Stale Database Reads
+#### Prevención de lecturas obsoletas de la base de datos
 
-While the `sticky` option only affects the current request, the `Illuminate\Foundation\Http\Middleware\PreventStaleDatabaseReads` middleware allows subsequent requests in the same session to read recently written data from the write connection. This can help prevent users from seeing stale data while your read replicas catch up with the write database.
+Aunque la opción `sticky` solo afecta a la solicitud actual, el middleware `Illuminate\Foundation\Http\Middleware\PreventStaleDatabaseReads` permite que las solicitudes posteriores en la misma sesión lean los datos escritos recientemente desde la conexión de escritura. Esto puede ayudar a evitar que los usuarios vean datos obsoletos mientras tus réplicas de lectura se ponen al día con la base de datos de escritura.
 
-To enable this behavior, append the middleware to the `web` middleware group in your application's `bootstrap/app.php` file:
+Para habilitar este comportamiento, agrega el middleware al grupo de middleware `web` en el archivo `bootstrap/app.php` de tu aplicación:
 
 ```php
 use Illuminate\Foundation\Configuration\Middleware;
@@ -161,7 +161,7 @@ use Illuminate\Foundation\Http\Middleware\PreventStaleDatabaseReads;
 })
 ```
 
-The middleware tracks writes to the default database connection in the user's session. By default, requests within two seconds of a write will use the write connection for reads on that connection. You may customize this duration using the middleware's `for` method:
+El middleware realiza un seguimiento de las escrituras en la conexión de base de datos predeterminada en la sesión del usuario. De forma predeterminada, las solicitudes realizadas dentro de los dos segundos posteriores a una escritura usarán la conexión de escritura para las lecturas en esa conexión. Puedes personalizar esta duración con el método `for` del middleware:
 
 ```php
 $middleware->web(append: [
@@ -169,12 +169,12 @@ $middleware->web(append: [
 ]);
 ```
 
-Since this middleware relies on the session, it must run after the `Illuminate\Session\Middleware\StartSession` middleware. It does not affect reads made by other sessions or on other database connections.
+Dado que este middleware depende de la sesión, debe ejecutarse después del middleware `Illuminate\Session\Middleware\StartSession`. No afecta a las lecturas realizadas por otras sesiones ni en otras conexiones de base de datos.
 
 <a name="using-the-write-connection-for-reads"></a>
-#### Using the Write Connection for Reads
+#### Uso de la conexión de escritura para lecturas
 
-If you need to ensure that all reads on a connection use the write database while executing a callback, you may use the connection's `usingWritePdo` method:
+Si necesitas asegurarte de que todas las lecturas en una conexión usen la base de datos de escritura mientras se ejecuta un callback, puedes usar el método `usingWritePdo` de la conexión:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -182,14 +182,14 @@ use Illuminate\Support\Facades\DB;
 $users = DB::connection()->usingWritePdo(fn ($connection) => $connection->table('users')->get());
 ```
 
-This also applies to Eloquent queries and relationship queries executed within the callback using the same connection. The method returns the callback's result and restores the connection's previous read preference when the callback finishes, even if an exception is thrown.
+Esto también se aplica a las consultas de Eloquent y a las consultas de relaciones ejecutadas dentro del callback con la misma conexión. El método devuelve el resultado del callback y restaura la preferencia de lectura anterior de la conexión cuando el callback finaliza, incluso si se produce una excepción.
 
 <a name="pooled-postgresql-connections"></a>
-### Pooled PostgreSQL Connections
+### Conexiones PostgreSQL agrupadas
 
-Many managed PostgreSQL providers offer transaction-mode connection pooling through services such as PgBouncer or connection proxying. These poolers are ideal for application queries, but some schema operations, migrations, and maintenance commands require a direct database connection.
+Muchos proveedores administrados de PostgreSQL ofrecen agrupación de conexiones en modo de transacción mediante servicios como PgBouncer o mediante proxy de conexiones. Estos agrupadores son ideales para las consultas de la aplicación, pero algunas operaciones de esquema, migraciones y comandos de mantenimiento requieren una conexión directa a la base de datos.
 
-To use a transaction pooler with PostgreSQL, configure the pooled connection as usual and provide direct connection details via the `direct` configuration option:
+Para usar un agrupador de transacciones con PostgreSQL, configura la conexión agrupada como de costumbre y proporciona los detalles de la conexión directa mediante la opción de configuración `direct`:
 
 ```php
 'pgsql' => [
@@ -206,29 +206,29 @@ To use a transaction pooler with PostgreSQL, configure the pooled connection as 
 ],
 ```
 
-When a PostgreSQL connection is configured as pooled, Laravel automatically enables emulated prepares for the pooled connection. The direct connection inherits any options not explicitly defined in the `direct` configuration and uses native prepares by default.
+Cuando una conexión de PostgreSQL está configurada como agrupada, Laravel habilita automáticamente las preparaciones emuladas para la conexión agrupada. La conexión directa hereda cualquier opción no definida explícitamente en la configuración `direct` y utiliza preparaciones nativas de forma predeterminada.
 
-Laravel automatically uses the direct connection for migrations, schema dumps and restores, `db:wipe`, `db:show`, and `db:table`. The `db` command also uses the direct connection by default when pooled mode is enabled and a direct connection is configured; you may pass the `--pooled` option to connect to the pooled connection instead:
+Laravel utiliza automáticamente la conexión directa para las migraciones, volcados y restauraciones de esquema, `db:wipe`, `db:show` y `db:table`. El comando `db` también utiliza la conexión directa de forma predeterminada cuando el modo agrupado está habilitado y hay una conexión directa configurada; puedes pasar la opción `--pooled` para conectarte en su lugar a la conexión agrupada:
 
 ```shell
 php artisan db --pooled
 ```
 
-If you need to explicitly use the direct connection in your application, append the `::direct` suffix to the connection name:
+Si necesitas usar explícitamente la conexión directa en tu aplicación, agrega el sufijo `::direct` al nombre de la conexión:
 
 ```php
 DB::connection('pgsql::direct')->statement('create extension if not exists "uuid-ossp"');
 ```
 
 <a name="running-queries"></a>
-## Running SQL Queries
+## Ejecución de consultas SQL
 
-Once you have configured your database connection, you may run queries using the `DB` facade. The `DB` facade provides methods for each type of query: `select`, `update`, `insert`, `delete`, and `statement`.
+Una vez que hayas configurado tu conexión de base de datos, puedes ejecutar consultas con la fachada `DB`. La fachada `DB` ofrece métodos para cada tipo de consulta: `select`, `update`, `insert`, `delete` y `statement`.
 
 <a name="running-a-select-query"></a>
-#### Running a Select Query
+#### Ejecución de una consulta SELECT
 
-To run a basic SELECT query, you may use the `select` method on the `DB` facade:
+Para ejecutar una consulta SELECT básica, puedes usar el método `select` en la fachada `DB`:
 
 ```php
 <?php
@@ -252,9 +252,9 @@ class UserController extends Controller
 }
 ```
 
-The first argument passed to the `select` method is the SQL query, while the second argument is any parameter bindings that need to be bound to the query. Typically, these are the values of the `where` clause constraints. Parameter binding provides protection against SQL injection.
+El primer argumento pasado al método `select` es la consulta SQL, mientras que el segundo argumento son las vinculaciones de parámetros que deben vincularse a la consulta. Normalmente, estos son los valores de las restricciones de la cláusula `where`. La vinculación de parámetros ofrece protección contra la inyección de SQL.
 
-The `select` method will always return an `array` of results. Each result within the array will be a PHP `stdClass` object representing a record from the database:
+El método `select` siempre devolverá un `array` de resultados. Cada resultado dentro del arreglo será un objeto PHP `stdClass` que representa un registro de la base de datos:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -267,9 +267,9 @@ foreach ($users as $user) {
 ```
 
 <a name="selecting-scalar-values"></a>
-#### Selecting Scalar Values
+#### Selección de valores escalares
 
-Sometimes your database query may result in a single, scalar value. Instead of being required to retrieve the query's scalar result from a record object, Laravel allows you to retrieve this value directly using the `scalar` method:
+A veces tu consulta a la base de datos puede dar como resultado un solo valor escalar. En lugar de tener que recuperar el resultado escalar de la consulta desde un objeto de registro, Laravel te permite recuperar este valor directamente con el método `scalar`:
 
 ```php
 $burgers = DB::scalar(
@@ -278,9 +278,9 @@ $burgers = DB::scalar(
 ```
 
 <a name="selecting-multiple-result-sets"></a>
-#### Selecting Multiple Result Sets
+#### Selección de varios conjuntos de resultados
 
-If your application calls stored procedures that return multiple result sets, you may use the `selectResultSets` method to retrieve all of the result sets returned by the stored procedure:
+Si tu aplicación llama a procedimientos almacenados que devuelven varios conjuntos de resultados, puedes usar el método `selectResultSets` para recuperar todos los conjuntos de resultados devueltos por el procedimiento almacenado:
 
 ```php
 [$options, $notifications] = DB::selectResultSets(
@@ -289,18 +289,18 @@ If your application calls stored procedures that return multiple result sets, yo
 ```
 
 <a name="using-named-bindings"></a>
-#### Using Named Bindings
+#### Uso de vinculaciones con nombre
 
-Instead of using `?` to represent your parameter bindings, you may execute a query using named bindings:
+En lugar de usar `?` para representar tus vinculaciones de parámetros, puedes ejecutar una consulta con vinculaciones con nombre:
 
 ```php
 $results = DB::select('select * from users where id = :id', ['id' => 1]);
 ```
 
 <a name="running-an-insert-statement"></a>
-#### Running an Insert Statement
+#### Ejecución de una sentencia INSERT
 
-To execute an `insert` statement, you may use the `insert` method on the `DB` facade. Like `select`, this method accepts the SQL query as its first argument and bindings as its second argument:
+Para ejecutar una sentencia `insert`, puedes usar el método `insert` en la fachada `DB`. Al igual que `select`, este método acepta la consulta SQL como primer argumento y las vinculaciones como segundo argumento:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -309,9 +309,9 @@ DB::insert('insert into users (id, name) values (?, ?)', [1, 'Marc']);
 ```
 
 <a name="running-an-update-statement"></a>
-#### Running an Update Statement
+#### Ejecución de una sentencia UPDATE
 
-The `update` method should be used to update existing records in the database. The number of rows affected by the statement is returned by the method:
+El método `update` debe usarse para actualizar los registros existentes en la base de datos. El número de filas afectadas por la sentencia lo devuelve el método:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -323,9 +323,9 @@ $affected = DB::update(
 ```
 
 <a name="running-a-delete-statement"></a>
-#### Running a Delete Statement
+#### Ejecución de una sentencia DELETE
 
-The `delete` method should be used to delete records from the database. Like `update`, the number of rows affected will be returned by the method:
+El método `delete` debe usarse para eliminar registros de la base de datos. Al igual que `update`, el número de filas afectadas lo devuelve el método:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -334,41 +334,41 @@ $deleted = DB::delete('delete from users');
 ```
 
 <a name="running-a-general-statement"></a>
-#### Running a General Statement
+#### Ejecución de una sentencia general
 
-Some database statements do not return any value. For these types of operations, you may use the `statement` method on the `DB` facade:
+Algunas sentencias de base de datos no devuelven ningún valor. Para este tipo de operaciones, puedes usar el método `statement` en la fachada `DB`:
 
 ```php
 DB::statement('drop table users');
 ```
 
 <a name="running-an-unprepared-statement"></a>
-#### Running an Unprepared Statement
+#### Ejecución de una sentencia sin preparar
 
-Sometimes you may want to execute an SQL statement without binding any values. You may use the `DB` facade's `unprepared` method to accomplish this:
+A veces es posible que quieras ejecutar una sentencia SQL sin vincular ningún valor. Puedes lograrlo con el método `unprepared` de la fachada `DB`:
 
 ```php
 DB::unprepared('update users set votes = 100 where name = "Dries"');
 ```
 
 > [!WARNING]
-> Since unprepared statements do not bind parameters, they may be vulnerable to SQL injection. You should never allow user controlled values within an unprepared statement.
+> Dado que las sentencias sin preparar no vinculan parámetros, pueden ser vulnerables a la inyección de SQL. Nunca debes permitir valores controlados por el usuario dentro de una sentencia sin preparar.
 
 <a name="implicit-commits-in-transactions"></a>
-#### Implicit Commits
+#### Confirmaciones implícitas
 
-When using the `DB` facade's `statement` and `unprepared` methods within transactions you must be careful to avoid statements that cause [implicit commits](https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html). These statements will cause the database engine to indirectly commit the entire transaction, leaving Laravel unaware of the database's transaction level. An example of such a statement is creating a database table:
+Al usar los métodos `statement` y `unprepared` de la fachada `DB` dentro de transacciones debes tener cuidado de evitar sentencias que provoquen [confirmaciones implícitas](https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html). Estas sentencias harán que el motor de la base de datos confirme indirectamente toda la transacción, dejando a Laravel sin conocer el nivel de transacción de la base de datos. Un ejemplo de tal sentencia es crear una tabla de base de datos:
 
 ```php
 DB::unprepared('create table a (col varchar(1) null)');
 ```
 
-Please refer to the MySQL manual for [a list of all statements](https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html) that trigger implicit commits.
+Consulta el manual de MySQL para obtener [una lista de todas las sentencias](https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html) que activan confirmaciones implícitas.
 
 <a name="using-multiple-database-connections"></a>
-### Using Multiple Database Connections
+### Uso de varias conexiones de base de datos
 
-If your application defines multiple connections in your `config/database.php` configuration file, you may access each connection via the `connection` method provided by the `DB` facade. The connection name passed to the `connection` method should correspond to one of the connections listed in your `config/database.php` configuration file or configured at runtime using the `config` helper:
+Si tu aplicación define varias conexiones en tu archivo de configuración `config/database.php`, puedes acceder a cada conexión mediante el método `connection` proporcionado por la fachada `DB`. El nombre de conexión pasado al método `connection` debe corresponder a una de las conexiones enumeradas en tu archivo de configuración `config/database.php` o configuradas en tiempo de ejecución con el helper `config`:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -376,16 +376,16 @@ use Illuminate\Support\Facades\DB;
 $users = DB::connection('sqlite')->select(/* ... */);
 ```
 
-You may access the raw, underlying PDO instance of a connection using the `getPdo` method on a connection instance:
+Puedes acceder a la instancia PDO subyacente sin procesar de una conexión con el método `getPdo` en una instancia de conexión:
 
 ```php
 $pdo = DB::connection()->getPdo();
 ```
 
 <a name="running-analytical-queries-on-vitess"></a>
-### Running Analytical Queries on Vitess
+### Ejecución de consultas analíticas en Vitess
 
-When using a Vitess database, such as PlanetScale, you may use the `olap` method to execute analytical queries using the OLAP workload:
+Al usar una base de datos Vitess, como PlanetScale, puedes usar el método `olap` para ejecutar consultas analíticas con la carga de trabajo OLAP:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -397,18 +397,18 @@ $totals = DB::connection('mysql')->olap(fn ($connection) => $connection->table('
 );
 ```
 
-Laravel sets the workload on both the read and write connections, then resets it to OLTP when the callback finishes, even if an exception is thrown. The `olap` method returns the callback's result. On MySQL connections that are not using Vitess, the callback is executed without changing the workload.
+Laravel establece la carga de trabajo tanto en la conexión de lectura como en la de escritura, y luego la restablece a OLTP cuando finaliza el callback, incluso si se produce una excepción. El método `olap` devuelve el resultado del callback. En las conexiones MySQL que no usan Vitess, el callback se ejecuta sin cambiar la carga de trabajo.
 
-You may determine whether a MySQL connection is using Vitess via the `isVitess` method:
+Puedes determinar si una conexión MySQL usa Vitess mediante el método `isVitess`:
 
 ```php
 $isVitess = DB::connection('mysql')->isVitess();
 ```
 
 <a name="listening-for-query-events"></a>
-### Listening for Query Events
+### Escucha de eventos de consulta
 
-If you would like to specify a closure that is invoked for each SQL query executed by your application, you may use the `DB` facade's `listen` method. This method can be useful for logging queries or debugging. You may register your query listener closure in the `boot` method of a [service provider](/docs/{{version}}/providers):
+Si quieres especificar una clausura que se invoque para cada consulta SQL ejecutada por tu aplicación, puedes usar el método `listen` de la fachada `DB`. Este método puede ser útil para registrar consultas o depurar. Puedes registrar tu clausura de escucha de consultas en el método `boot` de un [proveedor de servicios](/docs/{{version}}/providers):
 
 ```php
 <?php
@@ -445,9 +445,9 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="monitoring-cumulative-query-time"></a>
-### Monitoring Cumulative Query Time
+### Supervisión del tiempo acumulado de consulta
 
-A common performance bottleneck of modern web applications is the amount of time they spend querying databases. Thankfully, Laravel can invoke a closure or callback of your choice when it spends too much time querying the database during a single request. To get started, provide a query time threshold (in milliseconds) and closure to the `whenQueryingForLongerThan` method. You may invoke this method in the `boot` method of a [service provider](/docs/{{version}}/providers):
+Un cuello de botella habitual del rendimiento en las aplicaciones web modernas es el tiempo que dedican a consultar bases de datos. Por suerte, Laravel puede invocar una clausura o un callback de tu elección cuando dedica demasiado tiempo a consultar la base de datos durante una sola solicitud. Para empezar, proporciona un umbral de tiempo de consulta (en milisegundos) y la clausura al método `whenQueryingForLongerThan`. Puedes invocar este método en el método `boot` de un [proveedor de servicios](/docs/{{version}}/providers):
 
 ```php
 <?php
@@ -482,9 +482,9 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="database-transactions"></a>
-## Database Transactions
+## Transacciones de base de datos
 
-You may use the `transaction` method provided by the `DB` facade to run a set of operations within a database transaction. If an exception is thrown within the transaction closure, the transaction will automatically be rolled back and the exception is re-thrown. If the closure executes successfully, the transaction will automatically be committed. You don't need to worry about manually rolling back or committing while using the `transaction` method:
+Puedes usar el método `transaction` proporcionado por la fachada `DB` para ejecutar un conjunto de operaciones dentro de una transacción de base de datos. Si se produce una excepción dentro de la clausura de la transacción, la transacción se revertirá automáticamente y la excepción se volverá a lanzar. Si la clausura se ejecuta correctamente, la transacción se confirmará automáticamente. No necesitas preocuparte por revertir o confirmar manualmente mientras usas el método `transaction`:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -497,9 +497,9 @@ DB::transaction(function () {
 ```
 
 <a name="handling-deadlocks"></a>
-#### Handling Deadlocks
+#### Gestión de interbloqueos
 
-The `transaction` method accepts an optional second argument which defines the number of times a transaction should be retried when a deadlock occurs. Once these attempts have been exhausted, an exception will be thrown:
+El método `transaction` acepta un segundo argumento opcional que define el número de veces que se debe reintentar una transacción cuando se produce un interbloqueo. Una vez agotados estos intentos, se lanzará una excepción:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -512,9 +512,9 @@ DB::transaction(function () {
 ```
 
 <a name="manually-using-transactions"></a>
-#### Manually Using Transactions
+#### Uso manual de transacciones
 
-If you would like to begin a transaction manually and have complete control over rollbacks and commits, you may use the `beginTransaction` method provided by the `DB` facade:
+Si quieres iniciar una transacción manualmente y tener un control completo sobre las reversiones y confirmaciones, puedes usar el método `beginTransaction` proporcionado por la fachada `DB`:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -522,58 +522,58 @@ use Illuminate\Support\Facades\DB;
 DB::beginTransaction();
 ```
 
-You can rollback the transaction via the `rollBack` method:
+Puedes revertir la transacción con el método `rollBack`:
 
 ```php
 DB::rollBack();
 ```
 
-Lastly, you can commit a transaction via the `commit` method:
+Por último, puedes confirmar una transacción con el método `commit`:
 
 ```php
 DB::commit();
 ```
 
 > [!NOTE]
-> The `DB` facade's transaction methods control the transactions for both the [query builder](/docs/{{version}}/queries) and [Eloquent ORM](/docs/{{version}}/eloquent).
+> Los métodos de transacción de la fachada `DB` controlan las transacciones tanto del [constructor de consultas](/docs/{{version}}/queries) como del [ORM Eloquent](/docs/{{version}}/eloquent).
 
 <a name="connecting-to-the-database-cli"></a>
-## Connecting to the Database CLI
+## Conexión a la CLI de la base de datos
 
-If you would like to connect to your database's CLI, you may use the `db` Artisan command:
+Si quieres conectarte a la CLI de tu base de datos, puedes usar el comando de Artisan `db`:
 
 ```shell
 php artisan db
 ```
 
-If needed, you may specify a database connection name to connect to a database connection that is not the default connection:
+Si es necesario, puedes especificar un nombre de conexión de base de datos para conectarte a una conexión de base de datos que no sea la predeterminada:
 
 ```shell
 php artisan db mysql
 ```
 
 <a name="inspecting-your-databases"></a>
-## Inspecting Your Databases
+## Inspección de tus bases de datos
 
-Using the `db:show` and `db:table` Artisan commands, you can get valuable insight into your database and its associated tables. To see an overview of your database, including its size, type, number of open connections, and a summary of its tables, you may use the `db:show` command:
+Con los comandos de Artisan `db:show` y `db:table`, puedes obtener información valiosa sobre tu base de datos y sus tablas asociadas. Para ver una descripción general de tu base de datos, incluido su tamaño, tipo, número de conexiones abiertas y un resumen de sus tablas, puedes usar el comando `db:show`:
 
 ```shell
 php artisan db:show
 ```
 
-You may specify which database connection should be inspected by providing the database connection name to the command via the `--database` option:
+Puedes especificar qué conexión de base de datos debe inspeccionarse proporcionando el nombre de la conexión de base de datos al comando mediante la opción `--database`:
 
 ```shell
 php artisan db:show --database=pgsql
 ```
 
-If you would like to include table row counts and database view details within the output of the command, you may provide the `--counts` and `--views` options, respectively. On large databases, retrieving row counts and view details can be slow:
+Si quieres incluir el recuento de filas de las tablas y los detalles de las vistas de la base de datos en la salida del comando, puedes proporcionar las opciones `--counts` y `--views`, respectivamente. En bases de datos grandes, recuperar el recuento de filas y los detalles de las vistas puede ser lento:
 
 ```shell
 php artisan db:show --counts --views
 ```
 
-In addition, you may use the following `Schema` methods to inspect your database:
+Además, puedes usar los siguientes métodos `Schema` para inspeccionar tu base de datos:
 
 ```php
 use Illuminate\Support\Facades\Schema;
@@ -585,33 +585,33 @@ $indexes = Schema::getIndexes('users');
 $foreignKeys = Schema::getForeignKeys('users');
 ```
 
-If you would like to inspect a database connection that is not your application's default connection, you may use the `connection` method:
+Si quieres inspeccionar una conexión de base de datos que no sea la predeterminada de tu aplicación, puedes usar el método `connection`:
 
 ```php
 $columns = Schema::connection('sqlite')->getColumns('users');
 ```
 
 <a name="table-overview"></a>
-#### Table Overview
+#### Descripción general de la tabla
 
-If you would like to get an overview of an individual table within your database, you may execute the `db:table` Artisan command. This command provides a general overview of a database table, including its columns, types, attributes, keys, and indexes:
+Si quieres obtener una descripción general de una tabla individual dentro de tu base de datos, puedes ejecutar el comando de Artisan `db:table`. Este comando ofrece una descripción general de una tabla de base de datos, incluido sus columnas, tipos, atributos, claves e índices:
 
 ```shell
 php artisan db:table users
 ```
 
 <a name="monitoring-your-databases"></a>
-## Monitoring Your Databases
+## Supervisión de tus bases de datos
 
-Using the `db:monitor` Artisan command, you can instruct Laravel to dispatch an `Illuminate\Database\Events\DatabaseBusy` event if your database is managing more than a specified number of open connections.
+Con el comando de Artisan `db:monitor`, puedes indicar a Laravel que envíe un evento `Illuminate\Database\Events\DatabaseBusy` si tu base de datos gestiona más de un número especificado de conexiones abiertas.
 
-To get started, you should schedule the `db:monitor` command to [run every minute](/docs/{{version}}/scheduling). The command accepts the names of the database connection configurations that you wish to monitor as well as the maximum number of open connections that should be tolerated before dispatching an event:
+Para empezar, debes programar el comando `db:monitor` para que [se ejecute cada minuto](/docs/{{version}}/scheduling). El comando acepta los nombres de las configuraciones de conexión de base de datos que quieres supervisar, así como el número máximo de conexiones abiertas que deben tolerarse antes de enviar un evento:
 
 ```shell
 php artisan db:monitor --databases=mysql,pgsql --max=100
 ```
 
-Scheduling this command alone is not enough to trigger a notification alerting you of the number of open connections. When the command encounters a database that has an open connection count that exceeds your threshold, a `DatabaseBusy` event will be dispatched. You should listen for this event within your application's `AppServiceProvider` in order to send a notification to you or your development team:
+Programar este comando por sí solo no basta para activar una notificación que te avise del número de conexiones abiertas. Cuando el comando encuentra una base de datos cuyo recuento de conexiones abiertas supera tu umbral, se enviará un evento `DatabaseBusy`. Debes escuchar este evento dentro de `AppServiceProvider` de tu aplicación para enviar una notificación a ti o a tu equipo de desarrollo:
 
 ```php
 use App\Notifications\DatabaseApproachingMaxConnections;

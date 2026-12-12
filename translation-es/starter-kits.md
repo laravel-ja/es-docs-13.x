@@ -1,52 +1,52 @@
-# Starter Kits
+# Kits de inicio
 
-- [Introduction](#introduction)
-- [Creating an Application Using a Starter Kit](#creating-an-application)
-- [Available Starter Kits](#available-starter-kits)
+- [Introducción](#introduction)
+- [Crear una aplicación con un kit de inicio](#creating-an-application)
+- [Kits de inicio disponibles](#available-starter-kits)
     - [React](#react)
     - [Svelte](#svelte)
     - [Vue](#vue)
     - [Livewire](#livewire)
-- [Starter Kit Customization](#starter-kit-customization)
+- [Personalización del kit de inicio](#starter-kit-customization)
     - [React](#react-customization)
     - [Svelte](#svelte-customization)
     - [Vue](#vue-customization)
     - [Livewire](#livewire-customization)
-- [Authentication](#authentication)
-    - [Enabling and Disabling Features](#enabling-and-disabling-features)
-    - [Customizing User Creation and Password Reset](#customizing-actions)
-    - [Two-Factor Authentication](#two-factor-authentication)
-    - [Rate Limiting](#rate-limiting)
-- [Teams](#teams)
-- [WorkOS AuthKit Authentication](#workos)
-    - [Configuring Your WorkOS Starter Kit](#configuring-your-workos-starter-kit)
+- [Autenticación](#authentication)
+    - [Habilitación y deshabilitación de funciones](#enabling-and-disabling-features)
+    - [Personalización de la creación de usuarios y el restablecimiento de contraseña](#customizing-actions)
+    - [Autenticación en dos factores](#two-factor-authentication)
+    - [Limitación de tasa](#rate-limiting)
+- [Equipos](#teams)
+- [Autenticación con WorkOS AuthKit](#workos)
+    - [Configuración de su kit de inicio de WorkOS](#configuring-your-workos-starter-kit)
 - [Inertia SSR](#inertia-ssr)
-- [Community Maintained Starter Kits](#community-maintained-starter-kits)
-- [Frequently Asked Questions](#faqs)
+- [Kits de inicio mantenidos por la comunidad](#community-maintained-starter-kits)
+- [Preguntas frecuentes](#faqs)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-To give you a head start building your new Laravel application, we are happy to offer [application starter kits](https://laravel.com/starter-kits). These starter kits give you a head start on building your next Laravel application, and include the routes, controllers, and views you need to register and authenticate your application's users. The starter kits use [Laravel Fortify](/docs/{{version}}/fortify) to provide authentication.
+Para ayudarle a empezar rápidamente a construir su nueva aplicación de Laravel, nos complace ofrecerle [kits de inicio de aplicaciones](https://laravel.com/starter-kits). Estos kits de inicio le permiten empezar rápidamente a construir su próxima aplicación de Laravel e incluyen las rutas, los controladores y las vistas que necesita para registrar y autenticar a los usuarios de su aplicación. Los kits de inicio utilizan [Laravel Fortify](/docs/{{version}}/fortify) para ofrecer la autenticación.
 
-While you are welcome to use these starter kits, they are not required. You are free to build your own application from the ground up by simply installing a fresh copy of Laravel. Either way, we know you will build something great!
+Aunque puede utilizar estos kits de inicio, no son obligatorios. Puede construir su propia aplicación desde cero instalando simplemente una copia nueva de Laravel. En cualquier caso, ¡sabemos que construirá algo increíble!
 
 <a name="creating-an-application"></a>
-## Creating an Application Using a Starter Kit
+## Creación de una aplicación con un kit de inicio
 
-To create a new Laravel application using one of our starter kits, you should first [install PHP and the Laravel CLI tool](/docs/{{version}}/installation#installing-php). If you already have PHP and Composer installed, you may install the Laravel installer CLI tool via Composer:
+Para crear una nueva aplicación de Laravel con uno de nuestros kits de inicio, primero debe [instalar PHP y la herramienta CLI de Laravel](/docs/{{version}}/installation#installing-php). Si ya tiene PHP y Composer instalados, puede instalar la herramienta CLI del instalador de Laravel mediante Composer:
 
 ```shell
 composer global require laravel/installer
 ```
 
-Then, create a new Laravel application using the Laravel installer CLI. The Laravel installer will prompt you to select your preferred starter kit:
+A continuación, cree una nueva aplicación de Laravel utilizando la CLI del instalador de Laravel. El instalador de Laravel le pedirá que seleccione el kit de inicio que prefiera:
 
 ```shell
 laravel new my-app
 ```
 
-After creating your Laravel application, you only need to install its frontend dependencies via NPM and start the Laravel development server:
+Después de crear su aplicación de Laravel, solo necesita instalar sus dependencias de frontend mediante NPM e iniciar el servidor de desarrollo de Laravel:
 
 ```shell
 cd my-app
@@ -54,56 +54,56 @@ npm install && npm run build
 composer run dev
 ```
 
-Once you have started the Laravel development server, your application will be accessible in your web browser at [http://localhost:8000](http://localhost:8000).
+Una vez que haya iniciado el servidor de desarrollo de Laravel, su aplicación estará accesible en su navegador web en [http://localhost:8000](http://localhost:8000).
 
 <a name="available-starter-kits"></a>
-## Available Starter Kits
+## Kits de inicio disponibles
 
 <a name="react"></a>
 ### React
 
-Our React starter kit provides a robust, modern starting point for building Laravel applications with a React frontend using [Inertia](https://inertiajs.com).
+Nuestro kit de inicio de React ofrece un punto de partida sólido y moderno para construir aplicaciones de Laravel con un frontend de React utilizando [Inertia](https://inertiajs.com).
 
-Inertia allows you to build modern, single-page React applications using classic server-side routing and controllers. This lets you enjoy the frontend power of React combined with the incredible backend productivity of Laravel and lightning-fast Vite compilation.
+Inertia le permite construir aplicaciones modernas de React de una sola página utilizando el enrutamiento clásico del lado del servidor y controladores. Esto le permite disfrutar de la potencia del frontend de React combinada con la increíble productividad del backend de Laravel y la compilación ultrarrápida de Vite.
 
-The React starter kit utilizes React 19, TypeScript, Tailwind, and the [shadcn/ui](https://ui.shadcn.com) component library.
+El kit de inicio de React utiliza React 19, TypeScript, Tailwind y la biblioteca de componentes [shadcn/ui](https://ui.shadcn.com).
 
 <a name="svelte"></a>
 ### Svelte
 
-Our Svelte starter kit provides a robust, modern starting point for building Laravel applications with a Svelte frontend using [Inertia](https://inertiajs.com).
+Nuestro kit de inicio de Svelte ofrece un punto de partida sólido y moderno para construir aplicaciones de Laravel con un frontend de Svelte utilizando [Inertia](https://inertiajs.com).
 
-Inertia allows you to build modern, single-page Svelte applications using classic server-side routing and controllers. This lets you enjoy the frontend power of Svelte combined with the incredible backend productivity of Laravel and lightning-fast Vite compilation.
+Inertia le permite construir aplicaciones modernas de Svelte de una sola página utilizando el enrutamiento clásico del lado del servidor y controladores. Esto le permite disfrutar de la potencia del frontend de Svelte combinada con la increíble productividad del backend de Laravel y la compilación ultrarrápida de Vite.
 
-The Svelte starter kit utilizes Svelte 5, TypeScript, Tailwind, and the [shadcn-svelte](https://www.shadcn-svelte.com/) component library.
+El kit de inicio de Svelte utiliza Svelte 5, TypeScript, Tailwind y la biblioteca de componentes [shadcn-svelte](https://www.shadcn-svelte.com/).
 
 <a name="vue"></a>
 ### Vue
 
-Our Vue starter kit provides a great starting point for building Laravel applications with a Vue frontend using [Inertia](https://inertiajs.com).
+Nuestro kit de inicio de Vue ofrece un excelente punto de partida para construir aplicaciones de Laravel con un frontend de Vue utilizando [Inertia](https://inertiajs.com).
 
-Inertia allows you to build modern, single-page Vue applications using classic server-side routing and controllers. This lets you enjoy the frontend power of Vue combined with the incredible backend productivity of Laravel and lightning-fast Vite compilation.
+Inertia le permite construir aplicaciones modernas de Vue de una sola página utilizando el enrutamiento clásico del lado del servidor y controladores. Esto le permite disfrutar de la potencia del frontend de Vue combinada con la increíble productividad del backend de Laravel y la compilación ultrarrápida de Vite.
 
-The Vue starter kit utilizes the Vue Composition API, TypeScript, Tailwind, and the [shadcn-vue](https://www.shadcn-vue.com/) component library.
+El kit de inicio de Vue utiliza la API Composition de Vue, TypeScript, Tailwind y la biblioteca de componentes [shadcn-vue](https://www.shadcn-vue.com/).
 
 <a name="livewire"></a>
 ### Livewire
 
-Our Livewire starter kit provides the perfect starting point for building Laravel applications with a [Laravel Livewire](https://livewire.laravel.com) frontend.
+Nuestro kit de inicio de Livewire ofrece el punto de partida perfecto para construir aplicaciones de Laravel con un frontend de [Laravel Livewire](https://livewire.laravel.com).
 
-Livewire is a powerful way of building dynamic, reactive, frontend UIs using just PHP. It's a great fit for teams that primarily use Blade templates and are looking for a simpler alternative to JavaScript-driven SPA frameworks like React, Svelte, and Vue.
+Livewire es una forma potente de construir interfaces de usuario dinámicas y reactivas en el frontend utilizando solo PHP. Es una excelente opción para equipos que utilizan principalmente plantillas Blade y buscan una alternativa más sencilla a los frameworks SPA basados en JavaScript como React, Svelte y Vue.
 
-The Livewire starter kit utilizes Livewire, Tailwind, and the [Flux UI](https://fluxui.dev) component library.
+El kit de inicio de Livewire utiliza Livewire, Tailwind y la biblioteca de componentes [Flux UI](https://fluxui.dev).
 
 <a name="starter-kit-customization"></a>
-## Starter Kit Customization
+## Personalización del kit de inicio
 
 <a name="react-customization"></a>
 ### React
 
-Our React starter kit is built with Inertia 3, React 19, Tailwind 4, and [shadcn/ui](https://ui.shadcn.com). As with all of our starter kits, all of the backend and frontend code exists within your application to allow for full customization.
+Nuestro kit de inicio de React está construido con Inertia 3, React 19, Tailwind 4 y [shadcn/ui](https://ui.shadcn.com). Como ocurre con todos nuestros kits de inicio, todo el código del backend y del frontend existe dentro de su aplicación para permitir una personalización completa.
 
-The majority of the frontend code is located in the `resources/js` directory. You are free to modify any of the code to customize the appearance and behavior of your application:
+La mayor parte del código del frontend se encuentra en el directorio `resources/js`. Puede modificar cualquier parte del código para personalizar la apariencia y el comportamiento de su aplicación:
 
 ```text
 resources/js/
@@ -115,13 +115,13 @@ resources/js/
 └── types/         # TypeScript definitions
 ```
 
-To publish additional shadcn components, first [find the component you want to publish](https://ui.shadcn.com). Then, publish the component using `npx`:
+Para publicar componentes adicionales de shadcn, primero [busque el componente que desea publicar](https://ui.shadcn.com). A continuación, publique el componente utilizando `npx`:
 
 ```shell
 npx shadcn@latest add switch
 ```
 
-In this example, the command will publish the Switch component to `resources/js/components/ui/switch.tsx`. Once the component has been published, you can use it in any of your pages:
+En este ejemplo, el comando publicará el componente Switch en `resources/js/components/ui/switch.tsx`. Una vez que el componente se haya publicado, puede utilizarlo en cualquiera de sus páginas:
 
 ```jsx
 import { Switch } from "@/components/ui/switch"
@@ -138,9 +138,9 @@ export default MyPage;
 ```
 
 <a name="react-available-layouts"></a>
-#### Available Layouts
+#### Diseños disponibles
 
-The React starter kit includes two different primary layouts for you to choose from: a "sidebar" layout and a "header" layout. The sidebar layout is the default, but you can switch to the header layout by modifying the layout that is imported at the top of your application's `resources/js/layouts/app-layout.tsx` file:
+El kit de inicio de React incluye dos diseños principales diferentes para elegir: un diseño «sidebar» y un diseño «header». El diseño «sidebar» es el predeterminado, pero puede cambiar al diseño «header» modificando el diseño que se importa en la parte superior del archivo `resources/js/layouts/app-layout.tsx` de su aplicación:
 
 ```js
 import AppLayoutTemplate from '@/layouts/app/app-sidebar-layout'; // [tl! remove]
@@ -148,9 +148,9 @@ import AppLayoutTemplate from '@/layouts/app/app-header-layout'; // [tl! add]
 ```
 
 <a name="react-sidebar-variants"></a>
-#### Sidebar Variants
+#### Variantes de la barra lateral
 
-The sidebar layout includes three different variants: the default sidebar variant, the "inset" variant, and the "floating" variant. You may choose the variant you like best by modifying the `resources/js/components/app-sidebar.tsx` component:
+El diseño de la barra lateral incluye tres variantes diferentes: la variante predeterminada de la barra lateral, la variante «inset» y la variante «floating». Puede elegir la variante que más le guste modificando el componente `resources/js/components/app-sidebar.tsx`:
 
 ```text
 <Sidebar collapsible="icon" variant="sidebar"> [tl! remove]
@@ -158,11 +158,11 @@ The sidebar layout includes three different variants: the default sidebar varian
 ```
 
 <a name="react-authentication-page-layout-variants"></a>
-#### Authentication Page Layout Variants
+#### Variantes de diseño de las páginas de autenticación
 
-The authentication pages included with the React starter kit, such as the login page and registration page, also offer three different layout variants: "simple", "card", and "split".
+Las páginas de autenticación incluidas en el kit de inicio de React, como la página de inicio de sesión y la página de registro, también ofrecen tres variantes de diseño diferentes: «simple», «card» y «split».
 
-To change your authentication layout, modify the layout that is imported at the top of your application's `resources/js/layouts/auth-layout.tsx` file:
+Para cambiar su diseño de autenticación, modifique el diseño que se importa en la parte superior del archivo `resources/js/layouts/auth-layout.tsx` de su aplicación:
 
 ```js
 import AuthLayoutTemplate from '@/layouts/auth/auth-simple-layout'; // [tl! remove]
@@ -172,9 +172,9 @@ import AuthLayoutTemplate from '@/layouts/auth/auth-split-layout'; // [tl! add]
 <a name="svelte-customization"></a>
 ### Svelte
 
-Our Svelte starter kit is built with Inertia 3, Svelte 5, Tailwind, and [shadcn-svelte](https://www.shadcn-svelte.com/). As with all of our starter kits, all of the backend and frontend code exists within your application to allow for full customization.
+Nuestro kit de inicio de Svelte está construido con Inertia 3, Svelte 5, Tailwind y [shadcn-svelte](https://www.shadcn-svelte.com/). Como ocurre con todos nuestros kits de inicio, todo el código del backend y del frontend existe dentro de su aplicación para permitir una personalización completa.
 
-The majority of the frontend code is located in the `resources/js` directory. You are free to modify any of the code to customize the appearance and behavior of your application:
+La mayor parte del código del frontend se encuentra en el directorio `resources/js`. Puede modificar cualquier parte del código para personalizar la apariencia y el comportamiento de su aplicación:
 
 ```text
 resources/js/
@@ -185,13 +185,13 @@ resources/js/
 └── types/         # TypeScript definitions
 ```
 
-To publish additional shadcn-svelte components, first [find the component you want to publish](https://www.shadcn-svelte.com). Then, publish the component using `npx`:
+Para publicar componentes adicionales de shadcn-svelte, primero [busque el componente que desea publicar](https://www.shadcn-svelte.com). A continuación, publique el componente utilizando `npx`:
 
 ```shell
 npx shadcn-svelte@latest add switch
 ```
 
-In this example, the command will publish the Switch component to `resources/js/components/ui/switch/switch.svelte`. Once the component has been published, you can use it in any of your pages:
+En este ejemplo, el comando publicará el componente Switch en `resources/js/components/ui/switch/switch.svelte`. Una vez que el componente se haya publicado, puede utilizarlo en cualquiera de sus páginas:
 
 ```svelte
 <script lang="ts">
@@ -204,9 +204,9 @@ In this example, the command will publish the Switch component to `resources/js/
 ```
 
 <a name="svelte-available-layouts"></a>
-#### Available Layouts
+#### Diseños disponibles
 
-The Svelte starter kit includes two different primary layouts for you to choose from: a "sidebar" layout and a "header" layout. The sidebar layout is the default, but you can switch to the header layout by modifying the layout that is imported at the top of your application's `resources/js/layouts/AppLayout.svelte` file:
+El kit de inicio de Svelte incluye dos diseños principales diferentes para elegir: un diseño «sidebar» y un diseño «header». El diseño «sidebar» es el predeterminado, pero puede cambiar al diseño «header» modificando el diseño que se importa en la parte superior del archivo `resources/js/layouts/AppLayout.svelte` de su aplicación:
 
 ```js
 import AppLayout from '@/layouts/app/AppSidebarLayout.svelte'; // [tl! remove]
@@ -214,9 +214,9 @@ import AppLayout from '@/layouts/app/AppHeaderLayout.svelte'; // [tl! add]
 ```
 
 <a name="svelte-sidebar-variants"></a>
-#### Sidebar Variants
+#### Variantes de la barra lateral
 
-The sidebar layout includes three different variants: the default sidebar variant, the "inset" variant, and the "floating" variant. You may choose the variant you like best by modifying the `resources/js/components/AppSidebar.svelte` component:
+El diseño de la barra lateral incluye tres variantes diferentes: la variante predeterminada de la barra lateral, la variante «inset» y la variante «floating». Puede elegir la variante que más le guste modificando el componente `resources/js/components/AppSidebar.svelte`:
 
 ```text
 <Sidebar collapsible="icon" variant="sidebar"> [tl! remove]
@@ -224,11 +224,11 @@ The sidebar layout includes three different variants: the default sidebar varian
 ```
 
 <a name="svelte-authentication-page-layout-variants"></a>
-#### Authentication Page Layout Variants
+#### Variantes de diseño de las páginas de autenticación
 
-The authentication pages included with the Svelte starter kit, such as the login page and registration page, also offer three different layout variants: "simple", "card", and "split".
+Las páginas de autenticación incluidas en el kit de inicio de Svelte, como la página de inicio de sesión y la página de registro, también ofrecen tres variantes de diseño diferentes: «simple», «card» y «split».
 
-To change your authentication layout, modify the layout that is imported at the top of your application's `resources/js/layouts/AuthLayout.svelte` file:
+Para cambiar su diseño de autenticación, modifique el diseño que se importa en la parte superior del archivo `resources/js/layouts/AuthLayout.svelte` de su aplicación:
 
 ```js
 import AuthLayout from '@/layouts/auth/AuthSimpleLayout.svelte'; // [tl! remove]
@@ -238,9 +238,9 @@ import AuthLayout from '@/layouts/auth/AuthSplitLayout.svelte'; // [tl! add]
 <a name="vue-customization"></a>
 ### Vue
 
-Our Vue starter kit is built with Inertia 3, Vue 3 Composition API, Tailwind, and [shadcn-vue](https://www.shadcn-vue.com/). As with all of our starter kits, all of the backend and frontend code exists within your application to allow for full customization.
+Nuestro kit de inicio de Vue está construido con Inertia 3, la API Composition de Vue 3, Tailwind y [shadcn-vue](https://www.shadcn-vue.com/). Como ocurre con todos nuestros kits de inicio, todo el código del backend y del frontend existe dentro de su aplicación para permitir una personalización completa.
 
-The majority of the frontend code is located in the `resources/js` directory. You are free to modify any of the code to customize the appearance and behavior of your application:
+La mayor parte del código del frontend se encuentra en el directorio `resources/js`. Puede modificar cualquier parte del código para personalizar la apariencia y el comportamiento de su aplicación:
 
 ```text
 resources/js/
@@ -252,13 +252,13 @@ resources/js/
 └── types/         # TypeScript definitions
 ```
 
-To publish additional shadcn-vue components, first [find the component you want to publish](https://www.shadcn-vue.com). Then, publish the component using `npx`:
+Para publicar componentes adicionales de shadcn-vue, primero [busque el componente que desea publicar](https://www.shadcn-vue.com). A continuación, publique el componente utilizando `npx`:
 
 ```shell
 npx shadcn-vue@latest add switch
 ```
 
-In this example, the command will publish the Switch component to `resources/js/components/ui/Switch.vue`. Once the component has been published, you can use it in any of your pages:
+En este ejemplo, el comando publicará el componente Switch en `resources/js/components/ui/Switch.vue`. Una vez que el componente se haya publicado, puede utilizarlo en cualquiera de sus páginas:
 
 ```vue
 <script setup lang="ts">
@@ -273,9 +273,9 @@ import { Switch } from '@/components/ui/switch'
 ```
 
 <a name="vue-available-layouts"></a>
-#### Available Layouts
+#### Diseños disponibles
 
-The Vue starter kit includes two different primary layouts for you to choose from: a "sidebar" layout and a "header" layout. The sidebar layout is the default, but you can switch to the header layout by modifying the layout that is imported at the top of your application's `resources/js/layouts/AppLayout.vue` file:
+El kit de inicio de Vue incluye dos diseños principales diferentes para elegir: un diseño «sidebar» y un diseño «header». El diseño «sidebar» es el predeterminado, pero puede cambiar al diseño «header» modificando el diseño que se importa en la parte superior del archivo `resources/js/layouts/AppLayout.vue` de su aplicación:
 
 ```js
 import AppLayout from '@/layouts/app/AppSidebarLayout.vue'; // [tl! remove]
@@ -283,9 +283,9 @@ import AppLayout from '@/layouts/app/AppHeaderLayout.vue'; // [tl! add]
 ```
 
 <a name="vue-sidebar-variants"></a>
-#### Sidebar Variants
+#### Variantes de la barra lateral
 
-The sidebar layout includes three different variants: the default sidebar variant, the "inset" variant, and the "floating" variant. You may choose the variant you like best by modifying the `resources/js/components/AppSidebar.vue` component:
+El diseño de la barra lateral incluye tres variantes diferentes: la variante predeterminada de la barra lateral, la variante «inset» y la variante «floating». Puede elegir la variante que más le guste modificando el componente `resources/js/components/AppSidebar.vue`:
 
 ```text
 <Sidebar collapsible="icon" variant="sidebar"> [tl! remove]
@@ -293,11 +293,11 @@ The sidebar layout includes three different variants: the default sidebar varian
 ```
 
 <a name="vue-authentication-page-layout-variants"></a>
-#### Authentication Page Layout Variants
+#### Variantes de diseño de las páginas de autenticación
 
-The authentication pages included with the Vue starter kit, such as the login page and registration page, also offer three different layout variants: "simple", "card", and "split".
+Las páginas de autenticación incluidas en el kit de inicio de Vue, como la página de inicio de sesión y la página de registro, también ofrecen tres variantes de diseño diferentes: «simple», «card» y «split».
 
-To change your authentication layout, modify the layout that is imported at the top of your application's `resources/js/layouts/AuthLayout.vue` file:
+Para cambiar su diseño de autenticación, modifique el diseño que se importa en la parte superior del archivo `resources/js/layouts/AuthLayout.vue` de su aplicación:
 
 ```js
 import AuthLayout from '@/layouts/auth/AuthSimpleLayout.vue'; // [tl! remove]
@@ -307,9 +307,9 @@ import AuthLayout from '@/layouts/auth/AuthSplitLayout.vue'; // [tl! add]
 <a name="livewire-customization"></a>
 ### Livewire
 
-Our Livewire starter kit is built with Livewire 4, Tailwind, and [Flux UI](https://fluxui.dev/). As with all of our starter kits, all of the backend and frontend code exists within your application to allow for full customization.
+Nuestro kit de inicio de Livewire está construido con Livewire 4, Tailwind y [Flux UI](https://fluxui.dev/). Como ocurre con todos nuestros kits de inicio, todo el código del backend y del frontend existe dentro de su aplicación para permitir una personalización completa.
 
-The majority of the frontend code is located in the `resources/views` directory. You are free to modify any of the code to customize the appearance and behavior of your application:
+La mayor parte del código del frontend se encuentra en el directorio `resources/views`. Puede modificar cualquier parte del código para personalizar la apariencia y el comportamiento de su aplicación:
 
 ```text
 resources/views
@@ -323,9 +323,9 @@ resources/views
 ```
 
 <a name="livewire-available-layouts"></a>
-#### Available Layouts
+#### Diseños disponibles
 
-The Livewire starter kit includes two different primary layouts for you to choose from: a "sidebar" layout and a "header" layout. The sidebar layout is the default, but you can switch to the header layout by modifying the layout that is used by your application's `resources/views/layouts/app.blade.php` file. In addition, you should add the `container` attribute to the main Flux component:
+El kit de inicio de Livewire incluye dos diseños principales diferentes para elegir: un diseño «sidebar» y un diseño «header». El diseño «sidebar» es el predeterminado, pero puede cambiar al diseño «header» modificando el diseño que utiliza el archivo `resources/views/layouts/app.blade.php` de su aplicación. Además, debe agregar el atributo `container` al componente principal de Flux:
 
 ```blade
 <x-layouts::app.header>
@@ -336,11 +336,11 @@ The Livewire starter kit includes two different primary layouts for you to choos
 ```
 
 <a name="livewire-authentication-page-layout-variants"></a>
-#### Authentication Page Layout Variants
+#### Variantes de diseño de las páginas de autenticación
 
-The authentication pages included with the Livewire starter kit, such as the login page and registration page, also offer three different layout variants: "simple", "card", and "split".
+Las páginas de autenticación incluidas en el kit de inicio de Livewire, como la página de inicio de sesión y la página de registro, también ofrecen tres variantes de diseño diferentes: «simple», «card» y «split».
 
-To change your authentication layout, modify the layout that is used by your application's `resources/views/layouts/auth.blade.php` file:
+Para cambiar su diseño de autenticación, modifique el diseño que utiliza el archivo `resources/views/layouts/auth.blade.php` de su aplicación:
 
 ```blade
 <x-layouts::auth.split>
@@ -349,41 +349,41 @@ To change your authentication layout, modify the layout that is used by your app
 ```
 
 <a name="authentication"></a>
-## Authentication
+## Autenticación
 
-All starter kits use [Laravel Fortify](/docs/{{version}}/fortify) to handle authentication. Fortify provides routes, controllers, and logic for login, registration, password reset, email verification, and more.
+Todos los kits de inicio utilizan [Laravel Fortify](/docs/{{version}}/fortify) para gestionar la autenticación. Fortify proporciona las rutas, los controladores y la lógica necesarios para el inicio de sesión, el registro, el restablecimiento de contraseña, la verificación del correo electrónico y más.
 
-Fortify automatically registers the following authentication routes based on the features that are enabled in your application's `config/fortify.php` configuration file:
+Fortify registra automáticamente las siguientes rutas de autenticación según las funciones que estén habilitadas en el archivo de configuración `config/fortify.php` de su aplicación:
 
 <div class="overflow-auto">
 
-| Route                              | Method | Description                         |
+| Ruta | Método | Descripción |
 | ---------------------------------- | ------ | ----------------------------------- |
-| `/login`                           | `GET`    | Display login form                  |
-| `/login`                           | `POST`   | Authenticate user                   |
-| `/logout`                          | `POST`   | Log user out                        |
-| `/register`                        | `GET`    | Display registration form           |
-| `/register`                        | `POST`   | Create new user                     |
-| `/forgot-password`                 | `GET`    | Display password reset request form |
-| `/forgot-password`                 | `POST`   | Send password reset link            |
-| `/reset-password/{token}`          | `GET`    | Display password reset form         |
-| `/reset-password`                  | `POST`   | Update password                     |
-| `/email/verify`                    | `GET`    | Display email verification notice   |
-| `/email/verify/{id}/{hash}`        | `GET`    | Verify email address                |
-| `/email/verification-notification` | `POST`   | Resend verification email           |
-| `/user/confirm-password`           | `GET`    | Display password confirmation form  |
-| `/user/confirm-password`           | `POST`   | Confirm password                    |
-| `/two-factor-challenge`            | `GET`    | Display 2FA challenge form          |
-| `/two-factor-challenge`            | `POST`   | Verify 2FA code                     |
+| `/login` | `GET` | Mostrar el formulario de inicio de sesión |
+| `/login` | `POST` | Autenticar al usuario |
+| `/logout` | `POST` | Cerrar la sesión del usuario |
+| `/register` | `GET` | Mostrar el formulario de registro |
+| `/register` | `POST` | Crear un nuevo usuario |
+| `/forgot-password` | `GET` | Mostrar el formulario de solicitud de restablecimiento de contraseña |
+| `/forgot-password` | `POST` | Enviar el enlace de restablecimiento de contraseña |
+| `/reset-password/{token}` | `GET` | Mostrar el formulario de restablecimiento de contraseña |
+| `/reset-password` | `POST` | Actualizar la contraseña |
+| `/email/verify` | `GET` | Mostrar el aviso de verificación del correo electrónico |
+| `/email/verify/{id}/{hash}` | `GET` | Verificar la dirección de correo electrónico |
+| `/email/verification-notification` | `POST` | Reenviar el correo electrónico de verificación |
+| `/user/confirm-password` | `GET` | Mostrar el formulario de confirmación de la contraseña |
+| `/user/confirm-password` | `POST` | Confirmar la contraseña |
+| `/two-factor-challenge` | `GET` | Mostrar el formulario de desafío 2FA |
+| `/two-factor-challenge` | `POST` | Verificar el código 2FA |
 
 </div>
 
-The `php artisan route:list` Artisan command can be used to display all of the routes in your application.
+El comando Artisan `php artisan route:list` se puede utilizar para mostrar todas las rutas de su aplicación.
 
 <a name="enabling-and-disabling-features"></a>
-### Enabling and Disabling Features
+### Habilitación y deshabilitación de funciones
 
-You can control which Fortify features are enabled in your application's `config/fortify.php` configuration file:
+Puede controlar qué funciones de Fortify están habilitadas en el archivo de configuración `config/fortify.php` de su aplicación:
 
 ```php
 use Laravel\Fortify\Features;
@@ -399,26 +399,26 @@ use Laravel\Fortify\Features;
 ],
 ```
 
-To disable a feature, comment out or remove that feature entry from the `features` array. For example, remove `Features::registration()` to disable public registration.
+Para deshabilitar una función, comente o elimine esa entrada de la función del arreglo `features`. Por ejemplo, elimine `Features::registration()` para deshabilitar el registro público.
 
-When using the [React](#react), [Svelte](#svelte) or [Vue](#vue) starter kits, you will also need to remove any references to the disabled feature's routes in your frontend code. For example, if you disable email verification, you should remove the imports and references to the `verification` routes in your React, Svelte, or Vue components. This is necessary because these starter kits use Wayfinder for type-safe routing, which generates route definitions at build time. If you reference routes that no longer exist, your application will fail to build.
+Cuando utilice los kits de inicio de [React](#react), [Svelte](#svelte) o [Vue](#vue), también deberá eliminar cualquier referencia a las rutas de la función deshabilitada en el código de su frontend. Por ejemplo, si deshabilita la verificación del correo electrónico, deberá eliminar las importaciones y las referencias a las rutas `verification` en sus componentes de React, Svelte o Vue. Esto es necesario porque estos kits de inicio utilizan Wayfinder para el enrutamiento seguro en cuanto a tipos, que genera las definiciones de rutas en tiempo de compilación. Si hace referencia a rutas que ya no existen, su aplicación no podrá compilarse.
 
 <a name="customizing-actions"></a>
-### Customizing User Creation and Password Reset
+### Personalización de la creación de usuarios y el restablecimiento de contraseña
 
-When a user registers or resets their password, Fortify invokes action classes located in your application's `app/Actions/Fortify` directory:
+Cuando un usuario se registra o restablece su contraseña, Fortify invoca las clases de acción ubicadas en el directorio `app/Actions/Fortify` de su aplicación:
 
 <div class="overflow-auto">
 
-| File                          | Description                           |
+| Archivo | Descripción |
 | ----------------------------- | ------------------------------------- |
-| `CreateNewUser.php`           | Validates and creates new users       |
-| `ResetUserPassword.php`       | Validates and updates user passwords  |
-| `PasswordValidationRules.php` | Defines password validation rules     |
+| `CreateNewUser.php` | Valida y crea nuevos usuarios |
+| `ResetUserPassword.php` | Valida y actualiza las contraseñas de los usuarios |
+| `PasswordValidationRules.php` | Define las reglas de validación de contraseñas |
 
 </div>
 
-For example, to customize your application's registration logic, you should edit the `CreateNewUser` action:
+Por ejemplo, para personalizar la lógica de registro de su aplicación, debe editar la acción `CreateNewUser`:
 
 ```php
 public function create(array $input): User
@@ -440,16 +440,16 @@ public function create(array $input): User
 ```
 
 <a name="two-factor-authentication"></a>
-### Two-Factor Authentication
+### Autenticación en dos factores
 
-Starter kits include built-in two-factor authentication (2FA), allowing users to secure their accounts using any TOTP-compatible authenticator app. 2FA is enabled by default via `Features::twoFactorAuthentication()` in your application's `config/fortify.php` configuration file.
+Los kits de inicio incluyen autenticación en dos factores (2FA) integrada, lo que permite a los usuarios proteger sus cuentas utilizando cualquier aplicación autenticadora compatible con TOTP. La autenticación en dos factores está habilitada de forma predeterminada mediante `Features::twoFactorAuthentication()` en el archivo de configuración `config/fortify.php` de su aplicación.
 
-The `confirm` option requires users to verify a code before 2FA is fully enabled, while `confirmPassword` requires password confirmation before enabling or disabling 2FA. For more details, see [Fortify's two-factor authentication documentation](/docs/{{version}}/fortify#two-factor-authentication).
+La opción `confirm` requiere que los usuarios verifiquen un código antes de que la autenticación en dos factores esté completamente habilitada, mientras que `confirmPassword` requiere la confirmación de la contraseña antes de habilitar o deshabilitar la autenticación en dos factores. Para obtener más información, consulte la [documentación sobre la autenticación en dos factores de Fortify](/docs/{{version}}/fortify#two-factor-authentication).
 
 <a name="rate-limiting"></a>
-### Rate Limiting
+### Limitación de tasa
 
-Rate limiting prevents brute-forcing and repeated login attempts from overwhelming your authentication endpoints. You can customize Fortify's rate limiting behavior in your application's `FortifyServiceProvider`:
+La limitación de tasa evita que los ataques de fuerza bruta y los intentos repetidos de inicio de sesión saturen sus endpoints de autenticación. Puede personalizar el comportamiento de limitación de tasa de Fortify en el `FortifyServiceProvider` de su aplicación:
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;
@@ -461,38 +461,38 @@ RateLimiter::for('login', function ($request) {
 ```
 
 <a name="teams"></a>
-## Teams
+## Equipos
 
-The React, Svelte, Vue, and Livewire starter kits may also be generated with team support. When the teams feature is enabled, each user belongs to one or more teams and has a current team. During registration, new users are automatically given a personal team. The starter kits also include team management screens for creating teams, switching between teams, inviting members, and updating team details.
+Los kits de inicio de React, Svelte, Vue y Livewire también se pueden generar con soporte para equipos. Cuando la función de equipos está habilitada, cada usuario pertenece a uno o más equipos y tiene un equipo actual. Durante el registro, los nuevos usuarios reciben automáticamente un equipo personal. Los kits de inicio también incluyen pantallas de gestión de equipos para crear equipos, cambiar entre equipos, invitar a miembros y actualizar los detalles del equipo.
 
-When a route is scoped to the current team, the current team's slug is included in the URL. For example, the dashboard route becomes `/{current_team}/dashboard`, while team management pages use routes such as `settings/teams/{team}`. When using the `{current_team}` and `{team}` route parameters, the starter kits automatically ensure that the authenticated user belongs to the requested team before allowing access to the route.
+Cuando una ruta está delimitada al equipo actual, el slug del equipo actual se incluye en la URL. Por ejemplo, la ruta del panel se convierte en `/{current_team}/dashboard`, mientras que las páginas de gestión de equipos utilizan rutas como `settings/teams/{team}`. Cuando se utilizan los parámetros de ruta `{current_team}` y `{team}`, los kits de inicio se aseguran automáticamente de que el usuario autenticado pertenece al equipo solicitado antes de permitir el acceso a la ruta.
 
-To make generating team-aware URLs more convenient, the starter kits register URL defaults for the authenticated user's current team. This allows calls to helpers such as `route('dashboard')` to automatically include the current team's slug. When a user signs in, registers, or switches teams, the starter kits update the current team and refresh these URL defaults so generated links continue to use the correct team context.
+Para que la generación de URL con conocimiento del equipo sea más cómoda, los kits de inicio registran valores predeterminados de URL para el equipo actual del usuario autenticado. Esto permite que las llamadas a funciones auxiliares como `route('dashboard')` incluyan automáticamente el slug del equipo actual. Cuando un usuario inicia sesión, se registra o cambia de equipo, los kits de inicio actualizan el equipo actual y refrescan estos valores predeterminados de URL para que los enlaces generados sigan utilizando el contexto de equipo correcto.
 
-When creating or renaming a team, the starter kits also prevent users from choosing reserved names that could produce unsafe or conflicting route segments. For example, names that would collide with route prefixes such as `settings`, `login`, or `dashboard` may not be used.
+Al crear o renombrar un equipo, los kits de inicio también impiden que los usuarios elijan nombres reservados que podrían producir segmentos de ruta inseguros o en conflicto. Por ejemplo, no se pueden utilizar nombres que entren en conflicto con prefijos de ruta como `settings`, `login` o `dashboard`.
 
 <a name="workos"></a>
-## WorkOS AuthKit Authentication
+## Autenticación con WorkOS AuthKit
 
-By default, the React, Svelte, Vue, and Livewire starter kits all utilize Laravel's built-in authentication system to offer login, registration, password reset, email verification, and more. In addition, we also offer a [WorkOS AuthKit](https://authkit.com) powered variant of each starter kit that offers:
+De forma predeterminada, los kits de inicio de React, Svelte, Vue y Livewire utilizan el sistema de autenticación integrado de Laravel para ofrecer inicio de sesión, registro, restablecimiento de contraseña, verificación del correo electrónico y más. Además, también ofrecemos una variante de cada kit de inicio con tecnología de [WorkOS AuthKit](https://authkit.com) que ofrece:
 
 <div class="content-list" markdown="1">
 
-- Social authentication (Google, Microsoft, GitHub, and Apple)
-- Passkey authentication
-- Email based "Magic Auth"
+- Autenticación social (Google, Microsoft, GitHub y Apple)
+- Autenticación con claves de acceso
+- «Magic Auth» por correo electrónico
 - SSO
 
 </div>
 
-Using WorkOS as your authentication provider [requires a WorkOS account](https://workos.com). WorkOS offers free authentication for applications up to 1 million monthly active users.
+Al utilizar WorkOS como proveedor de autenticación, [se requiere una cuenta de WorkOS](https://workos.com). WorkOS ofrece autenticación gratuita para aplicaciones con hasta 1 millón de usuarios activos mensuales.
 
-To use WorkOS AuthKit as your application's authentication provider, select the WorkOS option when creating your new starter kit powered application via `laravel new`.
+Para utilizar WorkOS AuthKit como proveedor de autenticación de su aplicación, seleccione la opción de WorkOS al crear su nueva aplicación con tecnología de kit de inicio mediante `laravel new`.
 
 <a name="configuring-your-workos-starter-kit"></a>
-### Configuring Your WorkOS Starter Kit
+### Configuración de su kit de inicio de WorkOS
 
-After creating a new application using a WorkOS powered starter kit, you should set the `WORKOS_CLIENT_ID`, `WORKOS_API_KEY`, and `WORKOS_REDIRECT_URL` environment variables in your application's `.env` file. These variables should match the values provided to you in the WorkOS dashboard for your application:
+Después de crear una nueva aplicación con un kit de inicio con tecnología de WorkOS, debe establecer las variables de entorno `WORKOS_CLIENT_ID`, `WORKOS_API_KEY` y `WORKOS_REDIRECT_URL` en el archivo `.env` de su aplicación. Estas variables deben coincidir con los valores proporcionados en el panel de WorkOS para su aplicación:
 
 ```ini
 WORKOS_CLIENT_ID=your-client-id
@@ -500,59 +500,59 @@ WORKOS_API_KEY=your-api-key
 WORKOS_REDIRECT_URL="${APP_URL}/authenticate"
 ```
 
-Additionally, you should configure the application homepage URL in your WorkOS dashboard. This URL is where users will be redirected after they log out of your application.
+Además, debe configurar la URL de la página de inicio de la aplicación en su panel de WorkOS. Esta URL es a la que se redirigirá a los usuarios después de cerrar sesión en su aplicación.
 
 <a name="configuring-authkit-authentication-methods"></a>
-#### Configuring AuthKit Authentication Methods
+#### Configuración de los métodos de autenticación de AuthKit
 
-When using a WorkOS powered starter kit, we recommend that you disable "Email + Password" authentication within your application's WorkOS AuthKit configuration settings, allowing users to only authenticate via social authentication providers, passkeys, "Magic Auth", and SSO. This allows your application to totally avoid handling user passwords.
+Cuando utilice un kit de inicio con tecnología de WorkOS, le recomendamos que deshabilite la autenticación con «Email + Password» en la configuración de WorkOS AuthKit de su aplicación, permitiendo que los usuarios se autentiquen únicamente mediante proveedores de autenticación social, claves de acceso, «Magic Auth» y SSO. Esto permite que su aplicación evite por completo gestionar las contraseñas de los usuarios.
 
 <a name="configuring-authkit-session-timeouts"></a>
-#### Configuring AuthKit Session Timeouts
+#### Configuración de los tiempos de espera de la sesión en AuthKit
 
-In addition, we recommend that you configure your WorkOS AuthKit session inactivity timeout to match your Laravel application's configured session timeout threshold, which is typically two hours.
+Además, le recomendamos que configure el tiempo de espera por inactividad de la sesión de WorkOS AuthKit para que coincida con el umbral de tiempo de espera de la sesión configurado en su aplicación de Laravel, que suele ser de dos horas.
 
 <a name="inertia-ssr"></a>
 ### Inertia SSR
 
-The React, Svelte, and Vue starter kits are compatible with Inertia's [server-side rendering](https://inertiajs.com/server-side-rendering) capabilities. To build an Inertia SSR compatible bundle for your application, run the `build:ssr` command:
+Los kits de inicio de React, Svelte y Vue son compatibles con las capacidades de [renderización del lado del servidor](https://inertiajs.com/server-side-rendering) de Inertia. Para compilar un paquete compatible con Inertia SSR para su aplicación, ejecute el comando `build:ssr`:
 
 ```shell
 npm run build:ssr
 ```
 
-For convenience, a `composer dev:ssr` command is also available. This command will start the Laravel development server and Inertia SSR server after building an SSR compatible bundle for your application, allowing you to test your application locally using Inertia's server-side rendering engine:
+Por conveniencia, también está disponible un comando `composer dev:ssr`. Este comando iniciará el servidor de desarrollo de Laravel y el servidor Inertia SSR después de compilar un paquete compatible con SSR para su aplicación, lo que le permitirá probar su aplicación localmente utilizando el motor de renderización del lado del servidor de Inertia:
 
 ```shell
 composer dev:ssr
 ```
 
 <a name="community-maintained-starter-kits"></a>
-### Community Maintained Starter Kits
+### Kits de inicio mantenidos por la comunidad
 
-When creating a new Laravel application using the Laravel installer, you may provide any community maintained starter kit available on Packagist to the `--using` flag:
+Al crear una nueva aplicación de Laravel utilizando el instalador de Laravel, puede proporcionar cualquier kit de inicio mantenido por la comunidad disponible en Packagist a la opción `--using`:
 
 ```shell
 laravel new my-app --using=example/starter-kit
 ```
 
 <a name="creating-starter-kits"></a>
-#### Creating Starter Kits
+#### Creación de kits de inicio
 
-To ensure your starter kit is available to others, you will need to publish it to [Packagist](https://packagist.org). Your starter kit should define its required environment variables in its `.env.example` file, and any necessary post-installation commands should be listed in the `post-create-project-cmd` array of the starter kit's `composer.json` file.
+Para asegurarse de que su kit de inicio esté disponible para otros, deberá publicarlo en [Packagist](https://packagist.org). Su kit de inicio debe definir sus variables de entorno requeridas en su archivo `.env.example`, y cualquier comando necesario posterior a la instalación debe aparecer en el arreglo `post-create-project-cmd` del archivo `composer.json` de su kit de inicio.
 
 <a name="faqs"></a>
-### Frequently Asked Questions
+### Preguntas frecuentes
 
 <a name="faq-upgrade"></a>
-#### How do I upgrade?
+#### ¿Cómo actualizo?
 
-Every starter kit gives you a solid starting point for your next application. With full ownership of the code, you can tweak, customize, and build your application exactly as you envision. However, there is no need to update the starter kit itself.
+Cada kit de inicio le ofrece un sólido punto de partida para su próxima aplicación. Con la propiedad total del código, puede ajustar, personalizar y construir su aplicación exactamente como la imagina. Sin embargo, no es necesario actualizar el propio kit de inicio.
 
 <a name="faq-enable-email-verification"></a>
-#### How do I enable email verification?
+#### ¿Cómo habilito la verificación del correo electrónico?
 
-Email verification can be added by uncommenting the `MustVerifyEmail` import in your `App/Models/User.php` model and ensuring the model implements the `MustVerifyEmail` interface:
+La verificación del correo electrónico se puede agregar descomentando la importación de `MustVerifyEmail` en el modelo `App/Models/User.php` de su aplicación y asegurándose de que el modelo implemente la interfaz `MustVerifyEmail`:
 
 ```php
 <?php
@@ -568,7 +568,7 @@ class User extends Authenticatable implements MustVerifyEmail
 }
 ```
 
-After registration, users will receive a verification email. To restrict access to certain routes until the user's email address is verified, add the `verified` middleware to the routes:
+Después del registro, los usuarios recibirán un correo electrónico de verificación. Para restringir el acceso a determinadas rutas hasta que se verifique la dirección de correo electrónico del usuario, agregue el middleware `verified` a las rutas:
 
 ```php
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -579,15 +579,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
 ```
 
 > [!NOTE]
-> Email verification is not required when using the [WorkOS](#workos) variant of the starter kits.
+> La verificación del correo electrónico no es obligatoria cuando se utiliza la variante de [WorkOS](#workos) de los kits de inicio.
 
 <a name="faq-modify-email-template"></a>
-#### How do I modify the default email template?
+#### ¿Cómo modifico la plantilla de correo electrónico predeterminada?
 
-You may want to customize the default email template to better align with your application's branding. To modify this template, you should publish the email views to your application with the following command:
+Puede que desee personalizar la plantilla de correo electrónico predeterminada para alinearla mejor con la marca de su aplicación. Para modificar esta plantilla, debe publicar las vistas de correo electrónico en su aplicación con el siguiente comando:
 
 ```shell
 php artisan vendor:publish --tag=laravel-mail
 ```
 
-This will generate several files in `resources/views/vendor/mail`. You can modify any of these files as well as the `resources/views/vendor/mail/themes/default.css` file to change the look and appearance of the default email template.
+Esto generará varios archivos en `resources/views/vendor/mail`. Puede modificar cualquiera de estos archivos, así como el archivo `resources/views/vendor/mail/themes/default.css`, para cambiar el aspecto de la plantilla de correo electrónico predeterminada.
