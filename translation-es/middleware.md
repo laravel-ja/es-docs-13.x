@@ -1,33 +1,33 @@
 # Middleware
 
-- [Introduction](#introduction)
-- [Defining Middleware](#defining-middleware)
-- [Registering Middleware](#registering-middleware)
-    - [Global Middleware](#global-middleware)
-    - [Assigning Middleware to Routes](#assigning-middleware-to-routes)
-    - [Middleware Groups](#middleware-groups)
-    - [Middleware Aliases](#middleware-aliases)
-    - [Sorting Middleware](#sorting-middleware)
-- [Middleware Parameters](#middleware-parameters)
-- [Terminable Middleware](#terminable-middleware)
+- [Introducción](#introduction)
+- [Definición de middleware](#defining-middleware)
+- [Registro de middleware](#registering-middleware)
+    - [Middleware global](#global-middleware)
+    - [Asignación de middleware a rutas](#assigning-middleware-to-routes)
+    - [Grupos de middleware](#middleware-groups)
+    - [Alias de middleware](#middleware-aliases)
+    - [Ordenamiento de middleware](#sorting-middleware)
+- [Parámetros de middleware](#middleware-parameters)
+- [Middleware terminable](#terminable-middleware)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Middleware provide a convenient mechanism for inspecting and filtering HTTP requests entering your application. For example, Laravel includes a middleware that verifies the user of your application is authenticated. If the user is not authenticated, the middleware will redirect the user to your application's login screen. However, if the user is authenticated, the middleware will allow the request to proceed further into the application.
+Los middleware proporcionan un mecanismo práctico para inspeccionar y filtrar las solicitudes HTTP que entran en tu aplicación. Por ejemplo, Laravel incluye un middleware que verifica que el usuario de tu aplicación esté autenticado. Si el usuario no está autenticado, el middleware lo redirigirá a la pantalla de inicio de sesión de tu aplicación. Sin embargo, si el usuario está autenticado, el middleware permitirá que la solicitud continúe avanzando dentro de la aplicación.
 
-Additional middleware can be written to perform a variety of tasks besides authentication. For example, a logging middleware might log all incoming requests to your application. A variety of middleware are included in Laravel, including middleware for authentication and CSRF protection; however, all user-defined middleware are typically located in your application's `app/Http/Middleware` directory.
+Se pueden escribir middleware adicionales para realizar diversas tareas además de la autenticación. Por ejemplo, un middleware de registro podría registrar todas las solicitudes entrantes de tu aplicación. Laravel incluye diversos middleware, incluidos middleware para la autenticación y la protección contra CSRF; sin embargo, todos los middleware definidos por el usuario suelen estar ubicados en el directorio `app/Http/Middleware` de tu aplicación.
 
 <a name="defining-middleware"></a>
-## Defining Middleware
+## Definición de middleware
 
-To create a new middleware, use the `make:middleware` Artisan command:
+Para crear un nuevo middleware, usa el comando de Artisan `make:middleware`:
 
 ```shell
 php artisan make:middleware EnsureTokenIsValid
 ```
 
-This command will place a new `EnsureTokenIsValid` class within your `app/Http/Middleware` directory. In this middleware, we will only allow access to the route if the supplied `token` input matches a specified value. Otherwise, we will redirect the users back to the `/home` URI:
+Este comando colocará una nueva clase `EnsureTokenIsValid` dentro del directorio `app/Http/Middleware` de tu aplicación. En este middleware, solo permitiremos el acceso a la ruta si la entrada `token` proporcionada coincide con un valor especificado. De lo contrario, redirigiremos a los usuarios de vuelta a la URI `/home`:
 
 ```php
 <?php
@@ -56,17 +56,17 @@ class EnsureTokenIsValid
 }
 ```
 
-As you can see, if the given `token` does not match our secret token, the middleware will return an HTTP redirect to the client; otherwise, the request will be passed further into the application. To pass the request deeper into the application (allowing the middleware to "pass"), you should call the `$next` callback with the `$request`.
+Como puedes ver, si el `token` dado no coincide con nuestro token secreto, el middleware devolverá una redirección HTTP al cliente; de lo contrario, la solicitud pasará más adentro de la aplicación. Para pasar la solicitud más profundamente en la aplicación (permitiendo que el middleware "pase"), debes llamar a la devolución de llamada `$next` con `$request`.
 
-It's best to envision middleware as a series of "layers" HTTP requests must pass through before they hit your application. Each layer can examine the request and even reject it entirely.
+Es mejor imaginar el middleware como una serie de "capas" por las que deben pasar las solicitudes HTTP antes de llegar a tu aplicación. Cada capa puede examinar la solicitud e incluso rechazarla por completo.
 
 > [!NOTE]
-> All middleware are resolved via the [service container](/docs/{{version}}/container), so you may type-hint any dependencies you need within a middleware's constructor.
+> Todos los middleware se resuelven a través del [contenedor de servicios](/docs/{{version}}/container), por lo que puedes indicar con tipos cualquier dependencia que necesites dentro del constructor de un middleware.
 
 <a name="middleware-and-responses"></a>
-#### Middleware and Responses
+#### Middleware y respuestas
 
-Of course, a middleware can perform tasks before or after passing the request deeper into the application. For example, the following middleware would perform some task **before** the request is handled by the application:
+Por supuesto, un middleware puede realizar tareas antes o después de pasar la solicitud más profundamente en la aplicación. Por ejemplo, el siguiente middleware realizaría alguna tarea **antes** de que la solicitud sea manejada por la aplicación:
 
 ```php
 <?php
@@ -88,7 +88,7 @@ class BeforeMiddleware
 }
 ```
 
-However, this middleware would perform its task **after** the request is handled by the application:
+Sin embargo, este middleware realizaría su tarea **después** de que la solicitud sea manejada por la aplicación:
 
 ```php
 <?php
@@ -113,12 +113,12 @@ class AfterMiddleware
 ```
 
 <a name="registering-middleware"></a>
-## Registering Middleware
+## Registro de middleware
 
 <a name="global-middleware"></a>
-### Global Middleware
+### Middleware global
 
-If you want a middleware to run during every HTTP request to your application, you may append it to the global middleware stack in your application's `bootstrap/app.php` file:
+Si quieres que un middleware se ejecute durante cada solicitud HTTP a tu aplicación, puedes agregarlo a la pila de middleware global en el archivo `bootstrap/app.php` de tu aplicación:
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -128,9 +128,9 @@ use App\Http\Middleware\EnsureTokenIsValid;
 })
 ```
 
-The `$middleware` object provided to the `withMiddleware` closure is an instance of `Illuminate\Foundation\Configuration\Middleware` and is responsible for managing the middleware assigned to your application's routes. The `append` method adds the middleware to the end of the list of global middleware. If you would like to add a middleware to the beginning of the list, you should use the `prepend` method.
+El objeto `$middleware` proporcionado a la clausura `withMiddleware` es una instancia de `Illuminate\Foundation\Configuration\Middleware` y es responsable de administrar el middleware asignado a las rutas de tu aplicación. El método `append` agrega el middleware al final de la lista de middleware global. Si quieres agregar un middleware al principio de la lista, debes usar el método `prepend`.
 
-If a middleware needs to run at a specific point in Laravel's default global middleware stack, you may use the `insertBefore` and `insertAfter` methods. Both methods accept the middleware already in the stack that you want to position against, followed by the middleware you want to insert:
+Si un middleware necesita ejecutarse en un punto específico de la pila de middleware global predeterminada de Laravel, puedes usar los métodos `insertBefore` e `insertAfter`. Ambos métodos aceptan el middleware que ya está en la pila con respecto al cual quieres posicionarlo, seguido del middleware que quieres insertar:
 
 ```php
 use App\Http\Middleware\SanitizeInput;
@@ -145,15 +145,15 @@ use Illuminate\Http\Middleware\TrustProxies;
 })
 ```
 
-You may also pass an array of middleware as the second argument to either method.
+También puedes pasar un arreglo de middleware como segundo argumento a cualquiera de los métodos.
 
 > [!WARNING]
-> If the middleware you are positioning against is not part of the global middleware stack, nothing will be inserted.
+> Si el middleware con respecto al cual estás posicionando no forma parte de la pila de middleware global, no se insertará nada.
 
 <a name="manually-managing-laravels-default-global-middleware"></a>
-#### Manually Managing Laravel's Default Global Middleware
+#### Administración manual del middleware global predeterminado de Laravel
 
-If you would like to manage Laravel's global middleware stack manually, you may provide Laravel's default stack of global middleware to the `use` method. Then, you may adjust the default middleware stack as necessary:
+Si quieres administrar manualmente la pila de middleware global de Laravel, puedes proporcionar la pila predeterminada de middleware global de Laravel al método `use`. Luego, puedes ajustar la pila de middleware predeterminada según sea necesario:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -172,9 +172,9 @@ If you would like to manage Laravel's global middleware stack manually, you may 
 ```
 
 <a name="assigning-middleware-to-routes"></a>
-### Assigning Middleware to Routes
+### Asignación de middleware a rutas
 
-If you would like to assign middleware to specific routes, you may invoke the `middleware` method when defining the route:
+Si quieres asignar middleware a rutas específicas, puedes invocar el método `middleware` al definir la ruta:
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -184,7 +184,7 @@ Route::get('/profile', function () {
 })->middleware(EnsureTokenIsValid::class);
 ```
 
-You may assign multiple middleware to the route by passing an array of middleware names to the `middleware` method:
+Puedes asignar varios middleware a la ruta pasando un arreglo de nombres de middleware al método `middleware`:
 
 ```php
 Route::get('/', function () {
@@ -193,9 +193,9 @@ Route::get('/', function () {
 ```
 
 <a name="excluding-middleware"></a>
-#### Excluding Middleware
+#### Exclusión de middleware
 
-When assigning middleware to a group of routes, you may occasionally need to prevent the middleware from being applied to an individual route within the group. You may accomplish this using the `withoutMiddleware` method:
+Al asignar middleware a un grupo de rutas, ocasionalmente puedes necesitar impedir que el middleware se aplique a una ruta individual dentro del grupo. Puedes lograrlo usando el método `withoutMiddleware`:
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -211,7 +211,7 @@ Route::middleware([EnsureTokenIsValid::class])->group(function () {
 });
 ```
 
-You may also exclude a given set of middleware from an entire [group](/docs/{{version}}/routing#route-groups) of route definitions:
+También puedes excluir un conjunto determinado de middleware de todo un [grupo](/docs/{{version}}/routing#route-groups) de definiciones de ruta:
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -223,12 +223,12 @@ Route::withoutMiddleware([EnsureTokenIsValid::class])->group(function () {
 });
 ```
 
-The `withoutMiddleware` method can only remove route middleware and does not apply to [global middleware](#global-middleware).
+El método `withoutMiddleware` solo puede eliminar el middleware de ruta y no se aplica al [middleware global](#global-middleware).
 
 <a name="middleware-groups"></a>
-### Middleware Groups
+### Grupos de middleware
 
-Sometimes you may want to group several middleware under a single key to make them easier to assign to routes. You may accomplish this using the `appendToGroup` method within your application's `bootstrap/app.php` file:
+A veces puedes querer agrupar varios middleware bajo una sola clave para facilitar su asignación a las rutas. Puedes lograrlo usando el método `appendToGroup` dentro del archivo `bootstrap/app.php` de tu aplicación:
 
 ```php
 use App\Http\Middleware\First;
@@ -247,7 +247,7 @@ use App\Http\Middleware\Second;
 })
 ```
 
-Middleware groups may be assigned to routes and controller actions using the same syntax as individual middleware:
+Los grupos de middleware pueden asignarse a rutas y acciones del controlador utilizando la misma sintaxis que el middleware individual:
 
 ```php
 Route::get('/', function () {
@@ -260,13 +260,13 @@ Route::middleware(['group-name'])->group(function () {
 ```
 
 <a name="laravels-default-middleware-groups"></a>
-#### Laravel's Default Middleware Groups
+#### Grupos de middleware predeterminados de Laravel
 
-Laravel includes predefined `web` and `api` middleware groups that contain common middleware you may want to apply to your web and API routes. Remember, Laravel automatically applies these middleware groups to the corresponding `routes/web.php` and `routes/api.php` files:
+Laravel incluye grupos de middleware `web` y `api` predefinidos que contienen middleware común que puedes querer aplicar a tus rutas web y de API. Recuerda que Laravel aplica automáticamente estos grupos de middleware a los archivos correspondientes `routes/web.php` y `routes/api.php`:
 
 <div class="overflow-auto">
 
-| The `web` Middleware Group                                |
+| El grupo de middleware `web`                                |
 | --------------------------------------------------------- |
 | `Illuminate\Cookie\Middleware\EncryptCookies`             |
 | `Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse` |
@@ -279,13 +279,13 @@ Laravel includes predefined `web` and `api` middleware groups that contain commo
 
 <div class="overflow-auto">
 
-| The `api` Middleware Group                         |
+| El grupo de middleware `api`                         |
 | -------------------------------------------------- |
 | `Illuminate\Routing\Middleware\SubstituteBindings` |
 
 </div>
 
-If you would like to append or prepend middleware to these groups, you may use the `web` and `api` methods within your application's `bootstrap/app.php` file. The `web` and `api` methods are convenient alternatives to the `appendToGroup` method:
+Si quieres agregar o anteponer middleware a estos grupos, puedes usar los métodos `web` y `api` dentro del archivo `bootstrap/app.php` de tu aplicación. Los métodos `web` y `api` son alternativas convenientes al método `appendToGroup`:
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -302,7 +302,7 @@ use App\Http\Middleware\EnsureUserIsSubscribed;
 })
 ```
 
-You may even replace one of Laravel's default middleware group entries with a custom middleware of your own:
+Incluso puedes reemplazar una de las entradas de los grupos de middleware predeterminados de Laravel por un middleware personalizado propio:
 
 ```php
 use App\Http\Middleware\StartCustomSession;
@@ -313,7 +313,7 @@ $middleware->web(replace: [
 ]);
 ```
 
-Or, you may remove a middleware entirely:
+O bien, puedes eliminar por completo un middleware:
 
 ```php
 $middleware->web(remove: [
@@ -321,7 +321,7 @@ $middleware->web(remove: [
 ]);
 ```
 
-If you need a middleware to run at a particular position within a group, you may use the `insertBeforeInGroup` and `insertAfterInGroup` methods:
+Si necesitas que un middleware se ejecute en una posición particular dentro de un grupo, puedes usar los métodos `insertBeforeInGroup` e `insertAfterInGroup`:
 
 ```php
 use App\Http\Middleware\EnsureUserIsSubscribed;
@@ -331,9 +331,9 @@ $middleware->insertAfterInGroup('web', StartSession::class, EnsureUserIsSubscrib
 ```
 
 <a name="manually-managing-laravels-default-middleware-groups"></a>
-#### Manually Managing Laravel's Default Middleware Groups
+#### Administración manual de los grupos de middleware predeterminados de Laravel
 
-If you would like to manually manage all of the middleware within Laravel's default `web` and `api` middleware groups, you may redefine the groups entirely. The example below will define the `web` and `api` middleware groups with their default middleware, allowing you to customize them as necessary:
+Si quieres administrar manualmente todo el middleware dentro de los grupos de middleware predeterminados `web` y `api` de Laravel, puedes redefinir los grupos por completo. El ejemplo siguiente definirá los grupos de middleware `web` y `api` con su middleware predeterminado, lo que te permitirá personalizarlos según sea necesario:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -356,12 +356,12 @@ If you would like to manually manage all of the middleware within Laravel's defa
 ```
 
 > [!NOTE]
-> By default, the `web` and `api` middleware groups are automatically applied to your application's corresponding `routes/web.php` and `routes/api.php` files by the `bootstrap/app.php` file.
+> De forma predeterminada, el archivo `bootstrap/app.php` aplica automáticamente los grupos de middleware `web` y `api` a los archivos correspondientes `routes/web.php` y `routes/api.php` de tu aplicación.
 
 <a name="middleware-aliases"></a>
-### Middleware Aliases
+### Alias de middleware
 
-You may assign aliases to middleware in your application's `bootstrap/app.php` file. Middleware aliases allow you to define a short alias for a given middleware class, which can be especially useful for middleware with long class names:
+Puedes asignar alias a los middleware en el archivo `bootstrap/app.php` de tu aplicación. Los alias de middleware te permiten definir un alias corto para una clase de middleware determinada, lo cual puede ser especialmente útil para middleware con nombres de clase largos:
 
 ```php
 use App\Http\Middleware\EnsureUserIsSubscribed;
@@ -373,7 +373,7 @@ use App\Http\Middleware\EnsureUserIsSubscribed;
 })
 ```
 
-Once the middleware alias has been defined in your application's `bootstrap/app.php` file, you may use the alias when assigning the middleware to routes:
+Una vez que el alias de middleware se haya definido en el archivo `bootstrap/app.php` de tu aplicación, puedes usar el alias al asignar el middleware a las rutas:
 
 ```php
 Route::get('/profile', function () {
@@ -381,7 +381,7 @@ Route::get('/profile', function () {
 })->middleware('subscribed');
 ```
 
-For convenience, some of Laravel's built-in middleware are aliased by default. For example, the `auth` middleware is an alias for the `Illuminate\Auth\Middleware\Authenticate` middleware. Below is a list of the default middleware aliases:
+Para mayor comodidad, algunos de los middleware integrados de Laravel tienen alias de forma predeterminada. Por ejemplo, el middleware `auth` es un alias del middleware `Illuminate\Auth\Middleware\Authenticate`. A continuación se muestra una lista de los alias de middleware predeterminados:
 
 <div class="overflow-auto">
 
@@ -397,15 +397,15 @@ For convenience, some of Laravel's built-in middleware are aliased by default. F
 | `precognitive`     | `Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests`                                            |
 | `signed`           | `Illuminate\Routing\Middleware\ValidateSignature`                                                             |
 | `subscribed`       | `\Spark\Http\Middleware\VerifyBillableIsSubscribed`                                                           |
-| `throttle`         | `Illuminate\Routing\Middleware\ThrottleRequests` or `Illuminate\Routing\Middleware\ThrottleRequestsWithRedis` |
+| `throttle`         | `Illuminate\Routing\Middleware\ThrottleRequests` o `Illuminate\Routing\Middleware\ThrottleRequestsWithRedis` |
 | `verified`         | `Illuminate\Auth\Middleware\EnsureEmailIsVerified`                                                            |
 
 </div>
 
 <a name="sorting-middleware"></a>
-### Sorting Middleware
+### Ordenamiento de middleware
 
-Rarely, you may need your middleware to execute in a specific order but not have control over their order when they are assigned to the route. In these situations, you may specify your middleware priority using the `priority` method in your application's `bootstrap/app.php` file:
+En raras ocasiones, puedes necesitar que tu middleware se ejecute en un orden específico pero no tener control sobre su orden cuando se asigna a la ruta. En estas situaciones, puedes especificar la prioridad de tu middleware usando el método `priority` en el archivo `bootstrap/app.php` de tu aplicación:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -426,7 +426,7 @@ Rarely, you may need your middleware to execute in a specific order but not have
 })
 ```
 
-If you would like to add middleware to the existing priority list without replacing it, you may use the `prependToPriorityList` or `appendToPriorityList` methods. The `prependToPriorityList` method inserts the given middleware before another middleware, while the `appendToPriorityList` method inserts it after another middleware:
+Si quieres agregar middleware a la lista de prioridades existente sin reemplazarla, puedes usar los métodos `prependToPriorityList` o `appendToPriorityList`. El método `prependToPriorityList` inserta el middleware dado antes de otro middleware, mientras que el método `appendToPriorityList` lo inserta después de otro middleware:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -442,14 +442,14 @@ If you would like to add middleware to the existing priority list without replac
 })
 ```
 
-The `before` and `after` arguments may also be an array of middleware classes.
+Los argumentos `before` y `after` también pueden ser un arreglo de clases de middleware.
 
 <a name="middleware-parameters"></a>
-## Middleware Parameters
+## Parámetros de middleware
 
-Middleware can also receive additional parameters. For example, if your application needs to verify that the authenticated user has a given "role" before performing a given action, you could create an `EnsureUserHasRole` middleware that receives a role name as an additional argument.
+El middleware también puede recibir parámetros adicionales. Por ejemplo, si tu aplicación necesita verificar que el usuario autenticado tenga un "rol" determinado antes de realizar una acción determinada, podrías crear un middleware `EnsureUserHasRole` que reciba un nombre de rol como argumento adicional.
 
-Additional middleware parameters will be passed to the middleware after the `$next` argument:
+Los parámetros adicionales del middleware se pasarán al middleware después del argumento `$next`:
 
 ```php
 <?php
@@ -478,7 +478,7 @@ class EnsureUserHasRole
 }
 ```
 
-Middleware parameters may be specified when defining the route by separating the middleware name and parameters with a `:`:
+Los parámetros del middleware pueden especificarse al definir la ruta separando el nombre del middleware y los parámetros con un `:`:
 
 ```php
 use App\Http\Middleware\EnsureUserHasRole;
@@ -488,7 +488,7 @@ Route::put('/post/{id}', function (string $id) {
 })->middleware(EnsureUserHasRole::class.':editor');
 ```
 
-Multiple parameters may be delimited by commas:
+Varios parámetros pueden delimitarse con comas:
 
 ```php
 Route::put('/post/{id}', function (string $id) {
@@ -497,9 +497,9 @@ Route::put('/post/{id}', function (string $id) {
 ```
 
 <a name="terminable-middleware"></a>
-## Terminable Middleware
+## Middleware terminable
 
-Sometimes a middleware may need to do some work after the HTTP response has been sent to the browser. If you define a `terminate` method on your middleware and your web server is using [FastCGI](https://www.php.net/manual/en/install.fpm.php), the `terminate` method will automatically be called after the response is sent to the browser:
+A veces, un middleware puede necesitar hacer algún trabajo después de que la respuesta HTTP se haya enviado al navegador. Si defines un método `terminate` en tu middleware y tu servidor web está usando [FastCGI](https://www.php.net/manual/en/install.fpm.php), el método `terminate` se llamará automáticamente después de que la respuesta se envíe al navegador:
 
 ```php
 <?php
@@ -532,9 +532,9 @@ class TerminatingMiddleware
 }
 ```
 
-The `terminate` method should receive both the request and the response. Once you have defined a terminable middleware, you should add it to the list of routes or global middleware in your application's `bootstrap/app.php` file.
+El método `terminate` debe recibir tanto la solicitud como la respuesta. Una vez que hayas definido un middleware terminable, debes agregarlo a la lista de rutas o al middleware global en el archivo `bootstrap/app.php` de tu aplicación.
 
-When calling the `terminate` method on your middleware, Laravel will resolve a fresh instance of the middleware from the [service container](/docs/{{version}}/container). If you would like to use the same middleware instance when the `handle` and `terminate` methods are called, register the middleware with the container using the container's `singleton` method. Typically this should be done in the `register` method of your `AppServiceProvider`:
+Al llamar al método `terminate` en tu middleware, Laravel resolverá una instancia nueva del middleware desde el [contenedor de servicios](/docs/{{version}}/container). Si quieres usar la misma instancia de middleware cuando se llamen los métodos `handle` y `terminate`, registra el middleware con el contenedor usando el método `singleton` del contenedor. Normalmente, esto debe hacerse en el método `register` de tu `AppServiceProvider`:
 
 ```php
 use App\Http\Middleware\TerminatingMiddleware;

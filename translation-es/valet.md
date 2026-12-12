@@ -1,35 +1,35 @@
 # Laravel Valet
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Upgrading Valet](#upgrading-valet)
-- [Serving Sites](#serving-sites)
-    - [The "Park" Command](#the-park-command)
-    - [The "Link" Command](#the-link-command)
-    - [Securing Sites With TLS](#securing-sites)
-    - [Serving a Default Site](#serving-a-default-site)
-    - [Per-Site PHP Versions](#per-site-php-versions)
-- [Sharing Sites](#sharing-sites)
-    - [Sharing Sites on Your Local Network](#sharing-sites-on-your-local-network)
-- [Site Specific Environment Variables](#site-specific-environment-variables)
-- [Proxying Services](#proxying-services)
-- [Custom Valet Drivers](#custom-valet-drivers)
-    - [Local Drivers](#local-drivers)
-- [Other Valet Commands](#other-valet-commands)
-- [Valet Directories and Files](#valet-directories-and-files)
-    - [Disk Access](#disk-access)
+- [Introducción](#introduction)
+- [Instalación](#installation)
+    - [Actualización de Valet](#upgrading-valet)
+- [Servir sitios](#serving-sites)
+    - [El comando "Park"](#the-park-command)
+    - [El comando "Link"](#the-link-command)
+    - [Proteger sitios con TLS](#securing-sites)
+    - [Servir un sitio predeterminado](#serving-a-default-site)
+    - [Versiones de PHP por sitio](#per-site-php-versions)
+- [Compartir sitios](#sharing-sites)
+    - [Compartir sitios en su red local](#sharing-sites-on-your-local-network)
+- [Variables de entorno específicas del sitio](#site-specific-environment-variables)
+- [Servicios proxy](#proxying-services)
+- [Controladores de Valet personalizados](#custom-valet-drivers)
+    - [Controladores locales](#local-drivers)
+- [Otros comandos de Valet](#other-valet-commands)
+- [Directorios y archivos de Valet](#valet-directories-and-files)
+    - [Acceso al disco](#disk-access)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
 > [!NOTE]
-> Looking for an even easier way to develop Laravel applications on macOS or Windows? Check out [Laravel Herd](https://herd.laravel.com). Herd includes everything you need to get started with Laravel development, including Valet, PHP, and Composer.
+> ¿Busca una forma aún más sencilla de desarrollar aplicaciones de Laravel en macOS o Windows? Consulte [Laravel Herd](https://herd.laravel.com). Herd incluye todo lo necesario para empezar a desarrollar con Laravel, incluidos Valet, PHP y Composer.
 
-[Laravel Valet](https://github.com/laravel/valet) is a development environment for macOS minimalists. Laravel Valet configures your Mac to always run [Nginx](https://www.nginx.com/) in the background when your machine starts. Then, using [DnsMasq](https://en.wikipedia.org/wiki/Dnsmasq), Valet proxies all requests on the `*.test` domain to point to sites installed on your local machine.
+[Laravel Valet](https://github.com/laravel/valet) es un entorno de desarrollo para minimalistas de macOS. Laravel Valet configura su Mac para que siempre ejecute [Nginx](https://www.nginx.com/) en segundo plano cuando se inicia su máquina. Luego, utilizando [DnsMasq](https://en.wikipedia.org/wiki/Dnsmasq), Valet actúa como proxy de todas las solicitudes en el dominio `*.test` para que apunten a los sitios instalados en su máquina local.
 
-In other words, Valet is a blazing fast Laravel development environment that uses roughly 7 MB of RAM. Valet isn't a complete replacement for [Sail](/docs/{{version}}/sail) or [Homestead](/docs/{{version}}/homestead), but provides a great alternative if you want flexible basics, prefer extreme speed, or are working on a machine with a limited amount of RAM.
+En otras palabras, Valet es un entorno de desarrollo de Laravel extremadamente rápido que utiliza aproximadamente 7 MB de RAM. Valet no es un reemplazo completo de [Sail](/docs/{{version}}/sail) ni de [Homestead](/docs/{{version}}/homestead), pero ofrece una excelente alternativa si desea funciones básicas flexibles, prefiere una velocidad extrema o trabaja en una máquina con una cantidad limitada de RAM.
 
-Out of the box, Valet support includes, but is not limited to:
+De forma predeterminada, la compatibilidad de Valet incluye, entre otros:
 
 <style>
     #valet-support > ul {
@@ -57,56 +57,56 @@ Out of the box, Valet support includes, but is not limited to:
 - [Sculpin](https://sculpin.io/)
 - [Slim](https://www.slimframework.com)
 - [Statamic](https://statamic.com)
-- Static HTML
+- HTML estático
 - [Symfony](https://symfony.com)
 - [WordPress](https://wordpress.org)
 - [Zend](https://framework.zend.com)
 
 </div>
 
-However, you may extend Valet with your own [custom drivers](#custom-valet-drivers).
+Sin embargo, puede ampliar Valet con sus propios [controladores personalizados](#custom-valet-drivers).
 
 <a name="installation"></a>
-## Installation
+## Instalación
 
 > [!WARNING]
-> Valet requires macOS and [Homebrew](https://brew.sh/). Before installation, you should make sure that no other programs such as Apache or Nginx are binding to your local machine's port 80.
+> Valet requiere macOS y [Homebrew](https://brew.sh/). Antes de la instalación, debe asegurarse de que ningún otro programa, como Apache o Nginx, esté enlazando el puerto 80 de su máquina local.
 
-To get started, you first need to ensure that Homebrew is up to date using the `update` command:
+Para empezar, primero debe asegurarse de que Homebrew esté actualizado utilizando el comando `update`:
 
 ```shell
 brew update
 ```
 
-Next, you should use Homebrew to install PHP:
+A continuación, debe utilizar Homebrew para instalar PHP:
 
 ```shell
 brew install php
 ```
 
-After installing PHP, you are ready to install the [Composer package manager](https://getcomposer.org). In addition, you should make sure the `$HOME/.composer/vendor/bin` directory is in your system's "PATH". After Composer has been installed, you may install Laravel Valet as a global Composer package:
+Después de instalar PHP, ya puede instalar el [administrador de paquetes Composer](https://getcomposer.org). Además, debe asegurarse de que el directorio `$HOME/.composer/vendor/bin` esté en el "PATH" de su sistema. Una vez instalado Composer, puede instalar Laravel Valet como paquete global de Composer:
 
 ```shell
 composer global require laravel/valet
 ```
 
-Finally, you may execute Valet's `install` command. This will configure and install Valet and DnsMasq. In addition, the daemons Valet depends on will be configured to launch when your system starts:
+Por último, puede ejecutar el comando `install` de Valet. Esto configurará e instalará Valet y DnsMasq. Además, los demonios de los que depende Valet se configurarán para iniciarse cuando se inicie su sistema:
 
 ```shell
 valet install
 ```
 
-Once Valet is installed, try pinging any `*.test` domain on your terminal using a command such as `ping foobar.test`. If Valet is installed correctly you should see this domain responding on `127.0.0.1`.
+Una vez instalado Valet, intente hacer ping a cualquier dominio `*.test` en su terminal utilizando un comando como `ping foobar.test`. Si Valet está instalado correctamente, debería ver que este dominio responde en `127.0.0.1`.
 
-Valet will automatically start its required services each time your machine boots.
+Valet iniciará automáticamente los servicios necesarios cada vez que se inicie su máquina.
 
 <a name="php-versions"></a>
-#### PHP Versions
+#### Versiones de PHP
 
 > [!NOTE]
-> Instead of modifying your global PHP version, you can instruct Valet to use per-site PHP versions via the `isolate` [command](#per-site-php-versions).
+> En lugar de modificar su versión global de PHP, puede indicarle a Valet que utilice versiones de PHP específicas por sitio mediante el [comando](#per-site-php-versions) `isolate`.
 
-Valet allows you to switch PHP versions using the `valet use php@version` command. Valet will install the specified PHP version via Homebrew if it is not already installed:
+Valet le permite cambiar las versiones de PHP utilizando el comando `valet use php@version`. Valet instalará la versión de PHP especificada mediante Homebrew si aún no está instalada:
 
 ```shell
 valet use php@8.2
@@ -114,54 +114,54 @@ valet use php@8.2
 valet use php
 ```
 
-You may also create a `.valetrc` file in the root of your project. The `.valetrc` file should contain the PHP version the site should use:
+También puede crear un archivo `.valetrc` en la raíz de su proyecto. El archivo `.valetrc` debe contener la versión de PHP que el sitio debe utilizar:
 
 ```shell
 php=php@8.2
 ```
 
-Once this file has been created, you may simply execute the `valet use` command and the command will determine the site's preferred PHP version by reading the file.
+Una vez creado este archivo, simplemente puede ejecutar el comando `valet use` y el comando determinará la versión de PHP preferida del sitio leyendo el archivo.
 
 > [!WARNING]
-> Valet only serves one PHP version at a time, even if you have multiple PHP versions installed.
+> Valet solo sirve una versión de PHP a la vez, incluso si tiene instaladas varias versiones de PHP.
 
 <a name="database"></a>
-#### Database
+#### Base de datos
 
-If your application needs a database, check out [DBngin](https://dbngin.com), which provides a free, all-in-one database management tool that includes MySQL, PostgreSQL, and Redis. After DBngin has been installed, you can connect to your database at `127.0.0.1` using the `root` username and an empty string for the password.
+Si su aplicación necesita una base de datos, consulte [DBngin](https://dbngin.com), que proporciona una herramienta gratuita de gestión de bases de datos todo en uno que incluye MySQL, PostgreSQL y Redis. Después de instalar DBngin, puede conectarse a su base de datos en `127.0.0.1` utilizando el nombre de usuario `root` y una cadena vacía como contraseña.
 
 <a name="resetting-your-installation"></a>
-#### Resetting Your Installation
+#### Restablecer su instalación
 
-If you are having trouble getting your Valet installation to run properly, executing the `composer global require laravel/valet` command followed by `valet install` will reset your installation and can solve a variety of problems. In rare cases, it may be necessary to "hard reset" Valet by executing `valet uninstall --force` followed by `valet install`.
+Si tiene problemas para que su instalación de Valet funcione correctamente, ejecutar el comando `composer global require laravel/valet` seguido de `valet install` restablecerá su instalación y puede resolver diversos problemas. En casos excepcionales, puede ser necesario "restablecer por completo" Valet ejecutando `valet uninstall --force` seguido de `valet install`.
 
 <a name="upgrading-valet"></a>
-### Upgrading Valet
+### Actualización de Valet
 
-You may update your Valet installation by executing the `composer global require laravel/valet` command in your terminal. After upgrading, it is good practice to run the `valet install` command so Valet can make additional upgrades to your configuration files if necessary.
+Puede actualizar su instalación de Valet ejecutando el comando `composer global require laravel/valet` en su terminal. Después de la actualización, es una buena práctica ejecutar el comando `valet install` para que Valet pueda realizar actualizaciones adicionales en sus archivos de configuración si es necesario.
 
 <a name="upgrading-to-valet-4"></a>
-#### Upgrading to Valet 4
+#### Actualización a Valet 4
 
-If you're upgrading from Valet 3 to Valet 4, take the following steps to properly upgrade your Valet installation:
+Si está actualizando de Valet 3 a Valet 4, siga los siguientes pasos para actualizar correctamente su instalación de Valet:
 
 <div class="content-list" markdown="1">
 
-- If you've added `.valetphprc` files to customize your site's PHP version, rename each `.valetphprc` file to `.valetrc`. Then, prepend `php=` to the existing content of the `.valetrc` file.
-- Update any custom drivers to match the namespace, extension, type-hints, and return type-hints of the new driver system. You may consult Valet's [SampleValetDriver](https://github.com/laravel/valet/blob/d7787c025e60abc24a5195dc7d4c5c6f2d984339/cli/stubs/SampleValetDriver.php) as an example.
-- If you use PHP 7.1 - 7.4 to serve your sites, make sure you still use Homebrew to install a version of PHP that's 8.0 or higher, as Valet will use this version, even if it's not your primary linked version, to run some of its scripts.
+- Si ha agregado archivos `.valetphprc` para personalizar la versión de PHP de su sitio, renombre cada archivo `.valetphprc` a `.valetrc`. Luego, agregue `php=` al principio del contenido existente del archivo `.valetrc`.
+- Actualice cualquier controlador personalizado para que coincida con el espacio de nombres, la extensión, las indicaciones de tipo y las indicaciones de tipo de retorno del nuevo sistema de controladores. Puede consultar [SampleValetDriver](https://github.com/laravel/valet/blob/d7787c025e60abc24a5195dc7d4c5c6f2d984339/cli/stubs/SampleValetDriver.php) de Valet como ejemplo.
+- Si utiliza PHP 7.1 - 7.4 para servir sus sitios, asegúrese de seguir utilizando Homebrew para instalar una versión de PHP 8.0 o superior, ya que Valet utilizará esta versión, incluso si no es su versión principal enlazada, para ejecutar algunos de sus scripts.
 
 </div>
 
 <a name="serving-sites"></a>
-## Serving Sites
+## Servir sitios
 
-Once Valet is installed, you're ready to start serving your Laravel applications. Valet provides two commands to help you serve your applications: `park` and `link`.
+Una vez instalado Valet, ya puede empezar a servir sus aplicaciones de Laravel. Valet proporciona dos comandos para ayudarle a servir sus aplicaciones: `park` y `link`.
 
 <a name="the-park-command"></a>
-### The `park` Command
+### El comando `park`
 
-The `park` command registers a directory on your machine that contains your applications. Once the directory has been "parked" with Valet, all of the directories within that directory will be accessible in your web browser at `http://<directory-name>.test`:
+El comando `park` registra un directorio en su máquina que contiene sus aplicaciones. Una vez que el directorio ha sido "registrado" con Valet, todos los directorios dentro de ese directorio serán accesibles en su navegador web en `http://<directory-name>.test`:
 
 ```shell
 cd ~/Sites
@@ -169,12 +169,12 @@ cd ~/Sites
 valet park
 ```
 
-That's all there is to it. Now, any application you create within your "parked" directory will automatically be served using the `http://<directory-name>.test` convention. So, if your parked directory contains a directory named "laravel", the application within that directory will be accessible at `http://laravel.test`. In addition, Valet automatically allows you to access the site using wildcard subdomains (`http://foo.laravel.test`).
+Eso es todo. Ahora, cualquier aplicación que cree dentro de su directorio "registrado" se servirá automáticamente utilizando la convención `http://<directory-name>.test`. Por lo tanto, si su directorio registrado contiene un directorio llamado "laravel", la aplicación dentro de ese directorio será accesible en `http://laravel.test`. Además, Valet le permite acceder automáticamente al sitio utilizando subdominios comodín (`http://foo.laravel.test`).
 
 <a name="the-link-command"></a>
-### The `link` Command
+### El comando `link`
 
-The `link` command can also be used to serve your Laravel applications. This command is useful if you want to serve a single site in a directory and not the entire directory:
+El comando `link` también se puede utilizar para servir sus aplicaciones de Laravel. Este comando es útil si desea servir un único sitio en un directorio y no todo el directorio:
 
 ```shell
 cd ~/Sites/laravel
@@ -182,9 +182,9 @@ cd ~/Sites/laravel
 valet link
 ```
 
-Once an application has been linked to Valet using the `link` command, you may access the application using its directory name. So, the site that was linked in the example above may be accessed at `http://laravel.test`. In addition, Valet automatically allows you to access the site using wildcard sub-domains (`http://foo.laravel.test`).
+Una vez que una aplicación ha sido enlazada a Valet utilizando el comando `link`, puede acceder a la aplicación utilizando el nombre de su directorio. Por lo tanto, al sitio que se enlazó en el ejemplo anterior se puede acceder en `http://laravel.test`. Además, Valet le permite acceder automáticamente al sitio utilizando subdominios comodín (`http://foo.laravel.test`).
 
-If you would like to serve the application at a different hostname, you may pass the hostname to the `link` command. For example, you may run the following command to make an application available at `http://application.test`:
+Si desea servir la aplicación en un nombre de host diferente, puede pasar el nombre de host al comando `link`. Por ejemplo, puede ejecutar el siguiente comando para que una aplicación esté disponible en `http://application.test`:
 
 ```shell
 cd ~/Sites/laravel
@@ -192,19 +192,19 @@ cd ~/Sites/laravel
 valet link application
 ```
 
-Of course, you may also serve applications on subdomains using the `link` command:
+Por supuesto, también puede servir aplicaciones en subdominios utilizando el comando `link`:
 
 ```shell
 valet link api.application
 ```
 
-You may execute the `links` command to display a list of all of your linked directories:
+Puede ejecutar el comando `links` para mostrar una lista de todos sus directorios enlazados:
 
 ```shell
 valet links
 ```
 
-The `unlink` command may be used to destroy the symbolic link for a site:
+El comando `unlink` se puede utilizar para eliminar el enlace simbólico de un sitio:
 
 ```shell
 cd ~/Sites/laravel
@@ -213,31 +213,31 @@ valet unlink
 ```
 
 <a name="securing-sites"></a>
-### Securing Sites With TLS
+### Proteger sitios con TLS
 
-By default, Valet serves sites over HTTP. However, if you would like to serve a site over encrypted TLS using HTTP/2, you may use the `secure` command. For example, if your site is being served by Valet on the `laravel.test` domain, you should run the following command to secure it:
+De forma predeterminada, Valet sirve los sitios mediante HTTP. Sin embargo, si desea servir un sitio mediante TLS cifrado utilizando HTTP/2, puede utilizar el comando `secure`. Por ejemplo, si Valet está sirviendo su sitio en el dominio `laravel.test`, debe ejecutar el siguiente comando para protegerlo:
 
 ```shell
 valet secure laravel
 ```
 
-To "unsecure" a site and revert back to serving its traffic over plain HTTP, use the `unsecure` command. Like the `secure` command, this command accepts the hostname that you wish to unsecure:
+Para "desproteger" un sitio y volver a servir su tráfico mediante HTTP simple, utilice el comando `unsecure`. Al igual que el comando `secure`, este comando acepta el nombre de host que desea desproteger:
 
 ```shell
 valet unsecure laravel
 ```
 
 <a name="serving-a-default-site"></a>
-### Serving a Default Site
+### Servir un sitio predeterminado
 
-Sometimes, you may wish to configure Valet to serve a "default" site instead of a `404` when visiting an unknown `test` domain. To accomplish this, you may add a `default` option to your `~/.config/valet/config.json` configuration file containing the path to the site that should serve as your default site:
+A veces, puede desear configurar Valet para que sirva un sitio "predeterminado" en lugar de un `404` cuando visita un dominio `test` desconocido. Para lograrlo, puede agregar una opción `default` a su archivo de configuración `~/.config/valet/config.json` que contenga la ruta del sitio que debe servir como su sitio predeterminado:
 
     "default": "/Users/Sally/Sites/example-site",
 
 <a name="per-site-php-versions"></a>
-### Per-Site PHP Versions
+### Versiones de PHP por sitio
 
-By default, Valet uses your global PHP installation to serve your sites. However, if you need to support multiple PHP versions across various sites, you may use the `isolate` command to specify which PHP version a particular site should use. The `isolate` command configures Valet to use the specified PHP version for the site located in your current working directory:
+De forma predeterminada, Valet utiliza su instalación global de PHP para servir sus sitios. Sin embargo, si necesita admitir varias versiones de PHP en distintos sitios, puede utilizar el comando `isolate` para especificar qué versión de PHP debe utilizar un sitio en particular. El comando `isolate` configura Valet para que utilice la versión de PHP especificada para el sitio ubicado en su directorio de trabajo actual:
 
 ```shell
 cd ~/Sites/example-site
@@ -245,13 +245,13 @@ cd ~/Sites/example-site
 valet isolate php@8.0
 ```
 
-If your site name does not match the name of the directory that contains it, you may specify the site name using the `--site` option:
+Si el nombre de su sitio no coincide con el nombre del directorio que lo contiene, puede especificar el nombre del sitio utilizando la opción `--site`:
 
 ```shell
 valet isolate php@8.0 --site="site-name"
 ```
 
-For convenience, you may use the `valet php`, `composer`, and `which-php` commands to proxy calls to the appropriate PHP CLI or tool based on the site's configured PHP version:
+Por conveniencia, puede utilizar los comandos `valet php`, `composer` y `which-php` para redirigir las llamadas a la CLI de PHP o herramienta adecuada según la versión de PHP configurada del sitio:
 
 ```shell
 valet php
@@ -259,32 +259,32 @@ valet composer
 valet which-php
 ```
 
-You may execute the `isolated` command to display a list of all of your isolated sites and their PHP versions:
+Puede ejecutar el comando `isolated` para mostrar una lista de todos sus sitios aislados y sus versiones de PHP:
 
 ```shell
 valet isolated
 ```
 
-To revert a site back to Valet's globally installed PHP version, you may invoke the `unisolate` command from the site's root directory:
+Para volver a que un sitio utilice la versión de PHP instalada globalmente por Valet, puede invocar el comando `unisolate` desde el directorio raíz del sitio:
 
 ```shell
 valet unisolate
 ```
 
 <a name="sharing-sites"></a>
-## Sharing Sites
+## Compartir sitios
 
-Valet includes a command to share your local sites with the world, providing an easy way to test your site on mobile devices or share it with team members and clients.
+Valet incluye un comando para compartir sus sitios locales con el mundo, lo que proporciona una forma sencilla de probar su sitio en dispositivos móviles o compartirlo con miembros de su equipo y clientes.
 
-Out of the box, Valet supports sharing your sites via ngrok or Expose. Before sharing a site, you should update your Valet configuration using the `share-tool` command, specifying `ngrok`, `expose`, or `cloudflared`:
+De forma predeterminada, Valet admite compartir sus sitios mediante ngrok o Expose. Antes de compartir un sitio, debe actualizar su configuración de Valet utilizando el comando `share-tool`, especificando `ngrok`, `expose` o `cloudflared`:
 
 ```shell
 valet share-tool ngrok
 ```
 
-If you choose a tool and don't have it installed via Homebrew (for ngrok and cloudflared) or Composer (for Expose), Valet will automatically prompt you to install it. Of course, both tools require you to authenticate your ngrok or Expose account before you can start sharing sites.
+Si elige una herramienta y no la tiene instalada mediante Homebrew (para ngrok y cloudflared) o Composer (para Expose), Valet le pedirá automáticamente que la instale. Por supuesto, ambas herramientas requieren que autentique su cuenta de ngrok o Expose antes de poder empezar a compartir sitios.
 
-To share a site, navigate to the site's directory in your terminal and run Valet's `share` command. A publicly accessible URL will be placed into your clipboard and is ready to paste directly into your browser or to be shared with your team:
+Para compartir un sitio, vaya al directorio del sitio en su terminal y ejecute el comando `share` de Valet. Se colocará una URL públicamente accesible en su portapapeles y estará lista para pegarla directamente en su navegador o compartirla con su equipo:
 
 ```shell
 cd ~/Sites/laravel
@@ -292,45 +292,45 @@ cd ~/Sites/laravel
 valet share
 ```
 
-To stop sharing your site, you may press `Control + C`.
+Para dejar de compartir su sitio, puede presionar `Control + C`.
 
 > [!WARNING]
-> If you're using a custom DNS server (like `1.1.1.1`), ngrok sharing may not work correctly. If this is the case on your machine, open your Mac's system settings, go to the Network settings, open the Advanced settings, then go the DNS tab and add `127.0.0.1` as your first DNS server.
+> Si está utilizando un servidor DNS personalizado (como `1.1.1.1`), compartir mediante ngrok puede no funcionar correctamente. Si este es el caso en su máquina, abra los ajustes del sistema de su Mac, vaya a los ajustes de Red, abra los ajustes Avanzados, luego vaya a la pestaña DNS y agregue `127.0.0.1` como su primer servidor DNS.
 
 <a name="sharing-sites-via-ngrok"></a>
-#### Sharing Sites via Ngrok
+#### Compartir sitios mediante Ngrok
 
-Sharing your site using ngrok requires you to [create an ngrok account](https://dashboard.ngrok.com/signup) and [set up an authentication token](https://dashboard.ngrok.com/get-started/your-authtoken). Once you have an authentication token, you can update your Valet configuration with that token:
+Compartir su sitio utilizando ngrok requiere que [cree una cuenta de ngrok](https://dashboard.ngrok.com/signup) y [configure un token de autenticación](https://dashboard.ngrok.com/get-started/your-authtoken). Una vez que tenga un token de autenticación, puede actualizar su configuración de Valet con ese token:
 
 ```shell
 valet set-ngrok-token YOUR_TOKEN_HERE
 ```
 
 > [!NOTE]
-> You may pass additional ngrok parameters to the share command, such as `valet share --region=eu`. For more information, consult the [ngrok documentation](https://ngrok.com/docs).
+> Puede pasar parámetros adicionales de ngrok al comando share, como `valet share --region=eu`. Para obtener más información, consulte la [documentación de ngrok](https://ngrok.com/docs).
 
 <a name="sharing-sites-via-expose"></a>
-#### Sharing Sites via Expose
+#### Compartir sitios mediante Expose
 
-Sharing your site using Expose requires you to [create an Expose account](https://expose.dev/register) and [authenticate with Expose via your authentication token](https://expose.dev/docs/getting-started/getting-your-token).
+Compartir su sitio utilizando Expose requiere que [cree una cuenta de Expose](https://expose.dev/register) y [se autentique con Expose mediante su token de autenticación](https://expose.dev/docs/getting-started/getting-your-token).
 
-You may consult the [Expose documentation](https://expose.dev/docs) for information regarding the additional command-line parameters it supports.
+Puede consultar la [documentación de Expose](https://expose.dev/docs) para obtener información sobre los parámetros adicionales de línea de comandos que admite.
 
 <a name="sharing-sites-on-your-local-network"></a>
-### Sharing Sites on Your Local Network
+### Compartir sitios en su red local
 
-Valet restricts incoming traffic to the internal `127.0.0.1` interface by default so that your development machine isn't exposed to security risks from the Internet.
+Valet restringe el tráfico entrante a la interfaz interna `127.0.0.1` de forma predeterminada para que su máquina de desarrollo no quede expuesta a riesgos de seguridad de Internet.
 
-If you wish to allow other devices on your local network to access the Valet sites on your machine via your machine's IP address (eg: `192.168.1.10/application.test`), you will need to manually edit the appropriate Nginx configuration file for that site to remove the restriction on the `listen` directive. You should remove the `127.0.0.1:` prefix on the `listen` directive for ports 80 and 443.
+Si desea permitir que otros dispositivos de su red local accedan a los sitios de Valet en su máquina mediante la dirección IP de su máquina (por ejemplo: `192.168.1.10/application.test`), deberá editar manualmente el archivo de configuración de Nginx adecuado para ese sitio para eliminar la restricción en la directiva `listen`. Debe eliminar el prefijo `127.0.0.1:` en la directiva `listen` para los puertos 80 y 443.
 
-If you have not run `valet secure` on the project, you can open up network access for all non-HTTPS sites by editing the `/usr/local/etc/nginx/valet/valet.conf` file. However, if you're serving the project site over HTTPS (you have run `valet secure` for the site) then you should edit the `~/.config/valet/Nginx/app-name.test` file.
+Si no ha ejecutado `valet secure` en el proyecto, puede abrir el acceso de red para todos los sitios que no sean HTTPS editando el archivo `/usr/local/etc/nginx/valet/valet.conf`. Sin embargo, si está sirviendo el sitio del proyecto mediante HTTPS (ha ejecutado `valet secure` para el sitio), debe editar el archivo `~/.config/valet/Nginx/app-name.test`.
 
-Once you have updated your Nginx configuration, run the `valet restart` command to apply the configuration changes.
+Una vez que haya actualizado su configuración de Nginx, ejecute el comando `valet restart` para aplicar los cambios de configuración.
 
 <a name="site-specific-environment-variables"></a>
-## Site Specific Environment Variables
+## Variables de entorno específicas del sitio
 
-Some applications using other frameworks may depend on server environment variables but do not provide a way for those variables to be configured within your project. Valet allows you to configure site specific environment variables by adding a `.valet-env.php` file within the root of your project. This file should return an array of site / environment variable pairs which will be added to the global `$_SERVER` array for each site specified in the array:
+Algunas aplicaciones que utilizan otros marcos pueden depender de variables de entorno del servidor, pero no proporcionan una forma de configurar esas variables dentro de su proyecto. Valet le permite configurar variables de entorno específicas del sitio agregando un archivo `.valet-env.php` dentro de la raíz de su proyecto. Este archivo debe devolver una matriz de pares de sitio / variable de entorno que se agregarán a la matriz global `$_SERVER` para cada sitio especificado en la matriz:
 
 ```php
 <?php
@@ -349,11 +349,11 @@ return [
 ```
 
 <a name="proxying-services"></a>
-## Proxying Services
+## Servicios proxy
 
-Sometimes you may wish to proxy a Valet domain to another service on your local machine. For example, you may occasionally need to run Valet while also running a separate site in Docker; however, Valet and Docker can't both bind to port 80 at the same time.
+A veces puede desear actuar como proxy de un dominio de Valet a otro servicio en su máquina local. Por ejemplo, puede necesitar ocasionalmente ejecutar Valet mientras también ejecuta un sitio separado en Docker; sin embargo, Valet y Docker no pueden enlazar el puerto 80 al mismo tiempo.
 
-To solve this, you may use the `proxy` command to generate a proxy. For example, you may proxy all traffic from `http://elasticsearch.test` to `http://127.0.0.1:9200`:
+Para resolver esto, puede utilizar el comando `proxy` para generar un proxy. Por ejemplo, puede actuar como proxy de todo el tráfico desde `http://elasticsearch.test` a `http://127.0.0.1:9200`:
 
 ```shell
 # Proxy over HTTP...
@@ -363,35 +363,35 @@ valet proxy elasticsearch http://127.0.0.1:9200
 valet proxy elasticsearch http://127.0.0.1:9200 --secure
 ```
 
-You may remove a proxy using the `unproxy` command:
+Puede eliminar un proxy utilizando el comando `unproxy`:
 
 ```shell
 valet unproxy elasticsearch
 ```
 
-You may use the `proxies` command to list all site configurations that are proxied:
+Puede utilizar el comando `proxies` para enumerar todas las configuraciones de sitios que tienen proxy:
 
 ```shell
 valet proxies
 ```
 
 <a name="custom-valet-drivers"></a>
-## Custom Valet Drivers
+## Controladores de Valet personalizados
 
-You can write your own Valet "driver" to serve PHP applications running on a framework or CMS that is not natively supported by Valet. When you install Valet, a `~/.config/valet/Drivers` directory is created which contains a `SampleValetDriver.php` file. This file contains a sample driver implementation to demonstrate how to write a custom driver. Writing a driver only requires you to implement three methods: `serves`, `isStaticFile`, and `frontControllerPath`.
+Puede escribir su propio "controlador" de Valet para servir aplicaciones PHP que se ejecutan en un marco o CMS que Valet no admite de forma nativa. Cuando instala Valet, se crea un directorio `~/.config/valet/Drivers` que contiene un archivo `SampleValetDriver.php`. Este archivo contiene una implementación de controlador de ejemplo para demostrar cómo escribir un controlador personalizado. Escribir un controlador solo requiere que implemente tres métodos: `serves`, `isStaticFile` y `frontControllerPath`.
 
-All three methods receive the `$sitePath`, `$siteName`, and `$uri` values as their arguments. The `$sitePath` is the fully qualified path to the site being served on your machine, such as `/Users/Lisa/Sites/my-project`. The `$siteName` is the "host" / "site name" portion of the domain (`my-project`). The `$uri` is the incoming request URI (`/foo/bar`).
+Los tres métodos reciben los valores `$sitePath`, `$siteName` y `$uri` como argumentos. `$sitePath` es la ruta completa al sitio que se está sirviendo en su máquina, como `/Users/Lisa/Sites/my-project`. `$siteName` es la parte de "host" / "nombre del sitio" del dominio (`my-project`). `$uri` es la URI de la solicitud entrante (`/foo/bar`).
 
-Once you have completed your custom Valet driver, place it in the `~/.config/valet/Drivers` directory using the `FrameworkValetDriver.php` naming convention. For example, if you are writing a custom valet driver for WordPress, your filename should be `WordPressValetDriver.php`.
+Una vez que haya completado su controlador personalizado de Valet, colóquelo en el directorio `~/.config/valet/Drivers` utilizando la convención de nombres `FrameworkValetDriver.php`. Por ejemplo, si está escribiendo un controlador personalizado de Valet para WordPress, su nombre de archivo debe ser `WordPressValetDriver.php`.
 
-Let's take a look at a sample implementation of each method your custom Valet driver should implement.
+Veamos una implementación de ejemplo de cada método que su controlador personalizado de Valet debe implementar.
 
 <a name="the-serves-method"></a>
-#### The `serves` Method
+#### El método `serves`
 
-The `serves` method should return `true` if your driver should handle the incoming request. Otherwise, the method should return `false`. So, within this method, you should attempt to determine if the given `$sitePath` contains a project of the type you are trying to serve.
+El método `serves` debe devolver `true` si su controlador debe gestionar la solicitud entrante. De lo contrario, el método debe devolver `false`. Por lo tanto, dentro de este método, debe intentar determinar si el `$sitePath` dado contiene un proyecto del tipo que está intentando servir.
 
-For example, let's imagine we are writing a `WordPressValetDriver`. Our `serves` method might look something like this:
+Por ejemplo, imaginemos que estamos escribiendo un `WordPressValetDriver`. Nuestro método `serves` podría verse así:
 
 ```php
 /**
@@ -404,9 +404,9 @@ public function serves(string $sitePath, string $siteName, string $uri): bool
 ```
 
 <a name="the-isstaticfile-method"></a>
-#### The `isStaticFile` Method
+#### El método `isStaticFile`
 
-The `isStaticFile` should determine if the incoming request is for a file that is "static", such as an image or a stylesheet. If the file is static, the method should return the fully qualified path to the static file on disk. If the incoming request is not for a static file, the method should return `false`:
+El método `isStaticFile` debe determinar si la solicitud entrante es para un archivo "estático", como una imagen o una hoja de estilos. Si el archivo es estático, el método debe devolver la ruta completa al archivo estático en el disco. Si la solicitud entrante no es para un archivo estático, el método debe devolver `false`:
 
 ```php
 /**
@@ -425,12 +425,12 @@ public function isStaticFile(string $sitePath, string $siteName, string $uri)
 ```
 
 > [!WARNING]
-> The `isStaticFile` method will only be called if the `serves` method returns `true` for the incoming request and the request URI is not `/`.
+> El método `isStaticFile` solo se llamará si el método `serves` devuelve `true` para la solicitud entrante y la URI de la solicitud no es `/`.
 
 <a name="the-frontcontrollerpath-method"></a>
-#### The `frontControllerPath` Method
+#### El método `frontControllerPath`
 
-The `frontControllerPath` method should return the fully qualified path to your application's "front controller", which is typically an "index.php" file or equivalent:
+El método `frontControllerPath` debe devolver la ruta completa al "controlador frontal" de su aplicación, que normalmente es un archivo "index.php" o equivalente:
 
 ```php
 /**
@@ -443,9 +443,9 @@ public function frontControllerPath(string $sitePath, string $siteName, string $
 ```
 
 <a name="local-drivers"></a>
-### Local Drivers
+### Controladores locales
 
-If you would like to define a custom Valet driver for a single application, create a `LocalValetDriver.php` file in the application's root directory. Your custom driver may extend the base `ValetDriver` class or extend an existing application specific driver such as the `LaravelValetDriver`:
+Si desea definir un controlador personalizado de Valet para una sola aplicación, cree un archivo `LocalValetDriver.php` en el directorio raíz de la aplicación. Su controlador personalizado puede extender la clase base `ValetDriver` o extender un controlador existente específico de la aplicación, como `LaravelValetDriver`:
 
 ```php
 use Valet\Drivers\LaravelValetDriver;
@@ -471,90 +471,90 @@ class LocalValetDriver extends LaravelValetDriver
 ```
 
 <a name="other-valet-commands"></a>
-## Other Valet Commands
+## Otros comandos de Valet
 
 <div class="overflow-auto">
 
-| Command | Description |
+| Comando | Descripción |
 | --- | --- |
-| `valet list` | Display a list of all Valet commands. |
-| `valet diagnose` | Output diagnostics to aid in debugging Valet. |
-| `valet directory-listing` | Determine directory-listing behavior. Default is "off", which renders a 404 page for directories. |
-| `valet forget` | Run this command from a "parked" directory to remove it from the parked directory list. |
-| `valet log` | View a list of logs which are written by Valet's services. |
-| `valet paths` | View all of your "parked" paths. |
-| `valet restart` | Restart the Valet daemons. |
-| `valet start` | Start the Valet daemons. |
-| `valet stop` | Stop the Valet daemons. |
-| `valet trust` | Add sudoers files for Brew and Valet to allow Valet commands to be run without prompting for your password. |
-| `valet uninstall` | Uninstall Valet: shows instructions for manual uninstall. Pass the `--force` option to aggressively delete all of Valet's resources. |
+| `valet list` | Muestre una lista de todos los comandos de Valet. |
+| `valet diagnose` | Muestre diagnósticos para ayudar a depurar Valet. |
+| `valet directory-listing` | Determine el comportamiento de listado de directorios. El valor predeterminado es "off", lo que muestra una página 404 para los directorios. |
+| `valet forget` | Ejecute este comando desde un directorio "registrado" para eliminarlo de la lista de directorios registrados. |
+| `valet log` | Vea una lista de registros escritos por los servicios de Valet. |
+| `valet paths` | Vea todas sus rutas "registradas". |
+| `valet restart` | Reinicie los demonios de Valet. |
+| `valet start` | Inicie los demonios de Valet. |
+| `valet stop` | Detenga los demonios de Valet. |
+| `valet trust` | Agregue archivos sudoers para Brew y Valet para permitir que los comandos de Valet se ejecuten sin solicitar su contraseña. |
+| `valet uninstall` | Desinstale Valet: muestra instrucciones para la desinstalación manual. Pase la opción `--force` para eliminar agresivamente todos los recursos de Valet. |
 
 </div>
 
 <a name="valet-directories-and-files"></a>
-## Valet Directories and Files
+## Directorios y archivos de Valet
 
-You may find the following directory and file information helpful while troubleshooting issues with your Valet environment:
+Es posible que la siguiente información sobre directorios y archivos le resulte útil al solucionar problemas con su entorno de Valet:
 
 #### `~/.config/valet`
 
-Contains all of Valet's configuration. You may wish to maintain a backup of this directory.
+Contiene toda la configuración de Valet. Es posible que desee mantener una copia de seguridad de este directorio.
 
 #### `~/.config/valet/dnsmasq.d/`
 
-This directory contains DNSMasq's configuration.
+Este directorio contiene la configuración de DNSMasq.
 
 #### `~/.config/valet/Drivers/`
 
-This directory contains Valet's drivers. Drivers determine how a particular framework / CMS is served.
+Este directorio contiene los controladores de Valet. Los controladores determinan cómo se sirve un marco / CMS en particular.
 
 #### `~/.config/valet/Nginx/`
 
-This directory contains all of Valet's Nginx site configurations. These files are rebuilt when running the `install` and `secure` commands.
+Este directorio contiene todas las configuraciones de sitios de Nginx de Valet. Estos archivos se reconstruyen al ejecutar los comandos `install` y `secure`.
 
 #### `~/.config/valet/Sites/`
 
-This directory contains all of the symbolic links for your [linked projects](#the-link-command).
+Este directorio contiene todos los enlaces simbólicos para sus [proyectos enlazados](#the-link-command).
 
 #### `~/.config/valet/config.json`
 
-This file is Valet's master configuration file.
+Este archivo es el archivo de configuración principal de Valet.
 
 #### `~/.config/valet/valet.sock`
 
-This file is the PHP-FPM socket used by Valet's Nginx installation. This will only exist if PHP is running properly.
+Este archivo es el socket de PHP-FPM utilizado por la instalación de Nginx de Valet. Este archivo solo existirá si PHP se está ejecutando correctamente.
 
 #### `~/.config/valet/Log/fpm-php.www.log`
 
-This file is the user log for PHP errors.
+Este archivo es el registro de usuario para errores de PHP.
 
 #### `~/.config/valet/Log/nginx-error.log`
 
-This file is the user log for Nginx errors.
+Este archivo es el registro de usuario para errores de Nginx.
 
 #### `/usr/local/var/log/php-fpm.log`
 
-This file is the system log for PHP-FPM errors.
+Este archivo es el registro del sistema para errores de PHP-FPM.
 
 #### `/usr/local/var/log/nginx`
 
-This directory contains the Nginx access and error logs.
+Este directorio contiene los registros de acceso y de errores de Nginx.
 
 #### `/usr/local/etc/php/X.X/conf.d`
 
-This directory contains the `*.ini` files for various PHP configuration settings.
+Este directorio contiene los archivos `*.ini` para diversas configuraciones de PHP.
 
 #### `/usr/local/etc/php/X.X/php-fpm.d/valet-fpm.conf`
 
-This file is the PHP-FPM pool configuration file.
+Este archivo es el archivo de configuración del pool de PHP-FPM.
 
 #### `~/.composer/vendor/laravel/valet/cli/stubs/secure.valet.conf`
 
-This file is the default Nginx configuration used for building SSL certificates for your sites.
+Este archivo es la configuración predeterminada de Nginx utilizada para generar certificados SSL para sus sitios.
 
 <a name="disk-access"></a>
-### Disk Access
+### Acceso al disco
 
-Since macOS 10.14, [access to some files and directories is restricted by default](https://manuals.info.apple.com/MANUALS/1000/MA1902/en_US/apple-platform-security-guide.pdf). These restrictions include the Desktop, Documents, and Downloads directories. In addition, network volume and removable volume access is restricted. Therefore, Valet recommends your site folders are located outside of these protected locations.
+Desde macOS 10.14, [el acceso a algunos archivos y directorios está restringido de forma predeterminada](https://manuals.info.apple.com/MANUALS/1000/MA1902/en_US/apple-platform-security-guide.pdf). Estas restricciones incluyen los directorios Escritorio, Documentos y Descargas. Además, el acceso a volúmenes de red y a volúmenes extraíbles está restringido. Por lo tanto, Valet recomienda que sus carpetas de sitios se encuentren fuera de estas ubicaciones protegidas.
 
-However, if you wish to serve sites from within one of those locations, you will need to give Nginx "Full Disk Access". Otherwise, you may encounter server errors or other unpredictable behavior from Nginx, especially when serving static assets. Typically, macOS will automatically prompt you to grant Nginx full access to these locations. Or, you may do so manually via `System Preferences` > `Security & Privacy` > `Privacy` and selecting `Full Disk Access`. Next, enable any `nginx` entries in the main window pane.
+Sin embargo, si desea servir sitios desde una de esas ubicaciones, deberá conceder a Nginx "Acceso completo al disco". De lo contrario, puede encontrar errores del servidor u otro comportamiento impredecible de Nginx, especialmente al servir activos estáticos. Normalmente, macOS le pedirá automáticamente que conceda a Nginx acceso completo a estas ubicaciones. O bien, puede hacerlo manualmente mediante `System Preferences` > `Security & Privacy` > `Privacy` y seleccionando `Full Disk Access`. A continuación, habilite cualquier entrada `nginx` en el panel principal de la ventana.

@@ -1,74 +1,74 @@
 # Laravel Sanctum
 
-- [Introduction](#introduction)
-    - [How it Works](#how-it-works)
-- [Installation](#installation)
-- [Configuration](#configuration)
-    - [Overriding Default Models](#overriding-default-models)
-- [API Token Authentication](#api-token-authentication)
-    - [Issuing API Tokens](#issuing-api-tokens)
-    - [Token Abilities](#token-abilities)
-    - [Protecting Routes](#protecting-routes)
-    - [Revoking Tokens](#revoking-tokens)
-    - [Token Expiration](#token-expiration)
-- [SPA Authentication](#spa-authentication)
-    - [Configuration](#spa-configuration)
-    - [Authenticating](#spa-authenticating)
-    - [Protecting Routes](#protecting-spa-routes)
-    - [Authorizing Private Broadcast Channels](#authorizing-private-broadcast-channels)
-- [Mobile Application Authentication](#mobile-application-authentication)
-    - [Issuing API Tokens](#issuing-mobile-api-tokens)
-    - [Protecting Routes](#protecting-mobile-api-routes)
-    - [Revoking Tokens](#revoking-mobile-api-tokens)
-- [Testing](#testing)
+- [Introducción](#introduction)
+    - [Cómo funciona](#how-it-works)
+- [Instalación](#installation)
+- [Configuración](#configuration)
+    - [Personalización de los modelos predeterminados](#overriding-default-models)
+- [Autenticación con tokens de API](#api-token-authentication)
+    - [Emisión de tokens de API](#issuing-api-tokens)
+    - [Capacidades del token](#token-abilities)
+    - [Protección de rutas](#protecting-routes)
+    - [Revocación de tokens](#revoking-tokens)
+    - [Caducidad de los tokens](#token-expiration)
+- [Autenticación de SPA](#spa-authentication)
+    - [Configuración](#spa-configuration)
+    - [Autenticación](#spa-authenticating)
+    - [Protección de rutas](#protecting-spa-routes)
+    - [Autorización de canales de difusión privados](#authorizing-private-broadcast-channels)
+- [Autenticación de aplicaciones móviles](#mobile-application-authentication)
+    - [Emisión de tokens de API](#issuing-mobile-api-tokens)
+    - [Protección de rutas](#protecting-mobile-api-routes)
+    - [Revocación de tokens](#revoking-mobile-api-tokens)
+- [Pruebas](#testing)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-[Laravel Sanctum](https://github.com/laravel/sanctum) provides a featherweight authentication system for SPAs (single page applications), mobile applications, and simple, token based APIs. Sanctum allows each user of your application to generate multiple API tokens for their account. These tokens may be granted abilities / scopes which specify which actions the tokens are allowed to perform.
+[Laravel Sanctum](https://github.com/laravel/sanctum) proporciona un sistema de autenticación ligero para SPA (aplicaciones de página única), aplicaciones móviles y API simples basadas en tokens. Sanctum permite que cada usuario de tu aplicación genere varios tokens de API para su cuenta. A estos tokens se les pueden conceder capacidades / ámbitos que especifican qué acciones pueden realizar los tokens.
 
 <a name="how-it-works"></a>
-### How it Works
+### Cómo funciona
 
-Laravel Sanctum exists to solve two separate problems. Let's discuss each before digging deeper into the library.
+Laravel Sanctum existe para resolver dos problemas separados. Hablemos de cada uno antes de profundizar en la biblioteca.
 
 <a name="how-it-works-api-tokens"></a>
-#### API Tokens
+#### Tokens de API
 
-First, Sanctum is a simple package you may use to issue API tokens to your users without the complication of OAuth. This feature is inspired by GitHub and other applications which issue "personal access tokens". For example, imagine the "account settings" of your application has a screen where a user may generate an API token for their account. You may use Sanctum to generate and manage those tokens. These tokens typically have a very long expiration time (years), but may be manually revoked by the user anytime.
+En primer lugar, Sanctum es un paquete sencillo que puedes usar para emitir tokens de API a tus usuarios sin la complicación de OAuth. Esta característica está inspirada en GitHub y en otras aplicaciones que emiten "tokens de acceso personal". Por ejemplo, imagina que la "configuración de la cuenta" de tu aplicación tiene una pantalla donde un usuario puede generar un token de API para su cuenta. Puedes usar Sanctum para generar y administrar esos tokens. Estos tokens suelen tener un tiempo de caducidad muy prolongado (años), pero el usuario puede revocarlos manualmente en cualquier momento.
 
-Laravel Sanctum offers this feature by storing user API tokens in a single database table and authenticating incoming HTTP requests via the `Authorization` header which should contain a valid API token.
+Laravel Sanctum ofrece esta característica almacenando los tokens de API de los usuarios en una sola tabla de la base de datos y autenticando las solicitudes HTTP entrantes a través del encabezado `Authorization`, que debe contener un token de API válido.
 
 <a name="how-it-works-spa-authentication"></a>
-#### SPA Authentication
+#### Autenticación de SPA
 
-Second, Sanctum exists to offer a simple way to authenticate single page applications (SPAs) that need to communicate with a Laravel powered API. These SPAs might exist in the same repository as your Laravel application or might be an entirely separate repository, such as an SPA created using Next.js or Nuxt.
+En segundo lugar, Sanctum existe para ofrecer una forma sencilla de autenticar las aplicaciones de página única (SPA) que necesitan comunicarse con una API impulsada por Laravel. Estas SPA pueden existir en el mismo repositorio que tu aplicación de Laravel o pueden estar en un repositorio completamente separado, como una SPA creada con Next.js o Nuxt.
 
-For this feature, Sanctum does not use tokens of any kind. Instead, Sanctum uses Laravel's built-in cookie based session authentication services. Typically, Sanctum utilizes Laravel's `web` authentication guard to accomplish this. This provides the benefits of CSRF protection, session authentication, as well as protects against leakage of the authentication credentials via XSS.
+Para esta característica, Sanctum no utiliza tokens de ningún tipo. En su lugar, Sanctum utiliza los servicios de autenticación de sesión basados en cookies integrados en Laravel. Normalmente, Sanctum utiliza el guard de autenticación `web` de Laravel para lograrlo. Esto proporciona los beneficios de la protección CSRF, la autenticación de sesión y también protege contra la filtración de las credenciales de autenticación a través de XSS.
 
-Sanctum will only attempt to authenticate using cookies when the incoming request originates from your own SPA frontend. When Sanctum examines an incoming HTTP request, it will first check for an authentication cookie and, if none is present, Sanctum will then examine the `Authorization` header for a valid API token.
+Sanctum solo intentará autenticarse con cookies cuando la solicitud entrante se origine en el frontend de tu propia SPA. Cuando Sanctum examina una solicitud HTTP entrante, primero buscará una cookie de autenticación y, si no hay ninguna, examinará el encabezado `Authorization` en busca de un token de API válido.
 
 > [!NOTE]
-> It is perfectly fine to use Sanctum only for API token authentication or only for SPA authentication. Just because you use Sanctum does not mean you are required to use both features it offers.
+> Está perfectamente bien usar Sanctum solo para la autenticación con tokens de API o solo para la autenticación de SPA. El hecho de que uses Sanctum no significa que debas usar ambas características que ofrece.
 
 <a name="installation"></a>
-## Installation
+## Instalación
 
-You may install Laravel Sanctum via the `install:api` Artisan command:
+Puedes instalar Laravel Sanctum mediante el comando de Artisan `install:api`:
 
 ```shell
 php artisan install:api
 ```
 
-Next, if you plan to utilize Sanctum to authenticate an SPA, please refer to the [SPA Authentication](#spa-authentication) section of this documentation.
+A continuación, si planeas utilizar Sanctum para autenticar una SPA, consulta la sección [Autenticación de SPA](#spa-authentication) de esta documentación.
 
 <a name="configuration"></a>
-## Configuration
+## Configuración
 
 <a name="overriding-default-models"></a>
-### Overriding Default Models
+### Personalización de los modelos predeterminados
 
-Although not typically required, you are free to extend the `PersonalAccessToken` model used internally by Sanctum:
+Aunque normalmente no es necesario, puedes extender el modelo `PersonalAccessToken` que Sanctum usa internamente:
 
 ```php
 use Laravel\Sanctum\PersonalAccessToken as SanctumPersonalAccessToken;
@@ -79,7 +79,7 @@ class PersonalAccessToken extends SanctumPersonalAccessToken
 }
 ```
 
-Then, you may instruct Sanctum to use your custom model via the `usePersonalAccessTokenModel` method provided by Sanctum. Typically, you should call this method in the `boot` method of your application's `AppServiceProvider` file:
+Después, puedes indicar a Sanctum que use tu modelo personalizado mediante el método `usePersonalAccessTokenModel` proporcionado por Sanctum. Normalmente, debes llamar a este método en el método `boot` del archivo `AppServiceProvider` de tu aplicación:
 
 ```php
 use App\Models\Sanctum\PersonalAccessToken;
@@ -95,17 +95,17 @@ public function boot(): void
 ```
 
 <a name="api-token-authentication"></a>
-## API Token Authentication
+## Autenticación con tokens de API
 
 > [!NOTE]
-> You should not use API tokens to authenticate your own first-party SPA. Instead, use Sanctum's built-in [SPA authentication features](#spa-authentication).
+> No debes usar tokens de API para autenticar tu propia SPA. En su lugar, usa las [características de autenticación de SPA](#spa-authentication) integradas en Sanctum.
 
 <a name="issuing-api-tokens"></a>
-### Issuing API Tokens
+### Emisión de tokens de API
 
-Sanctum allows you to issue API tokens / personal access tokens that may be used to authenticate API requests to your application. When making requests using API tokens, the token should be included in the `Authorization` header as a `Bearer` token.
+Sanctum te permite emitir tokens de API / tokens de acceso personal que se pueden usar para autenticar las solicitudes de API a tu aplicación. Al realizar solicitudes con tokens de API, el token debe incluirse en el encabezado `Authorization` como token `Bearer`.
 
-To begin issuing tokens for users, your User model should use the `Laravel\Sanctum\HasApiTokens` trait:
+Para empezar a emitir tokens para los usuarios, tu modelo User debe usar el trait `Laravel\Sanctum\HasApiTokens`:
 
 ```php
 use Laravel\Sanctum\HasApiTokens;
@@ -116,7 +116,7 @@ class User extends Authenticatable
 }
 ```
 
-To issue a token, you may use the `createToken` method. The `createToken` method returns a `Laravel\Sanctum\NewAccessToken` instance. API tokens are hashed using SHA-256 hashing before being stored in your database, but you may access the plain-text value of the token using the `plainTextToken` property of the `NewAccessToken` instance. You should display this value to the user immediately after the token has been created:
+Para emitir un token, puedes usar el método `createToken`. El método `createToken` devuelve una instancia de `Laravel\Sanctum\NewAccessToken`. Los tokens de API se cifran con SHA-256 antes de almacenarse en tu base de datos, pero puedes acceder al valor en texto plano del token mediante la propiedad `plainTextToken` de la instancia de `NewAccessToken`. Debes mostrar este valor al usuario inmediatamente después de crear el token:
 
 ```php
 use Illuminate\Http\Request;
@@ -128,7 +128,7 @@ Route::post('/tokens/create', function (Request $request) {
 });
 ```
 
-You may access all of the user's tokens using the `tokens` Eloquent relationship provided by the `HasApiTokens` trait:
+Puedes acceder a todos los tokens del usuario mediante la relación de Eloquent `tokens` proporcionada por el trait `HasApiTokens`:
 
 ```php
 foreach ($user->tokens as $token) {
@@ -137,15 +137,15 @@ foreach ($user->tokens as $token) {
 ```
 
 <a name="token-abilities"></a>
-### Token Abilities
+### Capacidades del token
 
-Sanctum allows you to assign "abilities" to tokens. Abilities serve a similar purpose as OAuth's "scopes". You may pass an array of string abilities as the second argument to the `createToken` method:
+Sanctum permite asignar "capacidades" a los tokens. Las capacidades cumplen una función similar a los "ámbitos" de OAuth. Puedes pasar un arreglo de capacidades en forma de cadena como segundo argumento al método `createToken`:
 
 ```php
 return $user->createToken('token-name', ['server:update'])->plainTextToken;
 ```
 
-When handling an incoming request authenticated by Sanctum, you may determine if the token has a given ability using the `tokenCan` or `tokenCant` methods:
+Al gestionar una solicitud entrante autenticada mediante Sanctum, puedes determinar si el token tiene una capacidad determinada usando los métodos `tokenCan` o `tokenCant`:
 
 ```php
 if ($user->tokenCan('server:update')) {
@@ -158,9 +158,9 @@ if ($user->tokenCant('server:update')) {
 ```
 
 <a name="token-ability-middleware"></a>
-#### Token Ability Middleware
+#### Middleware de capacidad del token
 
-Sanctum also includes two middleware that may be used to verify that an incoming request is authenticated with a token that has been granted a given ability. To get started, define the following middleware aliases in your application's `bootstrap/app.php` file:
+Sanctum también incluye dos middleware que se pueden usar para verificar que una solicitud entrante esté autenticada con un token al que se le haya concedido una capacidad determinada. Para empezar, define los siguientes alias de middleware en el archivo `bootstrap/app.php` de tu aplicación:
 
 ```php
 use Laravel\Sanctum\Http\Middleware\CheckAbilities;
@@ -174,7 +174,7 @@ use Laravel\Sanctum\Http\Middleware\CheckForAnyAbility;
 })
 ```
 
-The `abilities` middleware may be assigned to a route to verify that the incoming request's token has all of the listed abilities:
+El middleware `abilities` se puede asignar a una ruta para verificar que el token de la solicitud entrante tiene todas las capacidades enumeradas:
 
 ```php
 Route::get('/orders', function () {
@@ -182,7 +182,7 @@ Route::get('/orders', function () {
 })->middleware(['auth:sanctum', 'abilities:check-status,place-orders']);
 ```
 
-The `ability` middleware may be assigned to a route to verify that the incoming request's token has *at least one* of the listed abilities:
+El middleware `ability` se puede asignar a una ruta para verificar que el token de la solicitud entrante tiene *al menos una* de las capacidades enumeradas:
 
 ```php
 Route::get('/orders', function () {
@@ -191,27 +191,27 @@ Route::get('/orders', function () {
 ```
 
 <a name="first-party-ui-initiated-requests"></a>
-#### First-Party UI Initiated Requests
+#### Solicitudes iniciadas desde la interfaz de usuario propia
 
-For convenience, the `tokenCan` method will always return `true` if the incoming authenticated request was from your first-party SPA and you are using Sanctum's built-in [SPA authentication](#spa-authentication).
+Por conveniencia, el método `tokenCan` siempre devolverá `true` si la solicitud autenticada entrante provenía de tu propia SPA y estás usando la [autenticación de SPA](#spa-authentication) integrada de Sanctum.
 
-However, this does not necessarily mean that your application has to allow the user to perform the action. Typically, your application's [authorization policies](/docs/{{version}}/authorization#creating-policies) will determine if the token has been granted the permission to perform the abilities as well as check that the user instance itself should be allowed to perform the action.
+Sin embargo, esto no significa necesariamente que tu aplicación tenga que permitir que el usuario realice la acción. Normalmente, las [políticas de autorización](/docs/{{version}}/authorization#creating-policies) de tu aplicación determinarán si al token se le ha concedido el permiso para realizar las capacidades, además de comprobar que la propia instancia del usuario debe poder realizar la acción.
 
-For example, if we imagine an application that manages servers, this might mean checking that the token is authorized to update servers **and** that the server belongs to the user:
+Por ejemplo, si imaginamos una aplicación que administra servidores, esto podría significar comprobar que el token está autorizado a actualizar servidores **y** que el servidor pertenece al usuario:
 
 ```php
 return $request->user()->id === $server->user_id &&
        $request->user()->tokenCan('server:update');
 ```
 
-At first, allowing the `tokenCan` method to be called and always return `true` for first-party UI initiated requests may seem strange; however, it is convenient to be able to always assume an API token is available and can be inspected via the `tokenCan` method. By taking this approach, you may always call the `tokenCan` method within your application's authorization policies without worrying about whether the request was triggered from your application's UI or was initiated by one of your API's third-party consumers.
+Al principio, permitir que se llame al método `tokenCan` y que siempre devuelva `true` para las solicitudes iniciadas desde la interfaz de usuario propia puede parecer extraño; sin embargo, es conveniente poder suponer siempre que hay un token de API disponible y que se puede inspeccionar mediante el método `tokenCan`. Al adoptar este enfoque, siempre puedes llamar al método `tokenCan` dentro de las políticas de autorización de tu aplicación sin preocuparte por si la solicitud fue activada desde la interfaz de usuario de tu aplicación o fue iniciada por uno de los consumidores externos de tu API.
 
 <a name="protecting-routes"></a>
-### Protecting Routes
+### Protección de rutas
 
-To protect routes so that all incoming requests must be authenticated, you should attach the `sanctum` authentication guard to your protected routes within your `routes/web.php` and `routes/api.php` route files. This guard will ensure that incoming requests are authenticated as either stateful, cookie authenticated requests or contain a valid API token header if the request is from a third party.
+Para proteger las rutas de modo que todas las solicitudes entrantes deban estar autenticadas, debes adjuntar el guard de autenticación `sanctum` a tus rutas protegidas dentro de los archivos de rutas `routes/web.php` y `routes/api.php`. Este guard garantizará que las solicitudes entrantes se autentiquen como solicitudes con estado, autenticadas con cookies, o que contengan un encabezado de token de API válido si la solicitud proviene de un tercero.
 
-You may be wondering why we suggest that you authenticate the routes within your application's `routes/web.php` file using the `sanctum` guard. Remember, Sanctum will first attempt to authenticate incoming requests using Laravel's typical session authentication cookie. If that cookie is not present then Sanctum will attempt to authenticate the request using a token in the request's `Authorization` header. In addition, authenticating all requests using Sanctum ensures that we may always call the `tokenCan` method on the currently authenticated user instance:
+Quizá te preguntes por qué sugerimos que autentiques las rutas del archivo `routes/web.php` de tu aplicación usando el guard `sanctum`. Recuerda, Sanctum primero intentará autenticar las solicitudes entrantes usando la cookie de autenticación de sesión típica de Laravel. Si esa cookie no está presente, Sanctum intentará autenticar la solicitud usando un token en el encabezado `Authorization` de la solicitud. Además, autenticar todas las solicitudes usando Sanctum garantiza que siempre podamos llamar al método `tokenCan` en la instancia del usuario actualmente autenticado:
 
 ```php
 use Illuminate\Http\Request;
@@ -222,9 +222,9 @@ Route::get('/user', function (Request $request) {
 ```
 
 <a name="revoking-tokens"></a>
-### Revoking Tokens
+### Revocación de tokens
 
-You may "revoke" tokens by deleting them from your database using the `tokens` relationship that is provided by the `Laravel\Sanctum\HasApiTokens` trait:
+Puedes "revocar" tokens eliminándolos de tu base de datos usando la relación `tokens` proporcionada por el trait `Laravel\Sanctum\HasApiTokens`:
 
 ```php
 // Revoke all tokens...
@@ -238,15 +238,15 @@ $user->tokens()->where('id', $tokenId)->delete();
 ```
 
 <a name="token-expiration"></a>
-### Token Expiration
+### Caducidad de los tokens
 
-By default, Sanctum tokens never expire and may only be invalidated by [revoking the token](#revoking-tokens). However, if you would like to configure an expiration time for your application's API tokens, you may do so via the `expiration` configuration option defined in your application's `sanctum` configuration file. This configuration option defines the number of minutes until an issued token will be considered expired:
+Por defecto, los tokens de Sanctum nunca caducan y solo se pueden invalidar [revocando el token](#revoking-tokens). Sin embargo, si deseas configurar un tiempo de caducidad para los tokens de API de tu aplicación, puedes hacerlo mediante la opción de configuración `expiration` definida en el archivo de configuración `sanctum` de tu aplicación. Esta opción de configuración define la cantidad de minutos hasta que un token emitido se considere caducado:
 
 ```php
 'expiration' => 525600,
 ```
 
-If you would like to specify the expiration time of each token independently, you may do so by providing the expiration time as the third argument to the `createToken` method:
+Si deseas especificar el tiempo de caducidad de cada token de forma independiente, puedes hacerlo proporcionando el tiempo de caducidad como tercer argumento al método `createToken`:
 
 ```php
 return $user->createToken(
@@ -254,7 +254,7 @@ return $user->createToken(
 )->plainTextToken;
 ```
 
-If you have configured a token expiration time for your application, you may also wish to [schedule a task](/docs/{{version}}/scheduling) to prune your application's expired tokens. Thankfully, Sanctum includes a `sanctum:prune-expired` Artisan command that you may use to accomplish this. For example, you may configure a scheduled task to delete all expired token database records that have been expired for at least 24 hours:
+Si has configurado un tiempo de caducidad para los tokens de tu aplicación, también puede que desees [programar una tarea](/docs/{{version}}/scheduling) para eliminar los tokens caducados de tu aplicación. Afortunadamente, Sanctum incluye un comando de Artisan `sanctum:prune-expired` que puedes usar para lograrlo. Por ejemplo, puedes configurar una tarea programada para eliminar todos los registros de tokens caducados en la base de datos que hayan caducado hace al menos 24 horas:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -263,32 +263,32 @@ Schedule::command('sanctum:prune-expired --hours=24')->daily();
 ```
 
 <a name="spa-authentication"></a>
-## SPA Authentication
+## Autenticación de SPA
 
-Sanctum also exists to provide a simple method of authenticating single page applications (SPAs) that need to communicate with a Laravel powered API. These SPAs might exist in the same repository as your Laravel application or might be an entirely separate repository.
+Sanctum también existe para proporcionar un método sencillo de autenticar las aplicaciones de página única (SPA) que necesitan comunicarse con una API impulsada por Laravel. Estas SPA pueden existir en el mismo repositorio que tu aplicación de Laravel o pueden estar en un repositorio completamente separado.
 
-For this feature, Sanctum does not use tokens of any kind. Instead, Sanctum uses Laravel's built-in cookie based session authentication services. This approach to authentication provides the benefits of CSRF protection, session authentication, as well as protects against leakage of the authentication credentials via XSS.
+Para esta característica, Sanctum no utiliza tokens de ningún tipo. En su lugar, Sanctum utiliza los servicios de autenticación de sesión basados en cookies integrados en Laravel. Este enfoque de autenticación proporciona los beneficios de la protección CSRF, la autenticación de sesión y también protege contra la filtración de las credenciales de autenticación a través de XSS.
 
 > [!WARNING]
-> In order to authenticate, your SPA and API must share the same top-level domain. However, they may be placed on different subdomains. Additionally, you should ensure that you send the `Accept: application/json` header and either the `Referer` or `Origin` header with your request.
+> Para poder autenticarte, tu SPA y tu API deben compartir el mismo dominio de nivel superior. Sin embargo, pueden estar en subdominios diferentes. Además, debes asegurarte de enviar el encabezado `Accept: application/json` y el encabezado `Referer` u `Origin` con tu solicitud.
 
 <a name="spa-configuration"></a>
-### Configuration
+### Configuración
 
 <a name="configuring-your-first-party-domains"></a>
-#### Configuring Your First-Party Domains
+#### Configuración de tus dominios propios
 
-First, you should configure which domains your SPA will be making requests from. You may configure these domains using the `stateful` configuration option in your `sanctum` configuration file. This configuration setting determines which domains will maintain "stateful" authentication using Laravel session cookies when making requests to your API.
+En primer lugar, debes configurar desde qué dominios tu SPA realizará las solicitudes. Puedes configurar estos dominios usando la opción de configuración `stateful` en tu archivo de configuración `sanctum`. Este ajuste de configuración determina qué dominios mantendrán la autenticación "con estado" usando las cookies de sesión de Laravel cuando realicen solicitudes a tu API.
 
-To assist you in setting up your first-party stateful domains, Sanctum provides two helper functions that you can include in the configuration. First, `Sanctum::currentApplicationUrlWithPort()` will return the current application URL from the `APP_URL` environment variable, and `Sanctum::currentRequestHost()` will inject a placeholder into the stateful domain list which, at runtime, will be replaced by the host from the current request so that all requests with the same domain are considered stateful.
+Para ayudarte a configurar tus dominios con estado propios, Sanctum proporciona dos funciones auxiliares que puedes incluir en la configuración. En primer lugar, `Sanctum::currentApplicationUrlWithPort()` devolverá la URL actual de la aplicación desde la variable de entorno `APP_URL`, y `Sanctum::currentRequestHost()` inyectará un marcador de posición en la lista de dominios con estado que, en tiempo de ejecución, será reemplazado por el host de la solicitud actual para que todas las solicitudes con el mismo dominio se consideren con estado.
 
 > [!WARNING]
-> If you are accessing your application via a URL that includes a port (`127.0.0.1:8000`), you should ensure that you include the port number with the domain.
+> Si accedes a tu aplicación mediante una URL que incluye un puerto (`127.0.0.1:8000`), debes asegurarte de incluir el número de puerto con el dominio.
 
 <a name="sanctum-middleware"></a>
-#### Sanctum Middleware
+#### Middleware de Sanctum
 
-Next, you should instruct Laravel that incoming requests from your SPA can authenticate using Laravel's session cookies, while still allowing requests from third parties or mobile applications to authenticate using API tokens. This can be easily accomplished by invoking the `statefulApi` middleware method in your application's `bootstrap/app.php` file:
+A continuación, debes indicar a Laravel que las solicitudes entrantes desde tu SPA pueden autenticarse usando las cookies de sesión de Laravel, mientras permites a la vez que las solicitudes de terceros o de aplicaciones móviles se autentiquen usando tokens de API. Esto se puede lograr fácilmente invocando el método de middleware `statefulApi` en el archivo `bootstrap/app.php` de tu aplicación:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -297,38 +297,38 @@ Next, you should instruct Laravel that incoming requests from your SPA can authe
 ```
 
 <a name="cors-and-cookies"></a>
-#### CORS and Cookies
+#### CORS y cookies
 
-If you are having trouble authenticating with your application from an SPA that executes on a separate subdomain, you have likely misconfigured your CORS (Cross-Origin Resource Sharing) or session cookie settings.
+Si tienes problemas para autenticarte con tu aplicación desde una SPA que se ejecuta en un subdominio separado, probablemente hayas configurado mal los ajustes de CORS (Cross-Origin Resource Sharing) o de la cookie de sesión.
 
-The `config/cors.php` configuration file is not published by default. If you need to customize Laravel's CORS options, you should publish the complete `cors` configuration file using the `config:publish` Artisan command:
+El archivo de configuración `config/cors.php` no se publica por defecto. Si necesitas personalizar las opciones CORS de Laravel, debes publicar el archivo de configuración `cors` completo usando el comando de Artisan `config:publish`:
 
 ```shell
 php artisan config:publish cors
 ```
 
-Next, you should ensure that your application's CORS configuration is returning the `Access-Control-Allow-Credentials` header with a value of `True`. This may be accomplished by setting the `supports_credentials` option within your application's `config/cors.php` configuration file to `true`.
+A continuación, debes asegurarte de que la configuración CORS de tu aplicación devuelva el encabezado `Access-Control-Allow-Credentials` con un valor de `True`. Esto se puede lograr estableciendo la opción `supports_credentials` dentro del archivo de configuración `config/cors.php` de tu aplicación en `true`.
 
-In addition, you should enable the `withCredentials` and `withXSRFToken` options on your application's global `axios` instance. This can be performed in your `resources/js/app.js` file. If you are not using Axios to make HTTP requests from your frontend, you should perform the equivalent configuration on your own HTTP client:
+Además, debes habilitar las opciones `withCredentials` y `withXSRFToken` en la instancia global `axios` de tu aplicación. Esto se puede realizar en tu archivo `resources/js/app.js`. Si no estás usando Axios para realizar solicitudes HTTP desde tu frontend, debes realizar la configuración equivalente en tu propio cliente HTTP:
 
 ```js
 axios.defaults.withCredentials = true;
 axios.defaults.withXSRFToken = true;
 ```
 
-Finally, you should ensure your application's session cookie domain configuration supports any subdomain of your root domain. You may accomplish this by prefixing the domain with a leading `.` within your application's `config/session.php` configuration file:
+Por último, debes asegurarte de que la configuración del dominio de la cookie de sesión de tu aplicación admita cualquier subdominio de tu dominio raíz. Puedes lograrlo anteponiendo un `.` inicial al dominio dentro del archivo de configuración `config/session.php` de tu aplicación:
 
 ```php
 'domain' => '.domain.com',
 ```
 
 <a name="spa-authenticating"></a>
-### Authenticating
+### Autenticación
 
 <a name="csrf-protection"></a>
-#### CSRF Protection
+#### Protección CSRF
 
-To authenticate your SPA, your SPA's "login" page should first make a request to the `/sanctum/csrf-cookie` endpoint to initialize CSRF protection for the application:
+Para autenticar tu SPA, la página de "inicio de sesión" de tu SPA primero debe realizar una solicitud al endpoint `/sanctum/csrf-cookie` para inicializar la protección CSRF de la aplicación:
 
 ```js
 axios.get('/sanctum/csrf-cookie').then(response => {
@@ -336,26 +336,26 @@ axios.get('/sanctum/csrf-cookie').then(response => {
 });
 ```
 
-During this request, Laravel will set an `XSRF-TOKEN` cookie containing the current CSRF token. This token should then be URL decoded and passed in an `X-XSRF-TOKEN` header on subsequent requests, which some HTTP client libraries like Axios and the Angular HttpClient will do automatically for you. If your JavaScript HTTP library does not set the value for you, you will need to manually set the `X-XSRF-TOKEN` header to match the URL decoded value of the `XSRF-TOKEN` cookie that is set by this route.
+Durante esta solicitud, Laravel establecerá una cookie `XSRF-TOKEN` que contiene el token CSRF actual. Este token luego debe decodificarse desde la URL y pasarse en un encabezado `X-XSRF-TOKEN` en las solicitudes siguientes, algo que algunas bibliotecas de cliente HTTP como Axios y Angular HttpClient harán automáticamente por ti. Si tu biblioteca HTTP de JavaScript no establece el valor por ti, deberás establecer manualmente el encabezado `X-XSRF-TOKEN` para que coincida con el valor decodificado desde la URL de la cookie `XSRF-TOKEN` que establece esta ruta.
 
 <a name="logging-in"></a>
-#### Logging In
+#### Inicio de sesión
 
-Once CSRF protection has been initialized, you should make a `POST` request to your Laravel application's `/login` route. This `/login` route may be [implemented manually](/docs/{{version}}/authentication#authenticating-users) or using a headless authentication package like [Laravel Fortify](/docs/{{version}}/fortify).
+Una vez inicializada la protección CSRF, debes realizar una solicitud `POST` a la ruta `/login` de tu aplicación de Laravel. Esta ruta `/login` puede [implementarse manualmente](/docs/{{version}}/authentication#authenticating-users) o utilizando un paquete de autenticación headless como [Laravel Fortify](/docs/{{version}}/fortify).
 
-If the login request is successful, you will be authenticated and subsequent requests to your application's routes will automatically be authenticated via the session cookie that the Laravel application issued to your client. In addition, since your application already made a request to the `/sanctum/csrf-cookie` route, subsequent requests should automatically receive CSRF protection as long as your JavaScript HTTP client sends the value of the `XSRF-TOKEN` cookie in the `X-XSRF-TOKEN` header.
+Si la solicitud de inicio de sesión es correcta, estarás autenticado y las solicitudes siguientes a las rutas de tu aplicación se autenticarán automáticamente mediante la cookie de sesión que la aplicación de Laravel emitió a tu cliente. Además, dado que tu aplicación ya realizó una solicitud a la ruta `/sanctum/csrf-cookie`, las solicitudes siguientes deberían recibir automáticamente protección CSRF siempre que tu cliente HTTP de JavaScript envíe el valor de la cookie `XSRF-TOKEN` en el encabezado `X-XSRF-TOKEN`.
 
-Of course, if your user's session expires due to lack of activity, subsequent requests to the Laravel application may receive a 401 or 419 HTTP error response. In this case, you should redirect the user to your SPA's login page.
+Por supuesto, si la sesión de tu usuario caduca por falta de actividad, las solicitudes siguientes a la aplicación de Laravel pueden recibir una respuesta de error HTTP 401 o 419. En este caso, debes redirigir al usuario a la página de inicio de sesión de tu SPA.
 
-Since this approach to SPA authentication is session based, you may use Laravel's standard authentication services, including ["remember me"](/docs/{{version}}/authentication#remembering-users) functionality.
+Dado que este enfoque de autenticación de SPA está basado en sesiones, puedes usar los servicios de autenticación estándar de Laravel, incluida la funcionalidad de ["remember me"](/docs/{{version}}/authentication#remembering-users).
 
 > [!WARNING]
-> You are free to write your own `/login` endpoint; however, you should ensure that it authenticates the user using the standard, [session based authentication services that Laravel provides](/docs/{{version}}/authentication#authenticating-users). Typically, this means using the `web` authentication guard.
+> Puedes escribir tu propio endpoint `/login`; sin embargo, debes asegurarte de que autentique al usuario usando los [servicios estándar de autenticación basados en sesión que proporciona Laravel](/docs/{{version}}/authentication#authenticating-users). Normalmente, esto significa usar el guard de autenticación `web`.
 
 <a name="protecting-spa-routes"></a>
-### Protecting Routes
+### Protección de rutas
 
-To protect routes so that all incoming requests must be authenticated, you should attach the `sanctum` authentication guard to your API routes within your `routes/api.php` file. This guard will ensure that incoming requests are authenticated as either stateful authenticated requests from your SPA or contain a valid API token header if the request is from a third party:
+Para proteger las rutas de modo que todas las solicitudes entrantes deban estar autenticadas, debes adjuntar el guard de autenticación `sanctum` a tus rutas de API dentro del archivo `routes/api.php`. Este guard garantizará que las solicitudes entrantes se autentiquen como solicitudes autenticadas con estado desde tu SPA o que contengan un encabezado de token de API válido si la solicitud proviene de un tercero:
 
 ```php
 use Illuminate\Http\Request;
@@ -366,9 +366,9 @@ Route::get('/user', function (Request $request) {
 ```
 
 <a name="authorizing-private-broadcast-channels"></a>
-### Authorizing Private Broadcast Channels
+### Autorización de canales de difusión privados
 
-If your SPA needs to authenticate with [private / presence broadcast channels](/docs/{{version}}/broadcasting#authorizing-channels), you should remove the `channels` entry from the `withRouting` method contained in your application's `bootstrap/app.php` file. Instead, you should invoke the `withBroadcasting` method so that you may specify the correct middleware for your application's broadcasting routes:
+Si tu SPA necesita autenticarse con [canales de difusión privados / de presencia](/docs/{{version}}/broadcasting#authorizing-channels), debes eliminar la entrada `channels` del método `withRouting` contenido en el archivo `bootstrap/app.php` de tu aplicación. En su lugar, debes invocar el método `withBroadcasting` para que puedas especificar el middleware correcto para las rutas de difusión de tu aplicación:
 
 ```php
 return Application::configure(basePath: dirname(__DIR__))
@@ -383,7 +383,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->create();
 ```
 
-Next, in order for Pusher's authorization requests to succeed, you will need to provide a custom Pusher `authorizer` when initializing [Laravel Echo](/docs/{{version}}/broadcasting#client-side-installation). This allows your application to configure Pusher to use the `axios` instance that is [properly configured for cross-domain requests](#cors-and-cookies):
+A continuación, para que las solicitudes de autorización de Pusher tengan éxito, deberás proporcionar un `authorizer` personalizado de Pusher al inicializar [Laravel Echo](/docs/{{version}}/broadcasting#client-side-installation). Esto permite a tu aplicación configurar Pusher para que use la instancia de `axios` que está [configurada correctamente para solicitudes entre dominios](#cors-and-cookies):
 
 ```js
 window.Echo = new Echo({
@@ -411,16 +411,16 @@ window.Echo = new Echo({
 ```
 
 <a name="mobile-application-authentication"></a>
-## Mobile Application Authentication
+## Autenticación de aplicaciones móviles
 
-You may also use Sanctum tokens to authenticate your mobile application's requests to your API. The process for authenticating mobile application requests is similar to authenticating third-party API requests; however, there are small differences in how you will issue the API tokens.
+También puedes usar los tokens de Sanctum para autenticar las solicitudes de tu aplicación móvil a tu API. El proceso de autenticación de las solicitudes de aplicaciones móviles es similar a la autenticación de solicitudes de API de terceros; sin embargo, hay pequeñas diferencias en cómo emitirás los tokens de API.
 
 <a name="issuing-mobile-api-tokens"></a>
-### Issuing API Tokens
+### Emisión de tokens de API
 
-To get started, create a route that accepts the user's email / username, password, and device name, then exchanges those credentials for a new Sanctum token. The "device name" given to this endpoint is for informational purposes and may be any value you wish. In general, the device name value should be a name the user would recognize, such as "Nuno's iPhone 17".
+Para empezar, crea una ruta que acepte el correo electrónico / nombre de usuario, la contraseña y el nombre del dispositivo del usuario, y luego intercambie esas credenciales por un nuevo token de Sanctum. El "nombre del dispositivo" proporcionado a este endpoint tiene fines informativos y puede ser cualquier valor que desees. En general, el valor del nombre del dispositivo debe ser un nombre que el usuario reconozca, como "Nuno's iPhone 17".
 
-Typically, you will make a request to the token endpoint from your mobile application's "login" screen. The endpoint will return the plain-text API token which may then be stored on the mobile device and used to make additional API requests:
+Normalmente, realizarás una solicitud al endpoint del token desde la pantalla de "inicio de sesión" de tu aplicación móvil. El endpoint devolverá el token de API en texto plano, que luego se puede almacenar en el dispositivo móvil y usarse para realizar solicitudes de API adicionales:
 
 ```php
 use App\Models\User;
@@ -447,15 +447,15 @@ Route::post('/sanctum/token', function (Request $request) {
 });
 ```
 
-When the mobile application uses the token to make an API request to your application, it should pass the token in the `Authorization` header as a `Bearer` token.
+Cuando la aplicación móvil use el token para realizar una solicitud de API a tu aplicación, debe pasar el token en el encabezado `Authorization` como token `Bearer`.
 
 > [!NOTE]
-> When issuing tokens for a mobile application, you are also free to specify [token abilities](#token-abilities).
+> Al emitir tokens para una aplicación móvil, también puedes especificar [capacidades del token](#token-abilities).
 
 <a name="protecting-mobile-api-routes"></a>
-### Protecting Routes
+### Protección de rutas
 
-As previously documented, you may protect routes so that all incoming requests must be authenticated by attaching the `sanctum` authentication guard to the routes:
+Como se documentó anteriormente, puedes proteger las rutas de modo que todas las solicitudes entrantes deban estar autenticadas adjuntando el guard de autenticación `sanctum` a las rutas:
 
 ```php
 Route::get('/user', function (Request $request) {
@@ -464,9 +464,9 @@ Route::get('/user', function (Request $request) {
 ```
 
 <a name="revoking-mobile-api-tokens"></a>
-### Revoking Tokens
+### Revocación de tokens
 
-To allow users to revoke API tokens issued to mobile devices, you may list them by name, along with a "Revoke" button, within an "account settings" portion of your web application's UI. When the user clicks the "Revoke" button, you can delete the token from the database. Remember, you can access a user's API tokens via the `tokens` relationship provided by the `Laravel\Sanctum\HasApiTokens` trait:
+Para permitir que los usuarios revoquen los tokens de API emitidos a dispositivos móviles, puedes enumerarlos por nombre, junto con un botón "Revocar", dentro de una sección de "configuración de la cuenta" de la interfaz de usuario de tu aplicación web. Cuando el usuario haga clic en el botón "Revocar", puedes eliminar el token de la base de datos. Recuerda, puedes acceder a los tokens de API de un usuario mediante la relación `tokens` proporcionada por el trait `Laravel\Sanctum\HasApiTokens`:
 
 ```php
 // Revoke all tokens...
@@ -477,9 +477,9 @@ $user->tokens()->where('id', $tokenId)->delete();
 ```
 
 <a name="testing"></a>
-## Testing
+## Pruebas
 
-While testing, the `Sanctum::actingAs` method may be used to authenticate a user and specify which abilities should be granted to their token:
+Durante las pruebas, el método `Sanctum::actingAs` se puede usar para autenticar a un usuario y especificar qué capacidades se deben conceder a su token:
 
 ```php tab=Pest
 use App\Models\User;
@@ -514,7 +514,7 @@ public function test_task_list_can_be_retrieved(): void
 }
 ```
 
-If you would like to grant all abilities to the token, you should include `*` in the ability list provided to the `actingAs` method:
+Si deseas conceder todas las capacidades al token, debes incluir `*` en la lista de capacidades proporcionada al método `actingAs`:
 
 ```php
 Sanctum::actingAs(
