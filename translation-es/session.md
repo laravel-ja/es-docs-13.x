@@ -1,55 +1,55 @@
-# HTTP Session
+# Sesión HTTP
 
-- [Introduction](#introduction)
-    - [Configuration](#configuration)
-    - [Driver Prerequisites](#driver-prerequisites)
-- [Interacting With the Session](#interacting-with-the-session)
-    - [Retrieving Data](#retrieving-data)
-    - [Storing Data](#storing-data)
-    - [Flash Data](#flash-data)
-    - [Deleting Data](#deleting-data)
-    - [Regenerating the Session ID](#regenerating-the-session-id)
-- [Session Cache](#session-cache)
-- [Session Blocking](#session-blocking)
-- [Adding Custom Session Drivers](#adding-custom-session-drivers)
-    - [Implementing the Driver](#implementing-the-driver)
-    - [Registering the Driver](#registering-the-driver)
+- [Introducción](#introduction)
+    - [Configuración](#configuration)
+    - [Requisitos previos del controlador](#driver-prerequisites)
+- [Interactuar con la sesión](#interacting-with-the-session)
+    - [Recuperar datos](#retrieving-data)
+    - [Almacenar datos](#storing-data)
+    - [Datos flash](#flash-data)
+    - [Eliminar datos](#deleting-data)
+    - [Regenerar el ID de sesión](#regenerating-the-session-id)
+- [Caché de sesión](#session-cache)
+- [Bloqueo de sesión](#session-blocking)
+- [Agregar controladores de sesión personalizados](#adding-custom-session-drivers)
+    - [Implementar el controlador](#implementing-the-driver)
+    - [Registrar el controlador](#registering-the-driver)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Since HTTP driven applications are stateless, sessions provide a way to store information about the user across multiple requests. That user information is typically placed in a persistent store / backend that can be accessed from subsequent requests.
+Dado que las aplicaciones basadas en HTTP no tienen estado, las sesiones proporcionan una manera de almacenar información sobre el usuario entre múltiples solicitudes. Esa información del usuario suele colocarse en un almacén / backend persistente al que se puede acceder desde solicitudes posteriores.
 
-Laravel ships with a variety of session backends that are accessed through an expressive, unified API. Support for popular backends such as [Memcached](https://memcached.org), [Redis](https://redis.io), and databases is included.
+Laravel incluye una variedad de backends de sesión a los que se accede a través de una API expresiva y unificada. Se incluye soporte para backends populares como [Memcached](https://memcached.org), [Redis](https://redis.io) y bases de datos.
 
 <a name="configuration"></a>
-### Configuration
+### Configuración
 
-Your application's session configuration file is stored at `config/session.php`. Be sure to review the options available to you in this file. By default, Laravel is configured to use the `database` session driver.
+El archivo de configuración de sesión de tu aplicación se almacena en `config/session.php`. Asegúrate de revisar las opciones disponibles para ti en este archivo. Por defecto, Laravel está configurado para usar el controlador de sesión `database`.
 
-The session `driver` configuration option defines where session data will be stored for each request. Laravel includes a variety of drivers:
+La opción de configuración `driver` de la sesión define dónde se almacenarán los datos de la sesión para cada solicitud. Laravel incluye una variedad de controladores:
 
 <div class="content-list" markdown="1">
 
-- `file` - sessions are stored in `storage/framework/sessions`.
-- `cookie` - sessions are stored in secure, encrypted cookies.
-- `database` - sessions are stored in a relational database.
-- `memcached` / `redis` - sessions are stored in one of these fast, cache-based stores.
-- `dynamodb` - sessions are stored in AWS DynamoDB.
-- `array` - sessions are stored in a PHP array and will not be persisted.
+- `file` - las sesiones se almacenan en `storage/framework/sessions`.
+- `cookie` - las sesiones se almacenan en cookies seguras y cifradas.
+- `database` - las sesiones se almacenan en una base de datos relacional.
+- `memcached` / `redis` - las sesiones se almacenan en uno de estos almacenes rápidos basados en caché.
+- `dynamodb` - las sesiones se almacenan en AWS DynamoDB.
+- `array` - las sesiones se almacenan en un array de PHP y no se persistirán.
 
 </div>
 
 > [!NOTE]
-> The array driver is primarily used during [testing](/docs/{{version}}/testing) and prevents the data stored in the session from being persisted.
+> El controlador array se usa principalmente durante las [pruebas](/docs/{{version}}/testing) y evita que los datos almacenados en la sesión se persistan.
 
 <a name="driver-prerequisites"></a>
-### Driver Prerequisites
+### Requisitos previos del controlador
 
 <a name="database"></a>
-#### Database
+#### Base de datos
 
-When using the `database` session driver, you will need to ensure that you have a database table to contain the session data. Typically, this is included in Laravel's default `0001_01_01_000000_create_users_table.php` [database migration](/docs/{{version}}/migrations); however, if for any reason you do not have a `sessions` table, you may use the `make:session-table` Artisan command to generate this migration:
+Cuando se usa el controlador de sesión `database`, deberás asegurarte de tener una tabla de base de datos para contener los datos de la sesión. Por lo general, esto se incluye en la [migración de base de datos](/docs/{{version}}/migrations) predeterminada de Laravel, `0001_01_01_000000_create_users_table.php`; sin embargo, si por algún motivo no tienes una tabla `sessions`, puedes usar el comando Artisan `make:session-table` para generar esta migración:
 
 ```shell
 php artisan make:session-table
@@ -60,18 +60,18 @@ php artisan migrate
 <a name="redis"></a>
 #### Redis
 
-Before using Redis sessions with Laravel, you will need to either install the PhpRedis PHP extension via PECL or install the `predis/predis` package via Composer. For more information on configuring Redis, consult Laravel's [Redis documentation](/docs/{{version}}/redis#configuration).
+Antes de usar las sesiones de Redis con Laravel, deberás instalar la extensión de PHP PhpRedis mediante PECL o instalar el paquete `predis/predis` mediante Composer. Para obtener más información sobre la configuración de Redis, consulta la [documentación de Redis](/docs/{{version}}/redis#configuration) de Laravel.
 
 > [!NOTE]
-> The `SESSION_CONNECTION` environment variable, or the `connection` option in the `session.php` configuration file, may be used to specify which Redis connection is used for session storage.
+> La variable de entorno `SESSION_CONNECTION`, o la opción `connection` en el archivo de configuración `session.php`, puede usarse para especificar qué conexión a Redis se usa para el almacenamiento de la sesión.
 
 <a name="interacting-with-the-session"></a>
-## Interacting With the Session
+## Interactuar con la sesión
 
 <a name="retrieving-data"></a>
-### Retrieving Data
+### Recuperar datos
 
-There are two primary ways of working with session data in Laravel: the global `session` helper and via a `Request` instance. First, let's look at accessing the session via a `Request` instance, which can be type-hinted on a route closure or controller method. Remember, controller method dependencies are automatically injected via the Laravel [service container](/docs/{{version}}/container):
+Hay dos formas principales de trabajar con los datos de sesión en Laravel: el helper global `session` y mediante una instancia de `Request`. Primero, veamos cómo acceder a la sesión mediante una instancia de `Request`, que puede indicarse con type-hint en una closure de ruta o en un método de controlador. Recuerda que las dependencias de los métodos del controlador se inyectan automáticamente a través del [contenedor de servicios](/docs/{{version}}/container) de Laravel:
 
 ```php
 <?php
@@ -99,7 +99,7 @@ class UserController extends Controller
 }
 ```
 
-When you retrieve an item from the session, you may also pass a default value as the second argument to the `get` method. This default value will be returned if the specified key does not exist in the session. If you pass a closure as the default value to the `get` method and the requested key does not exist, the closure will be executed and its result returned:
+Cuando recuperas un elemento de la sesión, también puedes pasar un valor predeterminado como segundo argumento al método `get`. Este valor predeterminado se devolverá si la clave especificada no existe en la sesión. Si pasas una closure como valor predeterminado al método `get` y la clave solicitada no existe, la closure se ejecutará y se devolverá su resultado:
 
 ```php
 $value = $request->session()->get('key', 'default');
@@ -110,9 +110,9 @@ $value = $request->session()->get('key', function () {
 ```
 
 <a name="the-global-session-helper"></a>
-#### The Global Session Helper
+#### El helper global de sesión
 
-You may also use the global `session` PHP function to retrieve and store data in the session. When the `session` helper is called with a single, string argument, it will return the value of that session key. When the helper is called with an array of key / value pairs, those values will be stored in the session:
+También puedes usar la función global de PHP `session` para recuperar y almacenar datos en la sesión. Cuando el helper `session` se llama con un solo argumento de cadena, devolverá el valor de esa clave de sesión. Cuando el helper se llama con un array de pares clave / valor, esos valores se almacenarán en la sesión:
 
 ```php
 Route::get('/home', function () {
@@ -128,21 +128,21 @@ Route::get('/home', function () {
 ```
 
 > [!NOTE]
-> There is little practical difference between using the session via an HTTP request instance versus using the global `session` helper. Both methods are [testable](/docs/{{version}}/testing) via the `assertSessionHas` method which is available in all of your test cases.
+> Hay poca diferencia práctica entre usar la sesión mediante una instancia de solicitud HTTP frente a usar el helper global `session`. Ambos métodos se pueden [probar](/docs/{{version}}/testing) mediante el método `assertSessionHas`, que está disponible en todos tus casos de prueba.
 
 <a name="retrieving-all-session-data"></a>
-#### Retrieving All Session Data
+#### Recuperar todos los datos de la sesión
 
-If you would like to retrieve all the data in the session, you may use the `all` method:
+Si deseas recuperar todos los datos de la sesión, puedes usar el método `all`:
 
 ```php
 $data = $request->session()->all();
 ```
 
 <a name="retrieving-a-portion-of-the-session-data"></a>
-#### Retrieving a Portion of the Session Data
+#### Recuperar una parte de los datos de la sesión
 
-The `only` and `except` methods may be used to retrieve a subset of the session data:
+Los métodos `only` y `except` pueden usarse para recuperar un subconjunto de los datos de la sesión:
 
 ```php
 $data = $request->session()->only(['username', 'email']);
@@ -151,9 +151,9 @@ $data = $request->session()->except(['username', 'email']);
 ```
 
 <a name="determining-if-an-item-exists-in-the-session"></a>
-#### Determining if an Item Exists in the Session
+#### Determinar si un elemento existe en la sesión
 
-To determine if an item is present in the session, you may use the `has` method. The `has` method returns `true` if the item is present and is not `null`:
+Para determinar si un elemento está presente en la sesión, puedes usar el método `has`. El método `has` devuelve `true` si el elemento está presente y no es `null`:
 
 ```php
 if ($request->session()->has('users')) {
@@ -161,7 +161,7 @@ if ($request->session()->has('users')) {
 }
 ```
 
-To determine if an item is present in the session, even if its value is `null`, you may use the `exists` method:
+Para determinar si un elemento está presente en la sesión, incluso si su valor es `null`, puedes usar el método `exists`:
 
 ```php
 if ($request->session()->exists('users')) {
@@ -169,7 +169,7 @@ if ($request->session()->exists('users')) {
 }
 ```
 
-To determine if an item is not present in the session, you may use the `missing` method. The `missing` method returns `true` if the item is not present:
+Para determinar si un elemento no está presente en la sesión, puedes usar el método `missing`. El método `missing` devuelve `true` si el elemento no está presente:
 
 ```php
 if ($request->session()->missing('users')) {
@@ -178,9 +178,9 @@ if ($request->session()->missing('users')) {
 ```
 
 <a name="storing-data"></a>
-### Storing Data
+### Almacenar datos
 
-To store data in the session, you will typically use the request instance's `put` method or the global `session` helper:
+Para almacenar datos en la sesión, normalmente usarás el método `put` de la instancia de solicitud o el helper global `session`:
 
 ```php
 // Via a request instance...
@@ -191,27 +191,27 @@ session(['key' => 'value']);
 ```
 
 <a name="pushing-to-array-session-values"></a>
-#### Pushing to Array Session Values
+#### Insertar al final en valores de sesión de tipo array
 
-The `push` method may be used to push a new value onto a session value that is an array. For example, if the `user.teams` key contains an array of team names, you may push a new value onto the array like so:
+El método `push` puede usarse para insertar un nuevo valor al final de un valor de sesión que es un array. Por ejemplo, si la clave `user.teams` contiene un array de nombres de equipos, puedes insertar un nuevo valor al final del array así:
 
 ```php
 $request->session()->push('user.teams', 'developers');
 ```
 
 <a name="retrieving-deleting-an-item"></a>
-#### Retrieving and Deleting an Item
+#### Recuperar y eliminar un elemento
 
-The `pull` method will retrieve and delete an item from the session in a single statement:
+El método `pull` recuperará y eliminará un elemento de la sesión en una sola instrucción:
 
 ```php
 $value = $request->session()->pull('key', 'default');
 ```
 
 <a name="incrementing-and-decrementing-session-values"></a>
-#### Incrementing and Decrementing Session Values
+#### Incrementar y decrementar valores de sesión
 
-If your session data contains an integer you wish to increment or decrement, you may use the `increment` and `decrement` methods:
+Si tus datos de sesión contienen un entero que deseas incrementar o decrementar, puedes usar los métodos `increment` y `decrement`:
 
 ```php
 $request->session()->increment('count');
@@ -224,15 +224,15 @@ $request->session()->decrement('count', $decrementBy = 2);
 ```
 
 <a name="flash-data"></a>
-### Flash Data
+### Datos flash
 
-Sometimes you may wish to store items in the session for the next request. You may do so using the `flash` method. Data stored in the session using this method will be available immediately and during the subsequent HTTP request. After the subsequent HTTP request, the flashed data will be deleted. Flash data is primarily useful for short-lived status messages:
+A veces es posible que desees almacenar elementos en la sesión para la siguiente solicitud. Puedes hacerlo usando el método `flash`. Los datos almacenados en la sesión con este método estarán disponibles de inmediato y durante la solicitud HTTP siguiente. Después de la solicitud HTTP siguiente, los datos flash se eliminarán. Los datos flash son principalmente útiles para mensajes de estado de corta duración:
 
 ```php
 $request->session()->flash('status', 'Task was successful!');
 ```
 
-If you need to persist your flash data for several requests, you may use the `reflash` method, which will keep all of the flash data for an additional request. If you only need to keep specific flash data, you may use the `keep` method:
+Si necesitas mantener tus datos flash durante varias solicitudes, puedes usar el método `reflash`, que mantendrá todos los datos flash durante una solicitud adicional. Si solo necesitas conservar datos flash específicos, puedes usar el método `keep`:
 
 ```php
 $request->session()->reflash();
@@ -240,16 +240,16 @@ $request->session()->reflash();
 $request->session()->keep(['username', 'email']);
 ```
 
-To persist your flash data only for the current request, you may use the `now` method:
+Para persistir tus datos flash solo durante la solicitud actual, puedes usar el método `now`:
 
 ```php
 $request->session()->now('status', 'Task was successful!');
 ```
 
 <a name="deleting-data"></a>
-### Deleting Data
+### Eliminar datos
 
-The `forget` method will remove a piece of data from the session. If you would like to remove all data from the session, you may use the `flush` method:
+El método `forget` eliminará un dato de la sesión. Si deseas eliminar todos los datos de la sesión, puedes usar el método `flush`:
 
 ```php
 // Forget a single key...
@@ -262,30 +262,30 @@ $request->session()->flush();
 ```
 
 <a name="regenerating-the-session-id"></a>
-### Regenerating the Session ID
+### Regenerar el ID de sesión
 
-Regenerating the session ID is often done in order to prevent malicious users from exploiting a [session fixation](https://owasp.org/www-community/attacks/Session_fixation) attack on your application.
+Regenerar el ID de sesión suele hacerse para evitar que usuarios malintencionados exploten un ataque de [fijación de sesión](https://owasp.org/www-community/attacks/Session_fixation) contra tu aplicación.
 
-Laravel automatically regenerates the session ID during authentication if you are using one of the Laravel [application starter kits](/docs/{{version}}/starter-kits) or [Laravel Fortify](/docs/{{version}}/fortify); however, if you need to manually regenerate the session ID, you may use the `regenerate` method:
+Laravel regenera automáticamente el ID de sesión durante la autenticación si usas uno de los [kits iniciales de aplicación](/docs/{{version}}/starter-kits) de Laravel o [Laravel Fortify](/docs/{{version}}/fortify); sin embargo, si necesitas regenerar manualmente el ID de sesión, puedes usar el método `regenerate`:
 
 ```php
 $request->session()->regenerate();
 ```
 
-If you need to regenerate the session ID and remove all data from the session in a single statement, you may use the `invalidate` method:
+Si necesitas regenerar el ID de sesión y eliminar todos los datos de la sesión en una sola instrucción, puedes usar el método `invalidate`:
 
 ```php
 $request->session()->invalidate();
 ```
 
 <a name="session-cache"></a>
-## Session Cache
+## Caché de sesión
 
-Laravel's session cache provides a convenient way to cache data that is scoped to an individual user session. Unlike the global application cache, session cache data is automatically isolated per session and is cleaned up when the session expires or is destroyed. The session cache supports all the familiar [Laravel cache methods](/docs/{{version}}/cache) like `get`, `put`, `remember`, `forget`, and more, but scoped to the current session.
+La caché de sesión de Laravel proporciona una forma conveniente de cachear datos que están limitados a una sesión de usuario individual. A diferencia de la caché global de la aplicación, los datos de la caché de sesión se aíslan automáticamente por sesión y se limpian cuando la sesión caduca o se destruye. La caché de sesión es compatible con todos los métodos conocidos de [caché de Laravel](/docs/{{version}}/cache) como `get`, `put`, `remember`, `forget` y más, pero limitados a la sesión actual.
 
-The session cache is perfect for storing temporary, user-specific data that you want to persist across multiple requests within the same session, but don't need to store permanently. This includes things like form data, temporary calculations, API responses, or any other ephemeral data that should be tied to a specific user's session.
+La caché de sesión es perfecta para almacenar datos temporales específicos del usuario que deseas persistir entre múltiples solicitudes dentro de la misma sesión, pero que no necesitas almacenar permanentemente. Esto incluye cosas como datos de formularios, cálculos temporales, respuestas de API o cualquier otro dato efímero que deba vincularse a la sesión de un usuario específico.
 
-You can access the session cache through the `cache` method on the session:
+Puedes acceder a la caché de sesión a través del método `cache` de la sesión:
 
 ```php
 $discount = $request->session()->cache()->get('discount');
@@ -295,17 +295,17 @@ $request->session()->cache()->put(
 );
 ```
 
-For more information on Laravel's cache methods, consult the [cache documentation](/docs/{{version}}/cache).
+Para obtener más información sobre los métodos de caché de Laravel, consulta la [documentación de caché](/docs/{{version}}/cache).
 
 <a name="session-blocking"></a>
-## Session Blocking
+## Bloqueo de sesión
 
 > [!WARNING]
-> To utilize session blocking, your application must be using a cache driver that supports [atomic locks](/docs/{{version}}/cache#atomic-locks). Currently, those cache drivers include the `memcached`, `dynamodb`, `redis`, `mongodb` (included in the official `mongodb/laravel-mongodb` package), `database`, `file`, and `array` drivers. In addition, you may not use the `cookie` session driver.
+> Para utilizar el bloqueo de sesión, tu aplicación debe usar un controlador de caché que admita [bloqueos atómicos](/docs/{{version}}/cache#atomic-locks). Actualmente, esos controladores de caché incluyen los controladores `memcached`, `dynamodb`, `redis`, `mongodb` (incluido en el paquete oficial `mongodb/laravel-mongodb`), `database`, `file` y `array`. Además, no puedes usar el controlador de sesión `cookie`.
 
-By default, Laravel allows requests using the same session to execute concurrently. So, for example, if you use a JavaScript HTTP library to make two HTTP requests to your application, they will both execute at the same time. For many applications, this is not a problem; however, session data loss can occur in a small subset of applications that make concurrent requests to two different application endpoints which both write data to the session.
+Por defecto, Laravel permite que las solicitudes que usan la misma sesión se ejecuten concurrentemente. Por lo tanto, por ejemplo, si usas una biblioteca HTTP de JavaScript para hacer dos solicitudes HTTP a tu aplicación, ambas se ejecutarán al mismo tiempo. Para muchas aplicaciones, esto no es un problema; sin embargo, puede producirse una pérdida de datos de sesión en un pequeño subconjunto de aplicaciones que hacen solicitudes concurrentes a dos endpoints de aplicación diferentes que ambos escriben datos en la sesión.
 
-To mitigate this, Laravel provides functionality that allows you to limit concurrent requests for a given session. To get started, you may simply chain the `block` method onto your route definition. In this example, an incoming request to the `/profile` endpoint would acquire a session lock. While this lock is being held, any incoming requests to the `/profile` or `/order` endpoints which share the same session ID will wait for the first request to finish executing before continuing their execution:
+Para mitigar esto, Laravel proporciona funcionalidad que te permite limitar las solicitudes concurrentes para una sesión determinada. Para comenzar, simplemente puedes encadenar el método `block` a tu definición de ruta. En este ejemplo, una solicitud entrante al endpoint `/profile` adquiriría un bloqueo de sesión. Mientras se mantiene este bloqueo, cualquier solicitud entrante a los endpoints `/profile` u `/order` que compartan el mismo ID de sesión esperará a que la primera solicitud termine de ejecutarse antes de continuar su ejecución:
 
 ```php
 Route::post('/profile', function () {
@@ -317,11 +317,11 @@ Route::post('/order', function () {
 })->block($lockSeconds = 10, $waitSeconds = 10);
 ```
 
-The `block` method accepts two optional arguments. The first argument accepted by the `block` method is the maximum number of seconds the session lock should be held for before it is released. Of course, if the request finishes executing before this time the lock will be released earlier.
+El método `block` acepta dos argumentos opcionales. El primer argumento aceptado por el método `block` es el número máximo de segundos que debe mantenerse el bloqueo de sesión antes de liberarse. Por supuesto, si la solicitud termina de ejecutarse antes de este tiempo, el bloqueo se liberará antes.
 
-The second argument accepted by the `block` method is the number of seconds a request should wait while attempting to obtain a session lock. An `Illuminate\Contracts\Cache\LockTimeoutException` will be thrown if the request is unable to obtain a session lock within the given number of seconds.
+El segundo argumento aceptado por el método `block` es el número de segundos que una solicitud debe esperar al intentar obtener un bloqueo de sesión. Se lanzará una `Illuminate\Contracts\Cache\LockTimeoutException` si la solicitud no puede obtener un bloqueo de sesión dentro del número de segundos dado.
 
-If neither of these arguments is passed, the lock will be obtained for a maximum of 10 seconds and requests will wait a maximum of 10 seconds while attempting to obtain a lock:
+Si no se pasa ninguno de estos argumentos, el bloqueo se obtendrá por un máximo de 10 segundos y las solicitudes esperarán un máximo de 10 segundos al intentar obtener un bloqueo:
 
 ```php
 Route::post('/profile', function () {
@@ -330,12 +330,12 @@ Route::post('/profile', function () {
 ```
 
 <a name="adding-custom-session-drivers"></a>
-## Adding Custom Session Drivers
+## Agregar controladores de sesión personalizados
 
 <a name="implementing-the-driver"></a>
-### Implementing the Driver
+### Implementar el controlador
 
-If none of the existing session drivers fit your application's needs, Laravel makes it possible to write your own session handler. Your custom session driver should implement PHP's built-in `SessionHandlerInterface`. This interface contains just a few simple methods. A stubbed MongoDB implementation looks like the following:
+Si ninguno de los controladores de sesión existentes se adapta a las necesidades de tu aplicación, Laravel hace posible escribir tu propio manejador de sesión. Tu controlador de sesión personalizado debe implementar la interfaz incorporada de PHP `SessionHandlerInterface`. Esta interfaz contiene solo algunos métodos simples. Una implementación de MongoDB de ejemplo se ve así:
 
 ```php
 <?php
@@ -353,25 +353,25 @@ class MongoSessionHandler implements \SessionHandlerInterface
 }
 ```
 
-Since Laravel does not include a default directory to house your extensions. You are free to place them anywhere you like. In this example, we have created an `Extensions` directory to house the `MongoSessionHandler`.
+Dado que Laravel no incluye un directorio predeterminado para alojar tus extensiones, eres libre de colocarlas donde quieras. En este ejemplo, hemos creado un directorio `Extensions` para alojar el `MongoSessionHandler`.
 
-Since the purpose of these methods is not readily understandable, here is an overview of the purpose of each method:
+Dado que el propósito de estos métodos no se entiende fácilmente, aquí hay un resumen del propósito de cada método:
 
 <div class="content-list" markdown="1">
 
-- The `open` method would typically be used in file based session store systems. Since Laravel ships with a `file` session driver, you will rarely need to put anything in this method. You can simply leave this method empty.
-- The `close` method, like the `open` method, can also usually be disregarded. For most drivers, it is not needed.
-- The `read` method should return the string version of the session data associated with the given `$sessionId`. There is no need to do any serialization or other encoding when retrieving or storing session data in your driver, as Laravel will perform the serialization for you.
-- The `write` method should write the given `$data` string associated with the `$sessionId` to some persistent storage system, such as MongoDB or another storage system of your choice. Again, you should not perform any serialization - Laravel will have already handled that for you.
-- The `destroy` method should remove the data associated with the `$sessionId` from persistent storage.
-- The `gc` method should destroy all session data that is older than the given `$lifetime`, which is a number of seconds. For self-expiring systems like Memcached and Redis, this method may be left empty.
+- El método `open` normalmente se usaría en sistemas de almacenamiento de sesiones basados en archivos. Dado que Laravel incluye un controlador de sesión `file`, rara vez necesitarás poner algo en este método. Puedes simplemente dejar este método vacío.
+- El método `close`, como el método `open`, normalmente también puede ignorarse. Para la mayoría de los controladores, no es necesario.
+- El método `read` debe devolver la versión en cadena de los datos de sesión asociados con el `$sessionId` dado. No es necesario realizar ninguna serialización ni otra codificación al recuperar o almacenar datos de sesión en tu controlador, ya que Laravel realizará la serialización por ti.
+- El método `write` debe escribir la cadena `$data` dada asociada con el `$sessionId` en algún sistema de almacenamiento persistente, como MongoDB u otro sistema de almacenamiento de tu elección. Nuevamente, no debes realizar ninguna serialización: Laravel ya la habrá gestionado por ti.
+- El método `destroy` debe eliminar los datos asociados con el `$sessionId` del almacenamiento persistente.
+- El método `gc` debe destruir todos los datos de sesión que sean más antiguos que el `$lifetime` dado, que es un número de segundos. Para sistemas con caducidad propia como Memcached y Redis, este método puede dejarse vacío.
 
 </div>
 
 <a name="registering-the-driver"></a>
-### Registering the Driver
+### Registrar el controlador
 
-Once your driver has been implemented, you are ready to register it with Laravel. To add additional drivers to Laravel's session backend, you may use the `extend` method provided by the `Session` [facade](/docs/{{version}}/facades). You should call the `extend` method from the `boot` method of a [service provider](/docs/{{version}}/providers). You may do this from the existing `App\Providers\AppServiceProvider` or create an entirely new provider:
+Una vez implementado tu controlador, estás listo para registrarlo en Laravel. Para agregar controladores adicionales al backend de sesión de Laravel, puedes usar el método `extend` proporcionado por la [fachada](/docs/{{version}}/facades) `Session`. Debes llamar al método `extend` desde el método `boot` de un [proveedor de servicios](/docs/{{version}}/providers). Puedes hacerlo desde el `App\Providers\AppServiceProvider` existente o crear un proveedor completamente nuevo:
 
 ```php
 <?php
@@ -406,4 +406,4 @@ class SessionServiceProvider extends ServiceProvider
 }
 ```
 
-Once the session driver has been registered, you may specify the `mongo` driver as your application's session driver using the `SESSION_DRIVER` environment variable or within the application's `config/session.php` configuration file.
+Una vez registrado el controlador de sesión, puedes especificar el controlador `mongo` como controlador de sesión de tu aplicación usando la variable de entorno `SESSION_DRIVER` o dentro del archivo de configuración `config/session.php` de la aplicación.

@@ -1,27 +1,27 @@
-# URL Generation
+# Generación de URL
 
-- [Introduction](#introduction)
-- [The Basics](#the-basics)
-    - [Generating URLs](#generating-urls)
-    - [Accessing the Current URL](#accessing-the-current-url)
-- [URLs for Named Routes](#urls-for-named-routes)
-    - [Signed URLs](#signed-urls)
-- [URLs for Controller Actions](#urls-for-controller-actions)
-- [Fluent URI Objects](#fluent-uri-objects)
-- [Default Values](#default-values)
+- [Introducción](#introduction)
+- [Conceptos básicos](#the-basics)
+    - [Generación de URL](#generating-urls)
+    - [Acceder a la URL actual](#accessing-the-current-url)
+- [URL para rutas con nombre](#urls-for-named-routes)
+    - [URL firmadas](#signed-urls)
+- [URL para acciones del controlador](#urls-for-controller-actions)
+- [Objetos URI fluidos](#fluent-uri-objects)
+- [Valores predeterminados](#default-values)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Laravel provides several helpers to assist you in generating URLs for your application. These helpers are primarily helpful when building links in your templates and API responses, or when generating redirect responses to another part of your application.
+Laravel proporciona varios auxiliares para ayudarte a generar URL para tu aplicación. Estos auxiliares son especialmente útiles al crear enlaces en tus plantillas y respuestas de API, o al generar respuestas de redirección a otra parte de tu aplicación.
 
 <a name="the-basics"></a>
-## The Basics
+## Conceptos básicos
 
 <a name="generating-urls"></a>
-### Generating URLs
+### Generación de URL
 
-The `url` helper may be used to generate arbitrary URLs for your application. The generated URL will automatically use the scheme (HTTP or HTTPS) and host from the current request being handled by the application:
+El auxiliar `url` se puede usar para generar URL arbitrarias para tu aplicación. La URL generada usará automáticamente el esquema (HTTP o HTTPS) y el host de la solicitud actual que está siendo procesada por la aplicación:
 
 ```php
 $post = App\Models\Post::find(1);
@@ -31,7 +31,7 @@ echo url("/posts/{$post->id}");
 // http://example.com/posts/1
 ```
 
-To generate a URL with query string parameters, you may use the `query` method:
+Para generar una URL con parámetros de cadena de consulta, puedes usar el método `query`:
 
 ```php
 echo url()->query('/posts', ['search' => 'Laravel']);
@@ -43,7 +43,7 @@ echo url()->query('/posts?sort=latest', ['search' => 'Laravel']);
 // http://example.com/posts?sort=latest&search=Laravel
 ```
 
-Providing query string parameters that already exist in the path will overwrite their existing value:
+Proporcionar parámetros de cadena de consulta que ya existen en la ruta sobrescribirá su valor existente:
 
 ```php
 echo url()->query('/posts?sort=latest', ['sort' => 'oldest']);
@@ -51,7 +51,7 @@ echo url()->query('/posts?sort=latest', ['sort' => 'oldest']);
 // http://example.com/posts?sort=oldest
 ```
 
-Arrays of values may also be passed as query parameters. These values will be properly keyed and encoded in the generated URL:
+También se pueden pasar arreglos de valores como parámetros de consulta. Estos valores recibirán correctamente las claves correspondientes y se codificarán en la URL generada:
 
 ```php
 echo $url = url()->query('/posts', ['columns' => ['title', 'body']]);
@@ -64,9 +64,9 @@ echo urldecode($url);
 ```
 
 <a name="accessing-the-current-url"></a>
-### Accessing the Current URL
+### Acceder a la URL actual
 
-If no path is provided to the `url` helper, an `Illuminate\Routing\UrlGenerator` instance is returned, allowing you to access information about the current URL:
+Si no se proporciona ninguna ruta al auxiliar `url`, se devuelve una instancia de `Illuminate\Routing\UrlGenerator`, lo que te permite acceder a la información sobre la URL actual:
 
 ```php
 // Get the current URL without the query string...
@@ -76,7 +76,7 @@ echo url()->current();
 echo url()->full();
 ```
 
-Each of these methods may also be accessed via the `URL` [facade](/docs/{{version}}/facades):
+Cada uno de estos métodos también se puede acceder a través de la fachada `URL` [facade](/docs/{{version}}/facades):
 
 ```php
 use Illuminate\Support\Facades\URL;
@@ -85,9 +85,9 @@ echo URL::current();
 ```
 
 <a name="accessing-the-previous-url"></a>
-#### Accessing the Previous URL
+#### Acceder a la URL anterior
 
-Sometimes it is helpful to know the previous URL that the user is visiting from. You can access the previous URL via the `url` helper's `previous` and `previousPath` methods:
+A veces es útil conocer la URL anterior desde la que el usuario está visitando. Puedes acceder a la URL anterior a través de los métodos `previous` y `previousPath` del auxiliar `url`:
 
 ```php
 // Get the full URL for the previous request...
@@ -97,7 +97,7 @@ echo url()->previous();
 echo url()->previousPath();
 ```
 
-Or, via the [session](/docs/{{version}}/session), you may access the previous URL as a [fluent URI](#fluent-uri-objects) instance:
+O bien, a través de la [sesión](/docs/{{version}}/session), puedes acceder a la URL anterior como una instancia de [URI fluido](#fluent-uri-objects):
 
 ```php
 use Illuminate\Http\Request;
@@ -109,16 +109,16 @@ Route::post('/users', function (Request $request) {
 });
 ```
 
-It is also possible to retrieve the route name for the previously visited URL via the session:
+También es posible recuperar el nombre de la ruta de la URL visitada anteriormente a través de la sesión:
 
 ```php
 $previousRoute = $request->session()->previousRoute();
 ```
 
 <a name="urls-for-named-routes"></a>
-## URLs for Named Routes
+## URL para rutas con nombre
 
-The `route` helper may be used to generate URLs to [named routes](/docs/{{version}}/routing#named-routes). Named routes allow you to generate URLs without being coupled to the actual URL defined on the route. Therefore, if the route's URL changes, no changes need to be made to your calls to the `route` function. For example, imagine your application contains a route defined like the following:
+El auxiliar `route` se puede usar para generar URL a [rutas con nombre](/docs/{{version}}/routing#named-routes). Las rutas con nombre te permiten generar URL sin estar acoplado a la URL real definida en la ruta. Por lo tanto, si la URL de la ruta cambia, no es necesario realizar ningún cambio en tus llamadas a la función `route`. Por ejemplo, imagina que tu aplicación contiene una ruta definida de la siguiente manera:
 
 ```php
 Route::get('/post/{post}', function (Post $post) {
@@ -126,7 +126,7 @@ Route::get('/post/{post}', function (Post $post) {
 })->name('post.show');
 ```
 
-To generate a URL to this route, you may use the `route` helper like so:
+Para generar una URL para esta ruta, puedes usar el auxiliar `route` de la siguiente manera:
 
 ```php
 echo route('post.show', ['post' => 1]);
@@ -134,7 +134,7 @@ echo route('post.show', ['post' => 1]);
 // http://example.com/post/1
 ```
 
-Of course, the `route` helper may also be used to generate URLs for routes with multiple parameters:
+Por supuesto, el auxiliar `route` también se puede usar para generar URL para rutas con múltiples parámetros:
 
 ```php
 Route::get('/post/{post}/comment/{comment}', function (Post $post, Comment $comment) {
@@ -146,7 +146,7 @@ echo route('comment.show', ['post' => 1, 'comment' => 3]);
 // http://example.com/post/1/comment/3
 ```
 
-Any additional array elements that do not correspond to the route's definition parameters will be added to the URL's query string:
+Cualquier elemento adicional del arreglo que no corresponda a los parámetros de definición de la ruta se agregará a la cadena de consulta de la URL:
 
 ```php
 echo route('post.show', ['post' => 1, 'search' => 'rocket']);
@@ -155,20 +155,20 @@ echo route('post.show', ['post' => 1, 'search' => 'rocket']);
 ```
 
 <a name="eloquent-models"></a>
-#### Eloquent Models
+#### Modelos de Eloquent
 
-You will often be generating URLs using the route key (typically the primary key) of [Eloquent models](/docs/{{version}}/eloquent). For this reason, you may pass Eloquent models as parameter values. The `route` helper will automatically extract the model's route key:
+A menudo generarás URL usando la clave de ruta (generalmente la clave primaria) de [modelos de Eloquent](/docs/{{version}}/eloquent). Por esta razón, puedes pasar modelos de Eloquent como valores de parámetro. El auxiliar `route` extraerá automáticamente la clave de ruta del modelo:
 
 ```php
 echo route('post.show', ['post' => $post]);
 ```
 
 <a name="signed-urls"></a>
-### Signed URLs
+### URL firmadas
 
-Laravel allows you to easily create "signed" URLs to named routes. These URLs have a "signature" hash appended to the query string which allows Laravel to verify that the URL has not been modified since it was created. Signed URLs are especially useful for routes that are publicly accessible yet need a layer of protection against URL manipulation.
+Laravel te permite crear fácilmente URL "firmadas" para rutas con nombre. Estas URL tienen un hash de "firma" agregado a la cadena de consulta, lo que permite a Laravel verificar que la URL no ha sido modificada desde su creación. Las URL firmadas son especialmente útiles para rutas a las que se puede acceder públicamente, pero que necesitan una capa de protección contra la manipulación de la URL.
 
-For example, you might use signed URLs to implement a public "unsubscribe" link that is emailed to your customers. To create a signed URL to a named route, use the `signedRoute` method of the `URL` facade:
+Por ejemplo, podrías usar URL firmadas para implementar un enlace público de "cancelación de suscripción" que se envía por correo electrónico a tus clientes. Para crear una URL firmada para una ruta con nombre, usa el método `signedRoute` de la fachada `URL`:
 
 ```php
 use Illuminate\Support\Facades\URL;
@@ -176,13 +176,13 @@ use Illuminate\Support\Facades\URL;
 return URL::signedRoute('unsubscribe', ['user' => 1]);
 ```
 
-You may exclude the domain from the signed URL hash by providing the `absolute` argument to the `signedRoute` method:
+Puedes excluir el dominio del hash de la URL firmada proporcionando el argumento `absolute` al método `signedRoute`:
 
 ```php
 return URL::signedRoute('unsubscribe', ['user' => 1], absolute: false);
 ```
 
-If you would like to generate a temporary signed route URL that expires after a specified amount of time, you may use the `temporarySignedRoute` method. When Laravel validates a temporary signed route URL, it will ensure that the expiration timestamp that is encoded into the signed URL has not elapsed:
+Si deseas generar una URL de ruta firmada temporal que expire después de una cantidad de tiempo especificada, puedes usar el método `temporarySignedRoute`. Cuando Laravel valida una URL de ruta firmada temporal, se asegurará de que la marca de tiempo de vencimiento codificada en la URL firmada no haya transcurrido:
 
 ```php
 use Illuminate\Support\Facades\URL;
@@ -193,9 +193,9 @@ return URL::temporarySignedRoute(
 ```
 
 <a name="validating-signed-route-requests"></a>
-#### Validating Signed Route Requests
+#### Validación de solicitudes de rutas firmadas
 
-To verify that an incoming request has a valid signature, you should call the `hasValidSignature` method on the incoming `Illuminate\Http\Request` instance:
+Para verificar que una solicitud entrante tiene una firma válida, debes llamar al método `hasValidSignature` en la instancia entrante de `Illuminate\Http\Request`:
 
 ```php
 use Illuminate\Http\Request;
@@ -209,7 +209,7 @@ Route::get('/unsubscribe/{user}', function (Request $request) {
 })->name('unsubscribe');
 ```
 
-Sometimes, you may need to allow your application's frontend to append data to a signed URL, such as when performing client-side pagination. Therefore, you can specify request query parameters that should be ignored when validating a signed URL using the `hasValidSignatureWhileIgnoring` method. Remember, ignoring parameters allows anyone to modify those parameters on the request:
+A veces, es posible que necesites permitir que el frontend de tu aplicación agregue datos a una URL firmada, como cuando se realiza una paginación del lado del cliente. Por lo tanto, puedes especificar los parámetros de consulta de la solicitud que deben ignorarse al validar una URL firmada usando el método `hasValidSignatureWhileIgnoring`. Recuerda, ignorar parámetros permite que cualquiera modifique esos parámetros en la solicitud:
 
 ```php
 if (! $request->hasValidSignatureWhileIgnoring(['page', 'order'])) {
@@ -217,7 +217,7 @@ if (! $request->hasValidSignatureWhileIgnoring(['page', 'order'])) {
 }
 ```
 
-Instead of validating signed URLs using the incoming request instance, you may assign the `signed` (`Illuminate\Routing\Middleware\ValidateSignature`) [middleware](/docs/{{version}}/middleware) to the route. If the incoming request does not have a valid signature, the middleware will automatically return a `403` HTTP response:
+En lugar de validar las URL firmadas usando la instancia de la solicitud entrante, puedes asignar el `signed` (`Illuminate\Routing\Middleware\ValidateSignature`) [middleware](/docs/{{version}}/middleware) a la ruta. Si la solicitud entrante no tiene una firma válida, el middleware devolverá automáticamente una respuesta HTTP `403`:
 
 ```php
 Route::post('/unsubscribe/{user}', function (Request $request) {
@@ -225,7 +225,7 @@ Route::post('/unsubscribe/{user}', function (Request $request) {
 })->name('unsubscribe')->middleware('signed');
 ```
 
-If your signed URLs do not include the domain in the URL hash, you should provide the `relative` argument to the middleware:
+Si tus URL firmadas no incluyen el dominio en el hash de la URL, debes proporcionar el argumento `relative` al middleware:
 
 ```php
 Route::post('/unsubscribe/{user}', function (Request $request) {
@@ -234,12 +234,12 @@ Route::post('/unsubscribe/{user}', function (Request $request) {
 ```
 
 > [!WARNING]
-> A signature only covers the URL's path and query string. Any other request input, such as a form or JSON request body, is not signed and can be freely modified by the user. Since Laravel merges these input sources together and gives the request body precedence over the query string, retrieving input with any method other than `query`, such as `input`, `all`, or a dynamic request property, may return unsigned values that override your signed query string values. Therefore, you should always retrieve signed values using the `query` method, such as `$request->query('email')`. This includes `GET` requests, as a specially crafted `GET` request can still contain a JSON request body.
+> Una firma solo cubre la ruta y la cadena de consulta de la URL. Cualquier otro dato de entrada de la solicitud, como el cuerpo de un formulario o una solicitud JSON, no está firmado y el usuario puede modificarlo libremente. Como Laravel combina estas fuentes de entrada y da prioridad al cuerpo de la solicitud sobre la cadena de consulta, recuperar la entrada con cualquier método que no sea `query`, como `input`, `all` o una propiedad dinámica de la solicitud, puede devolver valores sin firmar que sobrescriban los valores firmados de tu cadena de consulta. Por lo tanto, siempre debes recuperar los valores firmados usando el método `query`, como `$request->query('email')`. Esto incluye las solicitudes `GET`, ya que una solicitud `GET` especialmente elaborada aún puede contener un cuerpo de solicitud JSON.
 
 <a name="responding-to-invalid-signed-routes"></a>
-#### Responding to Invalid Signed Routes
+#### Responder a rutas firmadas no válidas
 
-When someone visits a signed URL that has expired, they will receive a generic error page for the `403` HTTP status code. However, you can customize this behavior by defining a custom "render" closure for the `InvalidSignatureException` exception in your application's `bootstrap/app.php` file:
+Cuando alguien visita una URL firmada que ha expirado, recibirá una página de error genérica para el código de estado HTTP `403`. Sin embargo, puedes personalizar este comportamiento definiendo un closure personalizado "render" para la excepción `InvalidSignatureException` en el archivo `bootstrap/app.php` de tu aplicación:
 
 ```php
 use Illuminate\Routing\Exceptions\InvalidSignatureException;
@@ -252,9 +252,9 @@ use Illuminate\Routing\Exceptions\InvalidSignatureException;
 ```
 
 <a name="urls-for-controller-actions"></a>
-## URLs for Controller Actions
+## URL para acciones del controlador
 
-The `action` function generates a URL for the given controller action:
+La función `action` genera una URL para la acción del controlador dada:
 
 ```php
 use App\Http\Controllers\HomeController;
@@ -262,18 +262,18 @@ use App\Http\Controllers\HomeController;
 $url = action([HomeController::class, 'index']);
 ```
 
-If the controller method accepts route parameters, you may pass an associative array of route parameters as the second argument to the function:
+Si el método del controlador acepta parámetros de ruta, puedes pasar un arreglo asociativo de parámetros de ruta como segundo argumento de la función:
 
 ```php
 $url = action([UserController::class, 'profile'], ['id' => 1]);
 ```
 
 <a name="fluent-uri-objects"></a>
-## Fluent URI Objects
+## Objetos URI fluidos
 
-Laravel's `Uri` class provides a convenient and fluent interface for creating and manipulating URIs via objects. This class wraps the functionality provided by the underlying League URI package and integrates seamlessly with Laravel's routing system.
+La clase `Uri` de Laravel proporciona una interfaz conveniente y fluida para crear y manipular URI mediante objetos. Esta clase envuelve la funcionalidad proporcionada por el paquete League URI subyacente y se integra perfectamente con el sistema de enrutamiento de Laravel.
 
-You can create a `Uri` instance easily using static methods:
+Puedes crear una instancia de `Uri` fácilmente usando métodos estáticos:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -298,7 +298,7 @@ $uri = $request->uri();
 $uri = $request->session()->previousUri();
 ```
 
-Once you have a URI instance, you can fluently modify it:
+Una vez que tengas una instancia de URI, puedes modificarla de forma fluida:
 
 ```php
 $uri = Uri::of('https://example.com')
@@ -310,12 +310,12 @@ $uri = Uri::of('https://example.com')
     ->withFragment('section-1');
 ```
 
-For more information on working with fluent URI objects, consult the [URI documentation](/docs/{{version}}/helpers#uri).
+Para obtener más información sobre cómo trabajar con objetos URI fluidos, consulta la [documentación de URI](/docs/{{version}}/helpers#uri).
 
 <a name="default-values"></a>
-## Default Values
+## Valores predeterminados
 
-For some applications, you may wish to specify request-wide default values for certain URL parameters. For example, imagine many of your routes define a `{locale}` parameter:
+Para algunas aplicaciones, es posible que desees especificar valores predeterminados para toda la solicitud para ciertos parámetros de URL. Por ejemplo, imagina que muchas de tus rutas definen un parámetro `{locale}`:
 
 ```php
 Route::get('/{locale}/posts', function () {
@@ -323,7 +323,7 @@ Route::get('/{locale}/posts', function () {
 })->name('post.index');
 ```
 
-It is cumbersome to always pass the `locale` every time you call the `route` helper. So, you may use the `URL::defaults` method to define a default value for this parameter that will always be applied during the current request. You may wish to call this method from a [route middleware](/docs/{{version}}/middleware#assigning-middleware-to-routes) so that you have access to the current request:
+Es engorroso pasar siempre `locale` cada vez que llamas al auxiliar `route`. Por lo tanto, puedes usar el método `URL::defaults` para definir un valor predeterminado para este parámetro que siempre se aplicará durante la solicitud actual. Es posible que desees llamar a este método desde un [middleware de ruta](/docs/{{version}}/middleware#assigning-middleware-to-routes) para tener acceso a la solicitud actual:
 
 ```php
 <?php
@@ -351,12 +351,12 @@ class SetDefaultLocaleForUrls
 }
 ```
 
-Once the default value for the `locale` parameter has been set, you are no longer required to pass its value when generating URLs via the `route` helper.
+Una vez que se ha establecido el valor predeterminado para el parámetro `locale`, ya no es necesario pasar su valor al generar URL mediante el auxiliar `route`.
 
 <a name="url-defaults-middleware-priority"></a>
-#### URL Defaults and Middleware Priority
+#### Valores predeterminados de URL y prioridad del middleware
 
-Setting URL default values can interfere with Laravel's handling of implicit model bindings. Therefore, you should [prioritize your middleware](/docs/{{version}}/middleware#sorting-middleware) that set URL defaults to be executed before Laravel's own `SubstituteBindings` middleware. You can accomplish this using the `priority` middleware method in your application's `bootstrap/app.php` file:
+Establecer valores predeterminados de URL puede interferir con el manejo de Laravel de los enlaces implícitos de modelos. Por lo tanto, debes [dar prioridad a tu middleware](/docs/{{version}}/middleware#sorting-middleware) que establece valores predeterminados de URL para que se ejecute antes del middleware `SubstituteBindings` propio de Laravel. Puedes lograrlo usando el método `priority` del middleware en el archivo `bootstrap/app.php` de tu aplicación:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
