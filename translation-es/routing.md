@@ -1,39 +1,39 @@
-# Routing
+# Enrutamiento
 
-- [Basic Routing](#basic-routing)
-    - [The Default Route Files](#the-default-route-files)
-    - [Redirect Routes](#redirect-routes)
-    - [View Routes](#view-routes)
-    - [Listing Your Routes](#listing-your-routes)
-    - [Routing Customization](#routing-customization)
-- [Route Parameters](#route-parameters)
-    - [Required Parameters](#required-parameters)
-    - [Optional Parameters](#parameters-optional-parameters)
-    - [Regular Expression Constraints](#parameters-regular-expression-constraints)
-- [Named Routes](#named-routes)
-- [Route Groups](#route-groups)
+- [Enrutamiento básico](#basic-routing)
+    - [Los archivos de rutas predeterminados](#the-default-route-files)
+    - [Rutas de redirección](#redirect-routes)
+    - [Rutas de vista](#view-routes)
+    - [Listado de rutas](#listing-your-routes)
+    - [Personalización del enrutamiento](#routing-customization)
+- [Parámetros de ruta](#route-parameters)
+    - [Parámetros obligatorios](#required-parameters)
+    - [Parámetros opcionales](#parameters-optional-parameters)
+    - [Restricciones de expresión regular](#parameters-regular-expression-constraints)
+- [Rutas con nombre](#named-routes)
+- [Grupos de rutas](#route-groups)
     - [Middleware](#route-group-middleware)
-    - [Controllers](#route-group-controllers)
-    - [Subdomain Routing](#route-group-subdomain-routing)
-    - [Route Prefixes](#route-group-prefixes)
-    - [Route Name Prefixes](#route-group-name-prefixes)
-- [Route Model Binding](#route-model-binding)
-    - [Implicit Binding](#implicit-binding)
-    - [Implicit Enum Binding](#implicit-enum-binding)
-    - [Explicit Binding](#explicit-binding)
-- [Fallback Routes](#fallback-routes)
-- [Rate Limiting](#rate-limiting)
-    - [Defining Rate Limiters](#defining-rate-limiters)
-    - [Attaching Rate Limiters to Routes](#attaching-rate-limiters-to-routes)
-- [Form Method Spoofing](#form-method-spoofing)
-- [Accessing the Current Route](#accessing-the-current-route)
-- [Cross-Origin Resource Sharing (CORS)](#cors)
-- [Route Caching](#route-caching)
+    - [Controladores](#route-group-controllers)
+    - [Enrutamiento de subdominio](#route-group-subdomain-routing)
+    - [Prefijos de ruta](#route-group-prefixes)
+    - [Prefijos de nombre de ruta](#route-group-name-prefixes)
+- [Vinculación de modelos de ruta](#route-model-binding)
+    - [Vinculación implícita](#implicit-binding)
+    - [Vinculación implícita de Enum](#implicit-enum-binding)
+    - [Vinculación explícita](#explicit-binding)
+- [Rutas de respaldo](#fallback-routes)
+- [Limitación de tasa](#rate-limiting)
+    - [Definición de limitadores de tasa](#defining-rate-limiters)
+    - [Adjuntar limitadores de tasa a las rutas](#attaching-rate-limiters-to-routes)
+- [Suplantación del método del formulario](#form-method-spoofing)
+- [Acceso a la ruta actual](#accessing-the-current-route)
+- [Uso compartido de recursos entre orígenes (CORS)](#cors)
+- [Caché de rutas](#route-caching)
 
 <a name="basic-routing"></a>
-## Basic Routing
+## Enrutamiento básico
 
-The most basic Laravel routes accept a URI and a closure, providing a very simple and expressive method of defining routes and behavior without complicated routing configuration files:
+Las rutas más básicas de Laravel aceptan una URI y una clausura, lo que ofrece una forma muy simple y expresiva de definir rutas y comportamiento sin archivos de configuración de enrutamiento complicados:
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -44,11 +44,11 @@ Route::get('/greeting', function () {
 ```
 
 <a name="the-default-route-files"></a>
-### The Default Route Files
+### Los archivos de rutas predeterminados
 
-All Laravel routes are defined in your route files, which are located in the `routes` directory. These files are automatically loaded by Laravel using the configuration specified in your application's `bootstrap/app.php` file. The `routes/web.php` file defines routes that are for your web interface. These routes are assigned the `web` [middleware group](/docs/{{version}}/middleware#laravels-default-middleware-groups), which provides features like session state and CSRF protection.
+Todas las rutas de Laravel se definen en los archivos de rutas, que se encuentran en el directorio `routes`. Laravel carga automáticamente estos archivos utilizando la configuración especificada en el archivo `bootstrap/app.php` de su aplicación. El archivo `routes/web.php` define las rutas destinadas a la interfaz web. A estas rutas se les asigna el `web` [grupo de middleware](/docs/{{version}}/middleware#laravels-default-middleware-groups), que ofrece funciones como el estado de sesión y la protección CSRF.
 
-For most applications, you will begin by defining routes in your `routes/web.php` file. The routes defined in `routes/web.php` may be accessed by entering the defined route's URL in your browser. For example, you may access the following route by navigating to `http://example.com/user` in your browser:
+En la mayoría de las aplicaciones, comenzará definiendo rutas en el archivo `routes/web.php`. Se puede acceder a las rutas definidas en `routes/web.php` ingresando la URL de la ruta definida en el navegador. Por ejemplo, se puede acceder a la siguiente ruta navegando a `http://example.com/user` en el navegador:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -57,15 +57,15 @@ Route::get('/user', [UserController::class, 'index']);
 ```
 
 <a name="api-routes"></a>
-#### API Routes
+#### Rutas de API
 
-If your application will also offer a stateless API, you may enable API routing using the `install:api` Artisan command:
+Si su aplicación también ofrecerá una API sin estado, puede habilitar el enrutamiento de API utilizando el comando Artisan `install:api`:
 
 ```shell
 php artisan install:api
 ```
 
-The `install:api` command installs [Laravel Sanctum](/docs/{{version}}/sanctum), which provides a robust, yet simple API token authentication guard which can be used to authenticate third-party API consumers, SPAs, or mobile applications. In addition, the `install:api` command creates the `routes/api.php` file:
+El comando `install:api` instala [Laravel Sanctum](/docs/{{version}}/sanctum), que proporciona un protector de autenticación con token de API sólido y sencillo que se puede utilizar para autenticar a consumidores de API de terceros, SPA o aplicaciones para teléfonos inteligentes. Además, el comando `install:api` crea el archivo `routes/api.php`:
 
 ```php
 Route::get('/user', function (Request $request) {
@@ -73,9 +73,9 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 ```
 
-Of course, you are free to omit the `auth:sanctum` middleware on routes that should be publicly accessible.
+Por supuesto, puede omitir el middleware `auth:sanctum` en las rutas a las que se debe poder acceder públicamente.
 
-The routes in `routes/api.php` are stateless and are assigned to the `api` [middleware group](/docs/{{version}}/middleware#laravels-default-middleware-groups). Additionally, the `/api` URI prefix is automatically applied to these routes, so you do not need to manually apply it to every route in the file. You may change the prefix by modifying your application's `bootstrap/app.php` file:
+Las rutas en `routes/api.php` no tienen estado y se asignan al [grupo de middleware](/docs/{{version}}/middleware#laravels-default-middleware-groups) `api`. Además, el prefijo de URI `/api` se aplica automáticamente a estas rutas, por lo que no necesita aplicarlo manualmente a cada ruta del archivo. Puede cambiar el prefijo modificando el archivo `bootstrap/app.php` de su aplicación:
 
 ```php
 ->withRouting(
@@ -86,9 +86,9 @@ The routes in `routes/api.php` are stateless and are assigned to the `api` [midd
 ```
 
 <a name="available-router-methods"></a>
-#### Available Router Methods
+#### Métodos de enrutador disponibles
 
-The router allows you to register routes that respond to any HTTP verb:
+El enrutador le permite registrar rutas que responden a cualquier verbo HTTP:
 
 ```php
 Route::get($uri, $callback);
@@ -100,9 +100,9 @@ Route::options($uri, $callback);
 Route::query($uri, $callback);
 ```
 
-The `query` method registers a route that responds to the `QUERY` HTTP verb, allowing clients to send a request body for a query. `QUERY` routes in the `web` middleware group are subject to [CSRF protection](/docs/{{version}}/csrf).
+El método `query` registra una ruta que responde al verbo HTTP `QUERY`, lo que permite a los clientes enviar un cuerpo de solicitud para una consulta. Las rutas `QUERY` en el grupo de middleware `web` están sujetas a la [protección CSRF](/docs/{{version}}/csrf).
 
-Sometimes you may need to register a route that responds to multiple HTTP verbs. You may do so using the `match` method. Or, you may even register a route that responds to all HTTP verbs, including `QUERY`, using the `any` method:
+A veces puede necesitar registrar una ruta que responda a varios verbos HTTP. Puede hacerlo utilizando el método `match`. O bien, incluso puede registrar una ruta que responda a todos los verbos HTTP, incluido `QUERY`, utilizando el método `any`:
 
 ```php
 Route::match(['get', 'post'], '/', function () {
@@ -115,12 +115,12 @@ Route::any('/', function () {
 ```
 
 > [!NOTE]
-> When defining multiple routes that share the same URI, routes using the `get`, `post`, `put`, `patch`, `delete`, `options`, and `query` methods should be defined before routes using the `any`, `match`, and `redirect` methods. This ensures the incoming request is matched with the correct route.
+> Al definir varias rutas que comparten la misma URI, las rutas que utilizan los métodos `get`, `post`, `put`, `patch`, `delete`, `options` y `query` deben definirse antes que las rutas que utilizan los métodos `any`, `match` y `redirect`. Esto garantiza que la solicitud entrante se corresponda con la ruta correcta.
 
 <a name="dependency-injection"></a>
-#### Dependency Injection
+#### Inyección de dependencias
 
-You may type-hint any dependencies required by your route in your route's callback signature. The declared dependencies will automatically be resolved and injected into the callback by the Laravel [service container](/docs/{{version}}/container). For example, you may type-hint the `Illuminate\Http\Request` class to have the current HTTP request automatically injected into your route callback:
+Puede indicar mediante tipo cualquier dependencia que su ruta requiera en la firma de la función de devolución de llamada de su ruta. Laravel [contenedor de servicios](/docs/{{version}}/container) resolverá e inyectará automáticamente las dependencias declaradas en la función de devolución de llamada. Por ejemplo, puede indicar mediante tipo la clase `Illuminate\Http\Request` para que la solicitud HTTP actual se inyecte automáticamente en la función de devolución de llamada de su ruta:
 
 ```php
 use Illuminate\Http\Request;
@@ -131,9 +131,9 @@ Route::get('/users', function (Request $request) {
 ```
 
 <a name="csrf-protection"></a>
-#### CSRF Protection
+#### Protección CSRF
 
-Remember, any HTML forms pointing to `POST`, `PUT`, `PATCH`, or `DELETE` routes that are defined in the `web` routes file should include a CSRF token field. Otherwise, the request will be rejected. You can read more about CSRF protection in the [CSRF documentation](/docs/{{version}}/csrf):
+Recuerde que cualquier formulario HTML que apunte a rutas `POST`, `PUT`, `PATCH` o `DELETE` definidas en el archivo de rutas `web` debe incluir un campo de token CSRF. De lo contrario, la solicitud será rechazada. Puede leer más sobre la protección CSRF en la [documentación de CSRF](/docs/{{version}}/csrf):
 
 ```blade
 <form method="POST" action="/profile">
@@ -143,33 +143,33 @@ Remember, any HTML forms pointing to `POST`, `PUT`, `PATCH`, or `DELETE` routes 
 ```
 
 <a name="redirect-routes"></a>
-### Redirect Routes
+### Rutas de redirección
 
-If you are defining a route that redirects to another URI, you may use the `Route::redirect` method. This method provides a convenient shortcut so that you do not have to define a full route or controller for performing a simple redirect:
+Si está definiendo una ruta que redirige a otra URI, puede utilizar el método `Route::redirect`. Este método proporciona un acceso directo conveniente para que no tenga que definir una ruta o un controlador completo para realizar una redirección simple:
 
 ```php
 Route::redirect('/here', '/there');
 ```
 
-By default, `Route::redirect` returns a `302` status code. You may customize the status code using the optional third parameter:
+De forma predeterminada, `Route::redirect` devuelve un código de estado `302`. Puede personalizar el código de estado utilizando el tercer parámetro opcional:
 
 ```php
 Route::redirect('/here', '/there', 301);
 ```
 
-Or, you may use the `Route::permanentRedirect` method to return a `301` status code:
+O bien, puede utilizar el método `Route::permanentRedirect` para devolver un código de estado `301`:
 
 ```php
 Route::permanentRedirect('/here', '/there');
 ```
 
 > [!WARNING]
-> When using route parameters in redirect routes, the following parameters are reserved by Laravel and cannot be used: `destination` and `status`.
+> Al utilizar parámetros de ruta en rutas de redirección, Laravel reserva los siguientes parámetros y no se pueden utilizar: `destination` y `status`.
 
 <a name="view-routes"></a>
-### View Routes
+### Rutas de vista
 
-If your route only needs to return a [view](/docs/{{version}}/views), you may use the `Route::view` method. Like the `redirect` method, this method provides a simple shortcut so that you do not have to define a full route or controller. The `view` method accepts a URI as its first argument and a view name as its second argument. In addition, you may provide an array of data to pass to the view as an optional third argument:
+Si su ruta solo necesita devolver una [vista](/docs/{{version}}/views), puede utilizar el método `Route::view`. Al igual que el método `redirect`, este método proporciona un acceso directo simple para que no tenga que definir una ruta o un controlador completo. El método `view` acepta una URI como primer argumento y un nombre de vista como segundo argumento. Además, puede proporcionar un arreglo de datos para pasar a la vista como tercer argumento opcional:
 
 ```php
 Route::view('/welcome', 'welcome');
@@ -178,18 +178,18 @@ Route::view('/welcome', 'welcome', ['name' => 'Taylor']);
 ```
 
 > [!WARNING]
-> When using route parameters in view routes, the following parameters are reserved by Laravel and cannot be used: `view`, `data`, `status`, and `headers`.
+> Al utilizar parámetros de ruta en rutas de vista, Laravel reserva los siguientes parámetros y no se pueden utilizar: `view`, `data`, `status` y `headers`.
 
 <a name="listing-your-routes"></a>
-### Listing Your Routes
+### Listado de rutas
 
-The `route:list` Artisan command can easily provide an overview of all of the routes that are defined by your application:
+El comando Artisan `route:list` puede proporcionar fácilmente una descripción general de todas las rutas definidas por su aplicación:
 
 ```shell
 php artisan route:list
 ```
 
-By default, the route middleware that are assigned to each route will not be displayed in the `route:list` output; however, you can instruct Laravel to display the route middleware and middleware group names by adding the `-v` option to the command:
+De forma predeterminada, el middleware de ruta asignado a cada ruta no se mostrará en la salida de `route:list`; sin embargo, puede indicar a Laravel que muestre el middleware de ruta y los nombres de los grupos de middleware agregando la opción `-v` al comando:
 
 ```shell
 php artisan route:list -v
@@ -198,28 +198,28 @@ php artisan route:list -v
 php artisan route:list -vv
 ```
 
-You may also instruct Laravel to only show routes whose URI contains a given string:
+También puede indicar a Laravel que solo muestre las rutas cuya URI contenga una cadena determinada:
 
 ```shell
 php artisan route:list --path=api
 ```
 
-In addition, you may instruct Laravel to hide any routes that are defined by third-party packages by providing the `--except-vendor` option when executing the `route:list` command:
+Además, puede indicar a Laravel que oculte cualquier ruta definida por paquetes de terceros proporcionando la opción `--except-vendor` al ejecutar el comando `route:list`:
 
 ```shell
 php artisan route:list --except-vendor
 ```
 
-Likewise, you may also instruct Laravel to only show routes that are defined by third-party packages by providing the `--only-vendor` option when executing the `route:list` command:
+Del mismo modo, también puede indicar a Laravel que solo muestre las rutas definidas por paquetes de terceros proporcionando la opción `--only-vendor` al ejecutar el comando `route:list`:
 
 ```shell
 php artisan route:list --only-vendor
 ```
 
 <a name="routing-customization"></a>
-### Routing Customization
+### Personalización del enrutamiento
 
-By default, your application's routes are configured and loaded by the `bootstrap/app.php` file:
+De forma predeterminada, las rutas de su aplicación son configuradas y cargadas por el archivo `bootstrap/app.php`:
 
 ```php
 <?php
@@ -234,7 +234,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )->create();
 ```
 
-However, sometimes you may want to define an entirely new file to contain a subset of your application's routes. To accomplish this, you may provide a `then` closure to the `withRouting` method. Within this closure, you may register any additional routes that are necessary for your application:
+Sin embargo, a veces puede querer definir un archivo completamente nuevo para contener un subconjunto de las rutas de su aplicación. Para lograrlo, puede proporcionar una clausura `then` al método `withRouting`. Dentro de esta clausura, puede registrar cualquier ruta adicional que sea necesaria para su aplicación:
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -252,7 +252,7 @@ use Illuminate\Support\Facades\Route;
 )
 ```
 
-Or, you may even take complete control over route registration by providing a `using` closure to the `withRouting` method. When this argument is passed, no HTTP routes will be registered by the framework and you are responsible for manually registering all routes:
+O bien, incluso puede tomar el control completo del registro de rutas proporcionando una clausura `using` al método `withRouting`. Cuando se pasa este argumento, el framework no registrará ninguna ruta HTTP y usted será responsable de registrar manualmente todas las rutas:
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -271,12 +271,12 @@ use Illuminate\Support\Facades\Route;
 ```
 
 <a name="route-parameters"></a>
-## Route Parameters
+## Parámetros de ruta
 
 <a name="required-parameters"></a>
-### Required Parameters
+### Parámetros obligatorios
 
-Sometimes you will need to capture segments of the URI within your route. For example, you may need to capture a user's ID from the URL. You may do so by defining route parameters:
+A veces necesitará capturar segmentos de la URI dentro de su ruta. Por ejemplo, puede necesitar capturar el ID de un usuario desde la URL. Puede hacerlo definiendo parámetros de ruta:
 
 ```php
 Route::get('/user/{id}', function (string $id) {
@@ -284,7 +284,7 @@ Route::get('/user/{id}', function (string $id) {
 });
 ```
 
-You may define as many route parameters as required by your route:
+Puede definir tantos parámetros de ruta como requiera su ruta:
 
 ```php
 Route::get('/posts/{post}/comments/{comment}', function (string $postId, string $commentId) {
@@ -292,12 +292,12 @@ Route::get('/posts/{post}/comments/{comment}', function (string $postId, string 
 });
 ```
 
-Route parameters are always encased within `{}` braces and should consist of alphabetic characters. Underscores (`_`) are also acceptable within route parameter names. Route parameters are injected into route callbacks / controllers based on their order - the names of the route callback / controller arguments do not matter.
+Los parámetros de ruta siempre están entre llaves `{}` y deben estar formados por caracteres alfabéticos. Los guiones bajos (`_`) también son aceptables dentro de los nombres de los parámetros de ruta. Los parámetros de ruta se inyectan en las funciones de devolución de llamada / controladores de ruta según su orden: los nombres de los argumentos de la función de devolución de llamada / controlador de ruta no importan.
 
 <a name="parameters-and-dependency-injection"></a>
-#### Parameters and Dependency Injection
+#### Parámetros e inyección de dependencias
 
-If your route has dependencies that you would like the Laravel service container to automatically inject into your route's callback, you should list your route parameters after your dependencies:
+Si su ruta tiene dependencias que desea que el contenedor de servicios de Laravel inyecte automáticamente en la función de devolución de llamada de su ruta, debe enumerar los parámetros de su ruta después de sus dependencias:
 
 ```php
 use Illuminate\Http\Request;
@@ -308,9 +308,9 @@ Route::get('/user/{id}', function (Request $request, string $id) {
 ```
 
 <a name="parameters-optional-parameters"></a>
-### Optional Parameters
+### Parámetros opcionales
 
-Occasionally you may need to specify a route parameter that may not always be present in the URI. You may do so by placing a `?` mark after the parameter name. Make sure to give the route's corresponding variable a default value:
+Ocasionalmente puede necesitar especificar un parámetro de ruta que no siempre podría estar presente en la URI. Puede hacerlo colocando una marca `?` después del nombre del parámetro. Asegúrese de darle a la variable correspondiente de la ruta un valor predeterminado:
 
 ```php
 Route::get('/user/{name?}', function (?string $name = null) {
@@ -323,9 +323,9 @@ Route::get('/user/{name?}', function (?string $name = 'John') {
 ```
 
 <a name="parameters-regular-expression-constraints"></a>
-### Regular Expression Constraints
+### Restricciones de expresión regular
 
-You may constrain the format of your route parameters using the `where` method on a route instance. The `where` method accepts the name of the parameter and a regular expression defining how the parameter should be constrained:
+Puede restringir el formato de sus parámetros de ruta utilizando el método `where` en una instancia de ruta. El método `where` acepta el nombre del parámetro y una expresión regular que define cómo debe restringirse el parámetro:
 
 ```php
 Route::get('/user/{name}', function (string $name) {
@@ -341,7 +341,7 @@ Route::get('/user/{id}/{name}', function (string $id, string $name) {
 })->where(['id' => '[0-9]+', 'name' => '[a-z]+']);
 ```
 
-For convenience, the `whereNumber`, `whereAlpha`, `whereAlphaNumeric`, `whereUuid`, `whereUlid`, and `whereIn` methods add common pattern constraints to your routes:
+Para mayor comodidad, los métodos `whereNumber`, `whereAlpha`, `whereAlphaNumeric`, `whereUuid`, `whereUlid` y `whereIn` agregan restricciones de patrón comunes a sus rutas:
 
 ```php
 Route::get('/user/{id}/{name}', function (string $id, string $name) {
@@ -369,12 +369,12 @@ Route::get('/category/{category}', function (string $category) {
 })->whereIn('category', CategoryEnum::cases());
 ```
 
-If the incoming request does not match the route pattern constraints, a 404 HTTP response will be returned.
+Si la solicitud entrante no coincide con las restricciones de patrón de la ruta, se devolverá una respuesta HTTP 404.
 
 <a name="parameters-global-constraints"></a>
-#### Global Constraints
+#### Restricciones globales
 
-If you would like a route parameter to always be constrained by a given regular expression, you may use the `pattern` method. You should define these patterns in the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+Si desea que un parámetro de ruta esté siempre restringido por una expresión regular dada, puede utilizar el método `pattern`. Debe definir estos patrones en el método `boot` de la clase `App\Providers\AppServiceProvider` de su aplicación:
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -388,7 +388,7 @@ public function boot(): void
 }
 ```
 
-Once the pattern has been defined, it is automatically applied to all routes using that parameter name:
+Una vez definido el patrón, se aplica automáticamente a todas las rutas que utilizan ese nombre de parámetro:
 
 ```php
 Route::get('/user/{id}', function (string $id) {
@@ -397,9 +397,9 @@ Route::get('/user/{id}', function (string $id) {
 ```
 
 <a name="parameters-encoded-forward-slashes"></a>
-#### Encoded Forward Slashes
+#### Barras inclinadas codificadas
 
-The Laravel routing component allows all characters except `/` to be present within route parameter values. You must explicitly allow `/` to be part of your placeholder using a `where` condition regular expression:
+El componente de enrutamiento de Laravel permite que todos los caracteres excepto `/` estén presentes dentro de los valores de los parámetros de ruta. Debe permitir explícitamente que `/` sea parte de su marcador de posición utilizando una expresión regular de condición `where`:
 
 ```php
 Route::get('/search/{search}', function (string $search) {
@@ -408,12 +408,12 @@ Route::get('/search/{search}', function (string $search) {
 ```
 
 > [!WARNING]
-> Encoded forward slashes are only supported within the last route segment.
+> Las barras inclinadas codificadas solo son compatibles dentro del último segmento de la ruta.
 
 <a name="named-routes"></a>
-## Named Routes
+## Rutas con nombre
 
-Named routes allow the convenient generation of URLs or redirects for specific routes. You may specify a name for a route by chaining the `name` method onto the route definition:
+Las rutas con nombre permiten generar cómodamente URL o redirecciones para rutas específicas. Puede especificar un nombre para una ruta encadenando el método `name` a la definición de la ruta:
 
 ```php
 Route::get('/user/profile', function () {
@@ -421,7 +421,7 @@ Route::get('/user/profile', function () {
 })->name('profile');
 ```
 
-You may also specify route names for controller actions:
+También puede especificar nombres de ruta para las acciones del controlador:
 
 ```php
 Route::get(
@@ -431,12 +431,12 @@ Route::get(
 ```
 
 > [!WARNING]
-> Route names should always be unique.
+> Los nombres de ruta siempre deben ser únicos.
 
 <a name="generating-urls-to-named-routes"></a>
-#### Generating URLs to Named Routes
+#### Generación de URL a rutas con nombre
 
-Once you have assigned a name to a given route, you may use the route's name when generating URLs or redirects via Laravel's `route` and `redirect` helper functions:
+Una vez que haya asignado un nombre a una ruta determinada, puede utilizar el nombre de la ruta al generar URL o redirecciones mediante las funciones auxiliares `route` y `redirect` de Laravel:
 
 ```php
 // Generating URLs...
@@ -448,7 +448,7 @@ return redirect()->route('profile');
 return to_route('profile');
 ```
 
-If the named route defines parameters, you may pass the parameters as the second argument to the `route` function. The given parameters will automatically be inserted into the generated URL in their correct positions:
+Si la ruta con nombre define parámetros, puede pasar los parámetros como segundo argumento a la función `route`. Los parámetros dados se insertarán automáticamente en la URL generada en sus posiciones correctas:
 
 ```php
 Route::get('/user/{id}/profile', function (string $id) {
@@ -458,7 +458,7 @@ Route::get('/user/{id}/profile', function (string $id) {
 $url = route('profile', ['id' => 1]);
 ```
 
-If you pass additional parameters in the array, those key / value pairs will automatically be added to the generated URL's query string:
+Si pasa parámetros adicionales en el arreglo, esos pares clave / valor se agregarán automáticamente a la cadena de consulta de la URL generada:
 
 ```php
 Route::get('/user/{id}/profile', function (string $id) {
@@ -471,12 +471,12 @@ $url = route('profile', ['id' => 1, 'photos' => 'yes']);
 ```
 
 > [!NOTE]
-> Sometimes, you may wish to specify request-wide default values for URL parameters, such as the current locale. To accomplish this, you may use the [URL::defaults method](/docs/{{version}}/urls#default-values).
+> A veces, puede desear especificar valores predeterminados generales de la solicitud para los parámetros de URL, como la configuración regional actual. Para lograrlo, puede utilizar el [método URL::defaults](/docs/{{version}}/urls#default-values).
 
 <a name="inspecting-the-current-route"></a>
-#### Inspecting the Current Route
+#### Inspección de la ruta actual
 
-If you would like to determine if the current request was routed to a given named route, you may use the `named` method on a Route instance. For example, you may check the current route name from a route middleware:
+Si desea determinar si la solicitud actual fue enrutada a una ruta con nombre determinada, puede utilizar el método `named` en una instancia de Route. Por ejemplo, puede comprobar el nombre de la ruta actual desde un middleware de ruta:
 
 ```php
 use Closure;
@@ -499,16 +499,16 @@ public function handle(Request $request, Closure $next): Response
 ```
 
 <a name="route-groups"></a>
-## Route Groups
+## Grupos de rutas
 
-Route groups allow you to share route attributes, such as middleware, across a large number of routes without needing to define those attributes on each individual route.
+Los grupos de rutas le permiten compartir atributos de ruta, como el middleware, entre una gran cantidad de rutas sin necesidad de definir esos atributos en cada ruta individual.
 
-Nested groups attempt to intelligently "merge" attributes with their parent group. Middleware and `where` conditions are merged while names and prefixes are appended. Namespace delimiters and slashes in URI prefixes are automatically added where appropriate.
+Los grupos anidados intentan "fusionar" de forma inteligente los atributos con su grupo principal. El middleware y las condiciones `where` se fusionan, mientras que los nombres y prefijos se agregan. Los delimitadores de espacio de nombres y las barras en los prefijos de URI se agregan automáticamente donde corresponde.
 
 <a name="route-group-middleware"></a>
 ### Middleware
 
-To assign [middleware](/docs/{{version}}/middleware) to all routes within a group, you may use the `middleware` method before defining the group. Middleware are executed in the order they are listed in the array:
+Para asignar [middleware](/docs/{{version}}/middleware) a todas las rutas dentro de un grupo, puede utilizar el método `middleware` antes de definir el grupo. El middleware se ejecuta en el orden en que se enumera en el arreglo:
 
 ```php
 Route::middleware(['first', 'second'])->group(function () {
@@ -523,9 +523,9 @@ Route::middleware(['first', 'second'])->group(function () {
 ```
 
 <a name="route-group-controllers"></a>
-### Controllers
+### Controladores
 
-If a group of routes all utilize the same [controller](/docs/{{version}}/controllers), you may use the `controller` method to define the common controller for all of the routes within the group. Then, when defining the routes, you only need to provide the controller method that they invoke:
+Si un grupo de rutas utiliza todas el mismo [controlador](/docs/{{version}}/controllers), puede utilizar el método `controller` para definir el controlador común para todas las rutas dentro del grupo. Luego, al definir las rutas, solo necesita proporcionar el método del controlador que invocan:
 
 ```php
 use App\Http\Controllers\OrderController;
@@ -537,9 +537,9 @@ Route::controller(OrderController::class)->group(function () {
 ```
 
 <a name="route-group-subdomain-routing"></a>
-### Subdomain Routing
+### Enrutamiento de subdominio
 
-Route groups may also be used to handle subdomain routing. Subdomains may be assigned route parameters just like route URIs, allowing you to capture a portion of the subdomain for usage in your route or controller. The subdomain may be specified by calling the `domain` method before defining the group:
+Los grupos de rutas también se pueden utilizar para gestionar el enrutamiento de subdominio. A los subdominios se les pueden asignar parámetros de ruta igual que a las URI de ruta, lo que le permite capturar una parte del subdominio para utilizarla en su ruta o controlador. El subdominio se puede especificar llamando al método `domain` antes de definir el grupo:
 
 ```php
 Route::domain('{account}.example.com')->group(function () {
@@ -550,9 +550,9 @@ Route::domain('{account}.example.com')->group(function () {
 ```
 
 <a name="route-group-prefixes"></a>
-### Route Prefixes
+### Prefijos de ruta
 
-The `prefix` method may be used to prefix each route in the group with a given URI. For example, you may want to prefix all route URIs within the group with `admin`:
+El método `prefix` se puede utilizar para prefijar cada ruta del grupo con una URI dada. Por ejemplo, puede querer prefijar todas las URI de ruta dentro del grupo con `admin`:
 
 ```php
 Route::prefix('admin')->group(function () {
@@ -563,9 +563,9 @@ Route::prefix('admin')->group(function () {
 ```
 
 <a name="route-group-name-prefixes"></a>
-### Route Name Prefixes
+### Prefijos de nombre de ruta
 
-The `name` method may be used to prefix each route name in the group with a given string. For example, you may want to prefix the names of all of the routes in the group with `admin`. The given string is prefixed to the route name exactly as it is specified, so we will be sure to provide the trailing `.` character in the prefix:
+El método `name` se puede utilizar para prefijar cada nombre de ruta del grupo con una cadena dada. Por ejemplo, puede querer prefijar los nombres de todas las rutas del grupo con `admin`. La cadena dada se prefija al nombre de la ruta exactamente como se especifica, por lo que nos aseguraremos de proporcionar el carácter `.` final en el prefijo:
 
 ```php
 Route::name('admin.')->group(function () {
@@ -576,14 +576,14 @@ Route::name('admin.')->group(function () {
 ```
 
 <a name="route-model-binding"></a>
-## Route Model Binding
+## Vinculación de modelos de ruta
 
-When injecting a model ID to a route or controller action, you will often query the database to retrieve the model that corresponds to that ID. Laravel route model binding provides a convenient way to automatically inject the model instances directly into your routes. For example, instead of injecting a user's ID, you can inject the entire `User` model instance that matches the given ID.
+Al inyectar un ID de modelo en una ruta o acción de controlador, a menudo consultará la base de datos para recuperar el modelo que corresponde a ese ID. La vinculación de modelos de ruta de Laravel proporciona una forma conveniente de inyectar automáticamente las instancias del modelo directamente en sus rutas. Por ejemplo, en lugar de inyectar el ID de un usuario, puede inyectar la instancia completa del modelo `User` que coincida con el ID dado.
 
 <a name="implicit-binding"></a>
-### Implicit Binding
+### Vinculación implícita
 
-Laravel automatically resolves Eloquent models defined in routes or controller actions whose type-hinted variable names match a route segment name. For example:
+Laravel resuelve automáticamente los modelos Eloquent definidos en rutas o acciones de controlador cuyos nombres de variable con tipo indicado coinciden con un nombre de segmento de ruta. Por ejemplo:
 
 ```php
 use App\Models\User;
@@ -593,9 +593,9 @@ Route::get('/users/{user}', function (User $user) {
 });
 ```
 
-Since the `$user` variable is type-hinted as the `App\Models\User` Eloquent model and the variable name matches the `{user}` URI segment, Laravel will automatically inject the model instance that has an ID matching the corresponding value from the request URI. If a matching model instance is not found in the database, a 404 HTTP response will automatically be generated.
+Como la variable `$user` tiene indicado como tipo el modelo Eloquent `App\Models\User` y el nombre de la variable coincide con el segmento de URI `{user}`, Laravel inyectará automáticamente la instancia del modelo que tenga un ID coincidente con el valor correspondiente de la URI de la solicitud. Si no se encuentra una instancia de modelo coincidente en la base de datos, se generará automáticamente una respuesta HTTP 404.
 
-Of course, implicit binding is also possible when using controller methods. Again, note the `{user}` URI segment matches the `$user` variable in the controller which contains an `App\Models\User` type-hint:
+Por supuesto, la vinculación implícita también es posible al utilizar métodos del controlador. Nuevamente, observe que el segmento de URI `{user}` coincide con la variable `$user` del controlador que contiene una indicación de tipo `App\Models\User`:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -612,9 +612,9 @@ public function show(User $user)
 ```
 
 <a name="implicit-soft-deleted-models"></a>
-#### Soft Deleted Models
+#### Modelos eliminados de forma lógica
 
-Typically, implicit model binding will not retrieve models that have been [soft deleted](/docs/{{version}}/eloquent#soft-deleting). However, you may instruct the implicit binding to retrieve these models by chaining the `withTrashed` method onto your route's definition:
+Normalmente, la vinculación implícita de modelos no recuperará modelos que hayan sido [eliminados de forma lógica](/docs/{{version}}/eloquent#soft-deleting). Sin embargo, puede indicar a la vinculación implícita que recupere estos modelos encadenando el método `withTrashed` a la definición de su ruta:
 
 ```php
 use App\Models\User;
@@ -625,9 +625,9 @@ Route::get('/users/{user}', function (User $user) {
 ```
 
 <a name="customizing-the-default-key-name"></a>
-#### Customizing the Key
+#### Personalización de la clave
 
-Sometimes you may wish to resolve Eloquent models using a column other than `id`. To do so, you may specify the column in the route parameter definition:
+A veces puede desear resolver modelos Eloquent utilizando una columna distinta de `id`. Para hacerlo, puede especificar la columna en la definición del parámetro de ruta:
 
 ```php
 use App\Models\Post;
@@ -637,7 +637,7 @@ Route::get('/posts/{post:slug}', function (Post $post) {
 });
 ```
 
-If you would like model binding to always use a database column other than `id` when retrieving a given model class, you may apply the `RouteKey` attribute to the Eloquent model:
+Si desea que la vinculación de modelos utilice siempre una columna de base de datos distinta de `id` al recuperar una clase de modelo determinada, puede aplicar el atributo `RouteKey` al modelo Eloquent:
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
@@ -651,9 +651,9 @@ class Post extends Model
 ```
 
 <a name="implicit-model-binding-scoping"></a>
-#### Custom Keys and Scoping
+#### Claves personalizadas y alcance
 
-When implicitly binding multiple Eloquent models in a single route definition, you may wish to scope the second Eloquent model such that it must be a child of the previous Eloquent model. For example, consider this route definition that retrieves a blog post by slug for a specific user:
+Al vincular implícitamente varios modelos Eloquent en una sola definición de ruta, puede desear limitar el segundo modelo Eloquent de modo que deba ser hijo del modelo Eloquent anterior. Por ejemplo, considere esta definición de ruta que recupera una publicación de blog por slug para un usuario específico:
 
 ```php
 use App\Models\Post;
@@ -664,9 +664,9 @@ Route::get('/users/{user}/posts/{post:slug}', function (User $user, Post $post) 
 });
 ```
 
-When using a custom keyed implicit binding as a nested route parameter, Laravel will automatically scope the query to retrieve the nested model by its parent using conventions to guess the relationship name on the parent. In this case, it will be assumed that the `User` model has a relationship named `posts` (the plural form of the route parameter name) which can be used to retrieve the `Post` model.
+Al utilizar una vinculación implícita con clave personalizada como parámetro de ruta anidado, Laravel limitará automáticamente la consulta para recuperar el modelo anidado por su padre utilizando convenciones para adivinar el nombre de la relación en el padre. En este caso, se asumirá que el modelo `User` tiene una relación denominada `posts` (la forma plural del nombre del parámetro de ruta) que se puede utilizar para recuperar el modelo `Post`.
 
-If you wish, you may instruct Laravel to scope "child" bindings even when a custom key is not provided. To do so, you may invoke the `scopeBindings` method when defining your route:
+Si lo desea, puede indicar a Laravel que limite las vinculaciones "hijas" incluso cuando no se proporciona una clave personalizada. Para hacerlo, puede invocar el método `scopeBindings` al definir su ruta:
 
 ```php
 use App\Models\Post;
@@ -677,7 +677,7 @@ Route::get('/users/{user}/posts/{post}', function (User $user, Post $post) {
 })->scopeBindings();
 ```
 
-Or, you may instruct an entire group of route definitions to use scoped bindings:
+O bien, puede indicar a todo un grupo de definiciones de ruta que utilice vinculaciones con alcance:
 
 ```php
 Route::scopeBindings()->group(function () {
@@ -687,7 +687,7 @@ Route::scopeBindings()->group(function () {
 });
 ```
 
-Similarly, you may explicitly instruct Laravel to not scope bindings by invoking the `withoutScopedBindings` method:
+Del mismo modo, puede indicar explícitamente a Laravel que no limite las vinculaciones invocando el método `withoutScopedBindings`:
 
 ```php
 Route::get('/users/{user}/posts/{post:slug}', function (User $user, Post $post) {
@@ -696,9 +696,9 @@ Route::get('/users/{user}/posts/{post:slug}', function (User $user, Post $post) 
 ```
 
 <a name="customizing-missing-model-behavior"></a>
-#### Customizing Missing Model Behavior
+#### Personalización del comportamiento ante modelos faltantes
 
-Typically, a 404 HTTP response will be generated if an implicitly bound model is not found. However, you may customize this behavior by calling the `missing` method when defining your route. The `missing` method accepts a closure that will be invoked if an implicitly bound model cannot be found:
+Normalmente, se generará una respuesta HTTP 404 si no se encuentra un modelo vinculado implícitamente. Sin embargo, puede personalizar este comportamiento llamando al método `missing` al definir su ruta. El método `missing` acepta una clausura que se invocará si no se encuentra un modelo vinculado implícitamente:
 
 ```php
 use App\Http\Controllers\LocationsController;
@@ -713,9 +713,9 @@ Route::get('/locations/{location:slug}', [LocationsController::class, 'show'])
 ```
 
 <a name="implicit-enum-binding"></a>
-### Implicit Enum Binding
+### Vinculación implícita de Enum
 
-PHP 8.1 introduced support for [Enums](https://www.php.net/manual/en/language.enumerations.backed.php). To complement this feature, Laravel allows you to type-hint a [string-backed Enum](https://www.php.net/manual/en/language.enumerations.backed.php) on your route definition and Laravel will only invoke the route if that route segment corresponds to a valid Enum value. Otherwise, a 404 HTTP response will be returned automatically. For example, given the following Enum:
+PHP 8.1 introdujo compatibilidad con los [Enum](https://www.php.net/manual/en/language.enumerations.backed.php). Para complementar esta función, Laravel le permite indicar mediante tipo un [Enum con respaldo de cadena](https://www.php.net/manual/en/language.enumerations.backed.php) en la definición de su ruta y Laravel solo invocará la ruta si ese segmento de ruta corresponde a un valor de Enum válido. De lo contrario, se devolverá automáticamente una respuesta HTTP 404. Por ejemplo, dado el siguiente Enum:
 
 ```php
 <?php
@@ -729,7 +729,7 @@ enum Category: string
 }
 ```
 
-You may define a route that will only be invoked if the `{category}` route segment is `fruits` or `people`. Otherwise, Laravel will return a 404 HTTP response:
+Puede definir una ruta que solo se invocará si el segmento de ruta `{category}` es `fruits` o `people`. De lo contrario, Laravel devolverá una respuesta HTTP 404:
 
 ```php
 use App\Enums\Category;
@@ -741,9 +741,9 @@ Route::get('/categories/{category}', function (Category $category) {
 ```
 
 <a name="explicit-binding"></a>
-### Explicit Binding
+### Vinculación explícita
 
-You are not required to use Laravel's implicit, convention based model resolution in order to use model binding. You can also explicitly define how route parameters correspond to models. To register an explicit binding, use the router's `model` method to specify the class for a given parameter. You should define your explicit model bindings at the beginning of the `boot` method of your `AppServiceProvider` class:
+No es necesario que utilice la resolución de modelos implícita y basada en convenciones de Laravel para utilizar la vinculación de modelos. También puede definir explícitamente cómo los parámetros de ruta corresponden a los modelos. Para registrar una vinculación explícita, utilice el método `model` del enrutador para especificar la clase de un parámetro determinado. Debe definir sus vinculaciones explícitas de modelos al principio del método `boot` de su clase `AppServiceProvider`:
 
 ```php
 use App\Models\User;
@@ -758,7 +758,7 @@ public function boot(): void
 }
 ```
 
-Next, define a route that contains a `{user}` parameter:
+A continuación, defina una ruta que contenga un parámetro `{user}`:
 
 ```php
 use App\Models\User;
@@ -768,14 +768,14 @@ Route::get('/users/{user}', function (User $user) {
 });
 ```
 
-Since we have bound all `{user}` parameters to the `App\Models\User` model, an instance of that class will be injected into the route. So, for example, a request to `users/1` will inject the `User` instance from the database which has an ID of `1`.
+Como hemos vinculado todos los parámetros `{user}` al modelo `App\Models\User`, se inyectará una instancia de esa clase en la ruta. Así, por ejemplo, una solicitud a `users/1` inyectará la instancia `User` de la base de datos que tenga un ID de `1`.
 
-If a matching model instance is not found in the database, a 404 HTTP response will be automatically generated.
+Si no se encuentra una instancia de modelo coincidente en la base de datos, se generará automáticamente una respuesta HTTP 404.
 
 <a name="customizing-the-resolution-logic"></a>
-#### Customizing the Resolution Logic
+#### Personalización de la lógica de resolución
 
-If you wish to define your own model binding resolution logic, you may use the `Route::bind` method. The closure you pass to the `bind` method will receive the value of the URI segment and should return the instance of the class that should be injected into the route. Again, this customization should take place in the `boot` method of your application's `AppServiceProvider`:
+Si desea definir su propia lógica de resolución de vinculación de modelos, puede utilizar el método `Route::bind`. La clausura que pasa al método `bind` recibirá el valor del segmento de URI y debe devolver la instancia de la clase que se debe inyectar en la ruta. Nuevamente, esta personalización debe realizarse en el método `boot` del `AppServiceProvider` de su aplicación:
 
 ```php
 use App\Models\User;
@@ -792,7 +792,7 @@ public function boot(): void
 }
 ```
 
-Alternatively, you may override the `resolveRouteBinding` method on your Eloquent model. This method will receive the value of the URI segment and should return the instance of the class that should be injected into the route:
+Como alternativa, puede reemplazar el método `resolveRouteBinding` en su modelo Eloquent. Este método recibirá el valor del segmento de URI y debe devolver la instancia de la clase que se debe inyectar en la ruta:
 
 ```php
 /**
@@ -808,7 +808,7 @@ public function resolveRouteBinding($value, $field = null)
 }
 ```
 
-If a route is utilizing [implicit binding scoping](#implicit-model-binding-scoping), the `resolveChildRouteBinding` method will be used to resolve the child binding of the parent model:
+Si una ruta está utilizando la [vinculación implícita con alcance](#implicit-model-binding-scoping), se utilizará el método `resolveChildRouteBinding` para resolver la vinculación hija del modelo padre:
 
 ```php
 /**
@@ -826,9 +826,9 @@ public function resolveChildRouteBinding($childType, $value, $field)
 ```
 
 <a name="fallback-routes"></a>
-## Fallback Routes
+## Rutas de respaldo
 
-Using the `Route::fallback` method, you may define a route that will be executed when no other route matches the incoming request. Typically, unhandled requests will automatically render a "404" page via your application's exception handler. However, since you would typically define the `fallback` route within your `routes/web.php` file, all middleware in the `web` middleware group will apply to the route. You are free to add additional middleware to this route as needed:
+Utilizando el método `Route::fallback`, puede definir una ruta que se ejecutará cuando ninguna otra ruta coincida con la solicitud entrante. Normalmente, las solicitudes no gestionadas renderizarán automáticamente una página "404" mediante el manejador de excepciones de su aplicación. Sin embargo, como normalmente definiría la ruta `fallback` dentro de su archivo `routes/web.php`, todo el middleware del grupo de middleware `web` se aplicará a la ruta. Puede agregar middleware adicional a esta ruta según sea necesario:
 
 ```php
 Route::fallback(function () {
@@ -837,14 +837,14 @@ Route::fallback(function () {
 ```
 
 <a name="rate-limiting"></a>
-## Rate Limiting
+## Limitación de tasa
 
 <a name="defining-rate-limiters"></a>
-### Defining Rate Limiters
+### Definición de limitadores de tasa
 
-Laravel includes powerful and customizable rate limiting services that you may utilize to restrict the amount of traffic for a given route or group of routes. To get started, you should define rate limiter configurations that meet your application's needs.
+Laravel incluye servicios de limitación de tasa potentes y personalizables que puede utilizar para restringir la cantidad de tráfico de una ruta o grupo de rutas determinado. Para comenzar, debe definir configuraciones de limitadores de tasa que satisfagan las necesidades de su aplicación.
 
-Rate limiters may be defined within the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+Los limitadores de tasa se pueden definir dentro del método `boot` de la clase `App\Providers\AppServiceProvider` de su aplicación:
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;
@@ -862,7 +862,7 @@ public function boot(): void
 }
 ```
 
-Rate limiters are defined using the `RateLimiter` facade's `for` method. The `for` method accepts a rate limiter name and a closure that returns the limit configuration that should apply to routes that are assigned to the rate limiter. Limit configuration are instances of the `Illuminate\Cache\RateLimiting\Limit` class. This class contains helpful "builder" methods so that you can quickly define your limit. The rate limiter name may be any string you wish:
+Los limitadores de tasa se definen utilizando el método `for` de la fachada `RateLimiter`. El método `for` acepta un nombre de limitador de tasa y una clausura que devuelve la configuración de límite que debe aplicarse a las rutas asignadas al limitador de tasa. Las configuraciones de límite son instancias de la clase `Illuminate\Cache\RateLimiting\Limit`. Esta clase contiene métodos "builder" útiles para que pueda definir rápidamente su límite. El nombre del limitador de tasa puede ser cualquier cadena que desee:
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;
@@ -880,7 +880,7 @@ public function boot(): void
 }
 ```
 
-If the incoming request exceeds the specified rate limit, a response with a 429 HTTP status code will automatically be returned by Laravel. If you would like to define your own response that should be returned by a rate limit, you may use the `response` method:
+Si la solicitud entrante supera el límite de tasa especificado, Laravel devolverá automáticamente una respuesta con un código de estado HTTP 429. Si desea definir su propia respuesta que debe devolver un límite de tasa, puede utilizar el método `response`:
 
 ```php
 RateLimiter::for('global', function (Request $request) {
@@ -890,7 +890,7 @@ RateLimiter::for('global', function (Request $request) {
 });
 ```
 
-Since rate limiter callbacks receive the incoming HTTP request instance, you may build the appropriate rate limit dynamically based on the incoming request or authenticated user:
+Como las funciones de devolución de llamada del limitador de tasa reciben la instancia de solicitud HTTP entrante, puede construir el límite de tasa adecuado dinámicamente según la solicitud entrante o el usuario autenticado:
 
 ```php
 RateLimiter::for('uploads', function (Request $request) {
@@ -901,9 +901,9 @@ RateLimiter::for('uploads', function (Request $request) {
 ```
 
 <a name="segmenting-rate-limits"></a>
-#### Segmenting Rate Limits
+#### Segmentación de límites de tasa
 
-Sometimes you may wish to segment rate limits by some arbitrary value. For example, you may wish to allow users to access a given route 100 times per minute per IP address. To accomplish this, you may use the `by` method when building your rate limit:
+A veces puede desear segmentar los límites de tasa por un valor arbitrario. Por ejemplo, puede desear permitir que los usuarios accedan a una ruta determinada 100 veces por minuto por dirección IP. Para lograrlo, puede utilizar el método `by` al construir su límite de tasa:
 
 ```php
 RateLimiter::for('uploads', function (Request $request) {
@@ -913,7 +913,7 @@ RateLimiter::for('uploads', function (Request $request) {
 });
 ```
 
-To illustrate this feature using another example, we can limit access to the route to 100 times per minute per authenticated user ID or 10 times per minute per IP address for guests:
+Para ilustrar esta función utilizando otro ejemplo, podemos limitar el acceso a la ruta a 100 veces por minuto por ID de usuario autenticado o 10 veces por minuto por dirección IP para invitados:
 
 ```php
 RateLimiter::for('uploads', function (Request $request) {
@@ -924,9 +924,9 @@ RateLimiter::for('uploads', function (Request $request) {
 ```
 
 <a name="multiple-rate-limits"></a>
-#### Multiple Rate Limits
+#### Varios límites de tasa
 
-If needed, you may return an array of rate limits for a given rate limiter configuration. Each rate limit will be evaluated for the route based on the order they are placed within the array:
+Si es necesario, puede devolver un arreglo de límites de tasa para una configuración de limitador de tasa determinada. Cada límite de tasa se evaluará para la ruta según el orden en que se coloquen dentro del arreglo:
 
 ```php
 RateLimiter::for('login', function (Request $request) {
@@ -937,7 +937,7 @@ RateLimiter::for('login', function (Request $request) {
 });
 ```
 
-If you're assigning multiple rate limits segmented by identical `by` values, you should ensure that each `by` value is unique. The easiest way to achieve this is to prefix the values given to the `by` method:
+Si está asignando varios límites de tasa segmentados por valores `by` idénticos, debe asegurarse de que cada valor `by` sea único. La forma más fácil de lograrlo es prefijar los valores dados al método `by`:
 
 ```php
 RateLimiter::for('uploads', function (Request $request) {
@@ -949,11 +949,11 @@ RateLimiter::for('uploads', function (Request $request) {
 ```
 
 <a name="response-base-rate-limiting"></a>
-#### Response-Based Rate Limiting
+#### Limitación de tasa basada en la respuesta
 
-In addition to rate limiting incoming requests, Laravel allows you to rate limit based on the response using the `after` method. This is useful when you only want to count certain responses toward the rate limit, such as validation errors, 404 responses, or other specific HTTP status codes.
+Además de limitar la tasa de las solicitudes entrantes, Laravel le permite limitar la tasa según la respuesta utilizando el método `after`. Esto es útil cuando solo desea contar determinadas respuestas hacia el límite de tasa, como errores de validación, respuestas 404 u otros códigos de estado HTTP específicos.
 
-The `after` method accepts a closure that receives the response and should return `true` if the response should be counted toward the rate limit, or `false` if it should be ignored. This is particularly useful for preventing enumeration attacks by limiting consecutive 404 responses, or allowing users to retry requests that fail validation without exhausting their rate limit on an endpoint that should only throttle successful operations:
+El método `after` acepta una clausura que recibe la respuesta y debe devolver `true` si la respuesta se debe contar hacia el límite de tasa, o `false` si se debe ignorar. Esto es especialmente útil para prevenir ataques de enumeración limitando las respuestas 404 consecutivas, o permitir que los usuarios reintenten solicitudes que fallan la validación sin agotar su límite de tasa en un endpoint que solo debe limitar las operaciones exitosas:
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;
@@ -972,9 +972,9 @@ RateLimiter::for('resource-not-found', function (Request $request) {
 ```
 
 <a name="attaching-rate-limiters-to-routes"></a>
-### Attaching Rate Limiters to Routes
+### Adjuntar limitadores de tasa a las rutas
 
-Rate limiters may be attached to routes or route groups using the `throttle` [middleware](/docs/{{version}}/middleware). The throttle middleware accepts the name of the rate limiter you wish to assign to the route:
+Los limitadores de tasa se pueden adjuntar a rutas o grupos de rutas utilizando el [middleware](/docs/{{version}}/middleware) `throttle`. El middleware throttle acepta el nombre del limitador de tasa que desea asignar a la ruta:
 
 ```php
 Route::middleware(['throttle:uploads'])->group(function () {
@@ -989,9 +989,9 @@ Route::middleware(['throttle:uploads'])->group(function () {
 ```
 
 <a name="throttling-with-redis"></a>
-#### Throttling With Redis
+#### Limitación con Redis
 
-By default, the `throttle` middleware is mapped to the `Illuminate\Routing\Middleware\ThrottleRequests` class. However, if you are using Redis as your application's cache driver, you may wish to instruct Laravel to use Redis to manage rate limiting. To do so, you should use the `throttleWithRedis` method in your application's `bootstrap/app.php` file. This method maps the `throttle` middleware to the `Illuminate\Routing\Middleware\ThrottleRequestsWithRedis` middleware class:
+De forma predeterminada, el middleware `throttle` está asignado a la clase `Illuminate\Routing\Middleware\ThrottleRequests`. Sin embargo, si está utilizando Redis como controlador de caché de su aplicación, puede desear indicar a Laravel que utilice Redis para gestionar la limitación de tasa. Para hacerlo, debe utilizar el método `throttleWithRedis` en el archivo `bootstrap/app.php` de su aplicación. Este método asigna el middleware `throttle` a la clase de middleware `Illuminate\Routing\Middleware\ThrottleRequestsWithRedis`:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -1001,9 +1001,9 @@ By default, the `throttle` middleware is mapped to the `Illuminate\Routing\Middl
 ```
 
 <a name="form-method-spoofing"></a>
-## Form Method Spoofing
+## Suplantación del método del formulario
 
-HTML forms do not support `PUT`, `PATCH`, or `DELETE` actions. So, when defining `PUT`, `PATCH`, or `DELETE` routes that are called from an HTML form, you will need to add a hidden `_method` field to the form. The value sent with the `_method` field will be used as the HTTP request method:
+Los formularios HTML no admiten acciones `PUT`, `PATCH` o `DELETE`. Por lo tanto, al definir rutas `PUT`, `PATCH` o `DELETE` que se llamarán desde un formulario HTML, necesitará agregar un campo oculto `_method` al formulario. El valor enviado con el campo `_method` se utilizará como método de solicitud HTTP:
 
 ```blade
 <form action="/example" method="POST">
@@ -1012,7 +1012,7 @@ HTML forms do not support `PUT`, `PATCH`, or `DELETE` actions. So, when defining
 </form>
 ```
 
-For convenience, you may use the `@method` [Blade directive](/docs/{{version}}/blade) to generate the `_method` input field:
+Para mayor comodidad, puede utilizar la [directiva Blade](/docs/{{version}}/blade) `@method` para generar el campo de entrada `_method`:
 
 ```blade
 <form action="/example" method="POST">
@@ -1022,9 +1022,9 @@ For convenience, you may use the `@method` [Blade directive](/docs/{{version}}/b
 ```
 
 <a name="accessing-the-current-route"></a>
-## Accessing the Current Route
+## Acceso a la ruta actual
 
-You may use the `current`, `currentRouteName`, and `currentRouteAction` methods on the `Route` facade to access information about the route handling the incoming request:
+Puede utilizar los métodos `current`, `currentRouteName` y `currentRouteAction` en la fachada `Route` para acceder a información sobre la ruta que gestiona la solicitud entrante:
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -1034,36 +1034,36 @@ $name = Route::currentRouteName(); // string
 $action = Route::currentRouteAction(); // string
 ```
 
-You may refer to the API documentation for both the [underlying class of the Route facade](https://api.laravel.com/docs/{{version}}/Illuminate/Routing/Router.html) and [Route instance](https://api.laravel.com/docs/{{version}}/Illuminate/Routing/Route.html) to review all of the methods that are available on the router and route classes.
+Puede consultar la documentación de la API tanto de la [clase subyacente de la fachada Route](https://api.laravel.com/docs/{{version}}/Illuminate/Routing/Router.html) como de la [instancia de Route](https://api.laravel.com/docs/{{version}}/Illuminate/Routing/Route.html) para revisar todos los métodos disponibles en las clases del enrutador y de la ruta.
 
 <a name="cors"></a>
-## Cross-Origin Resource Sharing (CORS)
+## Uso compartido de recursos entre orígenes (CORS)
 
-Laravel can automatically respond to CORS `OPTIONS` HTTP requests with values that you configure. The `OPTIONS` requests will automatically be handled by the `HandleCors` [middleware](/docs/{{version}}/middleware) that is automatically included in your application's global middleware stack.
+Laravel puede responder automáticamente a las solicitudes HTTP CORS `OPTIONS` con los valores que configure. Las solicitudes `OPTIONS` serán gestionadas automáticamente por el [middleware](/docs/{{version}}/middleware) `HandleCors` que se incluye automáticamente en la pila global de middleware de su aplicación.
 
-Sometimes, you may need to customize the CORS configuration values for your application. You may do so by publishing the `cors` configuration file using the `config:publish` Artisan command:
+A veces, puede necesitar personalizar los valores de configuración de CORS para su aplicación. Puede hacerlo publicando el archivo de configuración `cors` utilizando el comando Artisan `config:publish`:
 
 ```shell
 php artisan config:publish cors
 ```
 
-This command will place a `cors.php` configuration file within your application's `config` directory.
+Este comando colocará un archivo de configuración `cors.php` dentro del directorio `config` de su aplicación.
 
 > [!NOTE]
-> For more information on CORS and CORS headers, please consult the [MDN web documentation on CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#The_HTTP_response_headers).
+> Para obtener más información sobre CORS y los encabezados CORS, consulte la [documentación web de MDN sobre CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#The_HTTP_response_headers).
 
 <a name="route-caching"></a>
-## Route Caching
+## Caché de rutas
 
-When deploying your application to production, you should take advantage of Laravel's route cache. Using the route cache will drastically decrease the amount of time it takes to register all of your application's routes. To generate a route cache, execute the `route:cache` Artisan command:
+Al implementar su aplicación en producción, debe aprovechar la caché de rutas de Laravel. Utilizar la caché de rutas reducirá drásticamente la cantidad de tiempo que se tarda en registrar todas las rutas de su aplicación. Para generar una caché de rutas, ejecute el comando Artisan `route:cache`:
 
 ```shell
 php artisan route:cache
 ```
 
-After running this command, your cached routes file will be loaded on every request. Remember, if you add any new routes you will need to generate a fresh route cache. Because of this, you should only run the `route:cache` command during your project's deployment.
+Después de ejecutar este comando, su archivo de rutas en caché se cargará en cada solicitud. Recuerde que, si agrega alguna ruta nueva, necesitará generar una caché de rutas nueva. Debido a esto, solo debe ejecutar el comando `route:cache` durante la implementación de su proyecto.
 
-You may use the `route:clear` command to clear the route cache:
+Puede utilizar el comando `route:clear` para borrar la caché de rutas:
 
 ```shell
 php artisan route:clear
