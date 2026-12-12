@@ -1,50 +1,50 @@
-# Resetting Passwords
+# Restablecimiento de contraseñas
 
-- [Introduction](#introduction)
-    - [Configuration](#configuration)
-    - [Driver Prerequisites](#driver-prerequisites)
-    - [Model Preparation](#model-preparation)
-    - [Configuring Trusted Hosts](#configuring-trusted-hosts)
-- [Routing](#routing)
-    - [Requesting the Password Reset Link](#requesting-the-password-reset-link)
-    - [Resetting the Password](#resetting-the-password)
-- [Deleting Expired Tokens](#deleting-expired-tokens)
-- [Customization](#password-customization)
+- [Introducción](#introduction)
+    - [Configuración](#configuration)
+    - [Requisitos previos del controlador](#driver-prerequisites)
+    - [Preparación del modelo](#model-preparation)
+    - [Configuración de hosts de confianza](#configuring-trusted-hosts)
+- [Enrutamiento](#routing)
+    - [Solicitud del enlace de restablecimiento de contraseña](#requesting-the-password-reset-link)
+    - [Restablecimiento de la contraseña](#resetting-the-password)
+- [Eliminación de tokens caducados](#deleting-expired-tokens)
+- [Personalización](#password-customization)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Most web applications provide a way for users to reset their forgotten passwords. Rather than forcing you to re-implement this by hand for every application you create, Laravel provides convenient services for sending password reset links and secure resetting passwords.
+La mayoría de las aplicaciones web proporcionan una forma para que los usuarios restablezcan sus contraseñas olvidadas. En lugar de obligarte a implementar esto manualmente para cada aplicación que crees, Laravel proporciona servicios prácticos para enviar enlaces de restablecimiento de contraseña y restablecer contraseñas de forma segura.
 
 > [!NOTE]
-> Want to get started fast? Install a Laravel [application starter kit](/docs/{{version}}/starter-kits) in a fresh Laravel application. Laravel's starter kits will take care of scaffolding your entire authentication system, including resetting forgotten passwords.
+> ¿Quieres empezar rápido? Instala un [kit inicial de aplicación](/docs/{{version}}/starter-kits) de Laravel en una aplicación de Laravel nueva. Los kits iniciales de Laravel se encargarán de generar todo tu sistema de autenticación, incluido el restablecimiento de contraseñas olvidadas.
 
 <a name="configuration"></a>
-### Configuration
+### Configuración
 
-Your application's password reset configuration file is stored at `config/auth.php`. Be sure to review the options available to you in this file. By default, Laravel is configured to use the `database` password reset driver.
+El archivo de configuración de restablecimiento de contraseña de tu aplicación se almacena en `config/auth.php`. Asegúrate de revisar las opciones disponibles en este archivo. De forma predeterminada, Laravel está configurado para usar el controlador `database` de restablecimiento de contraseña.
 
-The password reset `driver` configuration option defines where password reset data will be stored. Laravel includes two drivers:
+La opción de configuración `driver` del restablecimiento de contraseña define dónde se almacenarán los datos de restablecimiento de contraseña. Laravel incluye dos controladores:
 
 <div class="content-list" markdown="1">
 
-- `database` - password reset data is stored in a relational database.
-- `cache` - password reset data is stored in one of your cache-based stores.
+- `database` - los datos de restablecimiento de contraseña se almacenan en una base de datos relacional.
+- `cache` - los datos de restablecimiento de contraseña se almacenan en uno de tus almacenes basados en caché.
 
 </div>
 
 <a name="driver-prerequisites"></a>
-### Driver Prerequisites
+### Requisitos previos del controlador
 
 <a name="database"></a>
-#### Database
+#### Base de datos
 
-When using the default `database` driver, a table must be created to store your application's password reset tokens. Typically, this is included in Laravel's default `0001_01_01_000000_create_users_table.php` database migration.
+Al usar el controlador `database` predeterminado, se debe crear una tabla para almacenar los tokens de restablecimiento de contraseña de tu aplicación. Normalmente, esto se incluye en la migración de base de datos predeterminada de Laravel `0001_01_01_000000_create_users_table.php`.
 
 <a name="cache"></a>
-#### Cache
+#### Caché
 
-There is also a cache driver available for handling password resets, which does not require a dedicated database table. Entries are keyed by a SHA-256 hash of the user's email address:
+También existe un controlador de caché disponible para gestionar los restablecimientos de contraseña, que no requiere una tabla de base de datos dedicada. Las entradas se indexan mediante un hash SHA-256 de la dirección de correo electrónico del usuario:
 
 ```php
 'passwords' => [
@@ -58,36 +58,36 @@ There is also a cache driver available for handling password resets, which does 
 ],
 ```
 
-To prevent a call to `artisan cache:clear` from flushing your password reset data, you can optionally specify a separate cache store with the `store` configuration key. The value should correspond to a store configured in your `config/cache.php` configuration value.
+Para evitar que una llamada a `artisan cache:clear` elimine tus datos de restablecimiento de contraseña, puedes especificar opcionalmente un almacén de caché independiente con la clave de configuración `store`. El valor debe corresponder a un almacén configurado en el valor de configuración `config/cache.php`.
 
 <a name="model-preparation"></a>
-### Model Preparation
+### Preparación del modelo
 
-Before using the password reset features of Laravel, your application's `App\Models\User` model must use the `Illuminate\Notifications\Notifiable` trait. Typically, this trait is already included on the default `App\Models\User` model that is created with new Laravel applications.
+Antes de usar las funciones de restablecimiento de contraseña de Laravel, el modelo `App\Models\User` de tu aplicación debe usar el trait `Illuminate\Notifications\Notifiable`. Normalmente, este trait ya está incluido en el modelo `App\Models\User` predeterminado que se crea con las aplicaciones nuevas de Laravel.
 
-Next, verify that your `App\Models\User` model implements the `Illuminate\Contracts\Auth\CanResetPassword` contract. The `App\Models\User` model included with the framework already implements this interface, and uses the `Illuminate\Auth\Passwords\CanResetPassword` trait to include the methods needed to implement the interface.
+A continuación, verifica que tu modelo `App\Models\User` implemente el contrato `Illuminate\Contracts\Auth\CanResetPassword`. El modelo `App\Models\User` incluido con el framework ya implementa esta interfaz y usa el trait `Illuminate\Auth\Passwords\CanResetPassword` para incluir los métodos necesarios para implementar la interfaz.
 
 <a name="configuring-trusted-hosts"></a>
-### Configuring Trusted Hosts
+### Configuración de hosts de confianza
 
-By default, Laravel will respond to all requests it receives regardless of the content of the HTTP request's `Host` header. In addition, the `Host` header's value will be used when generating absolute URLs to your application during a web request.
+De forma predeterminada, Laravel responderá a todas las solicitudes que reciba, independientemente del contenido del encabezado `Host` de la solicitud HTTP. Además, el valor del encabezado `Host` se utilizará al generar URL absolutas a tu aplicación durante una solicitud web.
 
-Typically, you should configure your web server, such as Nginx or Apache, to only send requests to your application that match a given hostname. However, if you do not have the ability to customize your web server directly and need to instruct Laravel to only respond to certain hostnames, you may do so by using the `trustHosts` middleware method in your application's `bootstrap/app.php` file. This is particularly important when your application offers password reset functionality.
+Normalmente, debes configurar tu servidor web, como Nginx o Apache, para que solo envíe a tu aplicación las solicitudes que coincidan con un nombre de host determinado. Sin embargo, si no puedes personalizar tu servidor web directamente y necesitas indicar a Laravel que solo responda a ciertos nombres de host, puedes hacerlo usando el método middleware `trustHosts` en el archivo `bootstrap/app.php` de tu aplicación. Esto es especialmente importante cuando tu aplicación ofrece funcionalidad de restablecimiento de contraseña.
 
-To learn more about this middleware method, please consult the [TrustHosts middleware documentation](/docs/{{version}}/requests#configuring-trusted-hosts).
+Para obtener más información sobre este método middleware, consulta la [documentación del middleware TrustHosts](/docs/{{version}}/requests#configuring-trusted-hosts).
 
 <a name="routing"></a>
-## Routing
+## Enrutamiento
 
-To properly implement support for allowing users to reset their passwords, we will need to define several routes. First, we will need a pair of routes to handle allowing the user to request a password reset link via their email address. Second, we will need a pair of routes to handle actually resetting the password once the user visits the password reset link that is emailed to them and completes the password reset form.
+Para implementar correctamente el soporte que permite a los usuarios restablecer sus contraseñas, necesitaremos definir varias rutas. Primero, necesitaremos un par de rutas para gestionar que el usuario pueda solicitar un enlace de restablecimiento de contraseña a través de su dirección de correo electrónico. Segundo, necesitaremos un par de rutas para gestionar el restablecimiento efectivo de la contraseña una vez que el usuario visite el enlace de restablecimiento de contraseña que se le envía por correo electrónico y complete el formulario de restablecimiento de contraseña.
 
 <a name="requesting-the-password-reset-link"></a>
-### Requesting the Password Reset Link
+### Solicitud del enlace de restablecimiento de contraseña
 
 <a name="the-password-reset-link-request-form"></a>
-#### The Password Reset Link Request Form
+#### El formulario de solicitud del enlace de restablecimiento de contraseña
 
-First, we will define the routes that are needed to request password reset links. To get started, we will define a route that returns a view with the password reset link request form:
+Primero, definiremos las rutas necesarias para solicitar enlaces de restablecimiento de contraseña. Para empezar, definiremos una ruta que devuelve una vista con el formulario de solicitud del enlace de restablecimiento de contraseña:
 
 ```php
 Route::get('/forgot-password', function () {
@@ -95,12 +95,12 @@ Route::get('/forgot-password', function () {
 })->middleware('guest')->name('password.request');
 ```
 
-The view that is returned by this route should have a form containing an `email` field, which will allow the user to request a password reset link for a given email address.
+La vista que devuelve esta ruta debe tener un formulario que contenga un campo `email`, que permitirá al usuario solicitar un enlace de restablecimiento de contraseña para una dirección de correo electrónico determinada.
 
 <a name="password-reset-link-handling-the-form-submission"></a>
-#### Handling the Form Submission
+#### Gestión del envío del formulario
 
-Next, we will define a route that handles the form submission request from the "forgot password" view. This route will be responsible for validating the email address and sending the password reset request to the corresponding user:
+A continuación, definiremos una ruta que gestiona la solicitud de envío del formulario desde la vista de "contraseña olvidada". Esta ruta será responsable de validar la dirección de correo electrónico y enviar la solicitud de restablecimiento de contraseña al usuario correspondiente:
 
 ```php
 use Illuminate\Http\Request;
@@ -119,25 +119,25 @@ Route::post('/forgot-password', function (Request $request) {
 })->middleware('guest')->name('password.email');
 ```
 
-Before moving on, let's examine this route in more detail. First, the request's `email` attribute is validated. Next, we will use Laravel's built-in "password broker" (via the `Password` facade) to send a password reset link to the user. The password broker will take care of retrieving the user by the given field (in this case, the email address) and sending the user a password reset link via Laravel's built-in [notification system](/docs/{{version}}/notifications).
+Antes de continuar, examinemos esta ruta con más detalle. Primero, se valida el atributo `email` de la solicitud. A continuación, usaremos el "password broker" integrado de Laravel (a través de la fachada `Password`) para enviar un enlace de restablecimiento de contraseña al usuario. El password broker se encargará de recuperar al usuario mediante el campo indicado (en este caso, la dirección de correo electrónico) y de enviarle un enlace de restablecimiento de contraseña a través del [sistema de notificaciones](/docs/{{version}}/notifications) integrado de Laravel.
 
-The `sendResetLink` method returns a "status" slug. This status may be translated using Laravel's [localization](/docs/{{version}}/localization) helpers in order to display a user-friendly message to the user regarding the status of their request. The translation of the password reset status is determined by your application's `lang/{lang}/passwords.php` language file. An entry for each possible value of the status slug is located within the `passwords` language file.
-
-> [!NOTE]
-> By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files, you may publish them via the `lang:publish` Artisan command.
-
-You may be wondering how Laravel knows how to retrieve the user record from your application's database when calling the `Password` facade's `sendResetLink` method. The Laravel password broker utilizes your authentication system's "user providers" to retrieve database records. The user provider used by the password broker is configured within the `passwords` configuration array of your `config/auth.php` configuration file. To learn more about writing custom user providers, consult the [authentication documentation](/docs/{{version}}/authentication#adding-custom-user-providers).
+El método `sendResetLink` devuelve un slug de "estado". Este estado puede traducirse usando los helpers de [localización](/docs/{{version}}/localization) de Laravel para mostrar un mensaje comprensible para el usuario sobre el estado de su solicitud. La traducción del estado de restablecimiento de contraseña la determina el archivo de idioma `lang/{lang}/passwords.php` de tu aplicación. Dentro del archivo de idioma `passwords` se encuentra una entrada para cada valor posible del slug de estado.
 
 > [!NOTE]
-> When manually implementing password resets, you are required to define the contents of the views and routes yourself. If you would like scaffolding that includes all necessary authentication and verification logic, check out the [Laravel application starter kits](/docs/{{version}}/starter-kits).
+> De forma predeterminada, el esqueleto de aplicación de Laravel no incluye el directorio `lang`. Si deseas personalizar los archivos de idioma de Laravel, puedes publicarlos mediante el comando Artisan `lang:publish`.
+
+Puede que te preguntes cómo sabe Laravel cómo recuperar el registro del usuario desde la base de datos de tu aplicación al llamar al método `sendResetLink` de la fachada `Password`. El password broker de Laravel utiliza los "proveedores de usuario" de tu sistema de autenticación para recuperar registros de la base de datos. El proveedor de usuario que usa el password broker está configurado en el arreglo de configuración `passwords` de tu archivo de configuración `config/auth.php`. Para obtener más información sobre cómo escribir proveedores de usuario personalizados, consulta la [documentación de autenticación](/docs/{{version}}/authentication#adding-custom-user-providers).
+
+> [!NOTE]
+> Al implementar manualmente los restablecimientos de contraseña, debes definir tú mismo el contenido de las vistas y las rutas. Si deseas una estructura que incluya toda la lógica necesaria de autenticación y verificación, consulta los [kits iniciales de aplicación de Laravel](/docs/{{version}}/starter-kits).
 
 <a name="resetting-the-password"></a>
-### Resetting the Password
+### Restablecimiento de la contraseña
 
 <a name="the-password-reset-form"></a>
-#### The Password Reset Form
+#### El formulario de restablecimiento de contraseña
 
-Next, we will define the routes necessary to actually reset the password once the user clicks on the password reset link that has been emailed to them and provides a new password. First, let's define the route that will display the reset password form that is displayed when the user clicks the reset password link. This route will receive a `token` parameter that we will use later to verify the password reset request:
+A continuación, definiremos las rutas necesarias para restablecer efectivamente la contraseña una vez que el usuario haga clic en el enlace de restablecimiento de contraseña que se le ha enviado por correo electrónico y proporcione una contraseña nueva. Primero, definamos la ruta que mostrará el formulario de restablecimiento de contraseña que se muestra cuando el usuario hace clic en el enlace de restablecimiento de contraseña. Esta ruta recibirá un parámetro `token` que utilizaremos más adelante para verificar la solicitud de restablecimiento de contraseña:
 
 ```php
 Route::get('/reset-password/{token}', function (string $token) {
@@ -145,12 +145,12 @@ Route::get('/reset-password/{token}', function (string $token) {
 })->middleware('guest')->name('password.reset');
 ```
 
-The view that is returned by this route should display a form containing an `email` field, a `password` field, a `password_confirmation` field, and a hidden `token` field, which should contain the value of the secret `$token` received by our route.
+La vista que devuelve esta ruta debe mostrar un formulario que contenga un campo `email`, un campo `password`, un campo `password_confirmation` y un campo oculto `token`, que debe contener el valor del token secreto `$token` recibido por nuestra ruta.
 
 <a name="password-reset-handling-the-form-submission"></a>
-#### Handling the Form Submission
+#### Gestión del envío del formulario
 
-Of course, we need to define a route to actually handle the password reset form submission. This route will be responsible for validating the incoming request and updating the user's password in the database:
+Por supuesto, necesitamos definir una ruta para gestionar efectivamente el envío del formulario de restablecimiento de contraseña. Esta ruta será responsable de validar la solicitud entrante y actualizar la contraseña del usuario en la base de datos:
 
 ```php
 use App\Models\User;
@@ -186,24 +186,24 @@ Route::post('/reset-password', function (Request $request) {
 })->middleware('guest')->name('password.update');
 ```
 
-Before moving on, let's examine this route in more detail. First, the request's `token`, `email`, and `password` attributes are validated. Next, we will use Laravel's built-in "password broker" (via the `Password` facade) to validate the password reset request credentials.
+Antes de continuar, examinemos esta ruta con más detalle. Primero, se validan los atributos `token`, `email` y `password` de la solicitud. A continuación, usaremos el "password broker" integrado de Laravel (a través de la fachada `Password`) para validar las credenciales de la solicitud de restablecimiento de contraseña.
 
-If the token, email address, and password given to the password broker are valid, the closure passed to the `reset` method will be invoked. Within this closure, which receives the user instance and the plain-text password provided to the password reset form, we may update the user's password in the database.
+Si el token, la dirección de correo electrónico y la contraseña entregados al password broker son válidos, se invocará el closure pasado al método `reset`. Dentro de este closure, que recibe la instancia del usuario y la contraseña en texto plano proporcionada al formulario de restablecimiento de contraseña, podemos actualizar la contraseña del usuario en la base de datos.
 
-The `reset` method returns a "status" slug. This status may be translated using Laravel's [localization](/docs/{{version}}/localization) helpers in order to display a user-friendly message to the user regarding the status of their request. The translation of the password reset status is determined by your application's `lang/{lang}/passwords.php` language file. An entry for each possible value of the status slug is located within the `passwords` language file. If your application does not contain a `lang` directory, you may create it using the `lang:publish` Artisan command.
+El método `reset` devuelve un slug de "estado". Este estado puede traducirse usando los helpers de [localización](/docs/{{version}}/localization) de Laravel para mostrar un mensaje comprensible para el usuario sobre el estado de su solicitud. La traducción del estado de restablecimiento de contraseña la determina el archivo de idioma `lang/{lang}/passwords.php` de tu aplicación. Dentro del archivo de idioma `passwords` se encuentra una entrada para cada valor posible del slug de estado. Si tu aplicación no contiene un directorio `lang`, puedes crearlo usando el comando Artisan `lang:publish`.
 
-Before moving on, you may be wondering how Laravel knows how to retrieve the user record from your application's database when calling the `Password` facade's `reset` method. The Laravel password broker utilizes your authentication system's "user providers" to retrieve database records. The user provider used by the password broker is configured within the `passwords` configuration array of your `config/auth.php` configuration file. To learn more about writing custom user providers, consult the [authentication documentation](/docs/{{version}}/authentication#adding-custom-user-providers).
+Antes de continuar, puede que te preguntes cómo sabe Laravel cómo recuperar el registro del usuario desde la base de datos de tu aplicación al llamar al método `reset` de la fachada `Password`. El password broker de Laravel utiliza los "proveedores de usuario" de tu sistema de autenticación para recuperar registros de la base de datos. El proveedor de usuario que usa el password broker está configurado en el arreglo de configuración `passwords` de tu archivo de configuración `config/auth.php`. Para obtener más información sobre cómo escribir proveedores de usuario personalizados, consulta la [documentación de autenticación](/docs/{{version}}/authentication#adding-custom-user-providers).
 
 <a name="deleting-expired-tokens"></a>
-## Deleting Expired Tokens
+## Eliminación de tokens caducados
 
-If you are using the `database` driver, password reset tokens that have expired will still be present within your database. However, you may easily delete these records using the `auth:clear-resets` Artisan command:
+Si estás usando el controlador `database`, los tokens de restablecimiento de contraseña caducados seguirán presentes en tu base de datos. Sin embargo, puedes eliminar fácilmente estos registros usando el comando Artisan `auth:clear-resets`:
 
 ```shell
 php artisan auth:clear-resets
 ```
 
-If you would like to automate this process, consider adding the command to your application's [scheduler](/docs/{{version}}/scheduling):
+Si deseas automatizar este proceso, considera agregar el comando al [planificador](/docs/{{version}}/scheduling) de tu aplicación:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -212,12 +212,12 @@ Schedule::command('auth:clear-resets')->everyFifteenMinutes();
 ```
 
 <a name="password-customization"></a>
-## Customization
+## Personalización
 
 <a name="reset-link-customization"></a>
-#### Reset Link Customization
+#### Personalización del enlace de restablecimiento
 
-You may customize the password reset link URL using the `createUrlUsing` method provided by the `ResetPassword` notification class. This method accepts a closure which receives the user instance that is receiving the notification as well as the password reset link token. Typically, you should call this method from the `boot` method of your application's `AppServiceProvider`:
+Puedes personalizar la URL del enlace de restablecimiento de contraseña usando el método `createUrlUsing` proporcionado por la clase de notificación `ResetPassword`. Este método acepta un closure que recibe la instancia del usuario que está recibiendo la notificación, así como el token del enlace de restablecimiento de contraseña. Normalmente, debes llamar a este método desde el método `boot` de `AppServiceProvider` de tu aplicación:
 
 ```php
 use App\Models\User;
@@ -235,9 +235,9 @@ public function boot(): void
 ```
 
 <a name="reset-email-customization"></a>
-#### Reset Email Customization
+#### Personalización del correo electrónico de restablecimiento
 
-You may easily modify the notification class used to send the password reset link to the user. To get started, override the `sendPasswordResetNotification` method on your `App\Models\User` model. Within this method, you may send the notification using any [notification class](/docs/{{version}}/notifications) of your own creation. The password reset `$token` is the first argument received by the method. You may use this `$token` to build the password reset URL of your choice and send your notification to the user:
+Puedes modificar fácilmente la clase de notificación utilizada para enviar el enlace de restablecimiento de contraseña al usuario. Para empezar, sobrescribe el método `sendPasswordResetNotification` en tu modelo `App\Models\User`. Dentro de este método, puedes enviar la notificación usando cualquier [clase de notificación](/docs/{{version}}/notifications) de tu propia creación. El `$token` de restablecimiento de contraseña es el primer argumento que recibe el método. Puedes usar este `$token` para construir la URL de restablecimiento de contraseña que prefieras y enviar tu notificación al usuario:
 
 ```php
 use App\Notifications\ResetPasswordNotification;
