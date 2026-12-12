@@ -1,7 +1,7 @@
-# Laravel Documentation
+# Documentación de Laravel
 
-You can find the online version of the Laravel documentation at [https://laravel.com/docs](https://laravel.com/docs)
+Puedes encontrar la versión en línea de la documentación de Laravel en [https://laravel.com/docs](https://laravel.com/docs)
 
-## Contribution Guidelines
+## Directrices para contribuciones
 
-If you are submitting documentation for the **current stable release**, submit it to the corresponding branch. For example, documentation for Laravel 12 would be submitted to the `12.x` branch. Documentation intended for the next release of Laravel should be submitted to the `master` branch.
+Si envía documentación para la **versión estable actual**, envíela a la rama correspondiente. Por ejemplo, la documentación de Laravel 12 debe enviarse a la rama `12.x`. La documentación destinada a la próxima versión de Laravel debe enviarse a la rama `master`.
