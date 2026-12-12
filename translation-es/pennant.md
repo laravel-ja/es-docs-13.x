@@ -1,76 +1,76 @@
 # Laravel Pennant
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Defining Features](#defining-features)
-    - [Class Based Features](#class-based-features)
-- [Checking Features](#checking-features)
-    - [Conditional Execution](#conditional-execution)
-    - [The `HasFeatures` Trait](#the-has-features-trait)
-    - [Blade Directive](#blade-directive)
+- [Introducción](#introduction)
+- [Instalación](#installation)
+- [Configuración](#configuration)
+- [Definición de funcionalidades](#defining-features)
+    - [Funcionalidades basadas en clases](#class-based-features)
+- [Comprobación de funcionalidades](#checking-features)
+    - [Ejecución condicional](#conditional-execution)
+    - [El trait `HasFeatures`](#the-has-features-trait)
+    - [Directiva de Blade](#blade-directive)
     - [Middleware](#middleware)
-    - [Intercepting Feature Checks](#intercepting-feature-checks)
-    - [In-Memory Cache](#in-memory-cache)
-- [Scope](#scope)
-    - [Specifying the Scope](#specifying-the-scope)
-    - [Global Scope](#global-scope)
-    - [Default Scope](#default-scope)
-    - [Nullable Scope](#nullable-scope)
-    - [Identifying Scope](#identifying-scope)
-    - [Serializing Scope](#serializing-scope)
-- [Rich Feature Values](#rich-feature-values)
-- [Retrieving Multiple Features](#retrieving-multiple-features)
-- [Eager Loading](#eager-loading)
-- [Updating Values](#updating-values)
-    - [Bulk Updates](#bulk-updates)
-    - [Purging Features](#purging-features)
-- [Testing](#testing)
-- [Adding Custom Pennant Drivers](#adding-custom-pennant-drivers)
-    - [Implementing the Driver](#implementing-the-driver)
-    - [Registering the Driver](#registering-the-driver)
-    - [Defining Features Externally](#defining-features-externally)
-- [Events](#events)
+    - [Interceptación de comprobaciones de funcionalidades](#intercepting-feature-checks)
+    - [Caché en memoria](#in-memory-cache)
+- [Ámbito](#scope)
+    - [Especificación del ámbito](#specifying-the-scope)
+    - [Ámbito global](#global-scope)
+    - [Ámbito predeterminado](#default-scope)
+    - [Ámbito anulable](#nullable-scope)
+    - [Identificación del ámbito](#identifying-scope)
+    - [Serialización del ámbito](#serializing-scope)
+- [Valores enriquecidos de funcionalidades](#rich-feature-values)
+- [Obtención de varias funcionalidades](#retrieving-multiple-features)
+- [Carga anticipada](#eager-loading)
+- [Actualización de valores](#updating-values)
+    - [Actualizaciones en bloque](#bulk-updates)
+    - [Purgado de funcionalidades](#purging-features)
+- [Pruebas](#testing)
+- [Adición de drivers personalizados de Pennant](#adding-custom-pennant-drivers)
+    - [Implementación del driver](#implementing-the-driver)
+    - [Registro del driver](#registering-the-driver)
+    - [Definición externa de funcionalidades](#defining-features-externally)
+- [Eventos](#events)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-[Laravel Pennant](https://github.com/laravel/pennant) is a simple and light-weight feature flag package - without the cruft. Feature flags enable you to incrementally roll out new application features with confidence, A/B test new interface designs, complement a trunk-based development strategy, and much more.
+[Laravel Pennant](https://github.com/laravel/pennant) es un paquete sencillo y ligero de indicadores de funcionalidad, sin extras innecesarios. Los indicadores de funcionalidad permiten lanzar gradualmente nuevas funcionalidades de la aplicación con confianza, probar diseños de interfaz A/B, complementar una estrategia de desarrollo basada en trunk y mucho más.
 
 <a name="installation"></a>
-## Installation
+## Instalación
 
-First, install Pennant into your project using the Composer package manager:
+Primero, instale Pennant en su proyecto con el gestor de paquetes Composer:
 
 ```shell
 composer require laravel/pennant
 ```
 
-Next, you should publish the Pennant configuration and migration files using the `vendor:publish` Artisan command:
+A continuación, debe publicar los archivos de configuración y migración de Pennant con el comando de Artisan `vendor:publish`:
 
 ```shell
 php artisan vendor:publish --provider="Laravel\Pennant\PennantServiceProvider"
 ```
 
-Finally, you should run your application's database migrations. This will create a `features` table that Pennant uses to power its `database` driver:
+Finalmente, debe ejecutar las migraciones de la base de datos de su aplicación. Esto creará una tabla `features` que Pennant utiliza para alimentar su driver `database`:
 
 ```shell
 php artisan migrate
 ```
 
 <a name="configuration"></a>
-## Configuration
+## Configuración
 
-After publishing Pennant's assets, its configuration file will be located at `config/pennant.php`. This configuration file allows you to specify the default storage mechanism that will be used by Pennant to store resolved feature flag values.
+Después de publicar los recursos de Pennant, su archivo de configuración se ubicará en `config/pennant.php`. Este archivo de configuración permite especificar el mecanismo de almacenamiento predeterminado que Pennant utilizará para guardar los valores resueltos de los indicadores de funcionalidad.
 
-Pennant includes support for storing resolved feature flag values in an in-memory array via the `array` driver. Or, Pennant can store resolved feature flag values persistently in a relational database via the `database` driver, which is the default storage mechanism used by Pennant.
+Pennant incluye compatibilidad para guardar los valores resueltos de los indicadores de funcionalidad en un arreglo en memoria mediante el driver `array`. Como alternativa, Pennant puede guardarlos de forma persistente en una base de datos relacional mediante el driver `database`, que es el mecanismo de almacenamiento predeterminado que utiliza Pennant.
 
 <a name="defining-features"></a>
-## Defining Features
+## Definición de funcionalidades
 
-To define a feature, you may use the `define` method offered by the `Feature` facade. You will need to provide a name for the feature, as well as a closure that will be invoked to resolve the feature's initial value.
+Para definir una funcionalidad, puede usar el método `define` que ofrece la fachada `Feature`. Deberá indicar un nombre para la funcionalidad, así como una clausura que se invocará para resolver su valor inicial.
 
-Typically, features are defined in a service provider using the `Feature` facade. The closure will receive the "scope" for the feature check. Most commonly, the scope is the currently authenticated user. In this example, we will define a feature for incrementally rolling out a new API to our application's users:
+Normalmente, las funcionalidades se definen en un proveedor de servicios con la fachada `Feature`. La clausura recibirá el "ámbito" de la comprobación de la funcionalidad. Por lo general, el ámbito es el usuario autenticado actualmente. En este ejemplo, definiremos una funcionalidad para lanzar gradualmente una nueva API a los usuarios de nuestra aplicación:
 
 ```php
 <?php
@@ -98,28 +98,28 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-As you can see, we have the following rules for our feature:
+Como se puede observar, tenemos las siguientes reglas para nuestra funcionalidad:
 
-- All internal team members should be using the new API.
-- Any high traffic customers should not be using the new API.
-- Otherwise, the feature should be randomly assigned to users with a 1 in 100 chance of being active.
+- Todos los miembros del equipo interno deberían estar usando la nueva API.
+- Ningún cliente de alto tráfico debería estar usando la nueva API.
+- En caso contrario, la funcionalidad debería asignarse aleatoriamente a los usuarios con una probabilidad de 1 entre 100 de estar activa.
 
-The first time the `new-api` feature is checked for a given user, the result of the closure will be stored by the storage driver. The next time the feature is checked against the same user, the value will be retrieved from storage and the closure will not be invoked.
+La primera vez que se compruebe la funcionalidad `new-api` para un usuario determinado, el driver de almacenamiento guardará el resultado de la clausura. La siguiente vez que se compruebe la funcionalidad para el mismo usuario, el valor se obtendrá del almacenamiento y la clausura no se invocará.
 
-For convenience, if a feature definition only returns a lottery, you may omit the closure completely:
+Por comodidad, si la definición de una funcionalidad solo devuelve una lotería, puede omitir por completo la clausura:
 
     Feature::define('site-redesign', Lottery::odds(1, 1000));
 
 <a name="class-based-features"></a>
-### Class Based Features
+### Funcionalidades basadas en clases
 
-Pennant also allows you to define class-based features. Unlike closure-based feature definitions, there is no need to register a class-based feature in a service provider. To create a class-based feature, you may invoke the `pennant:feature` Artisan command. By default, the feature class will be placed in your application's `app/Features` directory:
+Pennant también permite definir funcionalidades basadas en clases. A diferencia de las definiciones basadas en clausuras, no es necesario registrar una funcionalidad basada en clases en un proveedor de servicios. Para crear una funcionalidad basada en clases, puede invocar el comando de Artisan `pennant:feature`. De forma predeterminada, la clase de la funcionalidad se colocará en el directorio `app/Features` de su aplicación:
 
 ```shell
 php artisan pennant:feature NewApi
 ```
 
-When writing a feature class, you only need to define a `resolve` method, which will be invoked to resolve the feature's initial value for a given scope. Again, the scope will typically be the currently authenticated user:
+Al escribir una clase de funcionalidad, solo necesita definir un método `resolve`, que se invocará para resolver el valor inicial de la funcionalidad para un ámbito determinado. Nuevamente, el ámbito suele ser el usuario autenticado actualmente:
 
 ```php
 <?php
@@ -145,7 +145,7 @@ class NewApi
 }
 ```
 
-If you would like to manually resolve an instance of a class-based feature, you may invoke the `instance` method on the `Feature` facade:
+Si desea resolver manualmente una instancia de una funcionalidad basada en clases, puede invocar el método `instance` de la fachada `Feature`:
 
 ```php
 use App\Features\NewApi;
@@ -155,11 +155,11 @@ $instance = Feature::instance(NewApi::class);
 ```
 
 > [!NOTE]
-> Feature classes are resolved via the [container](/docs/{{version}}/container), so you may inject dependencies into the feature class's constructor when needed.
+> Las clases de funcionalidades se resuelven a través del [contenedor](/docs/{{version}}/container), por lo que puede inyectar dependencias en el constructor de la clase de funcionalidad cuando sea necesario.
 
-#### Customizing the Stored Feature Name
+#### Personalización del nombre almacenado de la funcionalidad
 
-By default, Pennant will store the feature class's fully qualified class name. If you would like to decouple the stored feature name from the application's internal structure, you may add the `Name` attribute on the feature class. The value of this attribute will be stored in place of the class name:
+De forma predeterminada, Pennant guardará el nombre de clase completo de la clase de funcionalidad. Si desea desacoplar el nombre almacenado de la funcionalidad de la estructura interna de la aplicación, puede agregar el atributo `Name` a la clase de funcionalidad. El valor de este atributo se guardará en lugar del nombre de la clase:
 
 ```php
 <?php
@@ -176,9 +176,9 @@ class NewApi
 ```
 
 <a name="checking-features"></a>
-## Checking Features
+## Comprobación de funcionalidades
 
-To determine if a feature is active, you may use the `active` method on the `Feature` facade. By default, features are checked against the currently authenticated user:
+Para determinar si una funcionalidad está activa, puede usar el método `active` de la fachada `Feature`. De forma predeterminada, las funcionalidades se comprueban con el usuario autenticado actualmente:
 
 ```php
 <?php
@@ -205,7 +205,7 @@ class PodcastController
 }
 ```
 
-Although features are checked against the currently authenticated user by default, you may easily check the feature against another user or [scope](#scope). To accomplish this, use the `for` method offered by the `Feature` facade:
+Aunque las funcionalidades se comprueban de forma predeterminada con el usuario autenticado actualmente, puede comprobar fácilmente la funcionalidad con otro usuario o [ámbito](#scope). Para lograrlo, use el método `for` que ofrece la fachada `Feature`:
 
 ```php
 return Feature::for($user)->active('new-api')
@@ -213,7 +213,7 @@ return Feature::for($user)->active('new-api')
     : $this->resolveLegacyApiResponse($request);
 ```
 
-Pennant also offers some additional convenience methods that may prove useful when determining if a feature is active or not:
+Pennant también ofrece algunos métodos de conveniencia adicionales que pueden ser útiles para determinar si una funcionalidad está activa o no:
 
 ```php
 // Determine if all of the given features are active...
@@ -233,12 +233,12 @@ Feature::someAreInactive(['new-api', 'site-redesign']);
 ```
 
 > [!NOTE]
-> When using Pennant outside of an HTTP context, such as in an Artisan command or a queued job, you should typically [explicitly specify the feature's scope](#specifying-the-scope). Alternatively, you may define a [default scope](#default-scope) that accounts for both authenticated HTTP contexts and unauthenticated contexts.
+> Al usar Pennant fuera de un contexto HTTP, como en un comando de Artisan o en un trabajo en cola, normalmente debería [especificar explícitamente el ámbito de la funcionalidad](#specifying-the-scope). Como alternativa, puede definir un [ámbito predeterminado](#default-scope) que tenga en cuenta tanto los contextos HTTP autenticados como los no autenticados.
 
 <a name="checking-class-based-features"></a>
-#### Checking Class Based Features
+#### Comprobación de funcionalidades basadas en clases
 
-For class-based features, you should provide the class name when checking the feature:
+Para las funcionalidades basadas en clases, debe indicar el nombre de la clase al comprobar la funcionalidad:
 
 ```php
 <?php
@@ -267,9 +267,9 @@ class PodcastController
 ```
 
 <a name="conditional-execution"></a>
-### Conditional Execution
+### Ejecución condicional
 
-The `when` method may be used to fluently execute a given closure if a feature is active. Additionally, a second closure may be provided and will be executed if the feature is inactive:
+El método `when` puede usarse para ejecutar con fluidez una clausura determinada si una funcionalidad está activa. Además, puede indicarse una segunda clausura, que se ejecutará si la funcionalidad está inactiva:
 
 ```php
 <?php
@@ -298,7 +298,7 @@ class PodcastController
 }
 ```
 
-The `unless` method serves as the inverse of the `when` method, executing the first closure if the feature is inactive:
+El método `unless` es el inverso del método `when` y ejecuta la primera clausura si la funcionalidad está inactiva:
 
 ```php
 return Feature::unless(NewApi::class,
@@ -308,9 +308,9 @@ return Feature::unless(NewApi::class,
 ```
 
 <a name="the-has-features-trait"></a>
-### The `HasFeatures` Trait
+### El trait `HasFeatures`
 
-Pennant's `HasFeatures` trait may be added to your application's `User` model (or any other model that has features) to provide a fluent, convenient way to check features directly from the model:
+El trait `HasFeatures` de Pennant puede agregarse al modelo `User` de su aplicación (o a cualquier otro modelo que tenga funcionalidades) para ofrecer una manera fluida y conveniente de comprobar funcionalidades directamente desde el modelo:
 
 ```php
 <?php
@@ -328,7 +328,7 @@ class User extends Authenticatable
 }
 ```
 
-Once the trait has been added to your model, you may easily check features by invoking the `features` method:
+Una vez agregado el trait a su modelo, puede comprobar fácilmente las funcionalidades invocando el método `features`:
 
 ```php
 if ($user->features()->active('new-api')) {
@@ -336,7 +336,7 @@ if ($user->features()->active('new-api')) {
 }
 ```
 
-Of course, the `features` method provides access to many other convenient methods for interacting with features:
+Por supuesto, el método `features` también permite acceder a muchos otros métodos convenientes para interactuar con las funcionalidades:
 
 ```php
 // Values...
@@ -365,9 +365,9 @@ $user->features()->unless('new-api',
 ```
 
 <a name="blade-directive"></a>
-### Blade Directive
+### Directiva de Blade
 
-To make checking features in Blade a seamless experience, Pennant offers the `@feature` and `@featureany` directive:
+Para que comprobar funcionalidades en Blade sea una experiencia fluida, Pennant ofrece las directivas `@feature` y `@featureany`:
 
 ```blade
 @feature('site-redesign')
@@ -384,7 +384,7 @@ To make checking features in Blade a seamless experience, Pennant offers the `@f
 <a name="middleware"></a>
 ### Middleware
 
-Pennant also includes a [middleware](/docs/{{version}}/middleware) that may be used to verify the currently authenticated user has access to a feature before a route is even invoked. You may assign the middleware to a route and specify the features that are required to access the route. If any of the specified features are inactive for the currently authenticated user, a `400 Bad Request` HTTP response will be returned by the route. Multiple features may be passed to the static `using` method.
+Pennant también incluye un [middleware](/docs/{{version}}/middleware) que puede usarse para verificar que el usuario autenticado actualmente tenga acceso a una funcionalidad antes incluso de que se invoque una ruta. Puede asignar el middleware a una ruta y especificar las funcionalidades necesarias para acceder a ella. Si alguna de las funcionalidades especificadas está inactiva para el usuario autenticado actualmente, la ruta devolverá una respuesta HTTP `400 Bad Request`. Pueden pasarse varias funcionalidades al método estático `using`.
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -396,9 +396,9 @@ Route::get('/api/servers', function () {
 ```
 
 <a name="customizing-the-response"></a>
-#### Customizing the Response
+#### Personalización de la respuesta
 
-If you would like to customize the response that is returned by the middleware when one of the listed features is inactive, you may use the `whenInactive` method provided by the `EnsureFeaturesAreActive` middleware. Typically, this method should be invoked within the `boot` method of one of your application's service providers:
+Si desea personalizar la respuesta que devuelve el middleware cuando una de las funcionalidades enumeradas está inactiva, puede usar el método `whenInactive` que ofrece el middleware `EnsureFeaturesAreActive`. Normalmente, este método debe invocarse dentro del método `boot` de uno de los proveedores de servicios de su aplicación:
 
 ```php
 use Illuminate\Http\Request;
@@ -421,11 +421,11 @@ public function boot(): void
 ```
 
 <a name="intercepting-feature-checks"></a>
-### Intercepting Feature Checks
+### Interceptación de comprobaciones de funcionalidades
 
-Sometimes it can be useful to perform some in-memory checks before retrieving the stored value of a given feature. Imagine you are developing a new API behind a feature flag and want the ability to disable the new API without losing any of the resolved feature values in storage. If you notice a bug in the new API, you could easily disable it for everyone except internal team members, fix the bug, and then re-enable the new API for the users that previously had access to the feature.
+A veces puede ser útil realizar algunas comprobaciones en memoria antes de obtener el valor almacenado de una funcionalidad determinada. Suponga que está desarrollando una nueva API detrás de un indicador de funcionalidad y desea poder deshabilitar la nueva API sin perder ninguno de los valores resueltos de la funcionalidad en el almacenamiento. Si detecta un error en la nueva API, podría deshabilitarla fácilmente para todos excepto para los miembros del equipo interno, corregir el error y luego volver a habilitar la nueva API para los usuarios que anteriormente tenían acceso a la funcionalidad.
 
-You can achieve this with a [class-based feature's](#class-based-features) `before` method. When present, the `before` method is always run in-memory before retrieving the value from storage. If a non-`null` value is returned from the method, it will be used in place of the feature's stored value for the duration of the request:
+Puede lograrlo con el método `before` de una [funcionalidad basada en clases](#class-based-features). Cuando está presente, el método `before` siempre se ejecuta en memoria antes de obtener el valor del almacenamiento. Si el método devuelve un valor distinto de `null`, ese valor se utilizará en lugar del valor almacenado de la funcionalidad durante el resto de la solicitud:
 
 ```php
 <?php
@@ -462,7 +462,7 @@ class NewApi
 }
 ```
 
-You could also use this feature to schedule the global rollout of a feature that was previously behind a feature flag:
+También podría usar esta capacidad para programar el lanzamiento global de una funcionalidad que anteriormente estaba detrás de un indicador de funcionalidad:
 
 ```php
 <?php
@@ -493,23 +493,23 @@ class NewApi
 ```
 
 <a name="in-memory-cache"></a>
-### In-Memory Cache
+### Caché en memoria
 
-When checking a feature, Pennant will create an in-memory cache of the result. If you are using the `database` driver, this means that re-checking the same feature flag within a single request will not trigger additional database queries. This also ensures that the feature has a consistent result for the duration of the request.
+Al comprobar una funcionalidad, Pennant creará una caché en memoria del resultado. Si está usando el driver `database`, esto significa que volver a comprobar el mismo indicador de funcionalidad dentro de una sola solicitud no activará consultas adicionales a la base de datos. Esto también garantiza que la funcionalidad tenga un resultado consistente durante toda la solicitud.
 
-If you need to manually flush the in-memory cache, you may use the `flushCache` method offered by the `Feature` facade:
+Si necesita vaciar manualmente la caché en memoria, puede usar el método `flushCache` que ofrece la fachada `Feature`:
 
 ```php
 Feature::flushCache();
 ```
 
 <a name="scope"></a>
-## Scope
+## Ámbito
 
 <a name="specifying-the-scope"></a>
-### Specifying the Scope
+### Especificación del ámbito
 
-As discussed, features are typically checked against the currently authenticated user. However, this may not always suit your needs. Therefore, it is possible to specify the scope you would like to check a given feature against via the `Feature` facade's `for` method:
+Como se mencionó, las funcionalidades normalmente se comprueban con el usuario autenticado actualmente. Sin embargo, esto no siempre se adapta a sus necesidades. Por lo tanto, es posible especificar el ámbito con el que desea comprobar una funcionalidad determinada mediante el método `for` de la fachada `Feature`:
 
 ```php
 return Feature::for($user)->active('new-api')
@@ -517,7 +517,7 @@ return Feature::for($user)->active('new-api')
     : $this->resolveLegacyApiResponse($request);
 ```
 
-Of course, feature scopes are not limited to "users". Imagine you have built a new billing experience that you are rolling out to entire teams rather than individual users. Perhaps you would like the oldest teams to have a slower rollout than the newer teams. Your feature resolution closure might look something like the following:
+Por supuesto, los ámbitos de las funcionalidades no se limitan a los "usuarios". Suponga que ha creado una nueva experiencia de facturación que está lanzando a equipos completos en lugar de a usuarios individuales. Tal vez desee que los equipos más antiguos tengan un lanzamiento más lento que los equipos más recientes. Su clausura de resolución de la funcionalidad podría ser similar a la siguiente:
 
 ```php
 use App\Models\Team;
@@ -538,7 +538,7 @@ Feature::define('billing-v2', function (Team $team) {
 });
 ```
 
-You will notice that the closure we have defined is not expecting a `User`, but is instead expecting a `Team` model. To determine if this feature is active for a user's team, you should pass the team to the `for` method offered by the `Feature` facade:
+Observará que la clausura que hemos definido no espera un `User`, sino un modelo `Team`. Para determinar si esta funcionalidad está activa para el equipo de un usuario, debe pasar el equipo al método `for` que ofrece la fachada `Feature`:
 
 ```php
 if (Feature::for($user->team)->active('billing-v2')) {
@@ -549,9 +549,9 @@ if (Feature::for($user->team)->active('billing-v2')) {
 ```
 
 <a name="global-scope"></a>
-### Global Scope
+### Ámbito global
 
-To check or interact with a feature using a global scope, regardless of the configured default scope resolver, use the `globally` method. This is useful for application-wide feature flags, such as temporarily enabling maintenance behavior or rolling out a feature to every user:
+Para comprobar o interactuar con una funcionalidad usando un ámbito global, independientemente del resolver de ámbito predeterminado configurado, use el método `globally`. Esto es útil para indicadores de funcionalidad de toda la aplicación, como habilitar temporalmente el comportamiento de mantenimiento o lanzar una funcionalidad a todos los usuarios:
 
 ```php
 Feature::globally()->active('new-api');
@@ -560,9 +560,9 @@ Feature::globally()->activate('new-api');
 ```
 
 <a name="default-scope"></a>
-### Default Scope
+### Ámbito predeterminado
 
-It is also possible to customize the default scope Pennant uses to check features. For example, maybe all of your features are checked against the currently authenticated user's team instead of the user. Instead of having to call `Feature::for($user->team)` every time you check a feature, you may instead specify the team as the default scope. Typically, this should be done in one of your application's service providers:
+También es posible personalizar el ámbito predeterminado que Pennant utiliza para comprobar las funcionalidades. Por ejemplo, tal vez todas sus funcionalidades se comprueben con el equipo del usuario autenticado actualmente en lugar de con el usuario. En lugar de tener que llamar a `Feature::for($user->team)` cada vez que comprueba una funcionalidad, puede especificar el equipo como ámbito predeterminado. Normalmente, esto debe hacerse en uno de los proveedores de servicios de su aplicación:
 
 ```php
 <?php
@@ -587,7 +587,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-If no scope is explicitly provided via the `for` method, the feature check will now use the currently authenticated user's team as the default scope:
+Si no se indica explícitamente ningún ámbito mediante el método `for`, la comprobación de la funcionalidad utilizará ahora el equipo del usuario autenticado actualmente como ámbito predeterminado:
 
 ```php
 Feature::active('billing-v2');
@@ -598,13 +598,13 @@ Feature::for($user->team)->active('billing-v2');
 ```
 
 <a name="nullable-scope"></a>
-### Nullable Scope
+### Ámbito anulable
 
-If the scope you provide when checking a feature is `null` and the feature's definition does not support `null` via a nullable type or by including `null` in a union type, Pennant will automatically return `false` as the feature's result value.
+Si el ámbito que indica al comprobar una funcionalidad es `null` y la definición de la funcionalidad no admite `null` mediante un tipo anulable o al incluir `null` en un tipo de unión, Pennant devolverá automáticamente `false` como valor de resultado de la funcionalidad.
 
-So, if the scope you are passing to a feature is potentially `null` and you want the feature's value resolver to be invoked, you should account for that in your feature's definition. A `null` scope may occur if you check a feature within an Artisan command, queued job, or unauthenticated route. Since there is usually not an authenticated user in these contexts, the default scope will be `null`.
+Por lo tanto, si el ámbito que pasa a una funcionalidad podría ser `null` y desea que se invoque el resolver de valores de la funcionalidad, debe tenerlo en cuenta en la definición de la funcionalidad. Un ámbito `null` puede producirse si comprueba una funcionalidad dentro de un comando de Artisan, un trabajo en cola o una ruta no autenticada. Como normalmente no hay un usuario autenticado en estos contextos, el ámbito predeterminado será `null`.
 
-If you do not always [explicitly specify your feature scope](#specifying-the-scope) then you should ensure the scope's type is "nullable" and handle the `null` scope value within your feature definition logic:
+Si no siempre [especifica explícitamente el ámbito de su funcionalidad](#specifying-the-scope), debe asegurarse de que el tipo del ámbito sea "anulable" y gestionar el valor de ámbito `null` dentro de la lógica de definición de su funcionalidad:
 
 ```php
 use App\Models\User;
@@ -621,13 +621,13 @@ Feature::define('new-api', fn (User|null $user) => match (true) {// [tl! add]
 ```
 
 <a name="identifying-scope"></a>
-### Identifying Scope
+### Identificación del ámbito
 
-Pennant's built-in `array` and `database` storage drivers know how to properly store scope identifiers for all PHP data types as well as Eloquent models. However, if your application utilizes a third-party Pennant driver, that driver may not know how to properly store an identifier for an Eloquent model or other custom types in your application.
+Los drivers de almacenamiento integrados de Pennant `array` y `database` saben cómo guardar correctamente los identificadores de ámbito para todos los tipos de datos de PHP, así como para los modelos de Eloquent. Sin embargo, si su aplicación utiliza un driver de Pennant de terceros, ese driver podría no saber cómo guardar correctamente un identificador para un modelo de Eloquent u otros tipos personalizados de su aplicación.
 
-In light of this, Pennant allows you to format scope values for storage by implementing the `FeatureScopeable` contract on the objects in your application that are used as Pennant scopes.
+En vista de esto, Pennant permite dar formato a los valores de ámbito para su almacenamiento implementando el contrato `FeatureScopeable` en los objetos de su aplicación que se utilizan como ámbitos de Pennant.
 
-For example, imagine you are using two different feature drivers in a single application: the built-in `database` driver and a third-party "Flag Rocket" driver. The "Flag Rocket" driver does not know how to properly store an Eloquent model. Instead, it requires a `FlagRocketUser` instance. By implementing the `toFeatureIdentifier` defined by the `FeatureScopeable` contract, we can customize the storable scope value provided to each driver used by our application:
+Por ejemplo, suponga que está usando dos drivers de funcionalidades diferentes en una sola aplicación: el driver integrado `database` y un driver de terceros "Flag Rocket". El driver "Flag Rocket" no sabe cómo guardar correctamente un modelo de Eloquent. En su lugar, requiere una instancia de `FlagRocketUser`. Al implementar el método `toFeatureIdentifier` definido por el contrato `FeatureScopeable`, podemos personalizar el valor de ámbito almacenable que se proporciona a cada driver utilizado por nuestra aplicación:
 
 ```php
 <?php
@@ -654,11 +654,11 @@ class User extends Model implements FeatureScopeable
 ```
 
 <a name="serializing-scope"></a>
-### Serializing Scope
+### Serialización del ámbito
 
-By default, Pennant will use a fully qualified class name when storing a feature associated with an Eloquent model. If you are already using an [Eloquent morph map](/docs/{{version}}/eloquent-relationships#custom-polymorphic-types), you may choose to have Pennant also use the morph map to decouple the stored feature from your application structure.
+De forma predeterminada, Pennant utilizará un nombre de clase completo al guardar una funcionalidad asociada a un modelo de Eloquent. Si ya está utilizando un [morph map de Eloquent](/docs/{{version}}/eloquent-relationships#custom-polymorphic-types), puede optar por que Pennant también utilice el morph map para desacoplar la funcionalidad almacenada de la estructura de su aplicación.
 
-To achieve this, after defining your Eloquent morph map in a service provider, you may invoke the `Feature` facade's `useMorphMap` method:
+Para lograrlo, después de definir su morph map de Eloquent en un proveedor de servicios, puede invocar el método `useMorphMap` de la fachada `Feature`:
 
 ```php
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -673,11 +673,11 @@ Feature::useMorphMap();
 ```
 
 <a name="rich-feature-values"></a>
-## Rich Feature Values
+## Valores enriquecidos de funcionalidades
 
-Until now, we have primarily shown features as being in a binary state, meaning they are either "active" or "inactive", but Pennant also allows you to store rich values as well.
+Hasta ahora, hemos mostrado principalmente las funcionalidades como si estuvieran en un estado binario, es decir, "activas" o "inactivas", pero Pennant también permite guardar valores enriquecidos.
 
-For example, imagine you are testing three new colors for the "Buy now" button of your application. Instead of returning `true` or `false` from the feature definition, you may instead return a string:
+Por ejemplo, suponga que está probando tres colores nuevos para el botón "Buy now" de su aplicación. En lugar de devolver `true` o `false` desde la definición de la funcionalidad, puede devolver una cadena:
 
 ```php
 use Illuminate\Support\Arr;
@@ -690,13 +690,13 @@ Feature::define('purchase-button', fn (User $user) => Arr::random([
 ]));
 ```
 
-You may retrieve the value of the `purchase-button` feature using the `value` method:
+Puede obtener el valor de la funcionalidad `purchase-button` mediante el método `value`:
 
 ```php
 $color = Feature::value('purchase-button');
 ```
 
-Pennant's included Blade directive also makes it easy to conditionally render content based on the current value of the feature:
+La directiva de Blade incluida en Pennant también facilita representar contenido condicionalmente según el valor actual de la funcionalidad:
 
 ```blade
 @feature('purchase-button', 'blue-sapphire')
@@ -709,9 +709,9 @@ Pennant's included Blade directive also makes it easy to conditionally render co
 ```
 
 > [!NOTE]
-> When using rich values, it is important to know that a feature is considered "active" when it has any value other than `false`.
+> Al usar valores enriquecidos, es importante saber que una funcionalidad se considera "activa" cuando tiene cualquier valor distinto de `false`.
 
-When calling the [conditional `when`](#conditional-execution) method, the feature's rich value will be provided to the first closure:
+Al llamar al método [condicional `when`](#conditional-execution), el valor enriquecido de la funcionalidad se proporcionará a la primera clausura:
 
 ```php
 Feature::when('purchase-button',
@@ -720,7 +720,7 @@ Feature::when('purchase-button',
 );
 ```
 
-Likewise, when calling the conditional `unless` method, the feature's rich value will be provided to the optional second closure:
+Del mismo modo, al llamar al método condicional `unless`, el valor enriquecido de la funcionalidad se proporcionará a la segunda clausura opcional:
 
 ```php
 Feature::unless('purchase-button',
@@ -730,9 +730,9 @@ Feature::unless('purchase-button',
 ```
 
 <a name="retrieving-multiple-features"></a>
-## Retrieving Multiple Features
+## Obtención de varias funcionalidades
 
-The `values` method allows the retrieval of multiple features for a given scope:
+El método `values` permite obtener varias funcionalidades para un ámbito determinado:
 
 ```php
 Feature::values(['billing-v2', 'purchase-button']);
@@ -743,7 +743,7 @@ Feature::values(['billing-v2', 'purchase-button']);
 // ]
 ```
 
-Or, you may use the `all` method to retrieve the values of all defined features for a given scope:
+Como alternativa, puede usar el método `all` para obtener los valores de todas las funcionalidades definidas para un ámbito determinado:
 
 ```php
 Feature::all();
@@ -755,9 +755,9 @@ Feature::all();
 // ]
 ```
 
-However, class-based features are dynamically registered and are not known by Pennant until they are explicitly checked. This means your application's class-based features may not appear in the results returned by the `all` method if they have not already been checked during the current request.
+Sin embargo, las funcionalidades basadas en clases se registran dinámicamente y Pennant no las conoce hasta que se comprueban explícitamente. Esto significa que las funcionalidades basadas en clases de su aplicación podrían no aparecer en los resultados que devuelve el método `all` si no se han comprobado ya durante la solicitud actual.
 
-If you would like to ensure that feature classes are always included when using the `all` method, you may use Pennant's feature discovery capabilities. To get started, invoke the `discover` method in one of your application's service providers:
+Si desea asegurarse de que las clases de funcionalidades siempre se incluyan al usar el método `all`, puede utilizar las capacidades de descubrimiento de funcionalidades de Pennant. Para comenzar, invoque el método `discover` en uno de los proveedores de servicios de su aplicación:
 
 ```php
 <?php
@@ -781,7 +781,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-The `discover` method will register all of the feature classes in your application's `app/Features` directory. The `all` method will now include these classes in its results, regardless of whether they have been checked during the current request:
+El método `discover` registrará todas las clases de funcionalidades del directorio `app/Features` de su aplicación. El método `all` ahora incluirá estas clases en sus resultados, independientemente de si se han comprobado durante la solicitud actual:
 
 ```php
 Feature::all();
@@ -795,11 +795,11 @@ Feature::all();
 ```
 
 <a name="eager-loading"></a>
-## Eager Loading
+## Carga anticipada
 
-Although Pennant keeps an in-memory cache of all resolved features for a single request, it is still possible to encounter performance issues. To alleviate this, Pennant offers the ability to eager load feature values.
+Aunque Pennant mantiene una caché en memoria de todas las funcionalidades resueltas para una sola solicitud, todavía es posible encontrarse con problemas de rendimiento. Para aliviarlo, Pennant ofrece la posibilidad de cargar anticipadamente los valores de las funcionalidades.
 
-To illustrate this, imagine that we are checking if a feature is active within a loop:
+Para ilustrar esto, suponga que estamos comprobando si una funcionalidad está activa dentro de un bucle:
 
 ```php
 use Laravel\Pennant\Feature;
@@ -811,7 +811,7 @@ foreach ($users as $user) {
 }
 ```
 
-Assuming we are using the database driver, this code will execute a database query for every user in the loop - executing potentially hundreds of queries. However, using Pennant's `load` method, we can remove this potential performance bottleneck by eager loading the feature values for a collection of users or scopes:
+Si suponemos que estamos usando el driver `database`, este código ejecutará una consulta a la base de datos por cada usuario del bucle, con lo que ejecutará potencialmente cientos de consultas. Sin embargo, usando el método `load` de Pennant, podemos eliminar este posible cuello de botella de rendimiento cargando anticipadamente los valores de la funcionalidad para una colección de usuarios o ámbitos:
 
 ```php
 Feature::for($users)->load(['notifications-beta']);
@@ -823,7 +823,7 @@ foreach ($users as $user) {
 }
 ```
 
-To load feature values only when they have not already been loaded, you may use the `loadMissing` method:
+Para cargar los valores de las funcionalidades solo cuando aún no se hayan cargado, puede usar el método `loadMissing`:
 
 ```php
 Feature::for($users)->loadMissing([
@@ -833,18 +833,18 @@ Feature::for($users)->loadMissing([
 ]);
 ```
 
-You may load all defined features using the `loadAll` method:
+Puede cargar todas las funcionalidades definidas usando el método `loadAll`:
 
 ```php
 Feature::for($users)->loadAll();
 ```
 
 <a name="updating-values"></a>
-## Updating Values
+## Actualización de valores
 
-When a feature's value is resolved for the first time, the underlying driver will store the result in storage. This is often necessary to ensure a consistent experience for your users across requests. However, at times, you may want to manually update the feature's stored value.
+Cuando el valor de una funcionalidad se resuelve por primera vez, el driver subyacente guardará el resultado en el almacenamiento. Esto suele ser necesario para garantizar una experiencia consistente para sus usuarios en las distintas solicitudes. Sin embargo, a veces puede que desee actualizar manualmente el valor almacenado de la funcionalidad.
 
-To accomplish this, you may use the `activate` and `deactivate` methods to toggle a feature "on" or "off":
+Para lograrlo, puede usar los métodos `activate` y `deactivate` para activar o desactivar una funcionalidad:
 
 ```php
 use Laravel\Pennant\Feature;
@@ -856,24 +856,24 @@ Feature::activate('new-api');
 Feature::for($user->team)->deactivate('billing-v2');
 ```
 
-It is also possible to manually set a rich value for a feature by providing a second argument to the `activate` method:
+También es posible establecer manualmente un valor enriquecido para una funcionalidad indicando un segundo argumento en el método `activate`:
 
 ```php
 Feature::activate('purchase-button', 'seafoam-green');
 ```
 
-To instruct Pennant to forget the stored value for a feature, you may use the `forget` method. When the feature is checked again, Pennant will resolve the feature's value from its feature definition:
+Para indicar a Pennant que olvide el valor almacenado de una funcionalidad, puede usar el método `forget`. Cuando la funcionalidad vuelva a comprobarse, Pennant resolverá su valor a partir de su definición:
 
 ```php
 Feature::forget('purchase-button');
 ```
 
 <a name="bulk-updates"></a>
-### Bulk Updates
+### Actualizaciones en bloque
 
-To update stored feature values in bulk, you may use the `activateForEveryone` and `deactivateForEveryone` methods.
+Para actualizar en bloque los valores almacenados de las funcionalidades, puede usar los métodos `activateForEveryone` y `deactivateForEveryone`.
 
-For example, imagine you are now confident in the `new-api` feature's stability and have landed on the best `'purchase-button'` color for your checkout flow - you can update the stored value for all users accordingly:
+Por ejemplo, suponga que ahora confía en la estabilidad de la funcionalidad `new-api` y ha elegido el mejor color `'purchase-button'` para su flujo de pago: puede actualizar el valor almacenado para todos los usuarios en consecuencia:
 
 ```php
 use Laravel\Pennant\Feature;
@@ -883,21 +883,21 @@ Feature::activateForEveryone('new-api');
 Feature::activateForEveryone('purchase-button', 'seafoam-green');
 ```
 
-Alternatively, you may deactivate the feature for all users:
+Como alternativa, puede desactivar la funcionalidad para todos los usuarios:
 
 ```php
 Feature::deactivateForEveryone('new-api');
 ```
 
 > [!NOTE]
-> This will only update the resolved feature values that have been stored by Pennant's storage driver. You will also need to update the feature definition in your application.
+> Esto solo actualizará los valores resueltos de las funcionalidades que haya guardado el driver de almacenamiento de Pennant. También deberá actualizar la definición de la funcionalidad en su aplicación.
 
 <a name="purging-features"></a>
-### Purging Features
+### Purgado de funcionalidades
 
-Sometimes, it can be useful to purge an entire feature from storage. This is typically necessary if you have removed the feature from your application or you have made adjustments to the feature's definition that you would like to rollout to all users.
+A veces puede ser útil purgar por completo una funcionalidad del almacenamiento. Esto suele ser necesario si ha eliminado la funcionalidad de su aplicación o ha realizado ajustes en su definición que desea lanzar a todos los usuarios.
 
-You may remove all stored values for a feature using the `purge` method:
+Puede eliminar todos los valores almacenados de una funcionalidad usando el método `purge`:
 
 ```php
 // Purging a single feature...
@@ -907,13 +907,13 @@ Feature::purge('new-api');
 Feature::purge(['new-api', 'purchase-button']);
 ```
 
-If you would like to purge _all_ features from storage, you may invoke the `purge` method without any arguments:
+Si desea purgar _todas_ las funcionalidades del almacenamiento, puede invocar el método `purge` sin ningún argumento:
 
 ```php
 Feature::purge();
 ```
 
-As it can be useful to purge features as part of your application's deployment pipeline, Pennant includes a `pennant:purge` Artisan command which will purge the provided features from storage:
+Como puede ser útil purgar funcionalidades como parte del proceso de despliegue de su aplicación, Pennant incluye un comando de Artisan `pennant:purge` que purgará del almacenamiento las funcionalidades indicadas:
 
 ```shell
 php artisan pennant:purge new-api
@@ -921,22 +921,22 @@ php artisan pennant:purge new-api
 php artisan pennant:purge new-api purchase-button
 ```
 
-It is also possible to purge all features _except_ those in a given feature list. For example, imagine you wanted to purge all features but keep the values for the "new-api" and "purchase-button" features in storage. To accomplish this, you can pass those feature names to the `--except` option:
+También es posible purgar todas las funcionalidades _excepto_ las de una lista determinada de funcionalidades. Por ejemplo, suponga que desea purgar todas las funcionalidades pero conservar en el almacenamiento los valores de las funcionalidades "new-api" y "purchase-button". Para lograrlo, puede pasar esos nombres de funcionalidad a la opción `--except`:
 
 ```shell
 php artisan pennant:purge --except=new-api --except=purchase-button
 ```
 
-For convenience, the `pennant:purge` command also supports an `--except-registered` flag. This flag indicates that all features except those explicitly registered in a service provider should be purged:
+Por comodidad, el comando `pennant:purge` también admite una marca `--except-registered`. Esta marca indica que deben purgarse todas las funcionalidades excepto las registradas explícitamente en un proveedor de servicios:
 
 ```shell
 php artisan pennant:purge --except-registered
 ```
 
 <a name="testing"></a>
-## Testing
+## Pruebas
 
-When testing code that interacts with feature flags, the easiest way to control the feature flag's returned value in your tests is to simply re-define the feature. For example, imagine you have the following feature defined in one of your application's service provider:
+Al probar código que interactúa con indicadores de funcionalidad, la forma más sencilla de controlar el valor que devuelve el indicador de funcionalidad en sus pruebas es simplemente volver a definir la funcionalidad. Por ejemplo, suponga que tiene la siguiente funcionalidad definida en uno de los proveedores de servicios de su aplicación:
 
 ```php
 use Illuminate\Support\Arr;
@@ -949,7 +949,7 @@ Feature::define('purchase-button', fn () => Arr::random([
 ]));
 ```
 
-To modify the feature's returned value in your tests, you may re-define the feature at the beginning of the test. The following test will always pass, even though the `Arr::random()` implementation is still present in the service provider:
+Para modificar el valor que devuelve la funcionalidad en sus pruebas, puede volver a definirla al principio de la prueba. La siguiente prueba siempre pasará, aunque la implementación de `Arr::random()` siga presente en el proveedor de servicios:
 
 ```php tab=Pest
 use Laravel\Pennant\Feature;
@@ -972,7 +972,7 @@ public function test_it_can_control_feature_values()
 }
 ```
 
-The same approach may be used for class-based features:
+El mismo enfoque puede utilizarse para las funcionalidades basadas en clases:
 
 ```php tab=Pest
 use Laravel\Pennant\Feature;
@@ -996,12 +996,12 @@ public function test_it_can_control_feature_values()
 }
 ```
 
-If your feature is returning a `Lottery` instance, there are a handful of useful [testing helpers available](/docs/{{version}}/helpers#testing-lotteries).
+Si su funcionalidad devuelve una instancia de `Lottery`, hay algunos [auxiliares de prueba útiles disponibles](/docs/{{version}}/helpers#testing-lotteries).
 
 <a name="store-configuration"></a>
-#### Store Configuration
+#### Configuración del almacén
 
-You may configure the store that Pennant will use during testing by defining the `PENNANT_STORE` environment variable in your application's `phpunit.xml` file:
+Puede configurar el almacén que Pennant utilizará durante las pruebas definiendo la variable de entorno `PENNANT_STORE` en el archivo `phpunit.xml` de su aplicación:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1015,12 +1015,12 @@ You may configure the store that Pennant will use during testing by defining the
 ```
 
 <a name="adding-custom-pennant-drivers"></a>
-## Adding Custom Pennant Drivers
+## Adición de drivers personalizados de Pennant
 
 <a name="implementing-the-driver"></a>
-#### Implementing the Driver
+#### Implementación del driver
 
-If none of Pennant's existing storage drivers fit your application's needs, you may write your own storage driver. Your custom driver should implement the `Laravel\Pennant\Contracts\Driver` interface:
+Si ninguno de los drivers de almacenamiento existentes de Pennant se adapta a las necesidades de su aplicación, puede escribir su propio driver de almacenamiento. Su driver personalizado debe implementar la interfaz `Laravel\Pennant\Contracts\Driver`:
 
 ```php
 <?php
@@ -1042,15 +1042,15 @@ class RedisFeatureDriver implements Driver
 }
 ```
 
-Now, we just need to implement each of these methods using a Redis connection. For an example of how to implement each of these methods, take a look at the `Laravel\Pennant\Drivers\DatabaseDriver` in the [Pennant source code](https://github.com/laravel/pennant/blob/1.x/src/Drivers/DatabaseDriver.php)
+Ahora solo falta implementar cada uno de estos métodos con una conexión a Redis. Para ver un ejemplo de cómo implementar cada uno de estos métodos, consulte `Laravel\Pennant\Drivers\DatabaseDriver` en el [código fuente de Pennant](https://github.com/laravel/pennant/blob/1.x/src/Drivers/DatabaseDriver.php)
 
 > [!NOTE]
-> Laravel does not ship with a directory to contain your extensions. You are free to place them anywhere you like. In this example, we have created an `Extensions` directory to house the `RedisFeatureDriver`.
+> Laravel no incluye un directorio para contener sus extensiones. Puede colocarlas donde desee. En este ejemplo, hemos creado un directorio `Extensions` para alojar `RedisFeatureDriver`.
 
 <a name="registering-the-driver"></a>
-#### Registering the Driver
+#### Registro del driver
 
-Once your driver has been implemented, you are ready to register it with Laravel. To add additional drivers to Pennant, you may use the `extend` method provided by the `Feature` facade. You should call the `extend` method from the `boot` method of one of your application's [service provider](/docs/{{version}}/providers):
+Una vez implementado su driver, ya puede registrarlo en Laravel. Para agregar drivers adicionales a Pennant, puede usar el método `extend` que ofrece la fachada `Feature`. Debe llamar al método `extend` desde el método `boot` de un [proveedor de servicios](/docs/{{version}}/providers) de su aplicación:
 
 ```php
 <?php
@@ -1084,7 +1084,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-Once the driver has been registered, you may use the `redis` driver in your application's `config/pennant.php` configuration file:
+Una vez registrado el driver, puede usar el driver `redis` en el archivo de configuración `config/pennant.php` de su aplicación:
 
 ```php
 'stores' => [
@@ -1100,9 +1100,9 @@ Once the driver has been registered, you may use the `redis` driver in your appl
 ```
 
 <a name="defining-features-externally"></a>
-### Defining Features Externally
+### Definición externa de funcionalidades
 
-If your driver is a wrapper around a third-party feature flag platform, you will likely define features on the platform rather than using Pennant's `Feature::define` method. If that is the case, your custom driver should also implement the `Laravel\Pennant\Contracts\DefinesFeaturesExternally` interface:
+Si su driver envuelve una plataforma de indicadores de funcionalidad de terceros, probablemente definirá las funcionalidades en la plataforma en lugar de usar el método `Feature::define` de Pennant. Si ese es el caso, su driver personalizado también debe implementar la interfaz `Laravel\Pennant\Contracts\DefinesFeaturesExternally`:
 
 ```php
 <?php
@@ -1123,24 +1123,24 @@ class FeatureFlagServiceDriver implements Driver, DefinesFeaturesExternally
 }
 ```
 
-The `definedFeaturesForScope` method should return a list of feature names defined for the provided scope.
+El método `definedFeaturesForScope` debe devolver una lista de nombres de funcionalidad definidos para el ámbito indicado.
 
 <a name="events"></a>
-## Events
+## Eventos
 
-Pennant dispatches a variety of events that can be useful when tracking feature flags throughout your application.
+Pennant envía una variedad de eventos que pueden ser útiles para rastrear los indicadores de funcionalidad en toda su aplicación.
 
 ### `Laravel\Pennant\Events\FeatureRetrieved`
 
-This event is dispatched whenever a [feature is checked](#checking-features). This event may be useful for creating and tracking metrics against a feature flag's usage throughout your application.
+Este evento se envía cada vez que se [comprueba una funcionalidad](#checking-features). Este evento puede ser útil para crear y rastrear métricas sobre el uso de un indicador de funcionalidad en toda su aplicación.
 
 ### `Laravel\Pennant\Events\FeatureResolved`
 
-This event is dispatched the first time a feature's value is resolved for a specific scope.
+Este evento se envía la primera vez que se resuelve el valor de una funcionalidad para un ámbito específico.
 
 ### `Laravel\Pennant\Events\UnknownFeatureResolved`
 
-This event is dispatched the first time an unknown feature is resolved for a specific scope. Listening to this event may be useful if you have intended to remove a feature flag but have accidentally left stray references to it throughout your application:
+Este evento se envía la primera vez que se resuelve una funcionalidad desconocida para un ámbito específico. Escuchar este evento puede ser útil si tenía previsto eliminar un indicador de funcionalidad pero ha dejado referencias sueltas al mismo por error en su aplicación:
 
 ```php
 <?php
@@ -1168,13 +1168,13 @@ class AppServiceProvider extends ServiceProvider
 
 ### `Laravel\Pennant\Events\DynamicallyRegisteringFeatureClass`
 
-This event is dispatched when a [class-based feature](#class-based-features) is dynamically checked for the first time during a request.
+Este evento se envía cuando una [funcionalidad basada en clases](#class-based-features) se comprueba dinámicamente por primera vez durante una solicitud.
 
 ### `Laravel\Pennant\Events\UnexpectedNullScopeEncountered`
 
-This event is dispatched when a `null` scope is passed to a feature definition that [doesn't support null](#nullable-scope).
+Este evento se envía cuando se pasa un ámbito `null` a una definición de funcionalidad que [no admite null](#nullable-scope).
 
-This situation is handled gracefully and the feature will return `false`. However, if you would like to opt out of this feature's default graceful behavior, you may register a listener for this event in the `boot` method of your application's `AppServiceProvider`:
+Esta situación se gestiona de forma controlada y la funcionalidad devolverá `false`. Sin embargo, si desea prescindir de este comportamiento controlado predeterminado de la funcionalidad, puede registrar un oyente para este evento en el método `boot` del `AppServiceProvider` de su aplicación:
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -1191,20 +1191,20 @@ public function boot(): void
 
 ### `Laravel\Pennant\Events\FeatureUpdated`
 
-This event is dispatched when updating a feature for a scope, usually by calling `activate` or `deactivate`.
+Este evento se envía al actualizar una funcionalidad para un ámbito, normalmente al llamar a `activate` o `deactivate`.
 
 ### `Laravel\Pennant\Events\FeatureUpdatedForAllScopes`
 
-This event is dispatched when updating a feature for all scopes, usually by calling `activateForEveryone` or `deactivateForEveryone`.
+Este evento se envía al actualizar una funcionalidad para todos los ámbitos, normalmente al llamar a `activateForEveryone` o `deactivateForEveryone`.
 
 ### `Laravel\Pennant\Events\FeatureDeleted`
 
-This event is dispatched when deleting a feature for a scope, usually by calling `forget`.
+Este evento se envía al eliminar una funcionalidad para un ámbito, normalmente al llamar a `forget`.
 
 ### `Laravel\Pennant\Events\FeaturesPurged`
 
-This event is dispatched when purging specific features.
+Este evento se envía al purgar funcionalidades específicas.
 
 ### `Laravel\Pennant\Events\AllFeaturesPurged`
 
-This event is dispatched when purging all features.
+Este evento se envía al purgar todas las funcionalidades.

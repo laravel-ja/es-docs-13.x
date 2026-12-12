@@ -1,65 +1,65 @@
-# Asset Bundling (Vite)
+# Empaquetado de recursos (Vite)
 
-- [Introduction](#introduction)
-- [Installation & Setup](#installation)
-  - [Installing Node](#installing-node)
-  - [Installing Vite and the Laravel Plugin](#installing-vite-and-laravel-plugin)
-  - [Configuring Vite](#configuring-vite)
-  - [Loading Your Scripts and Styles](#loading-your-scripts-and-styles)
-- [Running Vite](#running-vite)
-- [Working With JavaScript](#working-with-scripts)
+- [Introducción](#introduction)
+- [Instalación y configuración](#installation)
+  - [Instalación de Node](#installing-node)
+  - [Instalación de Vite y del plugin de Laravel](#installing-vite-and-laravel-plugin)
+  - [Configuración de Vite](#configuring-vite)
+  - [Carga de tus scripts y estilos](#loading-your-scripts-and-styles)
+- [Ejecución de Vite](#running-vite)
+- [Trabajo con JavaScript](#working-with-scripts)
   - [Aliases](#aliases)
   - [Vue](#vue)
   - [React](#react)
   - [Svelte](#svelte)
   - [Inertia](#inertia)
-  - [URL Processing](#url-processing)
-- [Working With Stylesheets](#working-with-stylesheets)
-- [Working With Fonts](#working-with-fonts)
-  - [Font Providers](#font-providers)
-  - [Local Fonts](#local-fonts)
-  - [Font Options](#font-options)
-- [Working With Blade and Routes](#working-with-blade-and-routes)
-  - [Processing Static Assets With Vite](#blade-processing-static-assets)
-  - [Refreshing on Save](#blade-refreshing-on-save)
+  - [Procesamiento de URL](#url-processing)
+- [Trabajo con hojas de estilo](#working-with-stylesheets)
+- [Trabajo con fuentes](#working-with-fonts)
+  - [Proveedores de fuentes](#font-providers)
+  - [Fuentes locales](#local-fonts)
+  - [Opciones de fuentes](#font-options)
+- [Trabajo con Blade y rutas](#working-with-blade-and-routes)
+  - [Procesamiento de recursos estáticos con Vite](#blade-processing-static-assets)
+  - [Actualización al guardar](#blade-refreshing-on-save)
   - [Aliases](#blade-aliases)
-- [Asset Prefetching](#asset-prefetching)
-- [Custom Base URLs](#custom-base-urls)
-- [Environment Variables](#environment-variables)
-- [Disabling Vite in Tests](#disabling-vite-in-tests)
-- [Server-Side Rendering (SSR)](#ssr)
-- [Script and Style Tag Attributes](#script-and-style-attributes)
-  - [Content Security Policy (CSP) Nonce](#content-security-policy-csp-nonce)
-  - [Subresource Integrity (SRI)](#subresource-integrity-sri)
-  - [Arbitrary Attributes](#arbitrary-attributes)
-- [Advanced Customization](#advanced-customization)
-  - [Dev Server Cross-Origin Resource Sharing (CORS)](#cors)
-  - [Correcting Dev Server URLs](#correcting-dev-server-urls)
+- [Precarga anticipada de recursos](#asset-prefetching)
+- [URL base personalizadas](#custom-base-urls)
+- [Variables de entorno](#environment-variables)
+- [Desactivación de Vite en pruebas](#disabling-vite-in-tests)
+- [Renderización del lado del servidor (SSR)](#ssr)
+- [Atributos de las etiquetas script y style](#script-and-style-attributes)
+  - [Nonce de la Content Security Policy (CSP)](#content-security-policy-csp-nonce)
+  - [Integridad de subrecursos (SRI)](#subresource-integrity-sri)
+  - [Atributos arbitrarios](#arbitrary-attributes)
+- [Personalización avanzada](#advanced-customization)
+  - [Uso compartido de recursos de origen cruzado (CORS) del servidor de desarrollo](#cors)
+  - [Corrección de las URL del servidor de desarrollo](#correcting-dev-server-urls)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-[Vite](https://vitejs.dev) is a modern frontend build tool that provides an extremely fast development environment and bundles your code for production. When building applications with Laravel, you will typically use Vite to bundle your application's CSS and JavaScript files into production-ready assets.
+[Vite](https://vitejs.dev) es una herramienta moderna de compilación de frontend que proporciona un entorno de desarrollo extremadamente rápido y empaqueta tu código para producción. Al crear aplicaciones con Laravel, normalmente usarás Vite para empaquetar los archivos CSS y JavaScript de tu aplicación en recursos listos para producción.
 
-Laravel integrates seamlessly with Vite by providing an official plugin and Blade directive to load your assets for development and production.
+Laravel se integra perfectamente con Vite al proporcionar un plugin oficial y una directiva de Blade para cargar tus recursos en desarrollo y en producción.
 
 <a name="installation"></a>
-## Installation & Setup
+## Instalación y configuración
 
 > [!NOTE]
-> The following documentation discusses how to manually install and configure the Laravel Vite plugin. However, Laravel's [starter kits](/docs/{{version}}/starter-kits) already include all of this scaffolding and are the fastest way to get started with Laravel and Vite.
+> La siguiente documentación explica cómo instalar y configurar manualmente el plugin de Laravel para Vite. Sin embargo, los [kits de inicio](/docs/{{version}}/starter-kits) de Laravel ya incluyen todo este andamiaje y son la forma más rápida de comenzar con Laravel y Vite.
 
 <a name="installing-node"></a>
-### Installing Node
+### Instalación de Node
 
-You must ensure that Node.js (16+) and NPM are installed before running Vite and the Laravel plugin:
+Debes asegurarte de que Node.js (16+) y NPM estén instalados antes de ejecutar Vite y el plugin de Laravel:
 
 ```shell
 node -v
 npm -v
 ```
 
-You can easily install the latest version of Node and NPM using simple graphical installers from [the official Node website](https://nodejs.org/en/download/). Or, if you are using [Laravel Sail](https://laravel.com/docs/{{version}}/sail), you may invoke Node and NPM through Sail:
+Puedes instalar fácilmente la última versión de Node y NPM usando instaladores gráficos sencillos desde [el sitio web oficial de Node](https://nodejs.org/en/download/). O bien, si estás usando [Laravel Sail](https://laravel.com/docs/{{version}}/sail), puedes invocar Node y NPM a través de Sail:
 
 ```shell
 ./vendor/bin/sail node -v
@@ -67,20 +67,20 @@ You can easily install the latest version of Node and NPM using simple graphical
 ```
 
 <a name="installing-vite-and-laravel-plugin"></a>
-### Installing Vite and the Laravel Plugin
+### Instalación de Vite y del plugin de Laravel
 
-Within a fresh installation of Laravel, you will find a `package.json` file in the root of your application's directory structure. The default `package.json` file already includes everything you need to get started using Vite and the Laravel plugin. You may install your application's frontend dependencies via NPM:
+En una instalación nueva de Laravel, encontrarás un archivo `package.json` en la raíz de la estructura de directorios de tu aplicación. El archivo `package.json` predeterminado ya incluye todo lo que necesitas para empezar a usar Vite y el plugin de Laravel. Puedes instalar las dependencias de frontend de tu aplicación mediante NPM:
 
 ```shell
 npm install
 ```
 
 <a name="configuring-vite"></a>
-### Configuring Vite
+### Configuración de Vite
 
-Vite is configured via a `vite.config.js` file in the root of your project. You are free to customize this file based on your needs, and you may also install any other plugins your application requires, such as `@vitejs/plugin-react`, `@sveltejs/vite-plugin-svelte` or `@vitejs/plugin-vue`.
+Vite se configura mediante un archivo `vite.config.js` en la raíz de tu proyecto. Puedes personalizar este archivo según tus necesidades y también puedes instalar cualquier otro plugin que requiera tu aplicación, como `@vitejs/plugin-react`, `@sveltejs/vite-plugin-svelte` o `@vitejs/plugin-vue`.
 
-The Laravel Vite plugin requires you to specify the entry points for your application. These may be JavaScript or CSS files, and include preprocessed languages such as TypeScript, JSX, TSX, and Sass.
+El plugin de Laravel para Vite requiere que especifiques los puntos de entrada de tu aplicación. Pueden ser archivos JavaScript o CSS e incluyen lenguajes preprocesados como TypeScript, JSX, TSX y Sass.
 
 ```js
 import { defineConfig } from 'vite';
@@ -96,7 +96,7 @@ export default defineConfig({
 });
 ```
 
-If you are building an SPA, including applications built using Inertia, Vite works best without CSS entry points:
+Si estás creando una SPA, incluidas las aplicaciones creadas con Inertia, Vite funciona mejor sin puntos de entrada CSS:
 
 ```js
 import { defineConfig } from 'vite';
@@ -112,23 +112,23 @@ export default defineConfig({
 });
 ```
 
-Instead, you should import your CSS via JavaScript. Typically, this would be done in your application's `resources/js/app.js` file:
+En su lugar, debes importar tu CSS mediante JavaScript. Normalmente, esto se haría en el archivo `resources/js/app.js` de tu aplicación:
 
 ```js
 import './bootstrap';
 import '../css/app.css'; // [tl! add]
 ```
 
-The Laravel plugin also supports multiple entry points and advanced configuration options such as [SSR entry points](#ssr).
+El plugin de Laravel también admite múltiples puntos de entrada y opciones de configuración avanzadas, como los [puntos de entrada SSR](#ssr).
 
 <a name="working-with-a-secure-development-server"></a>
-#### Working With a Secure Development Server
+#### Trabajo con un servidor de desarrollo seguro
 
-If your local development web server is serving your application via HTTPS, you may run into issues connecting to the Vite development server.
+Si tu servidor web de desarrollo local sirve tu aplicación mediante HTTPS, es posible que tengas problemas para conectarte al servidor de desarrollo de Vite.
 
-If you are using [Laravel Herd](https://herd.laravel.com) and have secured the site or you are using [Laravel Valet](/docs/{{version}}/valet) and have run the [secure command](/docs/{{version}}/valet#securing-sites) against your application, the Laravel Vite plugin will automatically detect and use the generated TLS certificate for you.
+Si estás usando [Laravel Herd](https://herd.laravel.com) y has asegurado el sitio o estás usando [Laravel Valet](/docs/{{version}}/valet) y has ejecutado el [comando secure](/docs/{{version}}/valet#securing-sites) en tu aplicación, el plugin de Laravel para Vite detectará y usará automáticamente el certificado TLS generado por ti.
 
-If you secured the site using a host that does not match the application's directory name, you may manually specify the host in your application's `vite.config.js` file:
+Si aseguraste el sitio usando un host que no coincide con el nombre del directorio de la aplicación, puedes especificar manualmente el host en el archivo `vite.config.js` de tu aplicación:
 
 ```js
 import { defineConfig } from 'vite';
@@ -144,7 +144,7 @@ export default defineConfig({
 });
 ```
 
-When using another web server, you should generate a trusted certificate and manually configure Vite to use the generated certificates:
+Al usar otro servidor web, debes generar un certificado de confianza y configurar Vite manualmente para que use los certificados generados:
 
 ```js
 // ...
@@ -165,12 +165,12 @@ export default defineConfig({
 });
 ```
 
-If you are unable to generate a trusted certificate for your system, you may install and configure the [@vitejs/plugin-basic-ssl plugin](https://github.com/vitejs/vite-plugin-basic-ssl). When using untrusted certificates, you will need to accept the certificate warning for Vite's development server in your browser by following the "Local" link in your console when running the `npm run dev` command.
+Si no puedes generar un certificado de confianza para tu sistema, puedes instalar y configurar el [plugin @vitejs/plugin-basic-ssl](https://github.com/vitejs/vite-plugin-basic-ssl). Al usar certificados no confiables, deberás aceptar la advertencia del certificado para el servidor de desarrollo de Vite en tu navegador siguiendo el enlace "Local" en tu consola cuando ejecutes el comando `npm run dev`.
 
 <a name="configuring-hmr-in-sail-on-wsl2"></a>
-#### Running the Development Server in Sail on WSL2
+#### Ejecución del servidor de desarrollo en Sail en WSL2
 
-When running the Vite development server within [Laravel Sail](/docs/{{version}}/sail) on Windows Subsystem for Linux 2 (WSL2), you should add the following configuration to your `vite.config.js` file to ensure the browser can communicate with the development server:
+Al ejecutar el servidor de desarrollo de Vite dentro de [Laravel Sail](/docs/{{version}}/sail) en Windows Subsystem for Linux 2 (WSL2), debes agregar la siguiente configuración a tu archivo `vite.config.js` para asegurarte de que el navegador pueda comunicarse con el servidor de desarrollo:
 
 ```js
 // ...
@@ -185,12 +185,12 @@ export default defineConfig({
 });
 ```
 
-If your file changes are not being reflected in the browser while the development server is running, you may also need to configure Vite's [server.watch.usePolling option](https://vitejs.dev/config/server-options.html#server-watch).
+Si tus cambios en los archivos no se reflejan en el navegador mientras el servidor de desarrollo está en ejecución, también es posible que debas configurar la [opción server.watch.usePolling](https://vitejs.dev/config/server-options.html#server-watch) de Vite.
 
 <a name="loading-your-scripts-and-styles"></a>
-### Loading Your Scripts and Styles
+### Carga de tus scripts y estilos
 
-With your Vite entry points configured, you may now reference them in a `@vite()` Blade directive that you add to the `<head>` of your application's root template:
+Con los puntos de entrada de Vite configurados, ahora puedes hacer referencia a ellos en una directiva de Blade `@vite()` que agregas al `<head>` de la plantilla raíz de tu aplicación:
 
 ```blade
 <!DOCTYPE html>
@@ -201,7 +201,7 @@ With your Vite entry points configured, you may now reference them in a `@vite()
 </head>
 ```
 
-If you're importing your CSS via JavaScript, you only need to include the JavaScript entry point:
+Si estás importando tu CSS mediante JavaScript, solo necesitas incluir el punto de entrada de JavaScript:
 
 ```blade
 <!DOCTYPE html>
@@ -212,9 +212,9 @@ If you're importing your CSS via JavaScript, you only need to include the JavaSc
 </head>
 ```
 
-The `@vite` directive will automatically detect the Vite development server and inject the Vite client to enable Hot Module Replacement. In build mode, the directive will load your compiled and versioned assets, including any imported CSS.
+La directiva `@vite` detectará automáticamente el servidor de desarrollo de Vite e inyectará el cliente de Vite para habilitar el Hot Module Replacement. En modo de compilación, la directiva cargará tus recursos compilados y versionados, incluido cualquier CSS importado.
 
-If needed, you may also specify the build path of your compiled assets when invoking the `@vite` directive:
+Si es necesario, también puedes especificar la ruta de compilación de tus recursos compilados al invocar la directiva `@vite`:
 
 ```blade
 <!doctype html>
@@ -226,9 +226,9 @@ If needed, you may also specify the build path of your compiled assets when invo
 ```
 
 <a name="inline-assets"></a>
-#### Inline Assets
+#### Recursos en línea
 
-Sometimes it may be necessary to include the raw content of assets rather than linking to the versioned URL of the asset. For example, you may need to include asset content directly into your page when passing HTML content to a PDF generator. You may output the content of Vite assets using the `content` method provided by the `Vite` facade:
+A veces puede ser necesario incluir el contenido sin procesar de los recursos en lugar de vincular a la URL versionada del recurso. Por ejemplo, es posible que necesites incluir el contenido del recurso directamente en tu página al pasar contenido HTML a un generador de PDF. Puedes mostrar el contenido de los recursos de Vite usando el método `content` proporcionado por la fachada `Vite`:
 
 ```blade
 @use('Illuminate\Support\Facades\Vite')
@@ -247,11 +247,11 @@ Sometimes it may be necessary to include the raw content of assets rather than l
 ```
 
 <a name="running-vite"></a>
-## Running Vite
+## Ejecución de Vite
 
-There are two ways you can run Vite. You may run the development server via the `dev` command, which is useful while developing locally. The development server will automatically detect changes to your files and instantly reflect them in any open browser windows.
+Hay dos formas de ejecutar Vite. Puedes ejecutar el servidor de desarrollo mediante el comando `dev`, lo cual es útil mientras desarrollas localmente. El servidor de desarrollo detectará automáticamente los cambios en tus archivos y los reflejará inmediatamente en cualquier ventana del navegador abierta.
 
-Or, running the `build` command will version and bundle your application's assets and get them ready for you to deploy to production:
+O bien, ejecutar el comando `build` versionará y empaquetará los recursos de tu aplicación y los dejará listos para desplegarlos en producción:
 
 ```shell
 # Run the Vite development server...
@@ -261,15 +261,15 @@ npm run dev
 npm run build
 ```
 
-If you are running the development server in [Sail](/docs/{{version}}/sail) on WSL2, you may need some [additional configuration](#configuring-hmr-in-sail-on-wsl2) options.
+Si estás ejecutando el servidor de desarrollo en [Sail](/docs/{{version}}/sail) en WSL2, es posible que necesites algunas opciones de [configuración adicional](#configuring-hmr-in-sail-on-wsl2).
 
 <a name="working-with-scripts"></a>
-## Working With JavaScript
+## Trabajo con JavaScript
 
 <a name="aliases"></a>
 ### Aliases
 
-By default, The Laravel plugin provides a common alias to help you hit the ground running and conveniently import your application's assets:
+De forma predeterminada, el plugin de Laravel proporciona un alias común para ayudarte a empezar rápidamente e importar cómodamente los recursos de tu aplicación:
 
 ```js
 {
@@ -277,7 +277,7 @@ By default, The Laravel plugin provides a common alias to help you hit the groun
 }
 ```
 
-You may overwrite the `'@'` alias by adding your own to the `vite.config.js` configuration file:
+Puedes sobrescribir el alias `'@'` agregando el tuyo propio al archivo de configuración `vite.config.js`:
 
 ```js
 import { defineConfig } from 'vite';
@@ -298,13 +298,13 @@ export default defineConfig({
 <a name="vue"></a>
 ### Vue
 
-If you would like to build your frontend using the [Vue](https://vuejs.org/) framework, then you will also need to install the `@vitejs/plugin-vue` plugin:
+Si te gustaría crear tu frontend usando el framework [Vue](https://vuejs.org/), también deberás instalar el plugin `@vitejs/plugin-vue`:
 
 ```shell
 npm install --save-dev @vitejs/plugin-vue
 ```
 
-You may then include the plugin in your `vite.config.js` configuration file. There are a few additional options you will need when using the Vue plugin with Laravel:
+Luego puedes incluir el plugin en tu archivo de configuración `vite.config.js`. Hay algunas opciones adicionales que deberás usar al utilizar el plugin de Vue con Laravel:
 
 ```js
 import { defineConfig } from 'vite';
@@ -337,18 +337,18 @@ export default defineConfig({
 ```
 
 > [!NOTE]
-> Laravel's [starter kits](/docs/{{version}}/starter-kits) already include the proper Laravel, Vue, and Vite configuration. These starter kits offer the fastest way to get started with Laravel, Vue, and Vite.
+> Los [kits de inicio](/docs/{{version}}/starter-kits) de Laravel ya incluyen la configuración adecuada de Laravel, Vue y Vite. Estos kits de inicio ofrecen la forma más rápida de comenzar con Laravel, Vue y Vite.
 
 <a name="react"></a>
 ### React
 
-If you would like to build your frontend using the [React](https://reactjs.org/) framework, then you will also need to install the `@vitejs/plugin-react` plugin:
+Si te gustaría crear tu frontend usando el framework [React](https://reactjs.org/), también deberás instalar el plugin `@vitejs/plugin-react`:
 
 ```shell
 npm install --save-dev @vitejs/plugin-react
 ```
 
-You may then include the plugin in your `vite.config.js` configuration file:
+Luego puedes incluir el plugin en tu archivo de configuración `vite.config.js`:
 
 ```js
 import { defineConfig } from 'vite';
@@ -363,30 +363,30 @@ export default defineConfig({
 });
 ```
 
-You will need to ensure that any files containing JSX have a `.jsx` or `.tsx` extension, remembering to update your entry point, if required, as [shown above](#configuring-vite).
+Deberás asegurarte de que cualquier archivo que contenga JSX tenga una extensión `.jsx` o `.tsx`, recordando actualizar tu punto de entrada, si es necesario, como se [muestra arriba](#configuring-vite).
 
-You will also need to include the additional `@viteReactRefresh` Blade directive alongside your existing `@vite` directive.
+También deberás incluir la directiva de Blade adicional `@viteReactRefresh` junto a tu directiva `@vite` existente.
 
 ```blade
 @viteReactRefresh
 @vite('resources/js/app.jsx')
 ```
 
-The `@viteReactRefresh` directive must be called before the `@vite` directive.
+La directiva `@viteReactRefresh` debe invocarse antes que la directiva `@vite`.
 
 > [!NOTE]
-> Laravel's [starter kits](/docs/{{version}}/starter-kits) already include the proper Laravel, React, and Vite configuration. These starter kits offer the fastest way to get started with Laravel, React, and Vite.
+> Los [kits de inicio](/docs/{{version}}/starter-kits) de Laravel ya incluyen la configuración adecuada de Laravel, React y Vite. Estos kits de inicio ofrecen la forma más rápida de comenzar con Laravel, React y Vite.
 
 <a name="svelte"></a>
 ### Svelte
 
-If you would like to build your frontend using the [Svelte](https://svelte.dev/) framework, then you will also need to install the `@sveltejs/vite-plugin-svelte` plugin:
+Si te gustaría crear tu frontend usando el framework [Svelte](https://svelte.dev/), también deberás instalar el plugin `@sveltejs/vite-plugin-svelte`:
 
 ```shell
 npm install --save-dev @sveltejs/vite-plugin-svelte
 ```
 
-You may then include the plugin in your `vite.config.js` configuration file.
+Luego puedes incluir el plugin en tu archivo de configuración `vite.config.js`.
 
 ```js
 import { svelte } from '@sveltejs/vite-plugin-svelte';
@@ -406,12 +406,12 @@ export default defineConfig({
 ```
 
 > [!NOTE]
-> Laravel's [starter kits](/docs/{{version}}/starter-kits) already include the proper Laravel, Svelte, and Vite configuration. These starter kits offer the fastest way to get started with Laravel, Svelte, and Vite.
+> Los [kits de inicio](/docs/{{version}}/starter-kits) de Laravel ya incluyen la configuración adecuada de Laravel, Svelte y Vite. Estos kits de inicio ofrecen la forma más rápida de comenzar con Laravel, Svelte y Vite.
 
 <a name="inertia"></a>
 ### Inertia
 
-The Laravel Vite plugin provides a convenient `resolvePageComponent` function to help you resolve your Inertia page components. Below is an example of the helper in use with Vue 3; however, you may also utilize the function in other frameworks such as React or Svelte:
+El plugin de Laravel para Vite proporciona una función conveniente `resolvePageComponent` para ayudarte a resolver los componentes de página de Inertia. A continuación se muestra un ejemplo del helper en uso con Vue 3; sin embargo, también puedes utilizar la función en otros frameworks como React o Svelte:
 
 ```js
 import { createApp, h } from 'vue';
@@ -428,19 +428,19 @@ createInertiaApp({
 });
 ```
 
-If you are using Vite's code splitting feature with Inertia, we recommend configuring [asset prefetching](#asset-prefetching).
+Si estás usando la función de división de código de Vite con Inertia, recomendamos configurar la [precarga anticipada de recursos](#asset-prefetching).
 
 > [!NOTE]
-> Laravel's [starter kits](/docs/{{version}}/starter-kits) already include the proper Laravel, Inertia, and Vite configuration. These starter kits offer the fastest way to get started with Laravel, Inertia, and Vite.
+> Los [kits de inicio](/docs/{{version}}/starter-kits) de Laravel ya incluyen la configuración adecuada de Laravel, Inertia y Vite. Estos kits de inicio ofrecen la forma más rápida de comenzar con Laravel, Inertia y Vite.
 
 <a name="url-processing"></a>
-### URL Processing
+### Procesamiento de URL
 
-When using Vite and referencing assets in your application's HTML, CSS, or JS, there are a couple of caveats to consider. First, if you reference assets with an absolute path, Vite will not include the asset in the build; therefore, you should ensure that the asset is available in your public directory. You should avoid using absolute paths when using a [dedicated CSS entrypoint](#configuring-vite) because, during development, browsers will try to load these paths from the Vite development server, where the CSS is hosted, rather than from your public directory.
+Al usar Vite y hacer referencia a recursos en el HTML, CSS o JS de tu aplicación, hay un par de advertencias a tener en cuenta. Primero, si haces referencia a recursos con una ruta absoluta, Vite no incluirá el recurso en la compilación; por lo tanto, debes asegurarte de que el recurso esté disponible en tu directorio público. Debes evitar usar rutas absolutas al usar un [punto de entrada CSS dedicado](#configuring-vite) porque, durante el desarrollo, los navegadores intentarán cargar estas rutas desde el servidor de desarrollo de Vite, donde se aloja el CSS, en lugar de desde tu directorio público.
 
-When referencing relative asset paths, you should remember that the paths are relative to the file where they are referenced. Any assets referenced via a relative path will be re-written, versioned, and bundled by Vite.
+Al hacer referencia a rutas relativas de recursos, debes recordar que las rutas son relativas al archivo donde se hace referencia a ellas. Cualquier recurso al que se haga referencia mediante una ruta relativa será reescrito, versionado y empaquetado por Vite.
 
-Consider the following project structure:
+Considera la siguiente estructura del proyecto:
 
 ```text
 public/
@@ -453,7 +453,7 @@ resources/
     abigail.png
 ```
 
-The following example demonstrates how Vite will treat relative and absolute URLs:
+El siguiente ejemplo muestra cómo Vite tratará las URL relativas y absolutas:
 
 ```html
 <!-- This asset is not handled by Vite and will not be included in the build -->
@@ -464,25 +464,25 @@ The following example demonstrates how Vite will treat relative and absolute URL
 ```
 
 <a name="working-with-stylesheets"></a>
-## Working With Stylesheets
+## Trabajo con hojas de estilo
 
 > [!NOTE]
-> Laravel's [starter kits](/docs/{{version}}/starter-kits) already include the proper Tailwind and Vite configuration. Or, if you would like to use Tailwind and Laravel without using one of our starter kits, check out [Tailwind's installation guide for Laravel](https://tailwindcss.com/docs/guides/laravel).
+> Los [kits de inicio](/docs/{{version}}/starter-kits) de Laravel ya incluyen la configuración adecuada de Tailwind y Vite. O bien, si te gustaría usar Tailwind y Laravel sin utilizar uno de nuestros kits de inicio, consulta la [guía de instalación de Tailwind para Laravel](https://tailwindcss.com/docs/guides/laravel).
 
-All Laravel applications already include Tailwind and a properly configured `vite.config.js` file. So, you only need to start the Vite development server or run the `dev` Composer command, which will start both the Laravel and Vite development servers:
+Todas las aplicaciones de Laravel ya incluyen Tailwind y un archivo `vite.config.js` configurado correctamente. Por lo tanto, solo necesitas iniciar el servidor de desarrollo de Vite o ejecutar el comando `dev` de Composer, que iniciará tanto el servidor de desarrollo de Laravel como el de Vite:
 
 ```shell
 composer run dev
 ```
 
-Your application's CSS may be placed within the `resources/css/app.css` file.
+El CSS de tu aplicación puede ubicarse dentro del archivo `resources/css/app.css`.
 
 <a name="working-with-fonts"></a>
-## Working With Fonts
+## Trabajo con fuentes
 
-The Laravel Vite plugin can serve optimized, self-hosted fonts for your application. When fonts are configured, the plugin resolves the requested font files, emits them as Vite assets, generates font CSS, and writes a font manifest that may be consumed by Blade's [`@fonts` directive](/docs/{{version}}/blade#fonts).
+El plugin de Laravel para Vite puede servir fuentes optimizadas y autohospedadas para tu aplicación. Cuando las fuentes están configuradas, el plugin resuelve los archivos de fuente solicitados, los emite como recursos de Vite, genera el CSS de las fuentes y escribe un manifiesto de fuentes que Blade puede consumir mediante la [directiva `@fonts`](/docs/{{version}}/blade#fonts).
 
-To configure fonts, import one or more provider helpers from `laravel-vite-plugin/fonts` and add them to the Laravel plugin's `fonts` option:
+Para configurar las fuentes, importa uno o más helpers de proveedores desde `laravel-vite-plugin/fonts` y agrégalos a la opción `fonts` del plugin de Laravel:
 
 ```js
 import { defineConfig } from 'vite';
@@ -512,12 +512,12 @@ export default defineConfig({
 });
 ```
 
-In this example, the `Inter` font will be available through the `sans` alias. The plugin will generate a `--font-sans` CSS variable and a `.font-sans` utility class that applies the generated font stack.
+En este ejemplo, la fuente `Inter` estará disponible a través del alias `sans`. El plugin generará una variable CSS `--font-sans` y una clase de utilidad `.font-sans` que aplica la pila de fuentes generada.
 
 <a name="font-providers"></a>
-### Font Providers
+### Proveedores de fuentes
 
-The Laravel Vite plugin includes provider helpers for Google Fonts, Bunny Fonts, Fontsource, and local fonts:
+El plugin de Laravel para Vite incluye helpers de proveedores para Google Fonts, Bunny Fonts, Fontsource y fuentes locales:
 
 ```js
 import { defineConfig } from 'vite';
@@ -542,12 +542,12 @@ export default defineConfig({
 });
 ```
 
-The `fontsource` provider reads fonts from an installed Fontsource package. By default, the package name is derived from the font family, such as `@fontsource/jetbrains-mono`. If your application uses a different package name, you may specify it using the `package` option.
+El proveedor `fontsource` lee las fuentes desde un paquete Fontsource instalado. De forma predeterminada, el nombre del paquete se deriva de la familia de fuentes, como `@fontsource/jetbrains-mono`. Si tu aplicación usa un nombre de paquete diferente, puedes especificarlo usando la opción `package`.
 
 <a name="local-fonts"></a>
-### Local Fonts
+### Fuentes locales
 
-When using local fonts, the `src` option may point to a single font file, a directory, or a glob pattern. The plugin will discover supported font files and infer their weight and style from their filenames:
+Al usar fuentes locales, la opción `src` puede apuntar a un solo archivo de fuente, un directorio o un patrón glob. El plugin descubrirá los archivos de fuente compatibles e inferirá su peso y estilo a partir de sus nombres de archivo:
 
 ```js
 local('Brand Sans', {
@@ -556,7 +556,7 @@ local('Brand Sans', {
 })
 ```
 
-If you need full control over the available variants, you may define them explicitly using the `variants` option:
+Si necesitas control total sobre las variantes disponibles, puedes definirlas explícitamente usando la opción `variants`:
 
 ```js
 local('Brand Sans', {
@@ -570,45 +570,45 @@ local('Brand Sans', {
 ```
 
 <a name="font-options"></a>
-### Font Options
+### Opciones de fuentes
 
-Depending on the provider, font definitions may accept several options that allow you to customize the generated font CSS:
+Según el proveedor, las definiciones de fuentes pueden aceptar varias opciones que te permiten personalizar el CSS de fuentes generado:
 
 <div class="content-list" markdown="1">
 
-- `alias` defines the name used by Blade's `@fonts` directive and defaults to a slug of the font family.
-- `variable` defines the generated CSS variable and defaults to `--font-{alias}`.
-- `weights` defines the remote or Fontsource font weights that should be resolved and defaults to `[400]`.
-- `styles` defines the remote or Fontsource font styles that should be resolved and defaults to `['normal']`.
-- `subsets` defines the remote or Fontsource font subsets that should be resolved and defaults to `['latin']`.
-- `display` defines the `font-display` value and defaults to `swap`.
-- `preload` controls which WOFF2 font variants should be preloaded. This option may be `true`, `false`, or an array of `{ weight, style }` selectors.
-- `fallbacks` defines additional fallback fonts that should be appended to the generated font stack.
-- `optimizedFallbacks` attempts to generate metric-adjusted fallback font faces using the optional `fontaine` package and defaults to `true`.
+- `alias` define el nombre utilizado por la directiva `@fonts` de Blade y de forma predeterminada es un slug de la familia de fuentes.
+- `variable` define la variable CSS generada y de forma predeterminada es `--font-{alias}`.
+- `weights` define los pesos de fuente remotos o de Fontsource que deben resolverse y de forma predeterminada es `[400]`.
+- `styles` define los estilos de fuente remotos o de Fontsource que deben resolverse y de forma predeterminada es `['normal']`.
+- `subsets` define los subconjuntos de fuentes remotos o de Fontsource que deben resolverse y de forma predeterminada es `['latin']`.
+- `display` define el valor de `font-display` y de forma predeterminada es `swap`.
+- `preload` controla qué variantes de fuente WOFF2 deben precargarse. Esta opción puede ser `true`, `false` o un arreglo de selectores `{ weight, style }`.
+- `fallbacks` define fuentes alternativas adicionales que deben agregarse a la pila de fuentes generada.
+- `optimizedFallbacks` intenta generar caras de fuente alternativas ajustadas en métricas usando el paquete opcional `fontaine` y de forma predeterminada es `true`.
 
 </div>
 
-Optimized fallbacks require the `fontaine` package, which is not installed by default. If you want Laravel to generate metric-adjusted fallback font faces, you should install `fontaine` as a development dependency:
+Las alternativas optimizadas requieren el paquete `fontaine`, que no se instala de forma predeterminada. Si quieres que Laravel genere caras de fuente alternativas ajustadas en métricas, debes instalar `fontaine` como dependencia de desarrollo:
 
 ```shell
 npm install --save-dev fontaine
 ```
 
-If `fontaine` is not installed or cannot read a font file, Laravel will skip the optimized fallback for that font and continue using any fonts configured via the `fallbacks` option.
+Si `fontaine` no está instalado o no puede leer un archivo de fuente, Laravel omitirá la alternativa optimizada para esa fuente y seguirá usando cualquier fuente configurada mediante la opción `fallbacks`.
 
-Local fonts are resolved from the `src` or `variants` options described above instead of using `weights`, `styles`, and `subsets`.
+Las fuentes locales se resuelven desde las opciones `src` o `variants` descritas anteriormente en lugar de usar `weights`, `styles` y `subsets`.
 
 <a name="working-with-blade-and-routes"></a>
-## Working With Blade and Routes
+## Trabajo con Blade y rutas
 
 <a name="blade-processing-static-assets"></a>
-### Processing Static Assets With Vite
+### Procesamiento de recursos estáticos con Vite
 
-When referencing assets in your JavaScript or CSS, Vite automatically processes and versions them. In addition, when building Blade-based applications, Vite can also process and version static assets that you reference solely in Blade templates.
+Al hacer referencia a recursos en tu JavaScript o CSS, Vite los procesa y versiona automáticamente. Además, al crear aplicaciones basadas en Blade, Vite también puede procesar y versionar recursos estáticos a los que hagas referencia únicamente en plantillas Blade.
 
-However, to accomplish this, you need to make Vite aware of your assets by specifying them in the plugin's `assets` option. This option is intended for static files that you want to reference directly with `Vite::asset`. If you want Laravel to generate font CSS and preload links, use the [`fonts` option](#working-with-fonts) instead.
+Sin embargo, para lograrlo, debes hacer que Vite conozca tus recursos especificándolos en la opción `assets` del plugin. Esta opción está pensada para archivos estáticos que quieras referenciar directamente con `Vite::asset`. Si quieres que Laravel genere el CSS de las fuentes y los enlaces de precarga, usa en su lugar la [opción `fonts`](#working-with-fonts).
 
-For example, if you want to process and version all images stored in `resources/images` and all fonts stored in `resources/fonts`, you should add the following to your Vite configuration:
+Por ejemplo, si quieres procesar y versionar todas las imágenes almacenadas en `resources/images` y todas las fuentes almacenadas en `resources/fonts`, debes agregar lo siguiente a tu configuración de Vite:
 
 ```js
 laravel({
@@ -617,19 +617,19 @@ laravel({
 })
 ```
 
-These assets will now be processed by Vite when running `npm run build`. You can then reference these assets in Blade templates using the `Vite::asset` method, which will return the versioned URL for a given asset:
+Estos recursos ahora serán procesados por Vite al ejecutar `npm run build`. Luego puedes referenciar estos recursos en plantillas Blade usando el método `Vite::asset`, que devolverá la URL versionada de un recurso dado:
 
 ```blade
 <img src="{{ Vite::asset('resources/images/logo.png') }}">
 ```
 
 > [!NOTE]
-> Prior to version 3 of the Laravel Vite plugin, static assets had to be imported in your application's entry point using `import.meta.glob`. The `assets` option was introduced due to changes in Vite 8.
+> Antes de la versión 3 del plugin de Laravel para Vite, los recursos estáticos tenían que importarse en el punto de entrada de tu aplicación usando `import.meta.glob`. La opción `assets` se introdujo debido a cambios en Vite 8.
 
 <a name="blade-refreshing-on-save"></a>
-### Refreshing on Save
+### Actualización al guardar
 
-When your application is built using traditional server-side rendering with Blade, Vite can improve your development workflow by automatically refreshing the browser when you make changes to view files in your application. To get started, you can simply specify the `refresh` option as `true`.
+Cuando tu aplicación se crea usando renderización tradicional del lado del servidor con Blade, Vite puede mejorar tu flujo de trabajo de desarrollo actualizando automáticamente el navegador cuando hagas cambios en los archivos de vista de tu aplicación. Para empezar, simplemente puedes especificar la opción `refresh` como `true`.
 
 ```js
 import { defineConfig } from 'vite';
@@ -645,7 +645,7 @@ export default defineConfig({
 });
 ```
 
-When the `refresh` option is `true`, saving files in the following directories will trigger the browser to perform a full page refresh while you are running `npm run dev`:
+Cuando la opción `refresh` es `true`, guardar archivos en los siguientes directorios activará que el navegador realice una actualización completa de la página mientras ejecutas `npm run dev`:
 
 - `app/Livewire/**`
 - `app/View/Components/**`
@@ -654,9 +654,9 @@ When the `refresh` option is `true`, saving files in the following directories w
 - `resources/views/**`
 - `routes/**`
 
-Watching the `routes/**` directory is useful if you are utilizing [Ziggy](https://github.com/tighten/ziggy) to generate route links within your application's frontend.
+Observar el directorio `routes/**` es útil si estás utilizando [Ziggy](https://github.com/tighten/ziggy) para generar enlaces de rutas dentro del frontend de tu aplicación.
 
-If these default paths do not suit your needs, you can specify your own list of paths to watch:
+Si estas rutas predeterminadas no se adaptan a tus necesidades, puedes especificar tu propia lista de rutas para observar:
 
 ```js
 import { defineConfig } from 'vite';
@@ -672,7 +672,7 @@ export default defineConfig({
 });
 ```
 
-Under the hood, the Laravel Vite plugin uses the [vite-plugin-full-reload](https://github.com/ElMassimo/vite-plugin-full-reload) package, which offers some advanced configuration options to fine-tune this feature's behavior. If you need this level of customization, you may provide a `config` definition:
+Internamente, el plugin de Laravel para Vite utiliza el paquete [vite-plugin-full-reload](https://github.com/ElMassimo/vite-plugin-full-reload), que ofrece algunas opciones de configuración avanzadas para ajustar el comportamiento de esta función. Si necesitas este nivel de personalización, puedes proporcionar una definición `config`:
 
 ```js
 import { defineConfig } from 'vite';
@@ -694,7 +694,7 @@ export default defineConfig({
 <a name="blade-aliases"></a>
 ### Aliases
 
-It is common in JavaScript applications to [create aliases](#aliases) to regularly referenced directories. But, you may also create aliases to use in Blade by using the `macro` method on the `Illuminate\Support\Facades\Vite` class. Typically, "macros" should be defined within the `boot` method of a [service provider](/docs/{{version}}/providers):
+Es común en las aplicaciones JavaScript [crear alias](#aliases) para directorios a los que se hace referencia regularmente. Pero también puedes crear alias para usar en Blade usando el método `macro` en la clase `Illuminate\Support\Facades\Vite`. Normalmente, "macros" deberían definirse dentro del método `boot` de un [proveedor de servicios](/docs/{{version}}/providers):
 
 ```php
 /**
@@ -706,18 +706,18 @@ public function boot(): void
 }
 ```
 
-Once a macro has been defined, it can be invoked within your templates. For example, we can use the `image` macro defined above to reference an asset located at `resources/images/logo.png`:
+Una vez definida una macro, se puede invocar dentro de tus plantillas. Por ejemplo, podemos usar la macro `image` definida anteriormente para referenciar un recurso ubicado en `resources/images/logo.png`:
 
 ```blade
 <img src="{{ Vite::image('logo.png') }}" alt="Laravel Logo">
 ```
 
 <a name="asset-prefetching"></a>
-## Asset Prefetching
+## Precarga anticipada de recursos
 
-When building an SPA using Vite's code splitting feature, required assets are fetched on each page navigation. This behavior can lead to delayed UI rendering. If this is a problem for your frontend framework of choice, Laravel offers the ability to eagerly prefetch your application's JavaScript and CSS assets on initial page load.
+Al crear una SPA usando la función de división de código de Vite, los recursos requeridos se obtienen en cada navegación de página. Este comportamiento puede provocar un retraso en la renderización de la interfaz de usuario. Si esto es un problema para el framework de frontend de tu elección, Laravel ofrece la posibilidad de precargar anticipadamente los recursos JavaScript y CSS de tu aplicación al cargar la página inicial.
 
-You can instruct Laravel to eagerly prefetch your assets by invoking the `Vite::prefetch` method in the `boot` method of a [service provider](/docs/{{version}}/providers):
+Puedes instruir a Laravel para que precargue anticipadamente tus recursos invocando el método `Vite::prefetch` en el método `boot` de un [proveedor de servicios](/docs/{{version}}/providers):
 
 ```php
 <?php
@@ -747,7 +747,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-In the example above, assets will be prefetched with a maximum of `3` concurrent downloads on each page load. You can modify the concurrency to suit your application's needs or specify no concurrency limit if the application should download all assets at once:
+En el ejemplo anterior, los recursos se precargarán anticipadamente con un máximo de `3` descargas simultáneas en cada carga de página. Puedes modificar la concurrencia para adaptarla a las necesidades de tu aplicación o especificar ningún límite de concurrencia si la aplicación debería descargar todos los recursos a la vez:
 
 ```php
 /**
@@ -759,7 +759,7 @@ public function boot(): void
 }
 ```
 
-By default, prefetching will begin when the [page _load_ event](https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event) fires. If you would like to customize when prefetching begins, you may specify an event that Vite will listen for:
+De forma predeterminada, la precarga anticipada comenzará cuando se dispare el [evento _load_ de la página](https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event). Si te gustaría personalizar cuándo comienza la precarga anticipada, puedes especificar un evento para el que Vite escuchará:
 
 ```php
 /**
@@ -771,7 +771,7 @@ public function boot(): void
 }
 ```
 
-Given the code above, prefetching will now begin when you manually dispatch the `vite:prefetch` event on the `window` object. For example, you could have prefetching begin three seconds after the page loads:
+Dado el código anterior, la precarga anticipada ahora comenzará cuando despaches manualmente el evento `vite:prefetch` en el objeto `window`. Por ejemplo, podrías hacer que la precarga anticipada comience tres segundos después de cargar la página:
 
 ```html
 <script>
@@ -782,43 +782,43 @@ Given the code above, prefetching will now begin when you manually dispatch the 
 ```
 
 <a name="custom-base-urls"></a>
-## Custom Base URLs
+## URL base personalizadas
 
-If your Vite compiled assets are deployed to a domain separate from your application, such as via a CDN, you must specify the `ASSET_URL` environment variable within your application's `.env` file:
+Si tus recursos compilados por Vite se despliegan en un dominio separado de tu aplicación, como a través de una CDN, debes especificar la variable de entorno `ASSET_URL` dentro del archivo `.env` de tu aplicación:
 
 ```env
 ASSET_URL=https://cdn.example.com
 ```
 
-After configuring the asset URL, all re-written URLs to your assets will be prefixed with the configured value:
+Después de configurar la URL del recurso, todas las URL reescritas a tus recursos tendrán como prefijo el valor configurado:
 
 ```text
 https://cdn.example.com/build/assets/app.9dce8d17.js
 ```
 
-Remember that [absolute URLs are not re-written by Vite](#url-processing), so they will not be prefixed.
+Recuerda que [las URL absolutas no son reescritas por Vite](#url-processing), por lo que no tendrán prefijo.
 
 <a name="environment-variables"></a>
-## Environment Variables
+## Variables de entorno
 
-You may inject environment variables into your JavaScript by prefixing them with `VITE_` in your application's `.env` file:
+Puedes inyectar variables de entorno en tu JavaScript prefijándolas con `VITE_` en el archivo `.env` de tu aplicación:
 
 ```env
 VITE_SENTRY_DSN_PUBLIC=http://example.com
 ```
 
-You may access injected environment variables via the `import.meta.env` object:
+Puedes acceder a las variables de entorno inyectadas mediante el objeto `import.meta.env`:
 
 ```js
 import.meta.env.VITE_SENTRY_DSN_PUBLIC
 ```
 
 <a name="disabling-vite-in-tests"></a>
-## Disabling Vite in Tests
+## Desactivación de Vite en pruebas
 
-Laravel's Vite integration will attempt to resolve your assets while running your tests, which requires you to either run the Vite development server or build your assets.
+La integración de Vite de Laravel intentará resolver tus recursos mientras se ejecutan tus pruebas, lo que requiere que ejecutes el servidor de desarrollo de Vite o compiles tus recursos.
 
-If you would prefer to mock Vite during testing, you may call the `withoutVite` method, which is available for any tests that extend Laravel's `TestCase` class:
+Si prefieres simular Vite durante las pruebas, puedes llamar al método `withoutVite`, que está disponible para cualquier prueba que extienda la clase `TestCase` de Laravel:
 
 ```php tab=Pest
 test('without vite example', function () {
@@ -842,7 +842,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-If you would like to disable Vite for all tests, you may call the `withoutVite` method from the `setUp` method on your base `TestCase` class:
+Si te gustaría desactivar Vite para todas las pruebas, puedes llamar al método `withoutVite` desde el método `setUp` en tu clase base `TestCase`:
 
 ```php
 <?php
@@ -863,9 +863,9 @@ abstract class TestCase extends BaseTestCase
 ```
 
 <a name="ssr"></a>
-## Server-Side Rendering (SSR)
+## Renderización del lado del servidor (SSR)
 
-The Laravel Vite plugin makes it painless to set up server-side rendering with Vite. To get started, create an SSR entry point at `resources/js/ssr.js` and specify the entry point by passing a configuration option to the Laravel plugin:
+El plugin de Laravel para Vite hace que configurar la renderización del lado del servidor con Vite sea sencillo. Para empezar, crea un punto de entrada SSR en `resources/js/ssr.js` y especifica el punto de entrada pasando una opción de configuración al plugin de Laravel:
 
 ```js
 import { defineConfig } from 'vite';
@@ -881,7 +881,7 @@ export default defineConfig({
 });
 ```
 
-To ensure you don't forget to rebuild the SSR entry point, we recommend augmenting the "build" script in your application's `package.json` to create your SSR build:
+Para asegurarte de no olvidar recompilar el punto de entrada SSR, recomendamos ampliar el script "build" en el `package.json` de tu aplicación para crear tu compilación SSR:
 
 ```json
 "scripts": {
@@ -891,29 +891,29 @@ To ensure you don't forget to rebuild the SSR entry point, we recommend augmenti
 }
 ```
 
-Then, to build and start the SSR server, you may run the following commands:
+Luego, para compilar e iniciar el servidor SSR, puedes ejecutar los siguientes comandos:
 
 ```shell
 npm run build
 node bootstrap/ssr/ssr.js
 ```
 
-If you are using [SSR with Inertia](https://inertiajs.com/server-side-rendering), you may instead use the `inertia:start-ssr` Artisan command to start the SSR server:
+Si estás usando [SSR con Inertia](https://inertiajs.com/server-side-rendering), en su lugar puedes usar el comando de Artisan `inertia:start-ssr` para iniciar el servidor SSR:
 
 ```shell
 php artisan inertia:start-ssr
 ```
 
 > [!NOTE]
-> Laravel's [starter kits](/docs/{{version}}/starter-kits) already include the proper Laravel, Inertia SSR, and Vite configuration. These starter kits offer the fastest way to get started with Laravel, Inertia SSR, and Vite.
+> Los [kits de inicio](/docs/{{version}}/starter-kits) de Laravel ya incluyen la configuración adecuada de Laravel, Inertia SSR y Vite. Estos kits de inicio ofrecen la forma más rápida de comenzar con Laravel, Inertia SSR y Vite.
 
 <a name="script-and-style-attributes"></a>
-## Script and Style Tag Attributes
+## Atributos de las etiquetas script y style
 
 <a name="content-security-policy-csp-nonce"></a>
-### Content Security Policy (CSP) Nonce
+### Nonce de la Content Security Policy (CSP)
 
-If you wish to include a [nonce attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/nonce) on your script and style tags as part of your [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP), you may generate or specify a nonce using the `useCspNonce` method within a custom [middleware](/docs/{{version}}/middleware):
+Si deseas incluir un [atributo nonce](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/nonce) en tus etiquetas script y style como parte de tu [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP), puedes generar o especificar un nonce usando el método `useCspNonce` dentro de un [middleware](/docs/{{version}}/middleware) personalizado:
 
 ```php
 <?php
@@ -943,30 +943,30 @@ class AddContentSecurityPolicyHeaders
 }
 ```
 
-After invoking the `useCspNonce` method, Laravel will automatically include the `nonce` attributes on all generated script and style tags.
+Después de invocar el método `useCspNonce`, Laravel incluirá automáticamente los atributos `nonce` en todas las etiquetas script y style generadas.
 
-If you need to specify the nonce elsewhere, including the [Ziggy `@route` directive](https://github.com/tighten/ziggy#using-routes-with-a-content-security-policy) included with Laravel's [starter kits](/docs/{{version}}/starter-kits), you may retrieve it using the `cspNonce` method:
+Si necesitas especificar el nonce en otro lugar, incluida la [directiva `@route` de Ziggy](https://github.com/tighten/ziggy#using-routes-with-a-content-security-policy) incluida con los [kits de inicio](/docs/{{version}}/starter-kits) de Laravel, puedes recuperarlo usando el método `cspNonce`:
 
 ```blade
 @routes(nonce: Vite::cspNonce())
 ```
 
-If you already have a nonce that you would like to instruct Laravel to use, you may pass the nonce to the `useCspNonce` method:
+Si ya tienes un nonce que te gustaría que Laravel use, puedes pasar el nonce al método `useCspNonce`:
 
 ```php
 Vite::useCspNonce($nonce);
 ```
 
 <a name="subresource-integrity-sri"></a>
-### Subresource Integrity (SRI)
+### Integridad de subrecursos (SRI)
 
-If your Vite manifest includes `integrity` hashes for your assets, Laravel will automatically add the `integrity` attribute on any script and style tags it generates in order to enforce [Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity). By default, Vite does not include the `integrity` hash in its manifest, but you may enable it by installing the [vite-plugin-manifest-sri](https://www.npmjs.com/package/vite-plugin-manifest-sri) NPM plugin:
+Si el manifiesto de Vite incluye hashes `integrity` para tus recursos, Laravel agregará automáticamente el atributo `integrity` a cualquier etiqueta script y style que genere para aplicar [Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity). De forma predeterminada, Vite no incluye el hash `integrity` en su manifiesto, pero puedes habilitarlo instalando el plugin de NPM [vite-plugin-manifest-sri](https://www.npmjs.com/package/vite-plugin-manifest-sri):
 
 ```shell
 npm install --save-dev vite-plugin-manifest-sri
 ```
 
-You may then enable this plugin in your `vite.config.js` file:
+Luego puedes habilitar este plugin en tu archivo `vite.config.js`:
 
 ```js
 import { defineConfig } from 'vite';
@@ -983,7 +983,7 @@ export default defineConfig({
 });
 ```
 
-If required, you may also customize the manifest key where the integrity hash can be found:
+Si es necesario, también puedes personalizar la clave del manifiesto donde se encuentra el hash de integridad:
 
 ```php
 use Illuminate\Support\Facades\Vite;
@@ -991,16 +991,16 @@ use Illuminate\Support\Facades\Vite;
 Vite::useIntegrityKey('custom-integrity-key');
 ```
 
-If you would like to disable this auto-detection completely, you may pass `false` to the `useIntegrityKey` method:
+Si te gustaría desactivar esta detección automática por completo, puedes pasar `false` al método `useIntegrityKey`:
 
 ```php
 Vite::useIntegrityKey(false);
 ```
 
 <a name="arbitrary-attributes"></a>
-### Arbitrary Attributes
+### Atributos arbitrarios
 
-If you need to include additional attributes on your script and style tags, such as the [data-turbo-track](https://turbo.hotwired.dev/handbook/drive#reloading-when-assets-change) attribute, you may specify them via the `useScriptTagAttributes` and `useStyleTagAttributes` methods. Typically, this methods should be invoked from a [service provider](/docs/{{version}}/providers):
+Si necesitas incluir atributos adicionales en tus etiquetas script y style, como el atributo [data-turbo-track](https://turbo.hotwired.dev/handbook/drive#reloading-when-assets-change), puedes especificarlos mediante los métodos `useScriptTagAttributes` y `useStyleTagAttributes`. Normalmente, estos métodos deberían invocarse desde un [proveedor de servicios](/docs/{{version}}/providers):
 
 ```php
 use Illuminate\Support\Facades\Vite;
@@ -1016,7 +1016,7 @@ Vite::useStyleTagAttributes([
 ]);
 ```
 
-If you need to conditionally add attributes, you may pass a callback that will receive the asset source path, its URL, its manifest chunk, and the entire manifest:
+Si necesitas agregar atributos condicionalmente, puedes pasar una devolución de llamada que recibirá la ruta de origen del recurso, su URL, su fragmento del manifiesto y el manifiesto completo:
 
 ```php
 use Illuminate\Support\Facades\Vite;
@@ -1031,12 +1031,12 @@ Vite::useStyleTagAttributes(fn (string $src, string $url, array|null $chunk, arr
 ```
 
 > [!WARNING]
-> The `$chunk` and `$manifest` arguments will be `null` while the Vite development server is running.
+> Los argumentos `$chunk` y `$manifest` serán `null` mientras el servidor de desarrollo de Vite esté en ejecución.
 
 <a name="advanced-customization"></a>
-## Advanced Customization
+## Personalización avanzada
 
-Out of the box, Laravel's Vite plugin uses sensible conventions that should work for the majority of applications; however, sometimes you may need to customize Vite's behavior. To enable additional customization options, we offer the following methods and options which can be used in place of the `@vite` Blade directive:
+De forma predeterminada, el plugin de Laravel para Vite utiliza convenciones sensatas que deberían funcionar para la mayoría de las aplicaciones; sin embargo, a veces es posible que necesites personalizar el comportamiento de Vite. Para habilitar opciones de personalización adicionales, ofrecemos los siguientes métodos y opciones que pueden utilizarse en lugar de la directiva de Blade `@vite`:
 
 ```blade
 <!doctype html>
@@ -1055,7 +1055,7 @@ Out of the box, Laravel's Vite plugin uses sensible conventions that should work
 </head>
 ```
 
-Within the `vite.config.js` file, you should then specify the same configuration:
+Dentro del archivo `vite.config.js`, luego debes especificar la misma configuración:
 
 ```js
 import { defineConfig } from 'vite';
@@ -1076,24 +1076,24 @@ export default defineConfig({
 ```
 
 <a name="cors"></a>
-### Dev Server Cross-Origin Resource Sharing (CORS)
+### Uso compartido de recursos de origen cruzado (CORS) del servidor de desarrollo
 
-If you are experiencing Cross-Origin Resource Sharing (CORS) issues in the browser while fetching assets from the Vite dev server, you may need to grant your custom origin access to the dev server. Vite combined with the Laravel plugin allows the following origins without any additional configuration:
+Si estás experimentando problemas de Cross-Origin Resource Sharing (CORS) en el navegador al obtener recursos desde el servidor de desarrollo de Vite, es posible que necesites conceder acceso a tu origen personalizado al servidor de desarrollo. Vite combinado con el plugin de Laravel permite los siguientes orígenes sin ninguna configuración adicional:
 
 - `::1`
 - `127.0.0.1`
 - `localhost`
 - `*.test`
 - `*.localhost`
-- `APP_URL` in the project's `.env`
+- `APP_URL` en el `.env` del proyecto
 
-The easiest way to allow a custom origin for your project is to ensure that your application's `APP_URL` environment variable matches the origin you are visiting in your browser. For example, if you visiting `https://my-app.laravel`, you should update your `.env` to match:
+La forma más sencilla de permitir un origen personalizado para tu proyecto es asegurarte de que la variable de entorno `APP_URL` de tu aplicación coincida con el origen que estás visitando en tu navegador. Por ejemplo, si estás visitando `https://my-app.laravel`, debes actualizar tu `.env` para que coincida:
 
 ```env
 APP_URL=https://my-app.laravel
 ```
 
-If you need more fine-grained control over the origins, such as supporting multiple origins, you should utilize [Vite's comprehensive and flexible built-in CORS server configuration](https://vite.dev/config/server-options.html#server-cors). For example, you may specify multiple origins in the `server.cors.origin` configuration option in the project's `vite.config.js` file:
+Si necesitas un control más detallado sobre los orígenes, como admitir múltiples orígenes, debes utilizar la [configuración CORS integrada, completa y flexible del servidor de Vite](https://vite.dev/config/server-options.html#server-cors). Por ejemplo, puedes especificar múltiples orígenes en la opción de configuración `server.cors.origin` en el archivo `vite.config.js` del proyecto:
 
 ```js
 import { defineConfig } from 'vite';
@@ -1117,7 +1117,7 @@ export default defineConfig({
 });
 ```
 
-You may also include regex patterns, which can be helpful if you would like to allow all origins for a given top-level domain, such as `*.laravel`:
+También puedes incluir patrones regex, lo que puede ser útil si te gustaría permitir todos los orígenes para un dominio de nivel superior dado, como `*.laravel`:
 
 ```js
 import { defineConfig } from 'vite';
@@ -1142,19 +1142,19 @@ export default defineConfig({
 ```
 
 <a name="correcting-dev-server-urls"></a>
-### Correcting Dev Server URLs
+### Corrección de las URL del servidor de desarrollo
 
-Some plugins within the Vite ecosystem assume that URLs which begin with a forward-slash will always point to the Vite dev server. However, due to the nature of the Laravel integration, this is not the case.
+Algunos plugins dentro del ecosistema de Vite suponen que las URL que comienzan con una barra diagonal siempre apuntarán al servidor de desarrollo de Vite. Sin embargo, debido a la naturaleza de la integración con Laravel, este no es el caso.
 
-For example, the `vite-imagetools` plugin outputs URLs like the following while Vite is serving your assets:
+Por ejemplo, el plugin `vite-imagetools` genera URL como las siguientes mientras Vite sirve tus recursos:
 
 ```html
 <img src="/@imagetools/f0b2f404b13f052c604e632f2fb60381bf61a520">
 ```
 
-The `vite-imagetools` plugin is expecting that the output URL will be intercepted by Vite and the plugin may then handle all URLs that start with `/@imagetools`. If you are using plugins that are expecting this behavior, you will need to manually correct the URLs. You can do this in your `vite.config.js` file by using the `transformOnServe` option.
+El plugin `vite-imagetools` espera que Vite intercepte la URL de salida y que el plugin pueda entonces manejar todas las URL que comienzan con `/@imagetools`. Si estás usando plugins que esperan este comportamiento, deberás corregir las URL manualmente. Puedes hacerlo en tu archivo `vite.config.js` usando la opción `transformOnServe`.
 
-In this particular example, we will prepend the dev server URL to all occurrences of `/@imagetools` within the generated code:
+En este ejemplo en particular, antepondremos la URL del servidor de desarrollo a todas las apariciones de `/@imagetools` dentro del código generado:
 
 ```js
 import { defineConfig } from 'vite';
@@ -1172,7 +1172,7 @@ export default defineConfig({
 });
 ```
 
-Now, while Vite is serving Assets, it will output URLs that point to the Vite dev server:
+Ahora, mientras Vite sirve los recursos, generará URL que apuntan al servidor de desarrollo de Vite:
 
 ```html
 - <img src="/@imagetools/f0b2f404b13f052c604e632f2fb60381bf61a520"><!-- [tl! remove] -->

@@ -1,34 +1,34 @@
-# HTTP Responses
+# Respuestas HTTP
 
-- [Creating Responses](#creating-responses)
-    - [Attaching Headers to Responses](#attaching-headers-to-responses)
-    - [Attaching Cookies to Responses](#attaching-cookies-to-responses)
-    - [Cookies and Encryption](#cookies-and-encryption)
-- [Redirects](#redirects)
-    - [Redirecting to Named Routes](#redirecting-named-routes)
-    - [Redirecting to Controller Actions](#redirecting-controller-actions)
-    - [Redirecting to External Domains](#redirecting-external-domains)
-    - [Redirecting With Flashed Session Data](#redirecting-with-flashed-session-data)
-- [Other Response Types](#other-response-types)
-    - [View Responses](#view-responses)
-    - [JSON Responses](#json-responses)
-    - [Markdown Responses](#markdown-responses)
-    - [File Downloads](#file-downloads)
-    - [File Responses](#file-responses)
-- [Streamed Responses](#streamed-responses)
-    - [Consuming Streamed Responses](#consuming-streamed-responses)
-    - [Streamed JSON Responses](#streamed-json-responses)
-    - [Event Streams (SSE)](#event-streams)
-    - [Streamed Downloads](#streamed-downloads)
-- [Response Macros](#response-macros)
+- [Creación de respuestas](#creating-responses)
+    - [Incorporación de encabezados a las respuestas](#attaching-headers-to-responses)
+    - [Incorporación de cookies a las respuestas](#attaching-cookies-to-responses)
+    - [Cookies y cifrado](#cookies-and-encryption)
+- [Redirecciones](#redirects)
+    - [Redirección a rutas con nombre](#redirecting-named-routes)
+    - [Redirección a acciones de controladores](#redirecting-controller-actions)
+    - [Redirección a dominios externos](#redirecting-external-domains)
+    - [Redirección con datos flash de la sesión](#redirecting-with-flashed-session-data)
+- [Otros tipos de respuesta](#other-response-types)
+    - [Respuestas de vista](#view-responses)
+    - [Respuestas JSON](#json-responses)
+    - [Respuestas Markdown](#markdown-responses)
+    - [Descargas de archivos](#file-downloads)
+    - [Respuestas de archivos](#file-responses)
+- [Respuestas transmitidas](#streamed-responses)
+    - [Consumo de respuestas transmitidas](#consuming-streamed-responses)
+    - [Respuestas JSON transmitidas](#streamed-json-responses)
+    - [Flujos de eventos (SSE)](#event-streams)
+    - [Descargas transmitidas](#streamed-downloads)
+- [Macros de respuesta](#response-macros)
 
 <a name="creating-responses"></a>
-## Creating Responses
+## Creación de respuestas
 
 <a name="strings-arrays"></a>
-#### Strings and Arrays
+#### Cadenas y arreglos
 
-All routes and controllers should return a response to be sent back to the user's browser. Laravel provides several different ways to return responses. The most basic response is returning a string from a route or controller. The framework will automatically convert the string into a full HTTP response:
+Todas las rutas y los controladores deben devolver una respuesta que se enviará de vuelta al navegador del usuario. Laravel ofrece varias formas distintas de devolver respuestas. La respuesta más básica consiste en devolver una cadena desde una ruta o un controlador. El framework convertirá automáticamente la cadena en una respuesta HTTP completa:
 
 ```php
 Route::get('/', function () {
@@ -36,7 +36,7 @@ Route::get('/', function () {
 });
 ```
 
-In addition to returning strings from your routes and controllers, you may also return arrays. The framework will automatically convert the array into a JSON response:
+Además de devolver cadenas desde las rutas y los controladores, también puedes devolver arreglos. El framework convertirá automáticamente el arreglo en una respuesta JSON:
 
 ```php
 Route::get('/', function () {
@@ -45,14 +45,14 @@ Route::get('/', function () {
 ```
 
 > [!NOTE]
-> Did you know you can also return [Eloquent collections](/docs/{{version}}/eloquent-collections) from your routes or controllers? They will automatically be converted to JSON. Give it a shot!
+> ¿Sabías que también puedes devolver [colecciones de Eloquent](/docs/{{version}}/eloquent-collections) desde tus rutas o controladores? Se convertirán automáticamente a JSON. ¡Inténtalo!
 
 <a name="response-objects"></a>
-#### Response Objects
+#### Objetos de respuesta
 
-Typically, you won't just be returning simple strings or arrays from your route actions. Instead, you will be returning full `Illuminate\Http\Response` instances or [views](/docs/{{version}}/views).
+Por lo general, no devolverás solo cadenas o arreglos simples desde las acciones de tus rutas. En cambio, devolverás instancias completas de `Illuminate\Http\Response` o [vistas](/docs/{{version}}/views).
 
-Returning a full `Response` instance allows you to customize the response's HTTP status code and headers. A `Response` instance inherits from the `Symfony\Component\HttpFoundation\Response` class, which provides a variety of methods for building HTTP responses:
+Devolver una instancia completa de `Response` te permite personalizar el código de estado HTTP y los encabezados de la respuesta. Una instancia de `Response` hereda de la clase `Symfony\Component\HttpFoundation\Response`, que proporciona varios métodos para crear respuestas HTTP:
 
 ```php
 Route::get('/home', function () {
@@ -62,9 +62,9 @@ Route::get('/home', function () {
 ```
 
 <a name="eloquent-models-and-collections"></a>
-#### Eloquent Models and Collections
+#### Modelos y colecciones de Eloquent
 
-You may also return [Eloquent ORM](/docs/{{version}}/eloquent) models and collections directly from your routes and controllers. When you do, Laravel will automatically convert the models and collections to JSON responses while respecting the model's [hidden attributes](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json):
+También puedes devolver modelos y colecciones de [Eloquent ORM](/docs/{{version}}/eloquent) directamente desde tus rutas y controladores. Cuando lo haces, Laravel convertirá automáticamente los modelos y las colecciones en respuestas JSON respetando los [atributos ocultos](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) del modelo:
 
 ```php
 use App\Models\User;
@@ -75,9 +75,9 @@ Route::get('/user/{user}', function (User $user) {
 ```
 
 <a name="attaching-headers-to-responses"></a>
-### Attaching Headers to Responses
+### Incorporación de encabezados a las respuestas
 
-Keep in mind that most response methods are chainable, allowing for the fluent construction of response instances. For example, you may use the `header` method to add a series of headers to the response before sending it back to the user:
+Ten en cuenta que la mayoría de los métodos de respuesta permiten encadenamiento, lo que permite construir instancias de respuesta de forma fluida. Por ejemplo, puedes usar el método `header` para agregar una serie de encabezados a la respuesta antes de enviarla de vuelta al usuario:
 
 ```php
 return response($content)
@@ -86,7 +86,7 @@ return response($content)
     ->header('X-Header-Two', 'Header Value');
 ```
 
-Or, you may use the `withHeaders` method to specify an array of headers to be added to the response:
+O puedes usar el método `withHeaders` para especificar un arreglo de encabezados que se agregarán a la respuesta:
 
 ```php
 return response($content)
@@ -97,7 +97,7 @@ return response($content)
     ]);
 ```
 
-You can remove specific headers from an outgoing response using the `withoutHeader` method:
+Puedes eliminar encabezados específicos de una respuesta saliente usando el método `withoutHeader`:
 
 ```php
 return response($content)->withoutHeader('X-Debug');
@@ -106,9 +106,9 @@ return response($content)->withoutHeader(['X-Debug', 'X-Powered-By']);
 ```
 
 <a name="cache-control-middleware"></a>
-#### Cache Control Middleware
+#### Middleware de control de caché
 
-Laravel includes a `cache.headers` middleware, which may be used to quickly set the `Cache-Control` header for a group of routes. Directives should be provided using the "snake case" equivalent of the corresponding cache-control directive and should be separated by a semicolon. If `etag` is specified in the list of directives, an xxh128 hash of the response content will automatically be set as the ETag identifier:
+Laravel incluye un middleware `cache.headers`, que puede usarse para establecer rápidamente el encabezado `Cache-Control` para un grupo de rutas. Las directivas deben proporcionarse usando el equivalente en "snake_case" de la directiva correspondiente de control de caché y deben separarse con un punto y coma. Si se especifica `etag` en la lista de directivas, se establecerá automáticamente un hash xxh128 del contenido de la respuesta como identificador ETag:
 
 ```php
 Route::middleware('cache.headers:public;max_age=30;s_maxage=300;stale_while_revalidate=600;etag')->group(function () {
@@ -123,9 +123,9 @@ Route::middleware('cache.headers:public;max_age=30;s_maxage=300;stale_while_reva
 ```
 
 <a name="attaching-cookies-to-responses"></a>
-### Attaching Cookies to Responses
+### Incorporación de cookies a las respuestas
 
-You may attach a cookie to an outgoing `Illuminate\Http\Response` instance using the `cookie` method. You should pass the name, value, and the number of minutes the cookie should be considered valid to this method:
+Puedes adjuntar una cookie a una instancia saliente de `Illuminate\Http\Response` usando el método `cookie`. Debes pasar a este método el nombre, el valor y la cantidad de minutos durante los cuales la cookie se considerará válida:
 
 ```php
 return response('Hello World')->cookie(
@@ -133,7 +133,7 @@ return response('Hello World')->cookie(
 );
 ```
 
-The `cookie` method also accepts a few more arguments which are used less frequently. Generally, these arguments have the same purpose and meaning as the arguments that would be given to PHP's native [setcookie](https://secure.php.net/manual/en/function.setcookie.php) method:
+El método `cookie` también acepta algunos argumentos más que se usan con menos frecuencia. En general, estos argumentos tienen el mismo propósito y significado que los argumentos que se pasarían al método nativo de PHP [setcookie](https://secure.php.net/manual/en/function.setcookie.php):
 
 ```php
 return response('Hello World')->cookie(
@@ -141,7 +141,7 @@ return response('Hello World')->cookie(
 );
 ```
 
-If you would like to ensure that a cookie is sent with the outgoing response but you do not yet have an instance of that response, you can use the `Cookie` facade to "queue" cookies for attachment to the response when it is sent. The `queue` method accepts the arguments needed to create a cookie instance. These cookies will be attached to the outgoing response before it is sent to the browser:
+Si deseas asegurarte de que una cookie se envíe con la respuesta saliente pero aún no tienes una instancia de esa respuesta, puedes usar la fachada `Cookie` para "poner en cola" las cookies para adjuntarlas a la respuesta cuando se envíe. El método `queue` acepta los argumentos necesarios para crear una instancia de cookie. Estas cookies se adjuntarán a la respuesta saliente antes de enviarse al navegador:
 
 ```php
 use Illuminate\Support\Facades\Cookie;
@@ -150,9 +150,9 @@ Cookie::queue('name', 'value', $minutes);
 ```
 
 <a name="generating-cookie-instances"></a>
-#### Generating Cookie Instances
+#### Generación de instancias de cookie
 
-If you would like to generate a `Symfony\Component\HttpFoundation\Cookie` instance that can be attached to a response instance at a later time, you may use the global `cookie` helper. This cookie will not be sent back to the client unless it is attached to a response instance:
+Si deseas generar una instancia de `Symfony\Component\HttpFoundation\Cookie` que pueda adjuntarse a una instancia de respuesta más adelante, puedes usar el helper global `cookie`. Esta cookie no se enviará de vuelta al cliente a menos que se adjunte a una instancia de respuesta:
 
 ```php
 $cookie = cookie('name', 'value', $minutes);
@@ -161,9 +161,9 @@ return response('Hello World')->cookie($cookie);
 ```
 
 <a name="expiring-cookies-early"></a>
-#### Expiring Cookies Early
+#### Expiración anticipada de cookies
 
-You may remove a cookie by expiring it via the `withoutCookie` or `withoutCookies` method of an outgoing response:
+Puedes eliminar una cookie haciéndola expirar mediante el método `withoutCookie` o `withoutCookies` de una respuesta saliente:
 
 ```php
 return response('Hello World')->withoutCookie('name');
@@ -175,16 +175,16 @@ return response('Hello World')->withoutCookies([
 ]);
 ```
 
-If you do not yet have an instance of the outgoing response, you may use the `Cookie` facade's `expire` method to expire a cookie:
+Si aún no tienes una instancia de la respuesta saliente, puedes usar el método `expire` de la fachada `Cookie` para hacer expirar una cookie:
 
 ```php
 Cookie::expire('name');
 ```
 
 <a name="cookies-and-encryption"></a>
-### Cookies and Encryption
+### Cookies y cifrado
 
-By default, thanks to the `Illuminate\Cookie\Middleware\EncryptCookies` middleware, all cookies generated by Laravel are encrypted and signed so that they can't be modified or read by the client. If you would like to disable encryption for a subset of cookies generated by your application, you may use the `encryptCookies` method in your application's `bootstrap/app.php` file:
+De forma predeterminada, gracias al middleware `Illuminate\Cookie\Middleware\EncryptCookies`, todas las cookies generadas por Laravel están cifradas y firmadas para que el cliente no pueda modificarlas ni leerlas. Si deseas deshabilitar el cifrado para un subconjunto de las cookies generadas por tu aplicación, puedes usar el método `encryptCookies` en el archivo `bootstrap/app.php` de tu aplicación:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -195,12 +195,12 @@ By default, thanks to the `Illuminate\Cookie\Middleware\EncryptCookies` middlewa
 ```
 
 > [!NOTE]
-> In general, cookie encryption should never be disabled, as this exposes your cookies to potential client-side data exposure and tampering.
+> En general, el cifrado de cookies nunca debe deshabilitarse, ya que esto expone tus cookies a una posible exposición de datos y manipulación del lado del cliente.
 
 <a name="redirects"></a>
-## Redirects
+## Redirecciones
 
-Redirect responses are instances of the `Illuminate\Http\RedirectResponse` class, and contain the proper headers needed to redirect the user to another URL. There are several ways to generate a `RedirectResponse` instance. The simplest method is to use the global `redirect` helper:
+Las respuestas de redirección son instancias de la clase `Illuminate\Http\RedirectResponse` y contienen los encabezados adecuados necesarios para redirigir al usuario a otra URL. Existen varias formas de generar una instancia de `RedirectResponse`. El método más sencillo es usar el helper global `redirect`:
 
 ```php
 Route::get('/dashboard', function () {
@@ -208,7 +208,7 @@ Route::get('/dashboard', function () {
 });
 ```
 
-Sometimes you may wish to redirect the user to their previous location, such as when a submitted form is invalid. You may do so by using the global `back` helper function. Since this feature utilizes the [session](/docs/{{version}}/session), make sure the route calling the `back` function is using the `web` middleware group:
+A veces puede que desees redirigir al usuario a su ubicación anterior, por ejemplo, cuando un formulario enviado no es válido. Puedes hacerlo usando la función helper global `back`. Como esta funcionalidad utiliza la [sesión](/docs/{{version}}/session), asegúrate de que la ruta que llama a la función `back` esté usando el grupo de middleware `web`:
 
 ```php
 Route::post('/user/profile', function () {
@@ -219,15 +219,15 @@ Route::post('/user/profile', function () {
 ```
 
 <a name="redirecting-named-routes"></a>
-### Redirecting to Named Routes
+### Redirección a rutas con nombre
 
-When you call the `redirect` helper with no parameters, an instance of `Illuminate\Routing\Redirector` is returned, allowing you to call any method on the `Redirector` instance. For example, to generate a `RedirectResponse` to a named route, you may use the `route` method:
+Cuando llamas al helper `redirect` sin parámetros, se devuelve una instancia de `Illuminate\Routing\Redirector`, lo que te permite llamar a cualquier método en la instancia de `Redirector`. Por ejemplo, para generar una `RedirectResponse` a una ruta con nombre, puedes usar el método `route`:
 
 ```php
 return redirect()->route('login');
 ```
 
-If your route has parameters, you may pass them as the second argument to the `route` method:
+Si tu ruta tiene parámetros, puedes pasarlos como segundo argumento al método `route`:
 
 ```php
 // For a route with the following URI: /profile/{id}
@@ -236,9 +236,9 @@ return redirect()->route('profile', ['id' => 1]);
 ```
 
 <a name="populating-parameters-via-eloquent-models"></a>
-#### Populating Parameters via Eloquent Models
+#### Relleno de parámetros mediante modelos de Eloquent
 
-If you are redirecting to a route with an "ID" parameter that is being populated from an Eloquent model, you may pass the model itself. The ID will be extracted automatically:
+Si estás redirigiendo a una ruta con un parámetro "ID" que se está rellenando desde un modelo de Eloquent, puedes pasar el modelo en sí. El ID se extraerá automáticamente:
 
 ```php
 // For a route with the following URI: /profile/{id}
@@ -246,7 +246,7 @@ If you are redirecting to a route with an "ID" parameter that is being populated
 return redirect()->route('profile', [$user]);
 ```
 
-If you would like to customize the value that is placed in the route parameter, you can specify the column in the route parameter definition (`/profile/{id:slug}`) or you can override the `getRouteKey` method on your Eloquent model:
+Si deseas personalizar el valor que se coloca en el parámetro de la ruta, puedes especificar la columna en la definición del parámetro de la ruta (`/profile/{id:slug}`) o puedes sobrescribir el método `getRouteKey` en tu modelo de Eloquent:
 
 ```php
 /**
@@ -259,9 +259,9 @@ public function getRouteKey(): mixed
 ```
 
 <a name="redirecting-controller-actions"></a>
-### Redirecting to Controller Actions
+### Redirección a acciones de controladores
 
-You may also generate redirects to [controller actions](/docs/{{version}}/controllers). To do so, pass the controller and action name to the `action` method:
+También puedes generar redirecciones a [acciones de controladores](/docs/{{version}}/controllers). Para hacerlo, pasa el controlador y el nombre de la acción al método `action`:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -269,7 +269,7 @@ use App\Http\Controllers\UserController;
 return redirect()->action([UserController::class, 'index']);
 ```
 
-If your controller route requires parameters, you may pass them as the second argument to the `action` method:
+Si la ruta de tu controlador requiere parámetros, puedes pasarlos como segundo argumento al método `action`:
 
 ```php
 return redirect()->action(
@@ -278,18 +278,18 @@ return redirect()->action(
 ```
 
 <a name="redirecting-external-domains"></a>
-### Redirecting to External Domains
+### Redirección a dominios externos
 
-Sometimes you may need to redirect to a domain outside of your application. You may do so by calling the `away` method, which creates a `RedirectResponse` without any additional URL encoding, validation, or verification:
+A veces puede que necesites redirigir a un dominio fuera de tu aplicación. Puedes hacerlo llamando al método `away`, que crea un `RedirectResponse` sin ninguna codificación, validación ni verificación adicional de la URL:
 
 ```php
 return redirect()->away('https://www.google.com');
 ```
 
 <a name="redirecting-with-flashed-session-data"></a>
-### Redirecting With Flashed Session Data
+### Redirección con datos flash de la sesión
 
-Redirecting to a new URL and [flashing data to the session](/docs/{{version}}/session#flash-data) are usually done at the same time. Typically, this is done after successfully performing an action when you flash a success message to the session. For convenience, you may create a `RedirectResponse` instance and flash data to the session in a single, fluent method chain:
+Redirigir a una nueva URL y [enviar datos flash a la sesión](/docs/{{version}}/session#flash-data) suelen hacerse al mismo tiempo. Normalmente, esto se hace después de realizar correctamente una acción, cuando guardas un mensaje de éxito en la sesión mediante flash. Por comodidad, puedes crear una instancia de `RedirectResponse` y guardar datos flash en la sesión en una única cadena fluida de métodos:
 
 ```php
 Route::post('/user/profile', function () {
@@ -299,7 +299,7 @@ Route::post('/user/profile', function () {
 });
 ```
 
-After the user is redirected, you may display the flashed message from the [session](/docs/{{version}}/session). For example, using [Blade syntax](/docs/{{version}}/blade):
+Después de redirigir al usuario, puedes mostrar el mensaje flash desde la [sesión](/docs/{{version}}/session). Por ejemplo, usando la [sintaxis de Blade](/docs/{{version}}/blade):
 
 ```blade
 @if (session('status'))
@@ -310,23 +310,23 @@ After the user is redirected, you may display the flashed message from the [sess
 ```
 
 <a name="redirecting-with-input"></a>
-#### Redirecting With Input
+#### Redirección con entrada
 
-You may use the `withInput` method provided by the `RedirectResponse` instance to flash the current request's input data to the session before redirecting the user to a new location. This is typically done if the user has encountered a validation error. Once the input has been flashed to the session, you may easily [retrieve it](/docs/{{version}}/requests#retrieving-old-input) during the next request to repopulate the form:
+Puedes usar el método `withInput` proporcionado por la instancia de `RedirectResponse` para guardar los datos de entrada de la solicitud actual en la sesión mediante flash antes de redirigir al usuario a una nueva ubicación. Esto suele hacerse si el usuario ha encontrado un error de validación. Una vez que la entrada se ha guardado en la sesión mediante flash, puedes [recuperarla](/docs/{{version}}/requests#retrieving-old-input) fácilmente durante la siguiente solicitud para volver a rellenar el formulario:
 
 ```php
 return back()->withInput();
 ```
 
 <a name="other-response-types"></a>
-## Other Response Types
+## Otros tipos de respuesta
 
-The `response` helper may be used to generate other types of response instances. When the `response` helper is called without arguments, an implementation of the `Illuminate\Contracts\Routing\ResponseFactory` [contract](/docs/{{version}}/contracts) is returned. This contract provides several helpful methods for generating responses.
+El helper `response` puede usarse para generar otros tipos de instancias de respuesta. Cuando el helper `response` se llama sin argumentos, se devuelve una implementación del [contrato](/docs/{{version}}/contracts) `Illuminate\Contracts\Routing\ResponseFactory`. Este contrato proporciona varios métodos útiles para generar respuestas.
 
 <a name="view-responses"></a>
-### View Responses
+### Respuestas de vista
 
-If you need control over the response's status and headers but also need to return a [view](/docs/{{version}}/views) as the response's content, you should use the `view` method:
+Si necesitas controlar el estado y los encabezados de la respuesta pero también necesitas devolver una [vista](/docs/{{version}}/views) como contenido de la respuesta, debes usar el método `view`:
 
 ```php
 return response()
@@ -334,12 +334,12 @@ return response()
     ->header('Content-Type', $type);
 ```
 
-Of course, if you do not need to pass a custom HTTP status code or custom headers, you may use the global `view` helper function.
+Por supuesto, si no necesitas pasar un código de estado HTTP personalizado ni encabezados personalizados, puedes usar la función helper global `view`.
 
 <a name="json-responses"></a>
-### JSON Responses
+### Respuestas JSON
 
-The `json` method will automatically set the `Content-Type` header to `application/json`, as well as convert the given array to JSON using the `json_encode` PHP function:
+El método `json` establecerá automáticamente el encabezado `Content-Type` en `application/json`, además de convertir el arreglo indicado a JSON usando la función de PHP `json_encode`:
 
 ```php
 return response()->json([
@@ -348,7 +348,7 @@ return response()->json([
 ]);
 ```
 
-If you would like to create a JSONP response, you may use the `json` method in combination with the `withCallback` method:
+Si deseas crear una respuesta JSONP, puedes usar el método `json` en combinación con el método `withCallback`:
 
 ```php
 return response()
@@ -357,24 +357,24 @@ return response()
 ```
 
 <a name="markdown-responses"></a>
-### Markdown Responses
+### Respuestas Markdown
 
-The `markdown` method may be used to return Markdown content with the `Content-Type` header set to `text/markdown`:
+El método `markdown` puede usarse para devolver contenido Markdown con el encabezado `Content-Type` establecido en `text/markdown`:
 
 ```php
 return response()->markdown("# Hello\n\nWorld");
 ```
 
-You may pass a custom HTTP status code and an array of additional headers as the second and third arguments:
+Puedes pasar un código de estado HTTP personalizado y un arreglo de encabezados adicionales como segundo y tercer argumentos:
 
 ```php
 return response()->markdown('# Not Found', 404, ['X-Custom-Header' => 'Value']);
 ```
 
 <a name="file-downloads"></a>
-### File Downloads
+### Descargas de archivos
 
-The `download` method may be used to generate a response that forces the user's browser to download the file at the given path. The `download` method accepts a filename as the second argument to the method, which will determine the filename that is seen by the user downloading the file. Finally, you may pass an array of HTTP headers as the third argument to the method:
+El método `download` puede usarse para generar una respuesta que obliga al navegador del usuario a descargar el archivo en la ruta indicada. El método `download` acepta un nombre de archivo como segundo argumento del método, que determinará el nombre de archivo que verá el usuario que descarga el archivo. Por último, puedes pasar un arreglo de encabezados HTTP como tercer argumento del método:
 
 ```php
 return response()->download($pathToFile);
@@ -383,12 +383,12 @@ return response()->download($pathToFile, $name, $headers);
 ```
 
 > [!WARNING]
-> Symfony HttpFoundation, which manages file downloads, requires the file being downloaded to have an ASCII filename.
+> Symfony HttpFoundation, que gestiona las descargas de archivos, requiere que el archivo que se descarga tenga un nombre de archivo ASCII.
 
 <a name="file-responses"></a>
-### File Responses
+### Respuestas de archivos
 
-The `file` method may be used to display a file, such as an image or PDF, directly in the user's browser instead of initiating a download. This method accepts the absolute path to the file as its first argument and an array of headers as its second argument:
+El método `file` puede usarse para mostrar un archivo, como una imagen o un PDF, directamente en el navegador del usuario en lugar de iniciar una descarga. Este método acepta la ruta absoluta al archivo como primer argumento y un arreglo de encabezados como segundo argumento:
 
 ```php
 return response()->file($pathToFile);
@@ -397,9 +397,9 @@ return response()->file($pathToFile, $headers);
 ```
 
 <a name="streamed-responses"></a>
-## Streamed Responses
+## Respuestas transmitidas
 
-By streaming data to the client as it is generated, you can significantly reduce memory usage and improve performance, especially for very large responses. Streamed responses allow the client to begin processing data before the server has finished sending it:
+Al transmitir datos al cliente a medida que se generan, puedes reducir significativamente el uso de memoria y mejorar el rendimiento, especialmente en respuestas muy grandes. Las respuestas transmitidas permiten que el cliente comience a procesar los datos antes de que el servidor haya terminado de enviarlos:
 
 ```php
 Route::get('/stream', function () {
@@ -414,7 +414,7 @@ Route::get('/stream', function () {
 });
 ```
 
-For convenience, if the closure you provide to the `stream` method returns a [Generator](https://www.php.net/manual/en/language.generators.overview.php), Laravel will automatically flush the output buffer between strings returned by the generator, as well as disable Nginx output buffering:
+Por comodidad, si la clausura que proporcionas al método `stream` devuelve un [Generator](https://www.php.net/manual/en/language.generators.overview.php), Laravel vaciará automáticamente el búfer de salida entre las cadenas devueltas por el generador, además de deshabilitar el búfer de salida de Nginx:
 
 ```php
 Route::post('/chat', function () {
@@ -429,9 +429,9 @@ Route::post('/chat', function () {
 ```
 
 <a name="consuming-streamed-responses"></a>
-### Consuming Streamed Responses
+### Consumo de respuestas transmitidas
 
-Streamed responses may be consumed using Laravel's `stream` npm package, which provides a convenient API for interacting with Laravel response and event streams. To get started, install the `@laravel/stream-react`, `@laravel/stream-vue`, or `@laravel/stream-svelte` package:
+Las respuestas transmitidas pueden consumirse usando el paquete npm `stream` de Laravel, que proporciona una API práctica para interactuar con las respuestas y los flujos de eventos de Laravel. Para empezar, instala el paquete `@laravel/stream-react`, `@laravel/stream-vue` o `@laravel/stream-svelte`:
 
 ```shell tab=React
 npm install @laravel/stream-react
@@ -445,7 +445,7 @@ npm install @laravel/stream-vue
 npm install @laravel/stream-svelte
 ```
 
-Then, `useStream` may be used to consume the event stream. After providing your stream URL, the hook will automatically update the `data` with the concatenated response as content is returned from your Laravel application:
+Luego, `useStream` puede usarse para consumir el flujo de eventos. Después de proporcionar la URL de tu flujo, el hook actualizará automáticamente los `data` con la respuesta concatenada a medida que el contenido se devuelva desde tu aplicación de Laravel:
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -518,12 +518,12 @@ const sendMessage = () => {
 </div>
 ```
 
-When sending data back to the stream via `send`, the active connection to the stream is canceled before sending the new data. All requests are sent as JSON `POST` requests.
+Al enviar datos de vuelta al flujo mediante `send`, la conexión activa con el flujo se cancela antes de enviar los datos nuevos. Todas las solicitudes se envían como solicitudes `POST` en JSON:
 
 > [!WARNING]
-> Since the `useStream` hook makes a `POST` request to your application, a valid CSRF token is required. The easiest way to provide the CSRF token is to [include it via a meta tag in your application layout's head](/docs/{{version}}/csrf#csrf-x-csrf-token).
+> Como el hook `useStream` realiza una solicitud `POST` a tu aplicación, se requiere un token CSRF válido. La forma más sencilla de proporcionar el token CSRF es [incluirlo mediante una etiqueta meta en el encabezado del layout de tu aplicación](/docs/{{version}}/csrf#csrf-x-csrf-token).
 
-The second argument given to `useStream` is an options object that you may use to customize the stream consumption behavior. The default values for this object are shown below:
+El segundo argumento dado a `useStream` es un objeto de opciones que puedes usar para personalizar el comportamiento de consumo del flujo. Los valores predeterminados de este objeto se muestran a continuación:
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -587,9 +587,9 @@ const stream = useStream("chat", {
 <div>{$stream.data}</div>
 ```
 
-`onResponse` is triggered after a successful initial response from the stream and the raw [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) is passed to the callback. `onData` is called as each chunk is received - the current chunk is passed to the callback. `onFinish` is called when a stream has finished and when an error is thrown during the fetch / read cycle.
+`onResponse` se activa después de una respuesta inicial correcta desde el flujo y la [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) sin procesar se pasa a la devolución de llamada. `onData` se llama a medida que se recibe cada fragmento: el fragmento actual se pasa a la devolución de llamada. `onFinish` se llama cuando un flujo ha terminado y cuando se produce un error durante el ciclo de obtención y lectura.
 
-By default, a request is not made to the stream on initialization. You may pass an initial payload to the stream by using the `initialInput` option:
+De forma predeterminada, no se realiza ninguna solicitud al flujo al inicializarse. Puedes pasar una carga inicial al flujo usando la opción `initialInput`:
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -635,7 +635,7 @@ const stream = useStream("chat", {
 <div>{$stream.data}</div>
 ```
 
-To cancel a stream manually, you may use the `cancel` method returned from the hook:
+Para cancelar un flujo manualmente, puedes usar el método `cancel` devuelto por el hook:
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -680,7 +680,7 @@ const stream = useStream("chat");
 </div>
 ```
 
-Each time the `useStream` hook is used, a random `id` is generated to identify the stream. This is sent back to the server with each request in the `X-STREAM-ID` header. When consuming the same stream from multiple components, you can read and write to the stream by providing your own `id`:
+Cada vez que se usa el hook `useStream`, se genera un `id` aleatorio para identificar el flujo. Esto se envía de vuelta al servidor con cada solicitud en el encabezado `X-STREAM-ID`. Al consumir el mismo flujo desde varios componentes, puedes leer y escribir en el flujo proporcionando tu propio `id`:
 
 ```tsx tab=React
 // App.tsx
@@ -781,9 +781,9 @@ const stream = useStream("chat", { id });
 ```
 
 <a name="streamed-json-responses"></a>
-### Streamed JSON Responses
+### Respuestas JSON transmitidas
 
-If you need to stream JSON data incrementally, you may utilize the `streamJson` method. This method is especially useful for large datasets that need to be sent progressively to the browser in a format that can be easily parsed by JavaScript:
+Si necesitas transmitir datos JSON de forma incremental, puedes utilizar el método `streamJson`. Este método es especialmente útil para conjuntos de datos grandes que deben enviarse progresivamente al navegador en un formato que JavaScript pueda analizar fácilmente:
 
 ```php
 use App\Models\User;
@@ -795,7 +795,7 @@ Route::get('/users.json', function () {
 });
 ```
 
-The `useJsonStream` hook is identical to the [useStream hook](#consuming-streamed-responses) except that it will attempt to parse the data as JSON once it has finished streaming:
+El hook `useJsonStream` es idéntico al [hook useStream](#consuming-streamed-responses), excepto que intentará analizar los datos como JSON una vez que haya terminado la transmisión:
 
 ```tsx tab=React
 import { useJsonStream } from "@laravel/stream-react";
@@ -887,9 +887,9 @@ const loadUsers = () => {
 ```
 
 <a name="event-streams"></a>
-### Event Streams (SSE)
+### Flujos de eventos (SSE)
 
-The `eventStream` method may be used to return a server-sent events (SSE) streamed response using the `text/event-stream` content type. The `eventStream` method accepts a closure which should [yield](https://www.php.net/manual/en/language.generators.overview.php) responses to the stream as the responses become available:
+El método `eventStream` puede usarse para devolver una respuesta transmitida de eventos enviados desde el servidor (SSE) usando el tipo de contenido `text/event-stream`. El método `eventStream` acepta una clausura que debe [yield](https://www.php.net/manual/en/language.generators.overview.php) respuestas al flujo a medida que las respuestas estén disponibles:
 
 ```php
 Route::get('/chat', function () {
@@ -903,7 +903,7 @@ Route::get('/chat', function () {
 });
 ```
 
-If you would like to customize the name of the event, you may yield an instance of the `StreamedEvent` class:
+Si deseas personalizar el nombre del evento, puedes hacer yield de una instancia de la clase `StreamedEvent`:
 
 ```php
 use Illuminate\Http\StreamedEvent;
@@ -915,9 +915,9 @@ yield new StreamedEvent(
 ```
 
 <a name="consuming-event-streams"></a>
-#### Consuming Event Streams
+#### Consumo de flujos de eventos
 
-Event streams may be consumed using Laravel's `stream` npm package, which provides a convenient API for interacting with Laravel event streams. To get started, install the `@laravel/stream-react`, `@laravel/stream-vue`, or `@laravel/stream-svelte` package:
+Los flujos de eventos pueden consumirse usando el paquete npm `stream` de Laravel, que proporciona una API práctica para interactuar con los flujos de eventos de Laravel. Para empezar, instala el paquete `@laravel/stream-react`, `@laravel/stream-vue` o `@laravel/stream-svelte`:
 
 ```shell tab=React
 npm install @laravel/stream-react
@@ -931,7 +931,7 @@ npm install @laravel/stream-vue
 npm install @laravel/stream-svelte
 ```
 
-Then, `useEventStream` may be used to consume the event stream. After providing your stream URL, the hook will automatically update the `message` with the concatenated response as messages are returned from your Laravel application:
+Luego, `useEventStream` puede usarse para consumir el flujo de eventos. Después de proporcionar la URL de tu flujo, el hook actualizará automáticamente el `message` con la respuesta concatenada a medida que los mensajes se devuelvan desde tu aplicación de Laravel:
 
 ```jsx tab=React
 import { useEventStream } from "@laravel/stream-react";
@@ -965,7 +965,7 @@ const eventStream = useEventStream("/chat");
 <div>{$eventStream.message}</div>
 ```
 
-The second argument given to `useEventStream` is an options object that you may use to customize the stream consumption behavior. The default values for this object are shown below:
+El segundo argumento dado a `useEventStream` es un objeto de opciones que puedes usar para personalizar el comportamiento de consumo del flujo. Los valores predeterminados de este objeto se muestran a continuación:
 
 ```jsx tab=React
 import { useEventStream } from "@laravel/stream-react";
@@ -1033,7 +1033,7 @@ const eventStream = useEventStream("/chat", {
 </script>
 ```
 
-Event streams may also be manually consumed via an [EventSource](https://developer.mozilla.org/en-US/docs/Web/API/EventSource) object by your application's frontend. The `eventStream` method will automatically send a `</stream>` update to the event stream when the stream is complete:
+Los flujos de eventos también pueden consumirse manualmente mediante un objeto [EventSource](https://developer.mozilla.org/en-US/docs/Web/API/EventSource) desde el frontend de tu aplicación. El método `eventStream` enviará automáticamente una actualización `</stream>` al flujo de eventos cuando el flujo esté completo:
 
 ```js
 const source = new EventSource('/chat');
@@ -1049,7 +1049,7 @@ source.addEventListener('update', (event) => {
 });
 ```
 
-To customize the final event that is sent to the event stream, you may provide a `StreamedEvent` instance to the `eventStream` method's `endStreamWith` argument:
+Para personalizar el evento final que se envía al flujo de eventos, puedes proporcionar una instancia de `StreamedEvent` al argumento `endStreamWith` del método `eventStream`:
 
 ```php
 return response()->eventStream(function () {
@@ -1058,9 +1058,9 @@ return response()->eventStream(function () {
 ```
 
 <a name="streamed-downloads"></a>
-### Streamed Downloads
+### Descargas transmitidas
 
-Sometimes you may wish to turn the string response of a given operation into a downloadable response without having to write the contents of the operation to disk. You may use the `streamDownload` method in this scenario. This method accepts a callback, filename, and an optional array of headers as its arguments:
+A veces puede que desees convertir la respuesta en forma de cadena de una operación determinada en una respuesta descargable sin tener que escribir el contenido de la operación en disco. Puedes usar el método `streamDownload` en este escenario. Este método acepta una devolución de llamada, un nombre de archivo y un arreglo opcional de encabezados como argumentos:
 
 ```php
 use App\Services\GitHub;
@@ -1073,9 +1073,9 @@ return response()->streamDownload(function () {
 ```
 
 <a name="response-macros"></a>
-## Response Macros
+## Macros de respuesta
 
-If you would like to define a custom response that you can re-use in a variety of your routes and controllers, you may use the `macro` method on the `Response` facade. Typically, you should call this method from the `boot` method of one of your application's [service providers](/docs/{{version}}/providers), such as the `App\Providers\AppServiceProvider` service provider:
+Si deseas definir una respuesta personalizada que puedas reutilizar en varias de tus rutas y controladores, puedes usar el método `macro` en la fachada `Response`. Normalmente, debes llamar a este método desde el método `boot` de uno de los [proveedores de servicios](/docs/{{version}}/providers) de tu aplicación, como el proveedor de servicios `App\Providers\AppServiceProvider`:
 
 ```php
 <?php
@@ -1099,7 +1099,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-The `macro` function accepts a name as its first argument and a closure as its second argument. The macro's closure will be executed when calling the macro name from a `ResponseFactory` implementation or the `response` helper:
+La función `macro` acepta un nombre como primer argumento y una clausura como segundo argumento. La clausura de la macro se ejecutará al llamar al nombre de la macro desde una implementación de `ResponseFactory` o el helper `response`:
 
 ```php
 return response()->caps('foo');
