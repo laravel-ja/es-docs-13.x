@@ -1,31 +1,31 @@
-# Service Container
+# Contenedor de servicios
 
-- [Introduction](#introduction)
-    - [Zero Configuration Resolution](#zero-configuration-resolution)
-    - [When to Utilize the Container](#when-to-use-the-container)
-- [Binding](#binding)
-    - [Binding Basics](#binding-basics)
-    - [Binding Interfaces to Implementations](#binding-interfaces-to-implementations)
-    - [Contextual Binding](#contextual-binding)
-    - [Contextual Attributes](#contextual-attributes)
-    - [Binding Primitives](#binding-primitives)
-    - [Binding Typed Variadics](#binding-typed-variadics)
-    - [Tagging](#tagging)
-    - [Extending Bindings](#extending-bindings)
-- [Resolving](#resolving)
-    - [The Make Method](#the-make-method)
-    - [Automatic Injection](#automatic-injection)
-- [Method Invocation and Injection](#method-invocation-and-injection)
-- [Container Events](#container-events)
-    - [Rebinding](#rebinding)
+- [Introducción](#introduction)
+    - [Resolución sin configuración](#zero-configuration-resolution)
+    - [Cuándo utilizar el contenedor](#when-to-use-the-container)
+- [Vinculación](#binding)
+    - [Conceptos básicos de vinculación](#binding-basics)
+    - [Vincular interfaces a implementaciones](#binding-interfaces-to-implementations)
+    - [Vinculación contextual](#contextual-binding)
+    - [Atributos contextuales](#contextual-attributes)
+    - [Vinculación de valores primitivos](#binding-primitives)
+    - [Vinculación de argumentos variádicos tipados](#binding-typed-variadics)
+    - [Etiquetado](#tagging)
+    - [Extender vinculaciones](#extending-bindings)
+- [Resolución](#resolving)
+    - [El método `make`](#the-make-method)
+    - [Inyección automática](#automatic-injection)
+- [Invocación e inyección de métodos](#method-invocation-and-injection)
+- [Eventos del contenedor](#container-events)
+    - [Revinculación](#rebinding)
 - [PSR-11](#psr-11)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-The Laravel service container is a powerful tool for managing class dependencies and performing dependency injection. Dependency injection is a fancy phrase that essentially means this: class dependencies are "injected" into the class via the constructor or, in some cases, "setter" methods.
+El contenedor de servicios de Laravel es una herramienta potente para gestionar las dependencias de las clases y realizar la inyección de dependencias. La inyección de dependencias es una expresión elegante que significa, en esencia, lo siguiente: las dependencias de una clase se «inyectan» en la clase a través del constructor o, en algunos casos, de métodos «setter».
 
-Let's look at a simple example:
+Veamos un ejemplo sencillo:
 
 ```php
 <?php
@@ -56,14 +56,14 @@ class PodcastController extends Controller
 }
 ```
 
-In this example, the `PodcastController` needs to retrieve podcasts from a data source such as Apple Music. So, we will **inject** a service that is able to retrieve podcasts. Since the service is injected, we are able to easily "mock", or create a dummy implementation of the `AppleMusic` service when testing our application.
+En este ejemplo, `PodcastController` necesita recuperar podcasts de una fuente de datos como Apple Music. Por lo tanto, **inyectaremos** un servicio capaz de recuperar podcasts. Como el servicio se inyecta, podemos crear fácilmente un «mock», o una implementación ficticia, del servicio `AppleMusic` al probar nuestra aplicación.
 
-A deep understanding of the Laravel service container is essential to building a powerful, large application, as well as for contributing to the Laravel core itself.
+Comprender a fondo el contenedor de servicios de Laravel es esencial para construir una aplicación grande y potente, así como para contribuir al núcleo mismo de Laravel.
 
 <a name="zero-configuration-resolution"></a>
-### Zero Configuration Resolution
+### Resolución sin configuración
 
-If a class has no dependencies or only depends on other concrete classes (not interfaces), the container does not need to be instructed on how to resolve that class. For example, you may place the following code in your `routes/web.php` file:
+Si una clase no tiene dependencias o solo depende de otras clases concretas (no de interfaces), el contenedor no necesita instrucciones sobre cómo resolver esa clase. Por ejemplo, puedes colocar el siguiente código en tu archivo `routes/web.php`:
 
 ```php
 <?php
@@ -78,14 +78,14 @@ Route::get('/', function (Service $service) {
 });
 ```
 
-In this example, hitting your application's `/` route will automatically resolve the `Service` class and inject it into your route's handler. This is game changing. It means you can develop your application and take advantage of dependency injection without worrying about bloated configuration files.
+En este ejemplo, al acceder a la ruta `/` de tu aplicación, la clase `Service` se resolverá automáticamente y se inyectará en el controlador de tu ruta. Esto representa un cambio radical. Significa que puedes desarrollar tu aplicación y aprovechar la inyección de dependencias sin preocuparte por archivos de configuración voluminosos.
 
-Thankfully, many of the classes you will be writing when building a Laravel application automatically receive their dependencies via the container, including [controllers](/docs/{{version}}/controllers), [event listeners](/docs/{{version}}/events), [middleware](/docs/{{version}}/middleware), and more. Additionally, you may type-hint dependencies in the `handle` method of [queued jobs](/docs/{{version}}/queues). Once you taste the power of automatic and zero configuration dependency injection it feels impossible to develop without it.
+Afortunadamente, muchas de las clases que escribirás al construir una aplicación de Laravel recibirán sus dependencias automáticamente a través del contenedor, incluidos [controladores](/docs/{{version}}/controllers), [escuchadores de eventos](/docs/{{version}}/events), [middleware](/docs/{{version}}/middleware) y más. Además, puedes indicar el tipo de las dependencias en el método `handle` de [trabajos en cola](/docs/{{version}}/queues). Una vez que pruebes la potencia de la inyección de dependencias automática y sin configuración, te parecerá imposible desarrollar sin ella.
 
 <a name="when-to-use-the-container"></a>
-### When to Utilize the Container
+### Cuándo utilizar el contenedor
 
-Thanks to zero configuration resolution, you will often type-hint dependencies on routes, controllers, event listeners, and elsewhere without ever manually interacting with the container. For example, you might type-hint the `Illuminate\Http\Request` object on your route definition so that you can easily access the current request. Even though we never have to interact with the container to write this code, it is managing the injection of these dependencies behind the scenes:
+Gracias a la resolución sin configuración, a menudo indicarás el tipo de dependencias en rutas, controladores, escuchadores de eventos y otros lugares sin interactuar nunca manualmente con el contenedor. Por ejemplo, puedes indicar el tipo del objeto `Illuminate\Http\Request` en la definición de tu ruta para acceder fácilmente a la solicitud actual. Aunque nunca tengamos que interactuar con el contenedor para escribir este código, él gestiona la inyección de estas dependencias entre bastidores:
 
 ```php
 use Illuminate\Http\Request;
@@ -95,22 +95,22 @@ Route::get('/', function (Request $request) {
 });
 ```
 
-In many cases, thanks to automatic dependency injection and [facades](/docs/{{version}}/facades), you can build Laravel applications without **ever** manually binding or resolving anything from the container. **So, when would you ever manually interact with the container?** Let's examine two situations.
+En muchos casos, gracias a la inyección de dependencias automática y a las [facades](/docs/{{version}}/facades), puedes construir aplicaciones de Laravel sin **nunca** vincular ni resolver nada manualmente desde el contenedor. **Entonces, ¿cuándo necesitarías interactuar manualmente con el contenedor?** Examinemos dos situaciones.
 
-First, if you write a class that implements an interface and you wish to type-hint that interface on a route or class constructor, you must [tell the container how to resolve that interface](#binding-interfaces-to-implementations). Secondly, if you are [writing a Laravel package](/docs/{{version}}/packages) that you plan to share with other Laravel developers, you may need to bind your package's services into the container.
+Primero, si escribes una clase que implementa una interfaz y deseas indicar el tipo de esa interfaz en una ruta o en el constructor de una clase, debes [indicarle al contenedor cómo resolver esa interfaz](#binding-interfaces-to-implementations). En segundo lugar, si estás [escribiendo un paquete de Laravel](/docs/{{version}}/packages) que planeas compartir con otros desarrolladores de Laravel, es posible que necesites vincular los servicios de tu paquete en el contenedor.
 
 <a name="binding"></a>
-## Binding
+## Vinculación
 
 <a name="binding-basics"></a>
-### Binding Basics
+### Conceptos básicos de vinculación
 
 <a name="simple-bindings"></a>
-#### Simple Bindings
+#### Vinculaciones simples
 
-Almost all of your service container bindings will be registered within [service providers](/docs/{{version}}/providers), so most of these examples will demonstrate using the container in that context.
+Casi todas las vinculaciones de tu contenedor de servicios se registrarán dentro de [proveedores de servicios](/docs/{{version}}/providers), por lo que la mayoría de estos ejemplos mostrarán el uso del contenedor en ese contexto.
 
-Within a service provider, you always have access to the container via the `$this->app` property. We can register a binding using the `bind` method, passing the class or interface name that we wish to register along with a closure that returns an instance of the class:
+Dentro de un proveedor de servicios, siempre tienes acceso al contenedor a través de la propiedad `$this->app`. Podemos registrar una vinculación usando el método `bind`, pasando el nombre de la clase o interfaz que deseas registrar junto con un cierre (closure) que devuelve una instancia de la clase:
 
 ```php
 use App\Services\Transistor;
@@ -122,9 +122,9 @@ $this->app->bind(Transistor::class, function (Application $app) {
 });
 ```
 
-Note that we receive the container itself as an argument to the resolver. We can then use the container to resolve sub-dependencies of the object we are building.
+Ten en cuenta que recibimos el contenedor mismo como argumento del resolver. Luego podemos usar el contenedor para resolver las subdependencias del objeto que estamos construyendo.
 
-As mentioned, you will typically be interacting with the container within service providers; however, if you would like to interact with the container outside of a service provider, you may do so via the `App` [facade](/docs/{{version}}/facades):
+Como se mencionó, normalmente interactuarás con el contenedor dentro de proveedores de servicios; sin embargo, si deseas interactuar con el contenedor fuera de un proveedor de servicios, puedes hacerlo a través de la [facade](/docs/{{version}}/facades) `App`:
 
 ```php
 use App\Services\Transistor;
@@ -136,7 +136,7 @@ App::bind(Transistor::class, function (Application $app) {
 });
 ```
 
-You may use the `bindIf` method to register a container binding only if a binding has not already been registered for the given type:
+Puedes usar el método `bindIf` para registrar una vinculación del contenedor solo si aún no se ha registrado ninguna vinculación para el tipo dado:
 
 ```php
 $this->app->bindIf(Transistor::class, function (Application $app) {
@@ -144,7 +144,7 @@ $this->app->bindIf(Transistor::class, function (Application $app) {
 });
 ```
 
-For convenience, you may omit providing the class or interface name that you wish to register as a separate argument and instead allow Laravel to infer the type from the return type of the closure you provide to the `bind` method:
+Por comodidad, puedes omitir proporcionar el nombre de la clase o interfaz que deseas registrar como argumento separado y, en su lugar, permitir que Laravel infiera el tipo a partir del tipo de retorno del cierre que proporcionas al método `bind`:
 
 ```php
 App::bind(function (Application $app): Transistor {
@@ -153,12 +153,12 @@ App::bind(function (Application $app): Transistor {
 ```
 
 > [!NOTE]
-> There is no need to bind classes into the container if they do not depend on any interfaces. The container does not need to be instructed on how to build these objects, since it can automatically resolve these objects using reflection.
+> No es necesario vincular clases al contenedor si no dependen de ninguna interfaz. El contenedor no necesita instrucciones sobre cómo construir estos objetos, ya que puede resolverlos automáticamente mediante reflexión.
 
 <a name="binding-a-singleton"></a>
-#### Binding A Singleton
+#### Vincular un singleton
 
-The `singleton` method binds a class or interface into the container that should only be resolved one time. Once a singleton binding is resolved, the same object instance will be returned on subsequent calls into the container:
+El método `singleton` vincula en el contenedor una clase o interfaz que solo debe resolverse una vez. Una vez que se resuelve una vinculación de singleton, la misma instancia del objeto se devolverá en llamadas posteriores al contenedor:
 
 ```php
 use App\Services\Transistor;
@@ -170,7 +170,7 @@ $this->app->singleton(Transistor::class, function (Application $app) {
 });
 ```
 
-You may use the `singletonIf` method to register a singleton container binding only if a binding has not already been registered for the given type:
+Puedes usar el método `singletonIf` para registrar una vinculación de singleton en el contenedor solo si aún no se ha registrado ninguna vinculación para el tipo dado:
 
 ```php
 $this->app->singletonIf(Transistor::class, function (Application $app) {
@@ -179,9 +179,9 @@ $this->app->singletonIf(Transistor::class, function (Application $app) {
 ```
 
 <a name="singleton-attribute"></a>
-#### Singleton Attribute
+#### Atributo Singleton
 
-Alternatively, you may mark an interface or class with the `#[Singleton]` attribute to indicate to the container that it should be resolved one time:
+Alternativamente, puedes marcar una interfaz o clase con el atributo `#[Singleton]` para indicar al contenedor que solo debe resolverse una vez:
 
 ```php
 <?php
@@ -198,9 +198,9 @@ class Transistor
 ```
 
 <a name="binding-scoped"></a>
-#### Binding Scoped Singletons
+#### Vinculación de singletons con alcance
 
-The `scoped` method binds a class or interface into the container that should only be resolved one time within a given Laravel request / job lifecycle. While this method is similar to the `singleton` method, instances registered using the `scoped` method will be flushed whenever the Laravel application starts a new "lifecycle", such as when a [Laravel Octane](/docs/{{version}}/octane) worker processes a new request or when a Laravel [queue worker](/docs/{{version}}/queues) processes a new job:
+El método `scoped` vincula en el contenedor una clase o interfaz que solo debe resolverse una vez dentro del ciclo de vida de una solicitud o trabajo determinado de Laravel. Aunque este método es similar al método `singleton`, las instancias registradas con el método `scoped` se vaciarán cada vez que la aplicación de Laravel inicie un nuevo «ciclo de vida», como cuando un trabajador de [Laravel Octane](/docs/{{version}}/octane) procesa una nueva solicitud o cuando un [trabajador de cola](/docs/{{version}}/queues) de Laravel procesa un nuevo trabajo:
 
 ```php
 use App\Services\Transistor;
@@ -212,7 +212,7 @@ $this->app->scoped(Transistor::class, function (Application $app) {
 });
 ```
 
-You may use the `scopedIf` method to register a scoped container binding only if a binding has not already been registered for the given type:
+Puedes usar el método `scopedIf` para registrar una vinculación con alcance en el contenedor solo si aún no se ha registrado ninguna vinculación para el tipo dado:
 
 ```php
 $this->app->scopedIf(Transistor::class, function (Application $app) {
@@ -221,9 +221,9 @@ $this->app->scopedIf(Transistor::class, function (Application $app) {
 ```
 
 <a name="scoped-attribute"></a>
-#### Scoped Attribute
+#### Atributo Scoped
 
-Alternatively, you may mark an interface or class with the `#[Scoped]` attribute to indicate to the container that it should be resolved one time within a given Laravel request / job lifecycle:
+Alternativamente, puedes marcar una interfaz o clase con el atributo `#[Scoped]` para indicar al contenedor que solo debe resolverse una vez dentro del ciclo de vida de una solicitud o trabajo determinado de Laravel:
 
 ```php
 <?php
@@ -240,9 +240,9 @@ class Transistor
 ```
 
 <a name="binding-instances"></a>
-#### Binding Instances
+#### Vinculación de instancias
 
-You may also bind an existing object instance into the container using the `instance` method. The given instance will always be returned on subsequent calls into the container:
+También puedes vincular una instancia de objeto existente en el contenedor usando el método `instance`. La instancia dada se devolverá siempre en llamadas posteriores al contenedor:
 
 ```php
 use App\Services\Transistor;
@@ -254,9 +254,9 @@ $this->app->instance(Transistor::class, $service);
 ```
 
 <a name="binding-interfaces-to-implementations"></a>
-### Binding Interfaces to Implementations
+### Vincular interfaces a implementaciones
 
-A very powerful feature of the service container is its ability to bind an interface to a given implementation. For example, let's assume we have an `EventPusher` interface and a `RedisEventPusher` implementation. Once we have coded our `RedisEventPusher` implementation of this interface, we can register it with the service container like so:
+Una característica muy potente del contenedor de servicios es su capacidad para vincular una interfaz a una implementación dada. Por ejemplo, supongamos que tenemos una interfaz `EventPusher` y una implementación `RedisEventPusher`. Una vez que hayamos codificado nuestra implementación `RedisEventPusher` de esta interfaz, podemos registrarla en el contenedor de servicios así:
 
 ```php
 use App\Contracts\EventPusher;
@@ -265,7 +265,7 @@ use App\Services\RedisEventPusher;
 $this->app->bind(EventPusher::class, RedisEventPusher::class);
 ```
 
-This statement tells the container that it should inject the `RedisEventPusher` when a class needs an implementation of `EventPusher`. Now we can type-hint the `EventPusher` interface in the constructor of a class that is resolved by the container. Remember, controllers, event listeners, middleware, and various other types of classes within Laravel applications are always resolved using the container:
+Esta instrucción le indica al contenedor que debe inyectar `RedisEventPusher` cuando una clase necesite una implementación de `EventPusher`. Ahora podemos indicar el tipo de la interfaz `EventPusher` en el constructor de una clase que es resuelta por el contenedor. Recuerda: los controladores, los escuchadores de eventos, el middleware y varios otros tipos de clases dentro de las aplicaciones de Laravel siempre se resuelven usando el contenedor:
 
 ```php
 use App\Contracts\EventPusher;
@@ -279,11 +279,11 @@ public function __construct(
 ```
 
 <a name="bind-attribute"></a>
-#### Bind Attribute
+#### Atributo Bind
 
-Laravel also provides a `Bind` attribute for added convenience. You can apply this attribute to any interface to tell Laravel which implementation should be automatically injected whenever that interface is requested. When using the `Bind` attribute, there is no need to perform any additional service registration in your application's service providers.
+Laravel también proporciona un atributo `Bind` por mayor comodidad. Puedes aplicar este atributo a cualquier interfaz para indicar a Laravel qué implementación debe inyectarse automáticamente cada vez que se solicite esa interfaz. Al usar el atributo `Bind`, no es necesario realizar ningún registro adicional de servicios en los proveedores de servicios de tu aplicación.
 
-In addition, multiple `Bind` attributes may be placed on an interface in order to configure a different implementation that should be injected for a given set of environments:
+Además, se pueden colocar varios atributos `Bind` en una interfaz para configurar una implementación diferente que debe inyectarse para un conjunto determinado de entornos:
 
 ```php
 <?php
@@ -302,7 +302,7 @@ interface EventPusher
 }
 ```
 
-Furthermore, [Singleton](#singleton-attribute) and [Scoped](#scoped-attribute) attributes may be applied to indicate if the container bindings should be resolved once or once per request / job lifecycle:
+Además, se pueden aplicar los atributos [Singleton](#singleton-attribute) y [Scoped](#scoped-attribute) para indicar si las vinculaciones del contenedor deben resolverse una vez o una vez por ciclo de vida de solicitud o trabajo:
 
 ```php
 use App\Services\RedisEventPusher;
@@ -317,7 +317,7 @@ interface EventPusher
 }
 ```
 
-For bindings that depend on an arbitrary condition, you may use the `BindWhen` attribute. The closure may receive the container and should return `true` when the binding should be applied. `Bind` and `BindWhen` attributes are evaluated in the order they are declared:
+Para las vinculaciones que dependen de una condición arbitraria, puedes usar el atributo `BindWhen`. El cierre puede recibir el contenedor y debe devolver `true` cuando la vinculación debe aplicarse. Los atributos `Bind` y `BindWhen` se evalúan en el orden en que se declaran:
 
 ```php
 use App\Services\BetaEventPusher;
@@ -332,12 +332,12 @@ interface EventPusher
 ```
 
 > [!NOTE]
-> The `BindWhen` attribute requires PHP 8.5 or greater.
+> El atributo `BindWhen` requiere PHP 8.5 o superior.
 
 <a name="contextual-binding"></a>
-### Contextual Binding
+### Vinculación contextual
 
-Sometimes you may have two classes that utilize the same interface, but you wish to inject different implementations into each class. For example, two controllers may depend on different implementations of the `Illuminate\Contracts\Filesystem\Filesystem` [contract](/docs/{{version}}/contracts). Laravel provides a simple, fluent interface for defining this behavior:
+A veces puedes tener dos clases que utilizan la misma interfaz, pero deseas inyectar implementaciones diferentes en cada clase. Por ejemplo, dos controladores pueden depender de implementaciones diferentes del [contrato](/docs/{{version}}/contracts) `Illuminate\Contracts\Filesystem\Filesystem`. Laravel proporciona una interfaz sencilla y fluida para definir este comportamiento:
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -360,11 +360,11 @@ $this->app->when([VideoController::class, UploadController::class])
 ```
 
 <a name="contextual-attributes"></a>
-### Contextual Attributes
+### Atributos contextuales
 
-Since contextual binding is often used to inject implementations of drivers or configuration values, Laravel offers a variety of contextual binding attributes that allow to inject these types of values without manually defining the contextual bindings in your service providers.
+Dado que la vinculación contextual se utiliza a menudo para inyectar implementaciones de drivers o valores de configuración, Laravel ofrece una variedad de atributos de vinculación contextual que permiten inyectar estos tipos de valores sin definir manualmente las vinculaciones contextuales en tus proveedores de servicios.
 
-For example, the `Storage` attribute may be used to inject a specific [storage disk](/docs/{{version}}/filesystem):
+Por ejemplo, el atributo `Storage` puede usarse para inyectar un [disco de almacenamiento](/docs/{{version}}/filesystem) específico:
 
 ```php
 <?php
@@ -384,7 +384,7 @@ class PhotoController extends Controller
 }
 ```
 
-In addition to the `Storage` attribute, Laravel offers `Auth`, `Cache`, `Config`, `Context`, `DB`, `Give`, `Log`, `RequestAttribute`, `RouteParameter`, and [Tag](#tagging) attributes:
+Además del atributo `Storage`, Laravel ofrece los atributos `Auth`, `Cache`, `Config`, `Context`, `DB`, `Give`, `Log`, `RequestAttribute`, `RouteParameter` y [Tag](#tagging):
 
 ```php
 <?php
@@ -430,11 +430,11 @@ class PhotoController extends Controller
 }
 ```
 
-The `RouteParameter` attribute will resolve the route parameter matching the variable name. If needed, you may specify the route parameter name explicitly: `#[RouteParameter('photo')]`.
+El atributo `RouteParameter` resolverá el parámetro de ruta que coincide con el nombre de la variable. Si es necesario, puedes especificar explícitamente el nombre del parámetro de ruta: `#[RouteParameter('photo')]`.
 
-The `RequestAttribute` attribute will resolve the value stored under the given key in the current request's [attribute bag](https://symfony.com/doc/current/components/http_foundation.html#accessing-request-data): `#[RequestAttribute('organization')]`.
+El atributo `RequestAttribute` resolverá el valor almacenado bajo la clave dada en la [bolsa de atributos](https://symfony.com/doc/current/components/http_foundation.html#accessing-request-data) de la solicitud actual: `#[RequestAttribute('organization')]`.
 
-In addition, Laravel provides a `CurrentUser` attribute for injecting the currently authenticated user into a given route or class:
+Además, Laravel proporciona un atributo `CurrentUser` para inyectar el usuario actualmente autenticado en una ruta o clase determinada:
 
 ```php
 use App\Models\User;
@@ -446,9 +446,9 @@ Route::get('/user', function (#[CurrentUser] User $user) {
 ```
 
 <a name="defining-custom-attributes"></a>
-#### Defining Custom Attributes
+#### Definir atributos personalizados
 
-You can create your own contextual attributes by implementing the `Illuminate\Contracts\Container\ContextualAttribute` contract. The container will call your attribute's `resolve` method, which should resolve the value that should be injected into the class utilizing the attribute. In the example below, we will re-implement Laravel's built-in `Config` attribute:
+Puedes crear tus propios atributos contextuales implementando el contrato `Illuminate\Contracts\Container\ContextualAttribute`. El contenedor llamará al método `resolve` de tu atributo, que debe resolver el valor que se inyectará en la clase que utiliza el atributo. En el ejemplo siguiente, reimplementaremos el atributo `Config` integrado de Laravel:
 
 ```php
 <?php
@@ -486,9 +486,9 @@ class Config implements ContextualAttribute
 ```
 
 <a name="binding-primitives"></a>
-### Binding Primitives
+### Vinculación de valores primitivos
 
-Sometimes you may have a class that receives some injected classes, but also needs an injected primitive value such as an integer. You may easily use contextual binding to inject any value your class may need:
+A veces puedes tener una clase que recibe algunas clases inyectadas, pero también necesita un valor primitivo inyectado, como un entero. Puedes usar fácilmente la vinculación contextual para inyectar cualquier valor que tu clase pueda necesitar:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -498,7 +498,7 @@ $this->app->when(UserController::class)
     ->give($value);
 ```
 
-Sometimes a class may depend on an array of [tagged](#tagging) instances. Using the `giveTagged` method, you may easily inject all of the container bindings with that tag:
+A veces una clase puede depender de un arreglo de instancias [etiquetadas](#tagging). Usando el método `giveTagged`, puedes inyectar fácilmente todas las vinculaciones del contenedor con esa etiqueta:
 
 ```php
 $this->app->when(ReportAggregator::class)
@@ -506,7 +506,7 @@ $this->app->when(ReportAggregator::class)
     ->giveTagged('reports');
 ```
 
-If you need to inject a value from one of your application's configuration files, you may use the `giveConfig` method:
+Si necesitas inyectar un valor de uno de los archivos de configuración de tu aplicación, puedes usar el método `giveConfig`:
 
 ```php
 $this->app->when(ReportAggregator::class)
@@ -515,9 +515,9 @@ $this->app->when(ReportAggregator::class)
 ```
 
 <a name="binding-typed-variadics"></a>
-### Binding Typed Variadics
+### Vinculación de argumentos variádicos tipados
 
-Occasionally, you may have a class that receives an array of typed objects using a variadic constructor argument:
+Ocasionalmente, puedes tener una clase que recibe un arreglo de objetos tipados usando un argumento variádico del constructor:
 
 ```php
 <?php
@@ -546,7 +546,7 @@ class Firewall
 }
 ```
 
-Using contextual binding, you may resolve this dependency by providing the `give` method with a closure that returns an array of resolved `Filter` instances:
+Usando la vinculación contextual, puedes resolver esta dependencia proporcionando al método `give` un cierre que devuelva un arreglo de instancias `Filter` resueltas:
 
 ```php
 $this->app->when(Firewall::class)
@@ -560,7 +560,7 @@ $this->app->when(Firewall::class)
     });
 ```
 
-For convenience, you may also just provide an array of class names to be resolved by the container whenever `Firewall` needs `Filter` instances:
+Por comodidad, también puedes proporcionar simplemente un arreglo de nombres de clases que el contenedor resolverá cada vez que `Firewall` necesite instancias `Filter`:
 
 ```php
 $this->app->when(Firewall::class)
@@ -573,9 +573,9 @@ $this->app->when(Firewall::class)
 ```
 
 <a name="variadic-tag-dependencies"></a>
-#### Variadic Tag Dependencies
+#### Dependencias de etiqueta variádica
 
-Sometimes a class may have a variadic dependency that is type-hinted as a given class (`Report ...$reports`). Using the `needs` and `giveTagged` methods, you may easily inject all of the container bindings with that [tag](#tagging) for the given dependency:
+A veces una clase puede tener una dependencia variádica indicada con un tipo de clase determinada (`Report ...$reports`). Usando los métodos `needs` y `giveTagged`, puedes inyectar fácilmente todas las vinculaciones del contenedor con esa [etiqueta](#tagging) para la dependencia dada:
 
 ```php
 $this->app->when(ReportAggregator::class)
@@ -584,9 +584,9 @@ $this->app->when(ReportAggregator::class)
 ```
 
 <a name="tagging"></a>
-### Tagging
+### Etiquetado
 
-Occasionally, you may need to resolve all of a certain "category" of binding. For example, perhaps you are building a report analyzer that receives an array of many different `Report` interface implementations. After registering the `Report` implementations, you can assign them a tag using the `tag` method:
+Ocasionalmente, es posible que necesites resolver todas las vinculaciones de una determinada «categoría». Por ejemplo, quizás estés construyendo un analizador de informes que recibe un arreglo de muchas implementaciones diferentes de la interfaz `Report`. Después de registrar las implementaciones de `Report`, puedes asignarles una etiqueta usando el método `tag`:
 
 ```php
 $this->app->bind(CpuReport::class, function () {
@@ -600,7 +600,7 @@ $this->app->bind(MemoryReport::class, function () {
 $this->app->tag([CpuReport::class, MemoryReport::class], 'reports');
 ```
 
-Once the services have been tagged, you may easily resolve them all via the container's `tagged` method:
+Una vez que los servicios han sido etiquetados, puedes resolverlos todos fácilmente mediante el método `tagged` del contenedor:
 
 ```php
 $this->app->bind(ReportAnalyzer::class, function (Application $app) {
@@ -609,9 +609,9 @@ $this->app->bind(ReportAnalyzer::class, function (Application $app) {
 ```
 
 <a name="extending-bindings"></a>
-### Extending Bindings
+### Extender vinculaciones
 
-The `extend` method allows the modification of resolved services. For example, when a service is resolved, you may run additional code to decorate or configure the service. The `extend` method accepts two arguments, the service class you're extending and a closure that should return the modified service. The closure receives the service being resolved and the container instance:
+El método `extend` permite modificar los servicios resueltos. Por ejemplo, cuando se resuelve un servicio, puedes ejecutar código adicional para decorar o configurar el servicio. El método `extend` acepta dos argumentos: la clase del servicio que estás extendiendo y un cierre que debe devolver el servicio modificado. El cierre recibe el servicio que se está resolviendo y la instancia del contenedor:
 
 ```php
 $this->app->extend(Service::class, function (Service $service, Application $app) {
@@ -620,12 +620,12 @@ $this->app->extend(Service::class, function (Service $service, Application $app)
 ```
 
 <a name="resolving"></a>
-## Resolving
+## Resolución
 
 <a name="the-make-method"></a>
-### The `make` Method
+### El método `make`
 
-You may use the `make` method to resolve a class instance from the container. The `make` method accepts the name of the class or interface you wish to resolve:
+Puedes usar el método `make` para resolver una instancia de clase desde el contenedor. El método `make` acepta el nombre de la clase o interfaz que deseas resolver:
 
 ```php
 use App\Services\Transistor;
@@ -633,7 +633,7 @@ use App\Services\Transistor;
 $transistor = $this->app->make(Transistor::class);
 ```
 
-If some of your class's dependencies are not resolvable via the container, you may inject them by passing them as an associative array into the `makeWith` method. For example, we may manually pass the `$id` constructor argument required by the `Transistor` service:
+Si algunas de las dependencias de tu clase no se pueden resolver mediante el contenedor, puedes inyectarlas pasando un arreglo asociativo al método `makeWith`. Por ejemplo, podemos pasar manualmente el argumento del constructor `$id` requerido por el servicio `Transistor`:
 
 ```php
 use App\Services\Transistor;
@@ -641,7 +641,7 @@ use App\Services\Transistor;
 $transistor = $this->app->makeWith(Transistor::class, ['id' => 1]);
 ```
 
-The `bound` method may be used to determine if a class or interface has been explicitly bound in the container:
+El método `bound` puede usarse para determinar si una clase o interfaz ha sido vinculada explícitamente en el contenedor:
 
 ```php
 if ($this->app->bound(Transistor::class)) {
@@ -649,7 +649,7 @@ if ($this->app->bound(Transistor::class)) {
 }
 ```
 
-If you are outside of a service provider in a location of your code that does not have access to the `$app` variable, you may use the `App` [facade](/docs/{{version}}/facades) or the `app` [helper](/docs/{{version}}/helpers#method-app) to resolve a class instance from the container:
+Si estás fuera de un proveedor de servicios, en una ubicación de tu código que no tiene acceso a la variable `$app`, puedes usar la [facade](/docs/{{version}}/facades) `App` o el [helper](/docs/{{version}}/helpers#method-app) `app` para resolver una instancia de clase desde el contenedor:
 
 ```php
 use App\Services\Transistor;
@@ -660,7 +660,7 @@ $transistor = App::make(Transistor::class);
 $transistor = app(Transistor::class);
 ```
 
-If you would like to have the Laravel container instance itself injected into a class that is being resolved by the container, you may type-hint the `Illuminate\Container\Container` class on your class's constructor:
+Si deseas que la instancia misma del contenedor de Laravel se inyecte en una clase que está siendo resuelta por el contenedor, puedes indicar el tipo de la clase `Illuminate\Container\Container` en el constructor de tu clase:
 
 ```php
 use Illuminate\Container\Container;
@@ -674,11 +674,11 @@ public function __construct(
 ```
 
 <a name="automatic-injection"></a>
-### Automatic Injection
+### Inyección automática
 
-Alternatively, and importantly, you may type-hint the dependency in the constructor of a class that is resolved by the container, including [controllers](/docs/{{version}}/controllers), [event listeners](/docs/{{version}}/events), [middleware](/docs/{{version}}/middleware), and more. Additionally, you may type-hint dependencies in the `handle` method of [queued jobs](/docs/{{version}}/queues). In practice, this is how most of your objects should be resolved by the container.
+Alternativamente, y lo que es importante, puedes indicar el tipo de la dependencia en el constructor de una clase que es resuelta por el contenedor, incluidos [controladores](/docs/{{version}}/controllers), [escuchadores de eventos](/docs/{{version}}/events), [middleware](/docs/{{version}}/middleware) y más. Además, puedes indicar el tipo de dependencias en el método `handle` de [trabajos en cola](/docs/{{version}}/queues). En la práctica, así es como la mayoría de tus objetos deben ser resueltos por el contenedor.
 
-For example, you may type-hint a service defined by your application in a controller's constructor. The service will automatically be resolved and injected into the class:
+Por ejemplo, puedes indicar el tipo de un servicio definido por tu aplicación en el constructor de un controlador. El servicio se resolverá e inyectará automáticamente en la clase:
 
 ```php
 <?php
@@ -707,9 +707,9 @@ class PodcastController extends Controller
 ```
 
 <a name="method-invocation-and-injection"></a>
-## Method Invocation and Injection
+## Invocación e inyección de métodos
 
-Sometimes you may wish to invoke a method on an object instance while allowing the container to automatically inject that method's dependencies. For example, given the following class:
+A veces es posible que desees invocar un método en una instancia de objeto permitiendo que el contenedor inyecte automáticamente las dependencias de ese método. Por ejemplo, dada la siguiente clase:
 
 ```php
 <?php
@@ -732,7 +732,7 @@ class PodcastStats
 }
 ```
 
-You may invoke the `generate` method via the container like so:
+Puedes invocar el método `generate` a través del contenedor así:
 
 ```php
 use App\PodcastStats;
@@ -741,7 +741,7 @@ use Illuminate\Support\Facades\App;
 $stats = App::call([new PodcastStats, 'generate']);
 ```
 
-The `call` method accepts any PHP callable. The container's `call` method may even be used to invoke a closure while automatically injecting its dependencies:
+El método `call` acepta cualquier callable de PHP. El método `call` del contenedor incluso puede usarse para invocar un cierre inyectando automáticamente sus dependencias:
 
 ```php
 use App\Services\AppleMusic;
@@ -753,9 +753,9 @@ $result = App::call(function (AppleMusic $apple) {
 ```
 
 <a name="container-events"></a>
-## Container Events
+## Eventos del contenedor
 
-The service container fires an event each time it resolves an object. You may listen to this event using the `resolving` method:
+El contenedor de servicios dispara un evento cada vez que resuelve un objeto. Puedes escuchar este evento usando el método `resolving`:
 
 ```php
 use App\Services\Transistor;
@@ -770,12 +770,12 @@ $this->app->resolving(function (mixed $object, Application $app) {
 });
 ```
 
-As you can see, the object being resolved will be passed to the callback, allowing you to set any additional properties on the object before it is given to its consumer.
+Como puedes ver, el objeto que se está resolviendo se pasará al callback, lo que te permite establecer cualquier propiedad adicional en el objeto antes de entregarlo a su consumidor.
 
 <a name="rebinding"></a>
-### Rebinding
+### Revinculación
 
-The `rebinding` method allows you to listen for when a service is re-bound to the container, meaning it is registered again or overridden after its initial binding. This can be useful when you need to update dependencies or modify behavior each time a specific binding is updated:
+El método `rebinding` te permite escuchar cuándo un servicio se vuelve a vincular al contenedor, es decir, cuándo se registra de nuevo o se sobrescribe después de su vinculación inicial. Esto puede ser útil cuando necesitas actualizar dependencias o modificar el comportamiento cada vez que se actualiza una vinculación específica:
 
 ```php
 use App\Contracts\PodcastPublisher;
@@ -799,7 +799,7 @@ $this->app->bind(PodcastPublisher::class, TransistorPublisher::class);
 <a name="psr-11"></a>
 ## PSR-11
 
-Laravel's service container implements the [PSR-11](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-11-container.md) interface. Therefore, you may type-hint the PSR-11 container interface to obtain an instance of the Laravel container:
+El contenedor de servicios de Laravel implementa la interfaz [PSR-11](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-11-container.md). Por lo tanto, puedes indicar el tipo de la interfaz de contenedor PSR-11 para obtener una instancia del contenedor de Laravel:
 
 ```php
 use App\Services\Transistor;
@@ -812,4 +812,4 @@ Route::get('/', function (ContainerInterface $container) {
 });
 ```
 
-An exception is thrown if the given identifier can't be resolved. The exception will be an instance of `Psr\Container\NotFoundExceptionInterface` if the identifier was never bound. If the identifier was bound but was unable to be resolved, an instance of `Psr\Container\ContainerExceptionInterface` will be thrown.
+Se lanza una excepción si el identificador dado no se puede resolver. La excepción será una instancia de `Psr\Container\NotFoundExceptionInterface` si el identificador nunca fue vinculado. Si el identificador fue vinculado pero no se pudo resolver, se lanzará una instancia de `Psr\Container\ContainerExceptionInterface`.

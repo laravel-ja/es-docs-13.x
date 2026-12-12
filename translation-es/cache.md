@@ -1,52 +1,52 @@
-# Cache
+# Caché
 
-- [Introduction](#introduction)
-- [Configuration](#configuration)
-    - [Driver Prerequisites](#driver-prerequisites)
-- [Cache Usage](#cache-usage)
-    - [Obtaining a Cache Instance](#obtaining-a-cache-instance)
-    - [Retrieving Items From the Cache](#retrieving-items-from-the-cache)
-    - [Storing Items in the Cache](#storing-items-in-the-cache)
-    - [Extending Item Lifetime](#extending-item-lifetime)
-    - [Removing Items From the Cache](#removing-items-from-the-cache)
-    - [Cache Memoization](#cache-memoization)
-    - [The Cache Helper](#the-cache-helper)
-- [Cache Tags](#cache-tags)
-    - [Storing Tagged Cache Items](#storing-tagged-cache-items)
-    - [Accessing Tagged Cache Items](#accessing-tagged-cache-items)
-    - [Removing Tagged Cache Items](#removing-tagged-cache-items)
-- [Atomic Locks](#atomic-locks)
-    - [Managing Locks](#managing-locks)
-    - [Managing Locks Across Processes](#managing-locks-across-processes)
-    - [Refreshing Locks](#refreshing-locks)
-    - [Concurrency Limiting](#concurrency-limiting)
-- [Cache Failover](#cache-failover)
-- [Adding Custom Cache Drivers](#adding-custom-cache-drivers)
-    - [Writing the Driver](#writing-the-driver)
-    - [Registering the Driver](#registering-the-driver)
-- [Events](#events)
+- [Introducción](#introduction)
+- [Configuración](#configuration)
+    - [Requisitos previos de los controladores](#driver-prerequisites)
+- [Uso de la caché](#cache-usage)
+    - [Obtener una instancia de caché](#obtaining-a-cache-instance)
+    - [Recuperar elementos de la caché](#retrieving-items-from-the-cache)
+    - [Almacenar elementos en la caché](#storing-items-in-the-cache)
+    - [Ampliar el tiempo de vida de un elemento](#extending-item-lifetime)
+    - [Eliminar elementos de la caché](#removing-items-from-the-cache)
+    - [Memoización de la caché](#cache-memoization)
+    - [El auxiliar de caché](#the-cache-helper)
+- [Etiquetas de caché](#cache-tags)
+    - [Almacenar elementos de caché etiquetados](#storing-tagged-cache-items)
+    - [Acceder a elementos de caché etiquetados](#accessing-tagged-cache-items)
+    - [Eliminar elementos de caché etiquetados](#removing-tagged-cache-items)
+- [Bloqueos atómicos](#atomic-locks)
+    - [Administrar bloqueos](#managing-locks)
+    - [Administrar bloqueos entre procesos](#managing-locks-across-processes)
+    - [Actualizar bloqueos](#refreshing-locks)
+    - [Limitación de la concurrencia](#concurrency-limiting)
+- [Conmutación por error de la caché](#cache-failover)
+- [Agregar controladores de caché personalizados](#adding-custom-cache-drivers)
+    - [Escribir el controlador](#writing-the-driver)
+    - [Registrar el controlador](#registering-the-driver)
+- [Eventos](#events)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Some of the data retrieval or processing tasks performed by your application could be CPU intensive or take several seconds to complete. When this is the case, it is common to cache the retrieved data for a time so it can be retrieved quickly on subsequent requests for the same data. The cached data is usually stored in a very fast data store such as [Memcached](https://memcached.org) or [Redis](https://redis.io).
+Algunas de las tareas de recuperación o procesamiento de datos que realiza su aplicación pueden requerir mucho uso de CPU o tardar varios segundos en completarse. Cuando esto ocurre, es habitual almacenar en caché los datos recuperados durante un tiempo para poder recuperarlos rápidamente en solicitudes posteriores de los mismos datos. Los datos almacenados en caché suelen guardarse en un almacén de datos muy rápido, como [Memcached](https://memcached.org) o [Redis](https://redis.io).
 
-Thankfully, Laravel provides an expressive, unified API for various cache backends, allowing you to take advantage of their blazing fast data retrieval and speed up your web application.
+Afortunadamente, Laravel proporciona una API expresiva y unificada para diversos backends de caché, lo que le permite aprovechar su recuperación de datos rapidísima y acelerar su aplicación web.
 
 <a name="configuration"></a>
-## Configuration
+## Configuración
 
-Your application's cache configuration file is located at `config/cache.php`. In this file, you may specify which cache store you would like to be used by default throughout your application. Laravel supports popular caching backends like [Memcached](https://memcached.org), [Redis](https://redis.io), [DynamoDB](https://aws.amazon.com/dynamodb), relational databases, and filesystem disks out of the box. In addition, a file based cache driver is available, while `array` and `null` cache drivers provide convenient cache backends for your automated tests.
+El archivo de configuración de caché de su aplicación se encuentra en `config/cache.php`. En este archivo puede especificar qué almacén de caché desea utilizar de forma predeterminada en toda su aplicación. Laravel admite de forma predeterminada backends de caché populares como [Memcached](https://memcached.org), [Redis](https://redis.io), [DynamoDB](https://aws.amazon.com/dynamodb), bases de datos relacionales y discos del sistema de archivos. Además, hay disponible un controlador de caché basado en archivos, mientras que los controladores de caché `array` y `null` proporcionan backends de caché cómodos para sus pruebas automatizadas.
 
-The cache configuration file also contains a variety of other options that you may review. By default, Laravel is configured to use the `database` cache driver, which stores the serialized, cached objects in your application's database.
+El archivo de configuración de caché también contiene diversas opciones adicionales que puede revisar. De forma predeterminada, Laravel está configurado para utilizar el controlador de caché `database`, que almacena los objetos en caché serializados en la base de datos de su aplicación.
 
 <a name="driver-prerequisites"></a>
-### Driver Prerequisites
+### Requisitos previos de los controladores
 
 <a name="prerequisites-database"></a>
-#### Database
+#### Base de datos
 
-When using the `database` cache driver, you will need a database table to contain the cache data. Typically, this is included in Laravel's default `0001_01_01_000001_create_cache_table.php` [database migration](/docs/{{version}}/migrations); however, if your application does not contain this migration, you may use the `make:cache-table` Artisan command to create it:
+Cuando utilice el controlador de caché `database`, necesitará una tabla de base de datos para contener los datos de la caché. Por lo general, esta se incluye en la [migración de base de datos](/docs/{{version}}/migrations) predeterminada `0001_01_01_000001_create_cache_table.php` de Laravel; sin embargo, si su aplicación no contiene esta migración, puede utilizar el comando Artisan `make:cache-table` para crearla:
 
 ```shell
 php artisan make:cache-table
@@ -57,7 +57,7 @@ php artisan migrate
 <a name="memcached"></a>
 #### Memcached
 
-Using the Memcached driver requires the [Memcached PECL package](https://pecl.php.net/package/memcached) to be installed. You may list all of your Memcached servers in the `config/cache.php` configuration file. This file already contains a `memcached.servers` entry to get you started:
+Utilizar el controlador de Memcached requiere que esté instalado el [paquete PECL de Memcached](https://pecl.php.net/package/memcached). Puede enumerar todos sus servidores de Memcached en el archivo de configuración `config/cache.php`. Este archivo ya contiene una entrada `memcached.servers` para ayudarle a empezar:
 
 ```php
 'memcached' => [
@@ -73,7 +73,7 @@ Using the Memcached driver requires the [Memcached PECL package](https://pecl.ph
 ],
 ```
 
-If needed, you may set the `host` option to a UNIX socket path. If you do this, the `port` option should be set to `0`:
+Si es necesario, puede establecer la opción `host` en una ruta de socket UNIX. Si hace esto, la opción `port` debe establecerse en `0`:
 
 ```php
 'memcached' => [
@@ -92,14 +92,14 @@ If needed, you may set the `host` option to a UNIX socket path. If you do this, 
 <a name="redis"></a>
 #### Redis
 
-Before using a Redis cache with Laravel, you will need to either install the PhpRedis PHP extension via PECL or install the `predis/predis` package via Composer. [Laravel Sail](/docs/{{version}}/sail) already includes this extension. In addition, official Laravel application platforms such as [Laravel Cloud](https://cloud.laravel.com) and [Laravel Forge](https://forge.laravel.com) have the PhpRedis extension installed by default.
+Antes de utilizar una caché de Redis con Laravel, debe instalar la extensión de PHP PhpRedis mediante PECL o instalar el paquete `predis/predis` mediante Composer. [Laravel Sail](/docs/{{version}}/sail) ya incluye esta extensión. Además, las plataformas oficiales de aplicaciones de Laravel, como [Laravel Cloud](https://cloud.laravel.com) y [Laravel Forge](https://forge.laravel.com), tienen la extensión PhpRedis instalada de forma predeterminada.
 
-For more information on configuring Redis, consult its [Laravel documentation page](/docs/{{version}}/redis#configuration).
+Para obtener más información sobre la configuración de Redis, consulte su [página de documentación de Laravel](/docs/{{version}}/redis#configuration).
 
 <a name="storage"></a>
-#### Storage
+#### Almacenamiento
 
-The `storage` cache driver allows you to store cached values on any of your application's configured [filesystem disks](/docs/{{version}}/filesystem). This can be useful when you want to use an existing disk, such as an S3 disk, as a key / value cache store:
+El controlador de caché `storage` le permite almacenar valores en caché en cualquiera de los [discos del sistema de archivos](/docs/{{version}}/filesystem) configurados en su aplicación. Esto puede ser útil cuando desea utilizar un disco existente, como un disco S3, como almacén de caché de clave / valor:
 
 ```php
 'storage' => [
@@ -112,19 +112,19 @@ The `storage` cache driver allows you to store cached values on any of your appl
 <a name="dynamodb"></a>
 #### DynamoDB
 
-Before using the [DynamoDB](https://aws.amazon.com/dynamodb) cache driver, you must create a DynamoDB table to store all of the cached data. Typically, this table should be named `cache`. However, you should name the table based on the value of the `stores.dynamodb.table` configuration value within the `cache` configuration file. The table name may also be set via the `DYNAMODB_CACHE_TABLE` environment variable.
+Antes de utilizar el controlador de caché [DynamoDB](https://aws.amazon.com/dynamodb), debe crear una tabla de DynamoDB para almacenar todos los datos en caché. Por lo general, esta tabla debería llamarse `cache`. Sin embargo, debe nombrar la tabla según el valor de configuración `stores.dynamodb.table` dentro del archivo de configuración `cache`. El nombre de la tabla también puede establecerse mediante la variable de entorno `DYNAMODB_CACHE_TABLE`.
 
-This table should also have a string partition key with a name that corresponds to the value of the `stores.dynamodb.attributes.key` configuration item within your application's `cache` configuration file. By default, the partition key should be named `key`.
+Esta tabla también debe tener una clave de partición de tipo cadena con un nombre que corresponda al valor del elemento de configuración `stores.dynamodb.attributes.key` dentro del archivo de configuración `cache` de su aplicación. De forma predeterminada, la clave de partición debe llamarse `key`.
 
-Typically, DynamoDB will not proactively remove expired items from a table. Therefore, you should [enable Time to Live (TTL)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html) on the table. When configuring the table's TTL settings, you should set the TTL attribute name to `expires_at`.
+Por lo general, DynamoDB no eliminará de forma proactiva los elementos caducados de una tabla. Por lo tanto, debe [habilitar el tiempo de vida (TTL)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html) en la tabla. Al configurar los ajustes de TTL de la tabla, debe establecer el nombre del atributo de TTL en `expires_at`.
 
-Next, install the AWS SDK so that your Laravel application can communicate with DynamoDB:
+A continuación, instale el AWS SDK para que su aplicación de Laravel pueda comunicarse con DynamoDB:
 
 ```shell
 composer require aws/aws-sdk-php
 ```
 
-In addition, you should ensure that values are provided for the DynamoDB cache store configuration options. Typically these options, such as `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, should be defined in your application's `.env` configuration file:
+Además, debe asegurarse de que se proporcionen valores para las opciones de configuración del almacén de caché de DynamoDB. Por lo general, estas opciones, como `AWS_ACCESS_KEY_ID` y `AWS_SECRET_ACCESS_KEY`, deben definirse en el archivo de configuración `.env` de su aplicación:
 
 ```php
 'dynamodb' => [
@@ -140,17 +140,17 @@ In addition, you should ensure that values are provided for the DynamoDB cache s
 <a name="mongodb"></a>
 #### MongoDB
 
-If you are using MongoDB, a `mongodb` cache driver is provided by the official `mongodb/laravel-mongodb` package and can be configured using a `mongodb` database connection. MongoDB supports TTL indexes, which can be used to automatically clear expired cache items.
+Si utiliza MongoDB, el paquete oficial `mongodb/laravel-mongodb` proporciona un controlador de caché `mongodb`, que puede configurarse mediante una conexión de base de datos `mongodb`. MongoDB admite índices TTL, que pueden utilizarse para borrar automáticamente los elementos de caché caducados.
 
-For more information on configuring MongoDB, please refer to the MongoDB [Cache and Locks documentation](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/cache/).
+Para obtener más información sobre la configuración de MongoDB, consulte la [documentación de Caché y bloqueos](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/cache/) de MongoDB.
 
 <a name="cache-usage"></a>
-## Cache Usage
+## Uso de la caché
 
 <a name="obtaining-a-cache-instance"></a>
-### Obtaining a Cache Instance
+### Obtener una instancia de caché
 
-To obtain a cache store instance, you may use the `Cache` facade, which is what we will use throughout this documentation. The `Cache` facade provides convenient, terse access to the underlying implementations of the Laravel cache contracts:
+Para obtener una instancia de almacén de caché, puede utilizar la fachada `Cache`, que es la que utilizaremos en toda esta documentación. La fachada `Cache` proporciona acceso cómodo y conciso a las implementaciones subyacentes de los contratos de caché de Laravel:
 
 ```php
 <?php
@@ -176,9 +176,9 @@ class UserController extends Controller
 ```
 
 <a name="accessing-multiple-cache-stores"></a>
-#### Accessing Multiple Cache Stores
+#### Acceder a varios almacenes de caché
 
-Using the `Cache` facade, you may access various cache stores via the `store` method. The key passed to the `store` method should correspond to one of the stores listed in the `stores` configuration array in your `cache` configuration file:
+Utilizando la fachada `Cache`, puede acceder a diversos almacenes de caché mediante el método `store`. La clave pasada al método `store` debe corresponder a uno de los almacenes enumerados en el arreglo de configuración `stores` de su archivo de configuración `cache`:
 
 ```php
 $value = Cache::store('file')->get('foo');
@@ -187,9 +187,9 @@ Cache::store('redis')->put('bar', 'baz', 600); // 10 Minutes
 ```
 
 <a name="retrieving-items-from-the-cache"></a>
-### Retrieving Items From the Cache
+### Recuperar elementos de la caché
 
-The `Cache` facade's `get` method is used to retrieve items from the cache. If the item does not exist in the cache, `null` will be returned. If you wish, you may pass a second argument to the `get` method specifying the default value you wish to be returned if the item doesn't exist:
+El método `get` de la fachada `Cache` se utiliza para recuperar elementos de la caché. Si el elemento no existe en la caché, se devolverá `null`. Si lo desea, puede pasar un segundo argumento al método `get` que especifique el valor predeterminado que desea que se devuelva si el elemento no existe:
 
 ```php
 $value = Cache::get('key');
@@ -197,7 +197,7 @@ $value = Cache::get('key');
 $value = Cache::get('key', 'default');
 ```
 
-You may even pass a closure as the default value. The result of the closure will be returned if the specified item does not exist in the cache. Passing a closure allows you to defer the retrieval of default values from a database or other external service:
+Incluso puede pasar una clausura como valor predeterminado. El resultado de la clausura se devolverá si el elemento especificado no existe en la caché. Pasar una clausura le permite diferir la recuperación de valores predeterminados desde una base de datos u otro servicio externo:
 
 ```php
 $value = Cache::get('key', function () {
@@ -206,9 +206,9 @@ $value = Cache::get('key', function () {
 ```
 
 <a name="determining-item-existence"></a>
-#### Determining Item Existence
+#### Determinar si existe un elemento
 
-The `has` method may be used to determine if an item exists in the cache. This method will also return `false` if the item exists but its value is `null`:
+El método `has` puede utilizarse para determinar si un elemento existe en la caché. Este método también devolverá `false` si el elemento existe pero su valor es `null`:
 
 ```php
 if (Cache::has('key')) {
@@ -217,9 +217,9 @@ if (Cache::has('key')) {
 ```
 
 <a name="incrementing-decrementing-values"></a>
-#### Incrementing / Decrementing Values
+#### Incrementar / disminuir valores
 
-The `increment` and `decrement` methods may be used to adjust the value of integer items in the cache. Both of these methods accept an optional second argument indicating the amount by which to increment or decrement the item's value:
+Los métodos `increment` y `decrement` pueden utilizarse para ajustar el valor de elementos enteros en la caché. Ambos métodos aceptan un segundo argumento opcional que indica la cantidad en la que se incrementará o disminuirá el valor del elemento:
 
 ```php
 // Initialize the value if it does not exist...
@@ -233,9 +233,9 @@ Cache::decrement('key', $amount);
 ```
 
 <a name="retrieve-store"></a>
-#### Retrieve and Store
+#### Recuperar y almacenar
 
-Sometimes you may wish to retrieve an item from the cache, but also store a default value if the requested item doesn't exist. For example, you may wish to retrieve all users from the cache or, if they don't exist, retrieve them from the database and add them to the cache. You may do this using the `Cache::remember` method:
+A veces puede que desee recuperar un elemento de la caché, pero también almacenar un valor predeterminado si el elemento solicitado no existe. Por ejemplo, puede que desee recuperar todos los usuarios de la caché o, si no existen, recuperarlos de la base de datos y agregarlos a la caché. Puede hacerlo utilizando el método `Cache::remember`:
 
 ```php
 $value = Cache::remember('users', $seconds, function () {
@@ -243,9 +243,9 @@ $value = Cache::remember('users', $seconds, function () {
 });
 ```
 
-If the item does not exist in the cache, the closure passed to the `remember` method will be executed and its result will be placed in the cache.
+Si el elemento no existe en la caché, se ejecutará la clausura pasada al método `remember` y su resultado se colocará en la caché.
 
-If you need to know whether the item was retrieved from the cache instead of by executing the given closure, you may use the `rememberWithWarmth` method. This method returns an array containing the cached value and a boolean indicating whether the item was "warm", meaning it was retrieved from the cache and not resolved from the closure:
+Si necesita saber si el elemento se recuperó de la caché en lugar de ejecutando la clausura proporcionada, puede utilizar el método `rememberWithWarmth`. Este método devuelve un arreglo que contiene el valor en caché y un booleano que indica si el elemento estaba "warm", es decir, si se recuperó de la caché y no se resolvió desde la clausura:
 
 ```php
 [$value, $warm] = Cache::rememberWithWarmth('users', $seconds, function () {
@@ -253,7 +253,7 @@ If you need to know whether the item was retrieved from the cache instead of by 
 });
 ```
 
-You may use the `rememberForever` method to retrieve an item from the cache or store it forever if it does not exist:
+Puede utilizar el método `rememberForever` para recuperar un elemento de la caché o almacenarlo para siempre si no existe:
 
 ```php
 $value = Cache::rememberForever('users', function () {
@@ -262,13 +262,13 @@ $value = Cache::rememberForever('users', function () {
 ```
 
 <a name="swr"></a>
-#### Stale While Revalidate
+#### Obsoleto mientras se revalida
 
-When using the `Cache::remember` method, some users may experience slow response times if the cached value has expired. For certain types of data, it can be useful to allow partially stale data to be served while the cached value is recalculated in the background, preventing some users from experiencing slow response times while cached values are calculated. This is often referred to as the "stale-while-revalidate" pattern, and the `Cache::flexible` method provides an implementation of this pattern.
+Cuando utiliza el método `Cache::remember`, algunos usuarios pueden experimentar tiempos de respuesta lentos si el valor en caché ha caducado. Para ciertos tipos de datos, puede ser útil permitir que se sirvan datos parcialmente obsoletos mientras el valor en caché se recalcula en segundo plano, evitando que algunos usuarios experimenten tiempos de respuesta lentos mientras se calculan los valores en caché. Esto se suele denominar el patrón "stale-while-revalidate", y el método `Cache::flexible` proporciona una implementación de este patrón.
 
-The flexible method accepts an array that specifies how long the cached value is considered "fresh" and when it becomes "stale". The first value in the array represents the number of seconds the cache is considered fresh, while the second value defines how long it can be served as stale data before recalculation is necessary.
+El método flexible acepta un arreglo que especifica cuánto tiempo se considera que el valor en caché está "fresco" y cuándo pasa a estar "obsoleto". El primer valor del arreglo representa el número de segundos durante los que la caché se considera fresca, mientras que el segundo valor define cuánto tiempo puede servirse como datos obsoletos antes de que sea necesario recalcularlo.
 
-If a request is made within the fresh period (before the first value), the cache is returned immediately without recalculation. If a request is made during the stale period (between the two values), the stale value is served to the user, and a [deferred function](/docs/{{version}}/helpers#deferred-functions) is registered to refresh the cached value after the response is sent to the user. If a request is made after the second value, the cache is considered expired, and the value is recalculated immediately, which may result in a slower response for the user:
+Si se realiza una solicitud dentro del período fresco (antes del primer valor), la caché se devuelve de inmediato sin recalcularla. Si se realiza una solicitud durante el período obsoleto (entre los dos valores), el valor obsoleto se sirve al usuario y se registra una [función diferida](/docs/{{version}}/helpers#deferred-functions) para actualizar el valor en caché después de enviar la respuesta al usuario. Si se realiza una solicitud después del segundo valor, se considera que la caché ha caducado y el valor se recalcula de inmediato, lo que puede dar lugar a una respuesta más lenta para el usuario:
 
 ```php
 $value = Cache::flexible('users', [5, 10], function () {
@@ -277,9 +277,9 @@ $value = Cache::flexible('users', [5, 10], function () {
 ```
 
 <a name="retrieve-delete"></a>
-#### Retrieve and Delete
+#### Recuperar y eliminar
 
-If you need to retrieve an item from the cache and then delete the item, you may use the `pull` method. Like the `get` method, `null` will be returned if the item does not exist in the cache:
+Si necesita recuperar un elemento de la caché y luego eliminar el elemento, puede utilizar el método `pull`. Al igual que el método `get`, se devolverá `null` si el elemento no existe en la caché:
 
 ```php
 $value = Cache::pull('key');
@@ -288,72 +288,72 @@ $value = Cache::pull('key', 'default');
 ```
 
 <a name="storing-items-in-the-cache"></a>
-### Storing Items in the Cache
+### Almacenar elementos en la caché
 
-You may use the `put` method on the `Cache` facade to store items in the cache:
+Puede utilizar el método `put` de la fachada `Cache` para almacenar elementos en la caché:
 
 ```php
 Cache::put('key', 'value', $seconds = 10);
 ```
 
-If the storage time is not passed to the `put` method, the item will be stored indefinitely:
+Si no se pasa el tiempo de almacenamiento al método `put`, el elemento se almacenará indefinidamente:
 
 ```php
 Cache::put('key', 'value');
 ```
 
-Instead of passing the number of seconds as an integer, you may also pass a `DateTime` instance representing the desired expiration time of the cached item:
+En lugar de pasar el número de segundos como un entero, también puede pasar una instancia de `DateTime` que represente el tiempo de caducidad deseado del elemento en caché:
 
 ```php
 Cache::put('key', 'value', now()->plus(minutes: 10));
 ```
 
 <a name="store-if-not-present"></a>
-#### Store if Not Present
+#### Almacenar si no está presente
 
-The `add` method will only add the item to the cache if it does not already exist in the cache store. The method will return `true` if the item is actually added to the cache. Otherwise, the method will return `false`. The `add` method is an atomic operation:
+El método `add` solo agregará el elemento a la caché si aún no existe en el almacén de caché. El método devolverá `true` si el elemento se agrega realmente a la caché. En caso contrario, el método devolverá `false`. El método `add` es una operación atómica:
 
 ```php
 Cache::add('key', 'value', $seconds);
 ```
 
 <a name="extending-item-lifetime"></a>
-### Extending Item Lifetime
+### Ampliar el tiempo de vida de un elemento
 
-The `touch` method allows you to extend the lifetime (TTL) of an existing cache item. The `touch` method will return `true` if the cache item exists and its expiration time was successfully extended. If the item does not exist in the cache, the method will return `false`:
+El método `touch` le permite ampliar el tiempo de vida (TTL) de un elemento de caché existente. El método `touch` devolverá `true` si el elemento de caché existe y su tiempo de caducidad se amplió correctamente. Si el elemento no existe en la caché, el método devolverá `false`:
 
 ```php
 Cache::touch('key', 3600);
 ```
 
-You may provide a `DateTimeInterface`, `DateInterval`, or `Carbon` instance to specify an exact expiration time:
+Puede proporcionar una instancia de `DateTimeInterface`, `DateInterval` o `Carbon` para especificar un tiempo de caducidad exacto:
 
 ```php
 Cache::touch('key', now()->addHours(2));
 ```
 
 <a name="storing-items-forever"></a>
-#### Storing Items Forever
+#### Almacenar elementos para siempre
 
-The `forever` method may be used to store an item in the cache permanently. Since these items will not expire, they must be manually removed from the cache using the `forget` method:
+El método `forever` puede utilizarse para almacenar un elemento en la caché de forma permanente. Dado que estos elementos no caducarán, deben eliminarse manualmente de la caché utilizando el método `forget`:
 
 ```php
 Cache::forever('key', 'value');
 ```
 
 > [!NOTE]
-> If you are using the Memcached driver, items that are stored "forever" may be removed when the cache reaches its size limit.
+> Si utiliza el controlador de Memcached, los elementos almacenados "para siempre" pueden eliminarse cuando la caché alcanza su límite de tamaño.
 
 <a name="removing-items-from-the-cache"></a>
-### Removing Items From the Cache
+### Eliminar elementos de la caché
 
-You may remove items from the cache using the `forget` method:
+Puede eliminar elementos de la caché utilizando el método `forget`:
 
 ```php
 Cache::forget('key');
 ```
 
-You may also remove items by providing a zero or negative number of expiration seconds:
+También puede eliminar elementos proporcionando cero o un número negativo de segundos de caducidad:
 
 ```php
 Cache::put('key', 'value', 0);
@@ -361,27 +361,27 @@ Cache::put('key', 'value', 0);
 Cache::put('key', 'value', -5);
 ```
 
-You may clear the entire cache using the `flush` method:
+Puede vaciar toda la caché utilizando el método `flush`:
 
 ```php
 Cache::flush();
 ```
 
-You may clear all atomic locks in the cache using the `flushLocks` method:
+Puede vaciar todos los bloqueos atómicos de la caché utilizando el método `flushLocks`:
 
 ```php
 Cache::flushLocks();
 ```
 
 > [!WARNING]
-> Flushing the cache does not respect your configured cache "prefix" and will remove all entries from the cache. Consider this carefully when clearing a cache which is shared by other applications.
+> Vaciar la caché no respeta el "prefijo" de caché configurado y eliminará todas las entradas de la caché. Tenga esto en cuenta al vaciar una caché que comparten otras aplicaciones.
 
 <a name="cache-memoization"></a>
-### Cache Memoization
+### Memoización de la caché
 
-Laravel's `memo` cache driver allows you to temporarily store resolved cache values in memory during a single request or job execution. This prevents repeated cache hits within the same execution, significantly improving performance.
+El controlador de caché `memo` de Laravel le permite almacenar temporalmente los valores de caché resueltos en memoria durante una sola solicitud o ejecución de un trabajo. Esto evita accesos repetidos a la caché dentro de la misma ejecución, lo que mejora significativamente el rendimiento.
 
-To use the memoized cache, invoke the `memo` method:
+Para utilizar la caché memorizada, invoque el método `memo`:
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -389,7 +389,7 @@ use Illuminate\Support\Facades\Cache;
 $value = Cache::memo()->get('key');
 ```
 
-The `memo` method optionally accepts the name of a cache store, which specifies the underlying cache store the memoized driver will decorate:
+El método `memo` acepta opcionalmente el nombre de un almacén de caché, que especifica el almacén de caché subyacente que decorará el controlador memorizado:
 
 ```php
 // Using the default cache store...
@@ -399,7 +399,7 @@ $value = Cache::memo()->get('key');
 $value = Cache::memo('redis')->get('key');
 ```
 
-The first `get` call for a given key retrieves the value from your cache store, but subsequent calls within the same request or job will retrieve the value from memory:
+La primera llamada a `get` para una clave determinada recupera el valor de su almacén de caché, pero las llamadas posteriores dentro de la misma solicitud o trabajo recuperarán el valor de la memoria:
 
 ```php
 // Hits the cache...
@@ -409,7 +409,7 @@ $value = Cache::memo()->get('key');
 $value = Cache::memo()->get('key');
 ```
 
-When calling methods that modify cache values (such as `put`, `increment`, `remember`, etc.), the memoized cache automatically forgets the memoized value and delegates the mutating method call to the underlying cache store:
+Cuando se llaman métodos que modifican valores de la caché (como `put`, `increment`, `remember`, etc.), la caché memorizada olvida automáticamente el valor memorizado y delega la llamada al método de mutación en el almacén de caché subyacente:
 
 ```php
 Cache::memo()->put('name', 'Taylor'); // Writes to underlying cache...
@@ -421,15 +421,15 @@ Cache::memo()->get('name');           // Hits underlying cache again...
 ```
 
 <a name="the-cache-helper"></a>
-### The Cache Helper
+### El auxiliar de caché
 
-In addition to using the `Cache` facade, you may also use the global `cache` function to retrieve and store data via the cache. When the `cache` function is called with a single, string argument, it will return the value of the given key:
+Además de utilizar la fachada `Cache`, también puede utilizar la función global `cache` para recuperar y almacenar datos mediante la caché. Cuando la función `cache` se llama con un solo argumento de tipo cadena, devolverá el valor de la clave indicada:
 
 ```php
 $value = cache('key');
 ```
 
-If you provide an array of key / value pairs and an expiration time to the function, it will store values in the cache for the specified duration:
+Si proporciona a la función un arreglo de pares de clave / valor y un tiempo de caducidad, esta almacenará valores en la caché durante la duración especificada:
 
 ```php
 cache(['key' => 'value'], $seconds);
@@ -437,7 +437,7 @@ cache(['key' => 'value'], $seconds);
 cache(['key' => 'value'], now()->plus(minutes: 10));
 ```
 
-When the `cache` function is called without any arguments, it returns an instance of the `Illuminate\Contracts\Cache\Factory` implementation, allowing you to call other caching methods:
+Cuando la función `cache` se llama sin ningún argumento, devuelve una instancia de la implementación de `Illuminate\Contracts\Cache\Factory`, lo que le permite llamar a otros métodos de caché:
 
 ```php
 cache()->remember('users', $seconds, function () {
@@ -446,18 +446,18 @@ cache()->remember('users', $seconds, function () {
 ```
 
 > [!NOTE]
-> When testing calls to the global `cache` function, you may use the `Cache::shouldReceive` method just as if you were [testing the facade](/docs/{{version}}/mocking#mocking-facades).
+> Al probar llamadas a la función global `cache`, puede utilizar el método `Cache::shouldReceive` como si estuviera [probando la fachada](/docs/{{version}}/mocking#mocking-facades).
 
 <a name="cache-tags"></a>
-## Cache Tags
+## Etiquetas de caché
 
 > [!WARNING]
-> Cache tags are not supported when using the `file`, `dynamodb`, `database`, or `storage` cache drivers.
+> Las etiquetas de caché no son compatibles cuando se utilizan los controladores de caché `file`, `dynamodb`, `database` o `storage`.
 
 <a name="storing-tagged-cache-items"></a>
-### Storing Tagged Cache Items
+### Almacenar elementos de caché etiquetados
 
-Cache tags allow you to tag related items in the cache and then flush all cached values that have been assigned a given tag. You may access a tagged cache by passing in an ordered array of tag names. For example, let's access a tagged cache and `put` a value into the cache:
+Las etiquetas de caché le permiten etiquetar elementos relacionados en la caché y luego vaciar todos los valores en caché a los que se les haya asignado una etiqueta determinada. Puede acceder a una caché etiquetada pasando un arreglo ordenado de nombres de etiquetas. Por ejemplo, vamos a acceder a una caché etiquetada y poner un valor en la caché usando `put`:
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -467,9 +467,9 @@ Cache::tags(['people', 'authors'])->put('Anne', $anne, $seconds);
 ```
 
 <a name="accessing-tagged-cache-items"></a>
-### Accessing Tagged Cache Items
+### Acceder a elementos de caché etiquetados
 
-Items stored via tags may not be accessed without also providing the tags that were used to store the value. To retrieve a tagged cache item, pass the same ordered list of tags to the `tags` method, then call the `get` method with the key you wish to retrieve:
+A los elementos almacenados mediante etiquetas no se puede acceder sin proporcionar también las etiquetas que se utilizaron para almacenar el valor. Para recuperar un elemento de caché etiquetado, pase la misma lista ordenada de etiquetas al método `tags` y luego llame al método `get` con la clave que desea recuperar:
 
 ```php
 $john = Cache::tags(['people', 'artists'])->get('John');
@@ -478,30 +478,30 @@ $anne = Cache::tags(['people', 'authors'])->get('Anne');
 ```
 
 <a name="removing-tagged-cache-items"></a>
-### Removing Tagged Cache Items
+### Eliminar elementos de caché etiquetados
 
-You may flush all items that are assigned a tag or list of tags. For example, the following code would remove all caches tagged with either `people`, `authors`, or both. So, both `Anne` and `John` would be removed from the cache:
+Puede vaciar todos los elementos a los que se les haya asignado una etiqueta o una lista de etiquetas. Por ejemplo, el código siguiente eliminaría todas las cachés etiquetadas con `people`, `authors`, o ambas. Así, tanto `Anne` como `John` se eliminarían de la caché:
 
 ```php
 Cache::tags(['people', 'authors'])->flush();
 ```
 
-In contrast, the code below would remove only cached values tagged with `authors`, so `Anne` would be removed, but not `John`:
+En cambio, el código siguiente eliminaría solo los valores en caché etiquetados con `authors`, por lo que `Anne` se eliminaría, pero no `John`:
 
 ```php
 Cache::tags('authors')->flush();
 ```
 
 <a name="atomic-locks"></a>
-## Atomic Locks
+## Bloqueos atómicos
 
 > [!WARNING]
-> To utilize this feature, your application must be using the `memcached`, `redis`, `dynamodb`, `database`, `file`, or `array` cache driver as your application's default cache driver. In addition, all servers must be communicating with the same central cache server.
+> Para utilizar esta función, su aplicación debe utilizar el controlador de caché `memcached`, `redis`, `dynamodb`, `database`, `file` o `array` como controlador de caché predeterminado de su aplicación. Además, todos los servidores deben comunicarse con el mismo servidor central de caché.
 
 <a name="managing-locks"></a>
-### Managing Locks
+### Administrar bloqueos
 
-Atomic locks allow for the manipulation of distributed locks without worrying about race conditions. For example, [Laravel Cloud](https://cloud.laravel.com) uses atomic locks to ensure that only one remote task is being executed on a server at a time. You may create and manage locks using the `Cache::lock` method:
+Los bloqueos atómicos permiten manipular bloqueos distribuidos sin preocuparse por las condiciones de carrera. Por ejemplo, [Laravel Cloud](https://cloud.laravel.com) utiliza bloqueos atómicos para garantizar que solo se ejecute una tarea remota en un servidor a la vez. Puede crear y administrar bloqueos utilizando el método `Cache::lock`:
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -515,7 +515,7 @@ if ($lock->get()) {
 }
 ```
 
-The `get` method also accepts a closure. After the closure is executed, Laravel will automatically release the lock:
+El método `get` también acepta una clausura. Después de ejecutar la clausura, Laravel liberará automáticamente el bloqueo:
 
 ```php
 Cache::lock('foo', 10)->get(function () {
@@ -523,7 +523,7 @@ Cache::lock('foo', 10)->get(function () {
 });
 ```
 
-If the lock is not available at the moment you request it, you may instruct Laravel to wait for a specified number of seconds. If the lock cannot be acquired within the specified time limit, an `Illuminate\Contracts\Cache\LockTimeoutException` will be thrown:
+Si el bloqueo no está disponible en el momento en que lo solicita, puede indicar a Laravel que espere un número determinado de segundos. Si el bloqueo no puede adquirirse dentro del límite de tiempo especificado, se lanzará una `Illuminate\Contracts\Cache\LockTimeoutException`:
 
 ```php
 use Illuminate\Contracts\Cache\LockTimeoutException;
@@ -541,7 +541,7 @@ try {
 }
 ```
 
-The example above may be simplified by passing a closure to the `block` method. When a closure is passed to this method, Laravel will attempt to acquire the lock for the specified number of seconds and will automatically release the lock once the closure has been executed:
+El ejemplo anterior puede simplificarse pasando una clausura al método `block`. Cuando se pasa una clausura a este método, Laravel intentará adquirir el bloqueo durante el número de segundos especificado y liberará automáticamente el bloqueo una vez que se haya ejecutado la clausura:
 
 ```php
 Cache::lock('foo', 10)->block(5, function () {
@@ -550,11 +550,11 @@ Cache::lock('foo', 10)->block(5, function () {
 ```
 
 <a name="managing-locks-across-processes"></a>
-### Managing Locks Across Processes
+### Administrar bloqueos entre procesos
 
-Sometimes, you may wish to acquire a lock in one process and release it in another process. For example, you may acquire a lock during a web request and wish to release the lock at the end of a queued job that is triggered by that request. In this scenario, you should pass the lock's scoped "owner token" to the queued job so that the job can re-instantiate the lock using the given token.
+A veces puede que desee adquirir un bloqueo en un proceso y liberarlo en otro proceso. Por ejemplo, puede adquirir un bloqueo durante una solicitud web y desear liberar el bloqueo al final de un trabajo en cola que se activa mediante esa solicitud. En este escenario, debe pasar al trabajo en cola el "token de propietario" con ámbito del bloqueo para que el trabajo pueda reinstanciar el bloqueo utilizando el token indicado.
 
-In the example below, we will dispatch a queued job if a lock is successfully acquired. In addition, we will pass the lock's owner token to the queued job via the lock's `owner` method:
+En el ejemplo siguiente, enviaremos un trabajo en cola si un bloqueo se adquiere correctamente. Además, pasaremos el token de propietario del bloqueo al trabajo en cola mediante el método `owner` del bloqueo:
 
 ```php
 $podcast = Podcast::find($id);
@@ -566,22 +566,22 @@ if ($lock->get()) {
 }
 ```
 
-Within our application's `ProcessPodcast` job, we can restore and release the lock using the owner token:
+Dentro del trabajo `ProcessPodcast` de nuestra aplicación, podemos restaurar y liberar el bloqueo utilizando el token de propietario:
 
 ```php
 Cache::restoreLock('processing', $this->owner)->release();
 ```
 
-If you would like to release a lock without respecting its current owner, you may use the `forceRelease` method:
+Si desea liberar un bloqueo sin respetar su propietario actual, puede utilizar el método `forceRelease`:
 
 ```php
 Cache::lock('processing')->forceRelease();
 ```
 
 <a name="refreshing-locks"></a>
-### Refreshing Locks
+### Actualizar bloqueos
 
-If you need to extend the expiration of a lock that you currently own, you may use the `refresh` method. If no number of seconds is provided, the lock's original duration will be used. This is useful for long-running operations where you prefer to acquire a short lock and periodically extend it instead of acquiring a lock with a very long expiration time:
+Si necesita ampliar la caducidad de un bloqueo que posee actualmente, puede utilizar el método `refresh`. Si no se proporciona ningún número de segundos, se utilizará la duración original del bloqueo. Esto es útil para operaciones de larga duración en las que prefiere adquirir un bloqueo corto y ampliarlo periódicamente en lugar de adquirir un bloqueo con un tiempo de caducidad muy largo:
 
 ```php
 $lock = Cache::lock('generate-reports', 60);
@@ -599,9 +599,9 @@ if ($lock->get()) {
 ```
 
 <a name="concurrency-limiting"></a>
-### Concurrency Limiting
+### Limitación de la concurrencia
 
-Laravel's atomic lock functionality also provides a few ways to limit concurrent execution of closures. Use `withoutOverlapping` when you want to allow only one running instance across your infrastructure:
+La funcionalidad de bloqueos atómicos de Laravel también ofrece varias formas de limitar la ejecución concurrente de clausuras. Utilice `withoutOverlapping` cuando desee permitir solo una instancia en ejecución en toda su infraestructura:
 
 ```php
 Cache::withoutOverlapping('foo', function () {
@@ -609,7 +609,7 @@ Cache::withoutOverlapping('foo', function () {
 });
 ```
 
-By default, the lock is held until the closure finishes executing, and the method waits up to 10 seconds to acquire the lock. You may customize these values using additional arguments:
+De forma predeterminada, el bloqueo se mantiene hasta que la clausura termina de ejecutarse, y el método espera hasta 10 segundos para adquirir el bloqueo. Puede personalizar estos valores utilizando argumentos adicionales:
 
 ```php
 Cache::withoutOverlapping('foo', function () {
@@ -617,9 +617,9 @@ Cache::withoutOverlapping('foo', function () {
 }, lockFor: 120, waitFor: 5);
 ```
 
-If the lock cannot be acquired within the specified wait time, an `Illuminate\Contracts\Cache\LockTimeoutException` will be thrown.
+Si el bloqueo no puede adquirirse dentro del tiempo de espera especificado, se lanzará una `Illuminate\Contracts\Cache\LockTimeoutException`.
 
-If you want controlled parallelism, use the `funnel` method to set a maximum number of concurrent executions. The `funnel` method works with any cache driver that supports locks:
+Si desea un paralelismo controlado, utilice el método `funnel` para establecer un número máximo de ejecuciones concurrentes. El método `funnel` funciona con cualquier controlador de caché que admita bloqueos:
 
 ```php
 Cache::funnel('foo')
@@ -633,9 +633,9 @@ Cache::funnel('foo')
     });
 ```
 
-The `funnel` key identifies the resource being limited. The `limit` method defines the maximum concurrent executions. The `releaseAfter` method sets a safety timeout in seconds before an acquired slot is automatically released. The `block` method sets how many seconds to wait for an available slot.
+La clave de `funnel` identifica el recurso que se está limitando. El método `limit` define el máximo de ejecuciones concurrentes. El método `releaseAfter` establece un tiempo de espera de seguridad en segundos antes de que un espacio adquirido se libere automáticamente. El método `block` establece cuántos segundos debe esperar para obtener un espacio disponible.
 
-If you prefer to handle the timeout via exceptions instead of providing a failure closure, you may omit the second closure. An `Illuminate\Cache\Limiters\LimiterTimeoutException` will be thrown if the lock cannot be acquired within the specified wait time:
+Si prefiere gestionar el tiempo de espera mediante excepciones en lugar de proporcionar una clausura de error, puede omitir la segunda clausura. Se lanzará una `Illuminate\Cache\Limiters\LimiterTimeoutException` si el bloqueo no puede adquirirse dentro del tiempo de espera especificado:
 
 ```php
 use Illuminate\Cache\Limiters\LimiterTimeoutException;
@@ -653,7 +653,7 @@ try {
 }
 ```
 
-If you would like to use a specific cache store for the concurrency limiter, you may invoke the `funnel` method on the desired store:
+Si desea utilizar un almacén de caché específico para el limitador de concurrencia, puede invocar el método `funnel` en el almacén deseado:
 
 ```php
 Cache::store('redis')->funnel('foo')
@@ -665,14 +665,14 @@ Cache::store('redis')->funnel('foo')
 ```
 
 > [!NOTE]
-> The `funnel` method requires the cache store to implement the `Illuminate\Contracts\Cache\LockProvider` interface. If you attempt to use `funnel` with a cache store that does not support locks, a `BadMethodCallException` will be thrown.
+> El método `funnel` requiere que el almacén de caché implemente la interfaz `Illuminate\Contracts\Cache\LockProvider`. Si intenta utilizar `funnel` con un almacén de caché que no admite bloqueos, se lanzará una `BadMethodCallException`.
 
 <a name="cache-failover"></a>
-## Cache Failover
+## Conmutación por error de la caché
 
-The `failover` cache driver provides automatic failover functionality when interacting with the cache. If the primary cache store of the `failover` store fails for any reason, Laravel will automatically attempt to use the next configured store in the list. This is particularly useful for ensuring high availability in production environments where cache reliability is critical.
+El controlador de caché `failover` proporciona funcionalidad automática de conmutación por error al interactuar con la caché. Si el almacén de caché principal del almacén `failover` falla por cualquier motivo, Laravel intentará automáticamente utilizar el siguiente almacén configurado de la lista. Esto es especialmente útil para garantizar una alta disponibilidad en entornos de producción donde la fiabilidad de la caché es fundamental.
 
-To configure a failover cache store, specify the `failover` driver and provide an array of store names to attempt in order. By default, Laravel includes an example failover configuration in your application's `config/cache.php` configuration file:
+Para configurar un almacén de caché con conmutación por error, especifique el controlador `failover` y proporcione un arreglo de nombres de almacenes que se intentarán en orden. De forma predeterminada, Laravel incluye una configuración de ejemplo de conmutación por error en el archivo de configuración `config/cache.php` de su aplicación:
 
 ```php
 'failover' => [
@@ -684,21 +684,21 @@ To configure a failover cache store, specify the `failover` driver and provide a
 ],
 ```
 
-Once you have configured a store that uses the `failover` driver, you will need to set the failover store as your default cache store in your application's `.env` file to make use of the failover functionality:
+Una vez que haya configurado un almacén que utiliza el controlador `failover`, deberá establecer el almacén de conmutación por error como almacén de caché predeterminado en el archivo `.env` de su aplicación para aprovechar la funcionalidad de conmutación por error:
 
 ```ini
 CACHE_STORE=failover
 ```
 
-When a cache store operation fails and failover is activated, Laravel will dispatch the `Illuminate\Cache\Events\CacheFailedOver` event, allowing you to report or log that a cache store has failed.
+Cuando una operación de almacén de caché falla y se activa la conmutación por error, Laravel enviará el evento `Illuminate\Cache\Events\CacheFailedOver`, lo que le permite informar o registrar que un almacén de caché ha fallado.
 
 <a name="adding-custom-cache-drivers"></a>
-## Adding Custom Cache Drivers
+## Agregar controladores de caché personalizados
 
 <a name="writing-the-driver"></a>
-### Writing the Driver
+### Escribir el controlador
 
-To create our custom cache driver, we first need to implement the `Illuminate\Contracts\Cache\Store` [contract](/docs/{{version}}/contracts). So, a MongoDB cache implementation might look something like this:
+Para crear nuestro controlador de caché personalizado, primero debemos implementar el [contrato](/docs/{{version}}/contracts) `Illuminate\Contracts\Cache\Store`. Por lo tanto, una implementación de caché de MongoDB podría verse así:
 
 ```php
 <?php
@@ -723,7 +723,7 @@ class MongoStore implements Store
 }
 ```
 
-We just need to implement each of these methods using a MongoDB connection. For an example of how to implement each of these methods, take a look at the `Illuminate\Cache\MemcachedStore` in the [Laravel framework source code](https://github.com/laravel/framework). Once our implementation is complete, we can finish our custom driver registration by calling the `Cache` facade's `extend` method:
+Solo tenemos que implementar cada uno de estos métodos utilizando una conexión de MongoDB. Para ver un ejemplo de cómo implementar cada uno de estos métodos, consulte `Illuminate\Cache\MemcachedStore` en el [código fuente del framework de Laravel](https://github.com/laravel/framework). Una vez que nuestra implementación esté completa, podemos finalizar el registro de nuestro controlador personalizado llamando al método `extend` de la fachada `Cache`:
 
 ```php
 Cache::extend('mongo', function (Application $app) {
@@ -732,12 +732,12 @@ Cache::extend('mongo', function (Application $app) {
 ```
 
 > [!NOTE]
-> If you're wondering where to put your custom cache driver code, you could create an `Extensions` namespace within your `app` directory. However, keep in mind that Laravel does not have a rigid application structure and you are free to organize your application according to your preferences.
+> Si se pregunta dónde colocar el código de su controlador de caché personalizado, podría crear un espacio de nombres `Extensions` dentro de su directorio `app`. Sin embargo, tenga en cuenta que Laravel no tiene una estructura de aplicación rígida y puede organizar su aplicación según sus preferencias.
 
 <a name="registering-the-driver"></a>
-### Registering the Driver
+### Registrar el controlador
 
-To register the custom cache driver with Laravel, we will use the `extend` method on the `Cache` facade. Since other service providers may attempt to read cached values within their `boot` method, we will register our custom driver within a `booting` callback. By using the `booting` callback, we can ensure that the custom driver is registered just before the `boot` method is called on our application's service providers but after the `register` method is called on all of the service providers. We will register our `booting` callback within the `register` method of our application's `App\Providers\AppServiceProvider` class:
+Para registrar el controlador de caché personalizado en Laravel, utilizaremos el método `extend` de la fachada `Cache`. Dado que otros proveedores de servicios pueden intentar leer valores en caché dentro de su método `boot`, registraremos nuestro controlador personalizado dentro de una devolución de llamada `booting`. Al utilizar la devolución de llamada `booting`, podemos garantizar que el controlador personalizado se registre justo antes de que se llame al método `boot` en los proveedores de servicios de nuestra aplicación, pero después de que se llame al método `register` en todos los proveedores de servicios. Registraremos nuestra devolución de llamada `booting` dentro del método `register` de la clase `App\Providers\AppServiceProvider` de nuestra aplicación:
 
 ```php
 <?php
@@ -773,18 +773,18 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-The first argument passed to the `extend` method is the name of the driver. This will correspond to your `driver` option in the `config/cache.php` configuration file. The second argument is a closure that should return an `Illuminate\Cache\Repository` instance. The closure will be passed an `$app` instance, which is an instance of the [service container](/docs/{{version}}/container).
+El primer argumento pasado al método `extend` es el nombre del controlador. Esto corresponderá a su opción `driver` en el archivo de configuración `config/cache.php`. El segundo argumento es una clausura que debe devolver una instancia de `Illuminate\Cache\Repository`. A la clausura se le pasará una instancia de `$app`, que es una instancia del [contenedor de servicios](/docs/{{version}}/container).
 
-Once your extension is registered, update the `CACHE_STORE` environment variable or `default` option within your application's `config/cache.php` configuration file to the name of your extension.
+Una vez que su extensión esté registrada, actualice la variable de entorno `CACHE_STORE` o la opción `default` dentro del archivo de configuración `config/cache.php` de su aplicación con el nombre de su extensión.
 
 <a name="events"></a>
-## Events
+## Eventos
 
-To execute code on every cache operation, you may listen for various [events](/docs/{{version}}/events) dispatched by the cache:
+Para ejecutar código en cada operación de caché, puede escuchar diversos [eventos](/docs/{{version}}/events) despachados por la caché:
 
 <div class="overflow-auto">
 
-| Event Name                                      |
+| Nombre del evento                                      |
 |-------------------------------------------------|
 | `Illuminate\Cache\Events\CacheFlushed`          |
 | `Illuminate\Cache\Events\CacheFlushing`         |
@@ -806,7 +806,7 @@ To execute code on every cache operation, you may listen for various [events](/d
 
 </div>
 
-To increase performance, you may disable cache events by setting the `events` configuration option to `false` for a given cache store in your application's `config/cache.php` configuration file:
+Para aumentar el rendimiento, puede deshabilitar los eventos de caché estableciendo la opción de configuración `events` en `false` para un almacén de caché determinado en el archivo de configuración `config/cache.php` de su aplicación:
 
 ```php
 'database' => [
