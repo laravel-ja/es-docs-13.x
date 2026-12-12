@@ -1,34 +1,34 @@
-# Release Notes
+# Notas de la versión
 
-- [Versioning Scheme](#versioning-scheme)
-- [Support Policy](#support-policy)
+- [Esquema de versionado](#versioning-scheme)
+- [Política de soporte](#support-policy)
 - [Laravel 13](#laravel-13)
 
 <a name="versioning-scheme"></a>
-## Versioning Scheme
+## Esquema de versionado
 
-Laravel and its other first-party packages follow [Semantic Versioning](https://semver.org). Major framework releases are released every year (~Q1), while minor and patch releases may be released as often as every week. Minor and patch releases should **never** contain breaking changes.
+Laravel y sus otros paquetes first-party siguen el [versionado semántico](https://semver.org). Las versiones principales del framework se publican cada año (~Q1), mientras que las versiones menores y de parches pueden publicarse con una frecuencia de cada semana. Las versiones menores y de parches **nunca** deben contener cambios incompatibles.
 
-When referencing the Laravel framework or its components from your application or package, you should always use a version constraint such as `^13.0`, since major releases of Laravel do include breaking changes. However, we strive to always ensure you may update to a new major release in one day or less.
+Al referenciar el framework de Laravel o sus componentes desde su aplicación o paquete, siempre debe utilizar una restricción de versión como `^13.0`, ya que las versiones principales de Laravel sí incluyen cambios incompatibles. Sin embargo, nos esforzamos por garantizar siempre que pueda actualizar a una nueva versión principal en un día o menos.
 
 <a name="named-arguments"></a>
-#### Named Arguments
+#### Argumentos con nombre
 
-[Named arguments](https://www.php.net/manual/en/functions.arguments.php#functions.named-arguments) are not covered by Laravel's backwards compatibility guidelines. We may choose to rename function arguments when necessary in order to improve the Laravel codebase. Therefore, using named arguments when calling Laravel methods should be done cautiously and with the understanding that the parameter names may change in the future.
+Los [argumentos con nombre](https://www.php.net/manual/en/functions.arguments.php#functions.named-arguments) no están cubiertos por las directrices de compatibilidad hacia atrás de Laravel. Podemos optar por renombrar los argumentos de las funciones cuando sea necesario para mejorar la base de código de Laravel. Por lo tanto, el uso de argumentos con nombre al llamar a métodos de Laravel debe hacerse con precaución y entendiendo que los nombres de los parámetros pueden cambiar en el futuro.
 
 <a name="support-policy"></a>
-## Support Policy
+## Política de soporte
 
-For all Laravel releases, bug fixes are provided for 18 months and security fixes are provided for 2 years. For all additional libraries, only the latest major release receives bug fixes. In addition, please review the database versions [supported by Laravel](/docs/{{version}}/database#introduction).
+Para todas las versiones de Laravel, se proporcionan correcciones de errores durante 18 meses y correcciones de seguridad durante 2 años. Para todas las bibliotecas adicionales, solo la versión principal más reciente recibe correcciones de errores. Además, revise las versiones de base de datos [compatibles con Laravel](/docs/{{version}}/database#introduction).
 
 <div class="overflow-auto">
 
-| Version | PHP (*)   | Release             | Bug Fixes Until     | Security Fixes Until |
+| Versión | PHP (*)   | Lanzamiento         | Correcciones de errores hasta     | Correcciones de seguridad hasta |
 | ------- |-----------| ------------------- | ------------------- | -------------------- |
-| 10      | 8.1 - 8.3 | February 14th, 2023 | August 6th, 2024    | February 4th, 2025   |
-| 11      | 8.2 - 8.4 | March 12th, 2024    | September 3rd, 2025 | March 12th, 2026     |
-| 12      | 8.2 - 8.5 | February 24th, 2025 | August 13th, 2026   | February 24th, 2027  |
-| 13      | 8.3 - 8.5 | March 17th, 2026    | Q3 2027             | March 17th, 2028     |
+| 10      | 8.1 - 8.3 | 14 de febrero de 2023 | 6 de agosto de 2024    | 4 de febrero de 2025   |
+| 11      | 8.2 - 8.4 | 12 de marzo de 2024    | 3 de septiembre de 2025 | 12 de marzo de 2026     |
+| 12      | 8.2 - 8.5 | 24 de febrero de 2025 | 13 de agosto de 2026   | 24 de febrero de 2027  |
+| 13      | 8.3 - 8.5 | 17 de marzo de 2026    | Q3 2027             | 17 de marzo de 2028     |
 
 </div>
 
@@ -43,33 +43,33 @@ For all Laravel releases, bug fixes are provided for 18 months and security fixe
     </div>
 </div>
 
-(*) Supported PHP versions
+(*) Versiones de PHP compatibles
 
 <a name="laravel-13"></a>
 ## Laravel 13
 
-Laravel 13 continues Laravel's annual release cadence with a focus on AI-native workflows, stronger defaults, and more expressive developer APIs. This release includes first-party AI primitives, JSON:API resources, semantic / vector search capabilities, and incremental improvements across queues, cache, and security.
+Laravel 13 continúa con la cadencia anual de versiones de Laravel, con un enfoque en los flujos de trabajo nativos de IA, valores predeterminados más sólidos y API de desarrollador más expresivas. Esta versión incluye primitivas de IA first-party, recursos JSON:API, capacidades de búsqueda semántica / vectorial y mejoras incrementales en colas, caché y seguridad.
 
 <a name="minimal-breaking-changes"></a>
-### Minimal Breaking Changes
+### Cambios incompatibles mínimos
 
-Much of our focus during this release cycle has been minimizing breaking changes. Instead, we have dedicated ourselves to shipping continuous quality-of-life improvements throughout the year that do not break existing applications.
+Gran parte de nuestro enfoque durante este ciclo de versión se ha centrado en minimizar los cambios incompatibles. En su lugar, nos hemos dedicado a publicar de forma continua mejoras de calidad de vida a lo largo del año que no rompen las aplicaciones existentes.
 
-Therefore, the Laravel 13 release is a relatively minor upgrade in terms of effort, while still delivering substantial new capabilities. In light of this, most Laravel applications may upgrade to Laravel 13 without changing much application code.
+Por lo tanto, la versión de Laravel 13 es una actualización relativamente menor en cuanto al esfuerzo, aunque sigue ofreciendo nuevas capacidades sustanciales. A la luz de esto, la mayoría de las aplicaciones de Laravel pueden actualizarse a Laravel 13 sin cambiar mucho el código de la aplicación.
 
 <a name="php-8"></a>
 ### PHP 8.3
 
-Laravel 13.x requires a minimum PHP version of 8.3.
+Laravel 13.x requiere una versión mínima de PHP de 8.3.
 
 <a name="ai-sdk"></a>
 ### Laravel AI SDK
 
-Laravel 13 introduces the first-party [Laravel AI SDK](https://laravel.com/ai), providing a unified API for text generation, tool-calling agents, embeddings, audio, images, and vector-store integrations.
+Laravel 13 introduce el [Laravel AI SDK](https://laravel.com/ai) first-party, que proporciona una API unificada para la generación de texto, agentes con llamada a herramientas, embeddings, audio, imágenes e integraciones con almacenes vectoriales.
 
-With the AI SDK, you can build provider-agnostic AI features while keeping a consistent, Laravel-native developer experience.
+Con el AI SDK, puede crear funcionalidades de IA agnósticas respecto al proveedor manteniendo una experiencia de desarrollador coherente y nativa de Laravel.
 
-For example, a basic agent can be prompted with a single call:
+Por ejemplo, un agente básico puede recibir indicaciones con una sola llamada:
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -79,9 +79,9 @@ $response = SalesCoach::make()->prompt('Analyze this sales transcript...');
 return (string) $response;
 ```
 
-The Laravel AI SDK can also generate images, audio, and embeddings:
+El Laravel AI SDK también puede generar imágenes, audio y embeddings:
 
-For visual generation use cases, the SDK offers a clean API for creating images from plain-language prompts:
+Para casos de uso de generación visual, el SDK ofrece una API sencilla para crear imágenes a partir de indicaciones en lenguaje natural:
 
 ```php
 use Laravel\Ai\Image;
@@ -91,7 +91,7 @@ $image = Image::of('A donut sitting on the kitchen counter')->generate();
 $rawContent = (string) $image;
 ```
 
-For voice experiences, you can synthesize natural-sounding audio from text for assistants, narrations, and accessibility features:
+Para experiencias de voz, puede sintetizar audio con sonido natural a partir de texto para asistentes, narraciones y funcionalidades de accesibilidad:
 
 ```php
 use Laravel\Ai\Audio;
@@ -101,7 +101,7 @@ $audio = Audio::of('I love coding with Laravel.')->generate();
 $rawContent = (string) $audio;
 ```
 
-And for semantic search and retrieval workflows, you can generate embeddings directly from strings:
+Y para flujos de búsqueda semántica y recuperación, puede generar embeddings directamente a partir de cadenas:
 
 ```php
 use Illuminate\Support\Str;
@@ -110,34 +110,34 @@ $embeddings = Str::of('Napa Valley has great wine.')->toEmbeddings();
 ```
 
 <a name="json-api"></a>
-### JSON:API Resources
+### Recursos JSON:API
 
-Laravel now includes first-party [JSON:API resources](/docs/{{version}}/eloquent-resources#jsonapi-resources), making it straightforward to return responses compliant with the JSON:API specification.
+Laravel ahora incluye [recursos JSON:API](/docs/{{version}}/eloquent-resources#jsonapi-resources) first-party, lo que facilita devolver respuestas conformes a la especificación JSON:API.
 
-JSON:API resources handle resource object serialization, relationship inclusion, sparse fieldsets, links, and JSON:API-compliant response headers.
+Los recursos JSON:API gestionan la serialización de objetos de recurso, la inclusión de relaciones, los conjuntos de campos escasos, los enlaces y los encabezados de respuesta conformes a JSON:API.
 
 <a name="request-forgery-protection"></a>
-### Request Forgery Protection
+### Protección contra la falsificación de solicitudes
 
-For security, Laravel's [request forgery protection](/docs/{{version}}/csrf#preventing-csrf-requests) middleware has been enhanced and formalized as `PreventRequestForgery`, adding origin-aware request verification while preserving compatibility with token-based CSRF protection.
+Por seguridad, el middleware de [protección contra la falsificación de solicitudes](/docs/{{version}}/csrf#preventing-csrf-requests) de Laravel se ha reforzado y formalizado como `PreventRequestForgery`, lo que añade una verificación de solicitudes consciente del origen manteniendo la compatibilidad con la protección CSRF basada en tokens.
 
 <a name="queue-routing"></a>
-### Queue Routing
+### Enrutamiento de colas
 
-Laravel 13 adds [queue routing by class](/docs/{{version}}/queues#queue-routing) via `Queue::route(...)`, allowing you to define default queue / connection routing rules for specific jobs in a central place:
+Laravel 13 añade el [enrutamiento de colas por clase](/docs/{{version}}/queues#queue-routing) mediante `Queue::route(...)`, lo que le permite definir reglas predeterminadas de enrutamiento de cola / conexión para trabajos específicos en un lugar central:
 
 ```php
 Queue::route(ProcessPodcast::class, connection: 'redis', queue: 'podcasts');
 ```
 
 <a name="php-attributes"></a>
-### Expanded PHP Attributes
+### Atributos PHP ampliados
 
-Laravel 13 continues to expand first-party PHP attribute support across the framework, making common configuration and behavioral concerns more declarative and colocated with your classes and methods.
+Laravel 13 sigue ampliando el soporte de atributos PHP first-party en todo el framework, haciendo que la configuración común y los aspectos de comportamiento sean más declarativos y estén colocados junto a sus clases y métodos.
 
-Notable additions include controller and authorization attributes like [`#[Middleware]`](/docs/{{version}}/controllers#controller-middleware) and [`#[Authorize]`](/docs/{{version}}/controllers#authorization-attributes), as well as queue-oriented job controls like [`#[Tries]`](/docs/{{version}}/queues#max-job-attempts-and-timeout), [`#[Backoff]`](/docs/{{version}}/queues#dealing-with-failed-jobs), [`#[Timeout]`](/docs/{{version}}/queues#max-job-attempts-and-timeout), and [`#[FailOnTimeout]`](/docs/{{version}}/queues#failing-on-timeout).
+Las novedades destacadas incluyen atributos de controlador y de autorización como [`#[Middleware]`](/docs/{{version}}/controllers#controller-middleware) y [`#[Authorize]`](/docs/{{version}}/controllers#authorization-attributes), así como controles de trabajos orientados a colas como [`#[Tries]`](/docs/{{version}}/queues#max-job-attempts-and-timeout), [`#[Backoff]`](/docs/{{version}}/queues#dealing-with-failed-jobs), [`#[Timeout]`](/docs/{{version}}/queues#max-job-attempts-and-timeout) y [`#[FailOnTimeout]`](/docs/{{version}}/queues#failing-on-timeout).
 
-For example, controller middleware and policy checks can now be declared directly on classes and methods:
+Por ejemplo, el middleware de controlador y las comprobaciones de políticas ahora pueden declararse directamente en clases y métodos:
 
 ```php
 <?php
@@ -161,21 +161,21 @@ class CommentController
 }
 ```
 
-Additional attributes have also been introduced across Eloquent, events, notifications, validation, testing, and resource serialization APIs, giving you a consistent attribute-first option in more areas of the framework.
+También se han introducido atributos adicionales en las API de Eloquent, eventos, notificaciones, validación, pruebas y serialización de recursos, lo que le ofrece una opción coherente centrada en atributos en más áreas del framework.
 
 <a name="cache-touch"></a>
-### Cache TTL Extension
+### Extensión del TTL de caché
 
-Laravel now includes [`Cache::touch(...)`](/docs/{{version}}/cache), which lets you extend an existing cache item's TTL without retrieving and re-storing its value.
+Laravel ahora incluye [`Cache::touch(...)`](/docs/{{version}}/cache), que le permite extender el TTL de un elemento de caché existente sin recuperar ni volver a almacenar su valor.
 
 <a name="semantic-search"></a>
-### Semantic / Vector Search
+### Búsqueda semántica / vectorial
 
-Laravel 13 deepens its semantic search story with native vector query support, embedding workflows, and related APIs documented across [search](/docs/{{version}}/search#semantic-vector-search), [queries](/docs/{{version}}/queries#vector-similarity-clauses), and the [AI SDK](/docs/{{version}}/ai-sdk#embeddings).
+Laravel 13 refuerza su apuesta por la búsqueda semántica con soporte nativo de consultas vectoriales, flujos de trabajo de embeddings y API relacionadas documentadas en [búsqueda](/docs/{{version}}/search#semantic-vector-search), [consultas](/docs/{{version}}/queries#vector-similarity-clauses) y el [AI SDK](/docs/{{version}}/ai-sdk#embeddings).
 
-These features make it straightforward to build AI-powered search experiences using PostgreSQL + `pgvector`, including similarity search against embeddings generated directly from strings.
+Estas funcionalidades facilitan la creación de experiencias de búsqueda impulsadas por IA con PostgreSQL + `pgvector`, incluida la búsqueda por similitud contra embeddings generados directamente a partir de cadenas.
 
-For example, you may run semantic similarity searches directly from the query builder:
+Por ejemplo, puede ejecutar búsquedas por similitud semántica directamente desde el constructor de consultas:
 
 ```php
 $documents = DB::table('documents')

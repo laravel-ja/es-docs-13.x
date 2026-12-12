@@ -1,19 +1,19 @@
-# Console Tests
+# Pruebas de consola
 
-- [Introduction](#introduction)
-- [Success / Failure Expectations](#success-failure-expectations)
-- [Input / Output Expectations](#input-output-expectations)
-- [Console Events](#console-events)
+- [Introducción](#introduction)
+- [Expectativas de éxito / fracaso](#success-failure-expectations)
+- [Expectativas de entrada / salida](#input-output-expectations)
+- [Eventos de consola](#console-events)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-In addition to simplifying HTTP testing, Laravel provides a simple API for testing your application's [custom console commands](/docs/{{version}}/artisan).
+Además de simplificar las pruebas HTTP, Laravel proporciona una API sencilla para probar los [comandos de consola personalizados](/docs/{{version}}/artisan) de tu aplicación.
 
 <a name="success-failure-expectations"></a>
-## Success / Failure Expectations
+## Expectativas de éxito / fracaso
 
-To get started, let's explore how to make assertions regarding an Artisan command's exit code. To accomplish this, we will use the `artisan` method to invoke an Artisan command from our test. Then, we will use the `assertExitCode` method to assert that the command completed with a given exit code:
+Para empezar, exploremos cómo hacer aserciones sobre el código de salida de un comando Artisan. Para lograrlo, usaremos el método `artisan` para invocar un comando Artisan desde nuestra prueba. Luego, usaremos el método `assertExitCode` para afirmar que el comando finalizó con un código de salida determinado:
 
 ```php tab=Pest
 test('console command', function () {
@@ -31,13 +31,13 @@ public function test_console_command(): void
 }
 ```
 
-You may use the `assertNotExitCode` method to assert that the command did not exit with a given exit code:
+Puedes usar el método `assertNotExitCode` para afirmar que el comando no finalizó con un código de salida determinado:
 
 ```php
 $this->artisan('inspire')->assertNotExitCode(1);
 ```
 
-Of course, all terminal commands typically exit with a status code of `0` when they are successful and a non-zero exit code when they are not successful. Therefore, for convenience, you may utilize the `assertSuccessful` and `assertFailed` assertions to assert that a given command exited with a successful exit code or not:
+Por supuesto, todos los comandos de terminal suelen finalizar con un código de estado `0` cuando tienen éxito y con un código de salida distinto de cero cuando no tienen éxito. Por lo tanto, por comodidad, puedes utilizar las aserciones `assertSuccessful` y `assertFailed` para afirmar que un comando dado finalizó con un código de salida exitoso o no:
 
 ```php
 $this->artisan('inspire')->assertSuccessful();
@@ -46,9 +46,9 @@ $this->artisan('inspire')->assertFailed();
 ```
 
 <a name="input-output-expectations"></a>
-## Input / Output Expectations
+## Expectativas de entrada / salida
 
-Laravel allows you to easily "mock" user input for your console commands using the `expectsQuestion` method. In addition, you may specify the exit code and text that you expect to be output by the console command using the `assertExitCode` and `expectsOutput` methods. For example, consider the following console command:
+Laravel te permite "simular" fácilmente la entrada del usuario para tus comandos de consola usando el método `expectsQuestion`. Además, puedes especificar el código de salida y el texto que esperas que genere el comando de consola usando los métodos `assertExitCode` y `expectsOutput`. Por ejemplo, considera el siguiente comando de consola:
 
 ```php
 Artisan::command('question', function () {
@@ -64,7 +64,7 @@ Artisan::command('question', function () {
 });
 ```
 
-You may test this command with the following test:
+Puedes probar este comando con la siguiente prueba:
 
 ```php tab=Pest
 test('console command', function () {
@@ -92,7 +92,7 @@ public function test_console_command(): void
 }
 ```
 
-If you are utilizing the `search` or `multisearch` functions provided by [Laravel Prompts](/docs/{{version}}/prompts), you may use the `expectsSearch` assertion to mock the user's input, search results, and selection:
+Si estás utilizando las funciones `search` o `multisearch` proporcionadas por [Laravel Prompts](/docs/{{version}}/prompts), puedes usar la aserción `expectsSearch` para simular la entrada, los resultados de búsqueda y la selección del usuario:
 
 ```php tab=Pest
 test('console command', function () {
@@ -122,7 +122,7 @@ public function test_console_command(): void
 }
 ```
 
-You may also assert that a console command does not generate any output using the `doesntExpectOutput` method:
+También puedes afirmar que un comando de consola no genera ninguna salida usando el método `doesntExpectOutput`:
 
 ```php tab=Pest
 test('console command', function () {
@@ -144,7 +144,7 @@ public function test_console_command(): void
 }
 ```
 
-The `expectsOutputToContain` and `doesntExpectOutputToContain` methods may be used to make assertions against a portion of the output:
+Los métodos `expectsOutputToContain` y `doesntExpectOutputToContain` se pueden usar para hacer aserciones sobre una parte de la salida:
 
 ```php tab=Pest
 test('console command', function () {
@@ -167,9 +167,9 @@ public function test_console_command(): void
 ```
 
 <a name="confirmation-expectations"></a>
-#### Confirmation Expectations
+#### Expectativas de confirmación
 
-When writing a command which expects confirmation in the form of a "yes" or "no" answer, you may utilize the `expectsConfirmation` method:
+Al escribir un comando que espera una confirmación en forma de una respuesta de "sí" o "no", puedes utilizar el método `expectsConfirmation`:
 
 ```php
 $this->artisan('module:import')
@@ -178,9 +178,9 @@ $this->artisan('module:import')
 ```
 
 <a name="table-expectations"></a>
-#### Table Expectations
+#### Expectativas de tabla
 
-If your command displays a table of information using Artisan's `table` method, it can be cumbersome to write output expectations for the entire table. Instead, you may use the `expectsTable` method. This method accepts the table's headers as its first argument and the table's data as its second argument:
+Si tu comando muestra una tabla de información usando el método `table` de Artisan, puede resultar engorroso escribir expectativas de salida para toda la tabla. En su lugar, puedes usar el método `expectsTable`. Este método acepta los encabezados de la tabla como su primer argumento y los datos de la tabla como su segundo argumento:
 
 ```php
 $this->artisan('users:all')
@@ -194,9 +194,9 @@ $this->artisan('users:all')
 ```
 
 <a name="console-events"></a>
-## Console Events
+## Eventos de consola
 
-By default, the `Illuminate\Console\Events\CommandStarting` and `Illuminate\Console\Events\CommandFinished` events are not dispatched while running your application's tests. However, you can enable these events for a given test class by adding the `Illuminate\Foundation\Testing\WithConsoleEvents` trait to the class:
+De forma predeterminada, los eventos `Illuminate\Console\Events\CommandStarting` y `Illuminate\Console\Events\CommandFinished` no se envían mientras se ejecutan las pruebas de tu aplicación. Sin embargo, puedes habilitar estos eventos para una clase de prueba dada agregando el trait `Illuminate\Foundation\Testing\WithConsoleEvents` a la clase:
 
 ```php tab=Pest
 <?php
