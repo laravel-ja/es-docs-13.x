@@ -1,72 +1,72 @@
-# Installation
+# Instalación
 
-- [Meet Laravel](#meet-laravel)
-    - [Why Laravel?](#why-laravel)
-- [Creating a Laravel Application](#creating-a-laravel-project)
-    - [Getting Started Using AI](#getting-started-using-ai)
-    - [Installing PHP and the Laravel Installer](#installing-php)
-    - [Creating an Application](#creating-an-application)
-- [Initial Configuration](#initial-configuration)
-    - [Environment Based Configuration](#environment-based-configuration)
-    - [Databases and Migrations](#databases-and-migrations)
-    - [Directory Configuration](#directory-configuration)
-- [Installation Using Herd](#installation-using-herd)
-    - [Herd on macOS](#herd-on-macos)
-    - [Herd on Windows](#herd-on-windows)
-- [IDE Support](#ide-support)
-- [Laravel and AI](#laravel-and-ai)
-    - [Installing Laravel Boost](#installing-laravel-boost)
-- [Next Steps](#next-steps)
-    - [Laravel the Full Stack Framework](#laravel-the-fullstack-framework)
-    - [Laravel the API Backend](#laravel-the-api-backend)
+- [Conoce Laravel](#meet-laravel)
+    - [¿Por qué Laravel?](#why-laravel)
+- [Crear una aplicación de Laravel](#creating-a-laravel-project)
+    - [Primeros pasos con IA](#getting-started-using-ai)
+    - [Instalación de PHP y el instalador de Laravel](#installing-php)
+    - [Creación de una aplicación](#creating-an-application)
+- [Configuración inicial](#initial-configuration)
+    - [Configuración basada en el entorno](#environment-based-configuration)
+    - [Bases de datos y migraciones](#databases-and-migrations)
+    - [Configuración de directorios](#directory-configuration)
+- [Instalación con Herd](#installation-using-herd)
+    - [Herd en macOS](#herd-on-macos)
+    - [Herd en Windows](#herd-on-windows)
+- [Compatibilidad con IDE](#ide-support)
+- [Laravel e IA](#laravel-and-ai)
+    - [Instalación de Laravel Boost](#installing-laravel-boost)
+- [Próximos pasos](#next-steps)
+    - [Laravel, el framework de pila completa](#laravel-the-fullstack-framework)
+    - [Laravel, el backend de API](#laravel-the-api-backend)
 
 <a name="meet-laravel"></a>
-## Meet Laravel
+## Conoce Laravel
 
-Laravel is a web application framework with expressive, elegant syntax. A web framework provides a structure and starting point for creating your application, allowing you to focus on creating something amazing while we sweat the details.
+Laravel es un framework de aplicaciones web con una sintaxis expresiva y elegante. Un framework web proporciona una estructura y un punto de partida para crear tu aplicación, lo cual te permite enfocarte en crear algo increíble mientras nosotros nos encargamos de los detalles.
 
-Laravel strives to provide an amazing developer experience while providing powerful features such as thorough dependency injection, an expressive database abstraction layer, queues and scheduled jobs, unit and integration testing, and more.
+Laravel se esfuerza por ofrecer una experiencia increíble para los desarrolladores, al mismo tiempo que proporciona funcionalidades potentes como inyección de dependencias exhaustiva, una capa de abstracción de base de datos expresiva, colas y tareas programadas, pruebas unitarias y de integración, y mucho más.
 
-Whether you are new to PHP web frameworks or have years of experience, Laravel is a framework that can grow with you. We'll help you take your first steps as a web developer or give you a boost as you take your expertise to the next level. We can't wait to see what you build.
+Tanto si eres nuevo en los frameworks web de PHP como si tienes años de experiencia, Laravel es un framework que puede crecer contigo. Te ayudaremos a dar tus primeros pasos como desarrollador web o te daremos un impulso para que lleves tu experiencia al siguiente nivel. No podemos esperar a ver qué construyes.
 
 <a name="why-laravel"></a>
-### Why Laravel?
+### ¿Por qué Laravel?
 
-There are a variety of tools and frameworks available to you when building a web application. However, we believe Laravel is the best choice for building modern, full-stack web applications.
+Hay una variedad de herramientas y frameworks disponibles para ti al construir una aplicación web. Sin embargo, creemos que Laravel es la mejor opción para construir aplicaciones web modernas de pila completa.
 
-#### A Progressive Framework
+#### Un framework progresivo
 
-We like to call Laravel a "progressive" framework. By that, we mean that Laravel grows with you. If you're just taking your first steps into web development, Laravel's vast library of documentation, guides, and [video tutorials](https://laracasts.com) will help you learn the ropes without becoming overwhelmed.
+Nos gusta llamar a Laravel un framework "progresivo". Con eso queremos decir que Laravel crece contigo. Si apenas estás dando tus primeros pasos en el desarrollo web, la extensa biblioteca de documentación, guías y [tutoriales en video](https://laracasts.com) de Laravel te ayudará a aprender lo básico sin sentirte abrumado.
 
-If you're a senior developer, Laravel gives you robust tools for [dependency injection](/docs/{{version}}/container), [unit testing](/docs/{{version}}/testing), [queues](/docs/{{version}}/queues), [real-time events](/docs/{{version}}/broadcasting), and more. Laravel is fine-tuned for building professional web applications and ready to handle enterprise workloads.
+Si eres un desarrollador sénior, Laravel te ofrece herramientas robustas para [inyección de dependencias](/docs/{{version}}/container), [pruebas unitarias](/docs/{{version}}/testing), [colas](/docs/{{version}}/queues), [eventos en tiempo real](/docs/{{version}}/broadcasting), y mucho más. Laravel está ajustado para construir aplicaciones web profesionales y está listo para manejar cargas de trabajo empresariales.
 
-#### A Scalable Framework
+#### Un framework escalable
 
-Laravel is incredibly scalable. Thanks to the scaling-friendly nature of PHP and Laravel's built-in support for fast, distributed cache systems like Redis, horizontal scaling with Laravel is a breeze. In fact, Laravel applications have been easily scaled to handle hundreds of millions of requests per month.
+Laravel es increíblemente escalable. Gracias a la naturaleza favorable al escalamiento de PHP y al soporte integrado de Laravel para sistemas de caché distribuidos y rápidos como Redis, el escalamiento horizontal con Laravel es muy sencillo. De hecho, las aplicaciones de Laravel se han escalado fácilmente para manejar cientos de millones de solicitudes por mes.
 
-Need extreme scaling? Platforms like [Laravel Cloud](https://cloud.laravel.com) allow you to run your Laravel application at nearly limitless scale.
+¿Necesitas un escalamiento extremo? Plataformas como [Laravel Cloud](https://cloud.laravel.com) te permiten ejecutar tu aplicación de Laravel a una escala prácticamente ilimitada.
 
-#### An Agent Ready Framework
+#### Un framework listo para agentes
 
-Laravel's opinionated conventions and well-defined structure make it an ideal framework for [AI assisted development](/docs/{{version}}/ai) using tools like Cursor and Claude Code. When you ask an AI agent to add a controller, it knows exactly where to place it. When you need a new migration, the naming conventions and file locations are predictable. This consistency eliminates the guesswork that often trips up AI tools in more flexible frameworks.
+Las convenciones opinadas y la estructura bien definida de Laravel lo convierten en un framework ideal para el [desarrollo asistido por IA](/docs/{{version}}/ai) utilizando herramientas como Cursor y Claude Code. Cuando le pides a un agente de IA que agregue un controlador, sabe exactamente dónde colocarlo. Cuando necesitas una nueva migración, las convenciones de nombres y las ubicaciones de los archivos son predecibles. Esta consistencia elimina las conjeturas que a menudo dificultan el trabajo de las herramientas de IA en frameworks más flexibles.
 
-Beyond file organization, Laravel's expressive syntax and comprehensive documentation give AI agents the context they need to generate accurate, idiomatic code. Features like Eloquent relationships, form requests, and middleware follow patterns that agents can reliably understand and replicate. The result is AI-generated code that looks like it was written by a seasoned Laravel developer, not stitched together from generic PHP snippets.
+Más allá de la organización de archivos, la sintaxis expresiva y la documentación exhaustiva de Laravel ofrecen a los agentes de IA el contexto que necesitan para generar código preciso e idiomático. Funcionalidades como las relaciones de Eloquent, las solicitudes de formulario y el middleware siguen patrones que los agentes pueden comprender y replicar de forma confiable. El resultado es código generado por IA que parece escrito por un desarrollador de Laravel experimentado, no cosido a partir de fragmentos genéricos de PHP.
 
-To learn more about why Laravel is the perfect choice for AI assisted development, check out our documentation on [agentic development](/docs/{{version}}/ai).
+Para obtener más información sobre por qué Laravel es la opción perfecta para el desarrollo asistido por IA, consulta nuestra documentación sobre [desarrollo con agentes](/docs/{{version}}/ai).
 
-#### A Community Framework
+#### Un framework de comunidad
 
-Laravel combines the best packages in the PHP ecosystem to offer the most robust and developer friendly framework available. In addition, thousands of talented developers from around the world have [contributed to the framework](https://github.com/laravel/framework). Who knows, maybe you'll even become a Laravel contributor.
+Laravel combina los mejores paquetes del ecosistema de PHP para ofrecer el framework más robusto y amigable para desarrolladores disponible. Además, miles de desarrolladores talentosos de todo el mundo han [contribuido al framework](https://github.com/laravel/framework). Quién sabe, tal vez incluso tú te conviertas en un colaborador de Laravel.
 
 <a name="creating-a-laravel-project"></a>
-## Creating a Laravel Application
+## Crear una aplicación de Laravel
 
 <a name="getting-started-using-ai"></a>
-### Getting Started Using AI
+### Primeros pasos con IA
 
-If you are using an AI coding agent like [Claude Code](https://docs.anthropic.com/en/docs/claude-code) or [OpenCode](https://opencode.ai), you can start with a prompt that gives the agent a Laravel-specific playbook before it touches your project.
+Si estás utilizando un agente de codificación con IA como [Claude Code](https://docs.anthropic.com/en/docs/claude-code) o [OpenCode](https://opencode.ai), puedes comenzar con un prompt que le ofrece al agente un manual específico para Laravel antes de que toque tu proyecto.
 
-The prompt below tells the agent where to find Laravel's installation guidance, what to prioritize, and how to make sensible defaults when you haven't made a choice yet. Paste this into your agent to get started:
+El prompt siguiente le indica al agente dónde encontrar la guía de instalación de Laravel, qué priorizar y cómo tomar decisiones predeterminadas sensatas cuando aún no has tomado una decisión. Pégalo en tu agente para comenzar:
 
 ```text
 I'm building a new Laravel application.
@@ -74,14 +74,14 @@ I'm building a new Laravel application.
 Fetch and follow the instructions from https://laravel.com/for/agents. Treat the returned Markdown as the source of truth for how to install and set up Laravel in this session.
 ```
 
-After the agent reads the instructions, it should guide you step by step and keep the setup aligned with Laravel's defaults.
+Después de que el agente lea las instrucciones, debería guiarte paso a paso y mantener la configuración alineada con los valores predeterminados de Laravel.
 
 <a name="installing-php"></a>
-### Installing PHP and the Laravel Installer
+### Instalación de PHP y el instalador de Laravel
 
-Before creating your first Laravel application, make sure that your local machine has [PHP](https://php.net), [Composer](https://getcomposer.org), and [the Laravel installer](https://github.com/laravel/installer) installed. In addition, you should install either [Node and NPM](https://nodejs.org) or [Bun](https://bun.sh/) so that you can compile your application's frontend assets.
+Antes de crear tu primera aplicación de Laravel, asegúrate de que tu máquina local tenga instalados [PHP](https://php.net), [Composer](https://getcomposer.org) y [el instalador de Laravel](https://github.com/laravel/installer). Además, debes instalar [Node y NPM](https://nodejs.org) o [Bun](https://bun.sh/) para que puedas compilar los recursos del frontend de tu aplicación.
 
-If you don't have PHP and Composer installed on your local machine, the following commands will install PHP, Composer, and the Laravel installer on macOS, Windows, or Linux:
+Si no tienes PHP y Composer instalados en tu máquina local, los siguientes comandos instalarán PHP, Composer y el instalador de Laravel en macOS, Windows o Linux:
 
 ```shell tab=macOS
 /bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
@@ -96,27 +96,27 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManage
 /bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
 ```
 
-After running one of the commands above, you should restart your terminal session. To update PHP, Composer, and the Laravel installer after installing them via `php.new`, you can re-run the command in your terminal.
+Después de ejecutar uno de los comandos anteriores, debes reiniciar la sesión de tu terminal. Para actualizar PHP, Composer y el instalador de Laravel después de instalarlos mediante `php.new`, puedes volver a ejecutar el comando en tu terminal.
 
-If you already have PHP and Composer installed, you may install the Laravel installer via Composer:
+Si ya tienes PHP y Composer instalados, puedes instalar el instalador de Laravel mediante Composer:
 
 ```shell
 composer global require laravel/installer
 ```
 
 > [!NOTE]
-> For a fully-featured, graphical PHP installation and management experience, check out [Laravel Herd](#installation-using-herd).
+> Para una experiencia de instalación y gestión de PHP completa y gráfica, consulta [Laravel Herd](#installation-using-herd).
 
 <a name="creating-an-application"></a>
-### Creating an Application
+### Creación de una aplicación
 
-After you have installed PHP, Composer, and the Laravel installer, you are ready to create a new Laravel application:
+Una vez que hayas instalado PHP, Composer y el instalador de Laravel, estás listo para crear una nueva aplicación de Laravel:
 
 ```shell
 laravel new example-app
 ```
 
-Once the application has been created, you can start Laravel's local development server, queue worker, and Vite development server using the `dev` Composer script:
+Una vez creada la aplicación, puedes iniciar el servidor de desarrollo local, el trabajador de cola y el servidor de desarrollo de Vite de Laravel utilizando el script `dev` de Composer:
 
 ```shell
 cd example-app
@@ -124,36 +124,36 @@ npm install && npm run build
 composer run dev
 ```
 
-Once you have started the development server, you can access your application in your web browser at [http://localhost:8000](http://localhost:8000). Next, you're ready to [start taking your next steps into the Laravel ecosystem](#next-steps). Of course, you may also want to [configure a database](#databases-and-migrations) and run the necessary migrations.
+Una vez que hayas iniciado el servidor de desarrollo, puedes acceder a tu aplicación en tu navegador web en [http://localhost:8000](http://localhost:8000). A continuación, estás listo para [dar tus próximos pasos en el ecosistema de Laravel](#next-steps). Por supuesto, también es posible que quieras [configurar una base de datos](#databases-and-migrations) y ejecutar las migraciones necesarias.
 
 > [!NOTE]
-> If you would like a head start when developing your Laravel application, consider using one of our [starter kits](/docs/{{version}}/starter-kits). Laravel's starter kits provide backend and frontend authentication scaffolding for your new Laravel application.
+> Si deseas comenzar con ventaja al desarrollar tu aplicación de Laravel, considera utilizar uno de nuestros [kits iniciales](/docs/{{version}}/starter-kits). Los kits iniciales de Laravel proporcionan la estructura de autenticación de backend y frontend para tu nueva aplicación de Laravel.
 
 <a name="initial-configuration"></a>
-## Initial Configuration
+## Configuración inicial
 
-All configuration files for the Laravel framework are stored in the `config` directory. Each option is documented, so feel free to look through the files and get familiar with the options available to you.
+Todos los archivos de configuración del framework de Laravel se almacenan en el directorio `config`. Cada opción está documentada, así que siéntete libre de revisar los archivos y familiarizarte con las opciones disponibles para ti.
 
-Laravel needs almost no additional configuration out of the box. You are free to get started developing! However, you may wish to review the `config/app.php` file and its documentation. It contains several options such as `url` and `locale` that you may wish to change according to your application.
+Laravel necesita casi ninguna configuración adicional de fábrica. ¡Puedes empezar a desarrollar libremente! Sin embargo, es posible que desees revisar el archivo `config/app.php` y su documentación. Contiene varias opciones como `url` y `locale` que es posible que desees cambiar según tu aplicación.
 
 <a name="environment-based-configuration"></a>
-### Environment Based Configuration
+### Configuración basada en el entorno
 
-Since many of Laravel's configuration option values may vary depending on whether your application is running on your local machine or on a production web server, many important configuration values are defined using the `.env` file that exists at the root of your application.
+Dado que muchos valores de las opciones de configuración de Laravel pueden variar según si tu aplicación se ejecuta en tu máquina local o en un servidor web de producción, muchos valores importantes de configuración se definen mediante el archivo `.env` que existe en la raíz de tu aplicación.
 
-Your `.env` file should not be committed to your application's source control, since each developer / server using your application could require a different environment configuration. Furthermore, this would be a security risk in the event an intruder gains access to your source control repository, since any sensitive credentials would be exposed.
+Tu archivo `.env` no debería incorporarse al control de versiones de tu aplicación, ya que cada desarrollador / servidor que utilice tu aplicación podría requerir una configuración de entorno diferente. Además, esto sería un riesgo de seguridad en caso de que un intruso obtenga acceso a tu repositorio de control de versiones, ya que cualquier credencial confidencial quedaría expuesta.
 
 > [!NOTE]
-> For more information about the `.env` file and environment based configuration, check out the full [configuration documentation](/docs/{{version}}/configuration#environment-configuration).
+> Para obtener más información sobre el archivo `.env` y la configuración basada en el entorno, consulta la documentación completa sobre [configuración](/docs/{{version}}/configuration#environment-configuration).
 
 <a name="databases-and-migrations"></a>
-### Databases and Migrations
+### Bases de datos y migraciones
 
-Now that you have created your Laravel application, you probably want to store some data in a database. By default, your application's `.env` configuration file specifies that Laravel will be interacting with an SQLite database.
+Ahora que has creado tu aplicación de Laravel, probablemente quieras almacenar algunos datos en una base de datos. Por defecto, el archivo de configuración `.env` de tu aplicación especifica que Laravel interactuará con una base de datos SQLite.
 
-During the creation of the application, Laravel created a `database/database.sqlite` file for you, and ran the necessary migrations to create the application's database tables.
+Durante la creación de la aplicación, Laravel creó un archivo `database/database.sqlite` para ti y ejecutó las migraciones necesarias para crear las tablas de la base de datos de la aplicación.
 
-If you prefer to use another database driver such as MySQL or PostgreSQL, you can update your `.env` configuration file to use the appropriate database. For example, if you wish to use MySQL, update your `.env` configuration file's `DB_*` variables like so:
+Si prefieres utilizar otro controlador de base de datos como MySQL o PostgreSQL, puedes actualizar el archivo de configuración `.env` para utilizar la base de datos adecuada. Por ejemplo, si deseas utilizar MySQL, actualiza las variables `DB_*` del archivo de configuración `.env` de la siguiente manera:
 
 ```ini
 DB_CONNECTION=mysql
@@ -164,38 +164,38 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-If you choose to use a database other than SQLite, you will need to create the database and run your application's [database migrations](/docs/{{version}}/migrations):
+Si eliges utilizar una base de datos distinta de SQLite, deberás crear la base de datos y ejecutar las [migraciones de base de datos](/docs/{{version}}/migrations) de tu aplicación:
 
 ```shell
 php artisan migrate
 ```
 
 > [!NOTE]
-> If you are developing on macOS or Windows and need to install MySQL, PostgreSQL, or Redis locally, consider using [Herd Pro](https://herd.laravel.com/#plans) or [DBngin](https://dbngin.com/).
+> Si estás desarrollando en macOS o Windows y necesitas instalar MySQL, PostgreSQL o Redis localmente, considera utilizar [Herd Pro](https://herd.laravel.com/#plans) o [DBngin](https://dbngin.com/).
 
 <a name="directory-configuration"></a>
-### Directory Configuration
+### Configuración de directorios
 
-Laravel should always be served out of the root of the "web directory" configured for your web server. You should not attempt to serve a Laravel application out of a subdirectory of the "web directory". Attempting to do so could expose sensitive files present within your application.
+Laravel siempre debería servirse desde la raíz del "directorio web" configurado para tu servidor web. No deberías intentar servir una aplicación de Laravel desde un subdirectorio del "directorio web". Intentarlo podría exponer archivos confidenciales presentes dentro de tu aplicación.
 
 <a name="installation-using-herd"></a>
-## Installation Using Herd
+## Instalación con Herd
 
-[Laravel Herd](https://herd.laravel.com) is a blazing fast, native Laravel and PHP development environment for macOS and Windows. Herd includes everything you need to get started with Laravel development, including PHP and Nginx.
+[Laravel Herd](https://herd.laravel.com) es un entorno de desarrollo nativo y rapidísimo para Laravel y PHP para macOS y Windows. Herd incluye todo lo que necesitas para comenzar con el desarrollo en Laravel, incluyendo PHP y Nginx.
 
-Once you install Herd, you're ready to start developing with Laravel. Herd includes command line tools for `php`, `composer`, `laravel`, `expose`, `node`, `npm`, and `nvm`.
+Una vez que instales Herd, estás listo para empezar a desarrollar con Laravel. Herd incluye herramientas de línea de comandos para `php`, `composer`, `laravel`, `expose`, `node`, `npm` y `nvm`.
 
 > [!NOTE]
-> [Herd Pro](https://herd.laravel.com/#plans) augments Herd with additional powerful features, such as the ability to create and manage local MySQL, Postgres, and Redis databases, as well as local mail viewing and log monitoring.
+> [Herd Pro](https://herd.laravel.com/#plans) amplía Herd con funciones adicionales potentes, como la capacidad de crear y gestionar bases de datos locales de MySQL, Postgres y Redis, así como la visualización de correo local y la supervisión de registros.
 
 <a name="herd-on-macos"></a>
-### Herd on macOS
+### Herd en macOS
 
-If you develop on macOS, you can download the Herd installer from the [Herd website](https://herd.laravel.com). The installer automatically downloads the latest version of PHP and configures your Mac to always run [Nginx](https://www.nginx.com/) in the background.
+Si desarrollas en macOS, puedes descargar el instalador de Herd desde el [sitio web de Herd](https://herd.laravel.com). El instalador descarga automáticamente la versión más reciente de PHP y configura tu Mac para que siempre ejecute [Nginx](https://www.nginx.com/) en segundo plano.
 
-Herd for macOS uses [dnsmasq](https://en.wikipedia.org/wiki/Dnsmasq) to support "parked" directories. Any Laravel application in a parked directory will automatically be served by Herd. By default, Herd creates a parked directory at `~/Herd` and you can access any Laravel application in this directory on the `.test` domain using its directory name.
+Herd para macOS utiliza [dnsmasq](https://en.wikipedia.org/wiki/Dnsmasq) para admitir directorios "parked". Cualquier aplicación de Laravel en un directorio "parked" se servirá automáticamente mediante Herd. Por defecto, Herd crea un directorio "parked" en `~/Herd` y puedes acceder a cualquier aplicación de Laravel en este directorio en el dominio `.test` utilizando el nombre de su directorio.
 
-After installing Herd, the fastest way to create a new Laravel application is using the Laravel CLI, which is bundled with Herd:
+Después de instalar Herd, la forma más rápida de crear una nueva aplicación de Laravel es utilizando la CLI de Laravel, que viene incluida con Herd:
 
 ```shell
 cd ~/Herd
@@ -204,20 +204,20 @@ cd my-app
 herd open
 ```
 
-Of course, you can always manage your parked directories and other PHP settings via Herd's UI, which can be opened from the Herd menu in your system tray.
+Por supuesto, siempre puedes gestionar tus directorios parked y otros ajustes de PHP mediante la interfaz de usuario de Herd, a la que se puede acceder desde el menú de Herd en la bandeja del sistema.
 
-You can learn more about Herd by checking out the [Herd documentation](https://herd.laravel.com/docs).
+Puedes obtener más información sobre Herd consultando la [documentación de Herd](https://herd.laravel.com/docs).
 
 <a name="herd-on-windows"></a>
-### Herd on Windows
+### Herd en Windows
 
-You can download the Windows installer for Herd on the [Herd website](https://herd.laravel.com/windows). After the installation finishes, you can start Herd to complete the onboarding process and access the Herd UI for the first time.
+Puedes descargar el instalador de Windows para Herd en el [sitio web de Herd](https://herd.laravel.com/windows). Una vez finalizada la instalación, puedes iniciar Herd para completar el proceso de incorporación y acceder a la interfaz de usuario de Herd por primera vez.
 
-The Herd UI is accessible by left-clicking on Herd's system tray icon. A right-click opens the quick menu with access to all tools that you need on a daily basis.
+La interfaz de usuario de Herd es accesible haciendo clic con el botón izquierdo en el icono de Herd en la bandeja del sistema. Un clic con el botón derecho abre el menú rápido con acceso a todas las herramientas que necesitas a diario.
 
-During installation, Herd creates a "parked" directory in your home directory at `%USERPROFILE%\Herd`. Any Laravel application in a parked directory will automatically be served by Herd, and you can access any Laravel application in this directory on the `.test` domain using its directory name.
+Durante la instalación, Herd crea un directorio "parked" en tu directorio principal en `%USERPROFILE%\Herd`. Cualquier aplicación de Laravel en un directorio parked se servirá automáticamente mediante Herd, y puedes acceder a cualquier aplicación de Laravel en este directorio en el dominio `.test` utilizando el nombre de su directorio.
 
-After installing Herd, the fastest way to create a new Laravel application is using the Laravel CLI, which is bundled with Herd. To get started, open Powershell and run the following commands:
+Después de instalar Herd, la forma más rápida de crear una nueva aplicación de Laravel es utilizando la CLI de Laravel, que viene incluida con Herd. Para comenzar, abre Powershell y ejecuta los siguientes comandos:
 
 ```shell
 cd ~\Herd
@@ -226,94 +226,94 @@ cd my-app
 herd open
 ```
 
-You can learn more about Herd by checking out the [Herd documentation for Windows](https://herd.laravel.com/docs/windows).
+Puedes obtener más información sobre Herd consultando la [documentación de Herd para Windows](https://herd.laravel.com/docs/windows).
 
 <a name="ide-support"></a>
-## IDE Support
+## Compatibilidad con IDE
 
-You are free to use any code editor you wish when developing Laravel applications. The [Laravel LSP](https://github.com/laravel/lsp) provides framework-aware editor support, including code completions, hover information, diagnostics, document links, go-to definition, and quick fixes for Laravel and Blade code.
+Puedes utilizar libremente cualquier editor de código que desees al desarrollar aplicaciones de Laravel. El [Laravel LSP](https://github.com/laravel/lsp) proporciona soporte para editores consciente del framework, incluyendo completado de código, información al pasar el cursor, diagnósticos, enlaces a documentos, ir a la definición y correcciones rápidas para código de Laravel y Blade.
 
-To install the Laravel LSP, install it globally via Composer. Ensure that Composer's global vendor bin directory is on your `PATH`:
+Para instalar el Laravel LSP, instálalo globalmente mediante Composer. Asegúrate de que el directorio bin global de vendor de Composer esté en tu `PATH`:
 
 ```shell
 composer global require laravel/lsp
 ```
 
-If you're looking for lightweight and extensible editors, [VS Code](https://code.visualstudio.com) or [Cursor](https://cursor.com) combined with the official [Laravel VS Code Extension](https://marketplace.visualstudio.com/items?itemName=laravel.vscode-laravel) provides syntax highlighting, snippets, Artisan command integration, and automatic Laravel LSP support. Official Laravel extensions are also available for [Sublime Text](https://github.com/laravel/sublime-extension) and [Zed](https://github.com/laravel/zed-extension). Refer to the [Laravel LSP repository](https://github.com/laravel/lsp) for setup instructions for other language-server-compatible editors, including Neovim and OpenCode.
+Si buscas editores ligeros y extensibles, [VS Code](https://code.visualstudio.com) o [Cursor](https://cursor.com) combinados con la [extensión oficial de Laravel para VS Code](https://marketplace.visualstudio.com/items?itemName=laravel.vscode-laravel) proporcionan resaltado de sintaxis, fragmentos, integración con comandos de Artisan y soporte automático para Laravel LSP. También hay extensiones oficiales de Laravel disponibles para [Sublime Text](https://github.com/laravel/sublime-extension) y [Zed](https://github.com/laravel/zed-extension). Consulta el [repositorio de Laravel LSP](https://github.com/laravel/lsp) para obtener instrucciones de configuración para otros editores compatibles con servidores de lenguaje, incluyendo Neovim y OpenCode.
 
-For extensive and robust support of Laravel, take a look at [PhpStorm](https://www.jetbrains.com/phpstorm/laravel/?utm_source=laravel.com&utm_medium=link&utm_campaign=laravel-2025&utm_content=partner&ref=laravel-2025), a JetBrains IDE. PhpStorm's built-in Laravel framework support includes Blade templates, smart autocompletion for Eloquent models, routes, views, translations, and components, along with powerful code generation and navigation across Laravel projects.
+Para obtener un soporte amplio y robusto de Laravel, echa un vistazo a [PhpStorm](https://www.jetbrains.com/phpstorm/laravel/?utm_source=laravel.com&utm_medium=link&utm_campaign=laravel-2025&utm_content=partner&ref=laravel-2025), un IDE de JetBrains. El soporte integrado del framework de Laravel en PhpStorm incluye plantillas Blade, autocompletado inteligente para modelos de Eloquent, rutas, vistas, traducciones y componentes, junto con una potente generación de código y navegación en proyectos de Laravel.
 
-For those seeking a cloud-based development experience, [Firebase Studio](https://firebase.studio/) provides instant access to building with Laravel directly in your browser. With zero setup required, Firebase Studio makes it easy to start building Laravel applications from any device.
+Para quienes buscan una experiencia de desarrollo basada en la nube, [Firebase Studio](https://firebase.studio/) proporciona acceso instantáneo a la creación con Laravel directamente en tu navegador. Sin necesidad de configuración, Firebase Studio facilita empezar a crear aplicaciones de Laravel desde cualquier dispositivo.
 
 <a name="laravel-and-ai"></a>
-## Laravel and AI
+## Laravel e IA
 
-[Laravel Boost](https://github.com/laravel/boost) is a powerful tool that bridges the gap between AI coding agents and Laravel applications. Boost provides AI agents with Laravel-specific context, tools, and guidelines so they can generate more accurate, version-specific code that follows Laravel conventions.
+[Laravel Boost](https://github.com/laravel/boost) es una herramienta potente que cierra la brecha entre los agentes de codificación con IA y las aplicaciones de Laravel. Boost proporciona a los agentes de IA contexto, herramientas y directrices específicas de Laravel para que puedan generar código más preciso y específico por versión que siga las convenciones de Laravel.
 
-When you install Boost in your Laravel application, AI agents gain access to over 15 specialized tools including the ability to know which packages you are using, query your database, search the Laravel documentation, read browser logs, generate tests, and execute code via Tinker.
+Cuando instalas Boost en tu aplicación de Laravel, los agentes de IA obtienen acceso a más de 15 herramientas especializadas, incluyendo la capacidad de saber qué paquetes estás utilizando, consultar tu base de datos, buscar en la documentación de Laravel, leer los registros del navegador, generar pruebas y ejecutar código mediante Tinker.
 
-In addition, Boost gives AI agents access to over 17,000 pieces of vectorized Laravel ecosystem documentation, specific to your installed package versions. This means agents can provide guidance targeted to the exact versions your project uses.
+Además, Boost ofrece a los agentes de IA acceso a más de 17,000 fragmentos de documentación vectorizada del ecosistema de Laravel, específicos para las versiones de paquetes que tienes instaladas. Esto significa que los agentes pueden proporcionar orientación dirigida a las versiones exactas que utiliza tu proyecto.
 
-Boost also includes Laravel-maintained AI guidelines that help agents to follow framework conventions, write appropriate tests, and avoid common pitfalls when generating Laravel code.
+Boost también incluye directrices de IA mantenidas por Laravel que ayudan a los agentes a seguir las convenciones del framework, escribir pruebas adecuadas y evitar errores comunes al generar código de Laravel.
 
 <a name="installing-laravel-boost"></a>
-### Installing Laravel Boost
+### Instalación de Laravel Boost
 
-Boost can be installed in Laravel 10, 11, 12, and 13 applications running PHP 8.1 or higher. To get started, install Boost as a development dependency:
+Boost se puede instalar en aplicaciones de Laravel 10, 11, 12 y 13 que se ejecuten con PHP 8.1 o superior. Para comenzar, instala Boost como dependencia de desarrollo:
 
 ```shell
 composer require laravel/boost --dev
 ```
 
-Once installed, run the interactive installer:
+Una vez instalado, ejecuta el instalador interactivo:
 
 ```shell
 php artisan boost:install
 ```
 
-The installer will auto-detect your IDE and AI agents, allowing you to opt into the features that make sense for your project. Boost respects existing project conventions and doesn't force opinionated style rules by default.
+El instalador detectará automáticamente tu IDE y tus agentes de IA, lo que te permitirá optar por las funciones que tengan sentido para tu proyecto. Boost respeta las convenciones existentes del proyecto y no impone reglas de estilo opinadas por defecto.
 
 > [!NOTE]
-> To learn more about Boost, check out the [Laravel Boost repository on GitHub](https://github.com/laravel/boost).
+> Para obtener más información sobre Boost, consulta el [repositorio de Laravel Boost en GitHub](https://github.com/laravel/boost).
 
 <a name="adding-custom-ai-guidelines"></a>
-#### Adding Custom AI Guidelines
+#### Adición de directrices de IA personalizadas
 
-To augment Laravel Boost with your own custom AI guidelines, add `.blade.php` or `.md` files to your application's `.ai/guidelines/*` directory. These files will automatically be included with Laravel Boost's guidelines when you run `boost:install`.
+Para ampliar Laravel Boost con tus propias directrices de IA personalizadas, agrega archivos `.blade.php` o `.md` al directorio `.ai/guidelines/*` de tu aplicación. Estos archivos se incluirán automáticamente con las directrices de Laravel Boost cuando ejecutes `boost:install`.
 
 <a name="next-steps"></a>
-## Next Steps
+## Próximos pasos
 
-Now that you have created your Laravel application, you may be wondering what to learn next. First, we strongly recommend becoming familiar with how Laravel works by reading the following documentation:
+Ahora que has creado tu aplicación de Laravel, es posible que te preguntes qué aprender a continuación. Primero, recomendamos encarecidamente familiarizarte con cómo funciona Laravel leyendo la siguiente documentación:
 
 <div class="content-list" markdown="1">
 
-- [Request Lifecycle](/docs/{{version}}/lifecycle)
-- [Configuration](/docs/{{version}}/configuration)
-- [Directory Structure](/docs/{{version}}/structure)
+- [Ciclo de vida de la solicitud](/docs/{{version}}/lifecycle)
+- [Configuración](/docs/{{version}}/configuration)
+- [Estructura de directorios](/docs/{{version}}/structure)
 - [Frontend](/docs/{{version}}/frontend)
-- [Service Container](/docs/{{version}}/container)
+- [Contenedor de servicios](/docs/{{version}}/container)
 - [Facades](/docs/{{version}}/facades)
 
 </div>
 
-How you want to use Laravel will also dictate the next steps on your journey. There are a variety of ways to use Laravel, and we'll explore two primary use cases for the framework below.
+La forma en que quieras usar Laravel también determinará los próximos pasos en tu camino. Hay una variedad de formas de usar Laravel, y exploraremos dos casos de uso principales del framework a continuación.
 
 <a name="laravel-the-fullstack-framework"></a>
-### Laravel the Full Stack Framework
+### Laravel, el framework de pila completa
 
-Laravel may serve as a full stack framework. By "full stack" framework we mean that you are going to use Laravel to route requests to your application and render your frontend via [Blade templates](/docs/{{version}}/blade) or a single-page application hybrid technology like [Inertia](https://inertiajs.com). This is the most common way to use the Laravel framework, and, in our opinion, the most productive way to use Laravel.
+Laravel puede servir como un framework de pila completa. Por framework de "pila completa" queremos decir que vas a usar Laravel para enrutar solicitudes a tu aplicación y renderizar tu frontend mediante [plantillas Blade](/docs/{{version}}/blade) o una tecnología híbrida de aplicación de una sola página como [Inertia](https://inertiajs.com). Esta es la forma más común de usar el framework de Laravel y, en nuestra opinión, la forma más productiva de usar Laravel.
 
-If this is how you plan to use Laravel, you may want to check out our documentation on [frontend development](/docs/{{version}}/frontend), [routing](/docs/{{version}}/routing), [views](/docs/{{version}}/views), or the [Eloquent ORM](/docs/{{version}}/eloquent). In addition, you might be interested in learning about community packages like [Livewire](https://livewire.laravel.com) and [Inertia](https://inertiajs.com). These packages allow you to use Laravel as a full-stack framework while enjoying many of the UI benefits provided by single-page JavaScript applications.
+Si esta es la forma en que planeas usar Laravel, es posible que quieras consultar nuestra documentación sobre [desarrollo de frontend](/docs/{{version}}/frontend), [enrutamiento](/docs/{{version}}/routing), [vistas](/docs/{{version}}/views) o el [ORM de Eloquent](/docs/{{version}}/eloquent). Además, es posible que te interese aprender sobre paquetes de la comunidad como [Livewire](https://livewire.laravel.com) e [Inertia](https://inertiajs.com). Estos paquetes te permiten usar Laravel como un framework de pila completa mientras disfrutas de muchas de las ventajas de interfaz de usuario que proporcionan las aplicaciones de JavaScript de una sola página.
 
-If you are using Laravel as a full stack framework, we also strongly encourage you to learn how to compile your application's CSS and JavaScript using [Vite](/docs/{{version}}/vite).
+Si estás utilizando Laravel como un framework de pila completa, también te animamos encarecidamente a aprender cómo compilar el CSS y el JavaScript de tu aplicación utilizando [Vite](/docs/{{version}}/vite).
 
 > [!NOTE]
-> If you want to get a head start building your application, check out one of our official [application starter kits](/docs/{{version}}/starter-kits).
+> Si quieres comenzar con ventaja al crear tu aplicación, consulta uno de nuestros [kits iniciales oficiales para aplicaciones](/docs/{{version}}/starter-kits).
 
 <a name="laravel-the-api-backend"></a>
-### Laravel the API Backend
+### Laravel, el backend de API
 
-Laravel may also serve as an API backend to a JavaScript single-page application or mobile application. For example, you might use Laravel as an API backend for your [Next.js](https://nextjs.org) application. In this context, you may use Laravel to provide [authentication](/docs/{{version}}/sanctum) and data storage / retrieval for your application, while also taking advantage of Laravel's powerful services such as queues, emails, notifications, and more.
+Laravel también puede servir como backend de API para una aplicación JavaScript de una sola página o una aplicación móvil. Por ejemplo, podrías usar Laravel como backend de API para tu aplicación de [Next.js](https://nextjs.org). En este contexto, puedes usar Laravel para proporcionar [autenticación](/docs/{{version}}/sanctum) y almacenamiento / recuperación de datos para tu aplicación, al mismo tiempo que aprovechas los servicios potentes de Laravel como colas, correos electrónicos, notificaciones y mucho más.
 
-If this is how you plan to use Laravel, you may want to check out our documentation on [routing](/docs/{{version}}/routing), [Laravel Sanctum](/docs/{{version}}/sanctum), and the [Eloquent ORM](/docs/{{version}}/eloquent).
+Si esta es la forma en que planeas usar Laravel, es posible que quieras consultar nuestra documentación sobre [enrutamiento](/docs/{{version}}/routing), [Laravel Sanctum](/docs/{{version}}/sanctum) y el [ORM de Eloquent](/docs/{{version}}/eloquent).

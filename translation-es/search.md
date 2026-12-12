@@ -1,64 +1,64 @@
-# Search
+# Búsqueda
 
-- [Introduction](#introduction)
-    - [Full-Text Search](#introduction-full-text-search)
-    - [Semantic / Vector Search](#introduction-semantic-vector-search)
-    - [Reranking](#introduction-reranking)
-    - [Scout Search Engines](#introduction-scout-search-engines)
-- [Full-Text Search](#full-text-search)
-    - [Adding Full-Text Indexes](#adding-full-text-indexes)
-    - [Running Full-Text Queries](#running-full-text-queries)
-- [Semantic / Vector Search](#semantic-vector-search)
-    - [Generating Embeddings](#generating-embeddings)
-    - [Storing and Indexing Vectors](#storing-and-indexing-vectors)
-    - [Querying by Similarity](#querying-by-similarity)
-- [Reranking Results](#reranking-results)
+- [Introducción](#introduction)
+    - [Búsqueda de texto completo](#introduction-full-text-search)
+    - [Búsqueda semántica / vectorial](#introduction-semantic-vector-search)
+    - [Reordenamiento](#introduction-reranking)
+    - [Motores de búsqueda de Scout](#introduction-scout-search-engines)
+- [Búsqueda de texto completo](#full-text-search)
+    - [Agregar índices de texto completo](#adding-full-text-indexes)
+    - [Ejecutar consultas de texto completo](#running-full-text-queries)
+- [Búsqueda semántica / vectorial](#semantic-vector-search)
+    - [Generar embeddings](#generating-embeddings)
+    - [Almacenar e indexar vectores](#storing-and-indexing-vectors)
+    - [Consultar por similitud](#querying-by-similarity)
+- [Reordenar resultados](#reranking-results)
 - [Laravel Scout](#laravel-scout)
-    - [Database Engine](#database-engine)
-    - [Third-Party Engines](#third-party-engines)
-- [Combining Techniques](#combining-techniques)
+    - [Motor de base de datos](#database-engine)
+    - [Motores de terceros](#third-party-engines)
+- [Combinar técnicas](#combining-techniques)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Almost every application needs search. Whether your users are searching a knowledge base for relevant articles, exploring a product catalog, or asking natural-language questions against a corpus of documents, Laravel provides built-in tools to handle each of these scenarios — and you often don't need any external services to get there.
+Casi todas las aplicaciones necesitan búsqueda. Ya sea que tus usuarios busquen artículos relevantes en una base de conocimiento, exploren un catálogo de productos o hagan preguntas en lenguaje natural sobre un conjunto de documentos, Laravel ofrece herramientas integradas para manejar cada uno de estos escenarios, y a menudo no necesitas ningún servicio externo para lograrlo.
 
-Most applications will find that the built-in database-powered options provided by Laravel are more than sufficient — external search services are only necessary when you need features like faceted filtering or geo-search at massive scale.
+La mayoría de las aplicaciones descubrirá que las opciones integradas basadas en la base de datos que ofrece Laravel son más que suficientes; los servicios externos de búsqueda solo son necesarios cuando necesitas funciones como el filtrado facetado o la búsqueda geográfica a gran escala.
 
 <a name="introduction-full-text-search"></a>
-#### Full-Text Search
+#### Búsqueda de texto completo
 
-When you need keyword relevance ranking — where the database scores and sorts results based on how well they match the search terms — Laravel's `whereFullText` query builder method leverages native full-text indexes on MariaDB, MySQL, and PostgreSQL. Full-text search understands word boundaries and stemming, so a search for "running" can match records containing "run". No external service is required.
+Cuando necesitas una clasificación por relevancia de palabras clave, en la que la base de datos puntúa y ordena los resultados según lo bien que coinciden con los términos de búsqueda, el método del constructor de consultas `whereFullText` de Laravel aprovecha los índices nativos de texto completo en MariaDB, MySQL y PostgreSQL. La búsqueda de texto completo entiende los límites de las palabras y el stemming, por lo que una búsqueda de "running" puede coincidir con registros que contienen "run". No se requiere ningún servicio externo.
 
 <a name="introduction-semantic-vector-search"></a>
-#### Semantic / Vector Search
+#### Búsqueda semántica / vectorial
 
-For AI-powered semantic search that matches results by *meaning* rather than exact keywords, the `whereVectorSimilarTo` query builder method uses vector embeddings stored in PostgreSQL with the `pgvector` extension or MariaDB. For example, a search for "best wineries in Napa Valley" can surface an article titled "Top Vineyards to Visit" — even though the words don't overlap. Vector search requires PostgreSQL with the `pgvector` extension or MariaDB 11.7 or later, as well as the [Laravel AI SDK](/docs/{{version}}/ai-sdk).
+Para la búsqueda semántica impulsada por IA que coincide los resultados por su *significado* en lugar de por palabras clave exactas, el método del constructor de consultas `whereVectorSimilarTo` usa embeddings vectoriales almacenados en PostgreSQL con la extensión `pgvector` o en MariaDB. Por ejemplo, una búsqueda de "best wineries in Napa Valley" puede mostrar un artículo titulado "Top Vineyards to Visit", aunque las palabras no coincidan. La búsqueda vectorial requiere PostgreSQL con la extensión `pgvector` o MariaDB 11.7 o posterior, así como el [Laravel AI SDK](/docs/{{version}}/ai-sdk).
 
 <a name="introduction-reranking"></a>
-#### Reranking
+#### Reordenamiento
 
-Laravel's [AI SDK](/docs/{{version}}/ai-sdk) provides reranking capabilities that use AI models to reorder any set of results by semantic relevance to a query. Reranking is especially powerful as a second stage after a fast initial retrieval step like full-text search — giving you both speed and semantic accuracy.
+El [AI SDK](/docs/{{version}}/ai-sdk) de Laravel ofrece capacidades de reordenamiento que usan modelos de IA para reordenar cualquier conjunto de resultados según su relevancia semántica respecto a una consulta. El reordenamiento es especialmente potente como segunda etapa después de un paso inicial rápido de recuperación, como la búsqueda de texto completo, ya que te da tanto velocidad como precisión semántica.
 
 <a name="introduction-scout-search-engines"></a>
-#### Laravel Scout Search
+#### Búsqueda con Laravel Scout
 
-For applications that want a `Searchable` trait that automatically keeps search indexes in sync with Eloquent models, [Laravel Scout](/docs/{{version}}/scout) offers both a built-in database engine and drivers for third-party services like Algolia, Meilisearch, Typesense, and Turbopuffer.
+Para las aplicaciones que desean un rasgo `Searchable` que mantenga automáticamente los índices de búsqueda sincronizados con los modelos de Eloquent, [Laravel Scout](/docs/{{version}}/scout) ofrece tanto un motor de base de datos integrado como controladores para servicios de terceros como Algolia, Meilisearch, Typesense y Turbopuffer.
 
 <a name="full-text-search"></a>
-## Full-Text Search
+## Búsqueda de texto completo
 
-While `LIKE` queries work well for simple substring matching, they don't understand language. A `LIKE` search for "running" won't find a record containing "run", and results aren't ranked by relevance — they're simply returned in whatever order the database finds them. Full-text search solves both of these problems by using specialized indexes that understand word boundaries, stemming, and relevance scoring, allowing the database to return the most relevant results first.
+Aunque las consultas `LIKE` funcionan bien para la coincidencia simple de subcadenas, no entienden el lenguaje. Una búsqueda `LIKE` de "running" no encontrará un registro que contenga "run", y los resultados no se ordenan por relevancia, sino que simplemente se devuelven en el orden en que la base de datos los encuentra. La búsqueda de texto completo resuelve ambos problemas utilizando índices especializados que entienden los límites de las palabras, el stemming y la puntuación de relevancia, lo que permite que la base de datos devuelva primero los resultados más relevantes.
 
-Fast full-text search is built into MariaDB, MySQL, and PostgreSQL — no external search service is required. You only need to add a full-text index to the columns you want to search, and then use the `whereFullText` query builder method to search against them.
+La búsqueda rápida de texto completo está integrada en MariaDB, MySQL y PostgreSQL; no se requiere ningún servicio externo de búsqueda. Solo necesitas agregar un índice de texto completo a las columnas que quieres buscar y luego usar el método del constructor de consultas `whereFullText` para buscar en ellas.
 
 > [!WARNING]
-> Full-text search is currently supported by MariaDB, MySQL, and PostgreSQL.
+> La búsqueda de texto completo actualmente es compatible con MariaDB, MySQL y PostgreSQL.
 
 <a name="adding-full-text-indexes"></a>
-### Adding Full-Text Indexes
+### Agregar índices de texto completo
 
-To use full-text search, first add a full-text index to the columns you want to search. You may add the index to a single column, or pass an array of columns to create a composite index that searches across multiple fields at once:
+Para usar la búsqueda de texto completo, primero agrega un índice de texto completo a las columnas que quieres buscar. Puedes agregar el índice a una sola columna o pasar un arreglo de columnas para crear un índice compuesto que busque en varios campos a la vez:
 
 ```php
 Schema::create('articles', function (Blueprint $table) {
@@ -71,26 +71,26 @@ Schema::create('articles', function (Blueprint $table) {
 });
 ```
 
-On PostgreSQL, you may specify a language configuration for the index, which controls how words are stemmed:
+En PostgreSQL, puedes especificar una configuración de idioma para el índice, la cual controla cómo se aplica el stemming a las palabras:
 
 ```php
 $table->fullText('body')->language('english');
 ```
 
-For more information on creating indexes, consult the [migration documentation](/docs/{{version}}/migrations#available-index-types).
+Para obtener más información sobre la creación de índices, consulta la [documentación de migraciones](/docs/{{version}}/migrations#available-index-types).
 
 <a name="running-full-text-queries"></a>
-### Running Full-Text Queries
+### Ejecutar consultas de texto completo
 
-Once the index is in place, use the `whereFullText` query builder method to search against it. Laravel will generate the appropriate SQL for your database driver — for example, `MATCH(...) AGAINST(...)` on MariaDB and MySQL, and `to_tsvector(...) @@ plainto_tsquery(...)` on PostgreSQL:
+Una vez que el índice está en su lugar, usa el método del constructor de consultas `whereFullText` para buscar en él. Laravel generará el SQL apropiado para el controlador de tu base de datos; por ejemplo, `MATCH(...) AGAINST(...)` en MariaDB y MySQL, y `to_tsvector(...) @@ plainto_tsquery(...)` en PostgreSQL:
 
 ```php
 $articles = Article::whereFullText('body', 'web developer')->get();
 ```
 
-When using MariaDB and MySQL, results are automatically ordered by relevance score. On PostgreSQL, `whereFullText` filters matching records but does not order them by relevance — if you need automatic relevance ordering on PostgreSQL, consider using [Scout's database engine](#database-engine), which handles this for you.
+Cuando usas MariaDB y MySQL, los resultados se ordenan automáticamente por puntuación de relevancia. En PostgreSQL, `whereFullText` filtra los registros coincidentes pero no los ordena por relevancia; si necesitas un orden automático por relevancia en PostgreSQL, considera usar el [motor de base de datos de Scout](#database-engine), que se encarga de ello por ti.
 
-If you created a composite full-text index across multiple columns, you may search against all of them by passing the same array of columns to `whereFullText`:
+Si creaste un índice compuesto de texto completo en varias columnas, puedes buscar en todas ellas pasando el mismo arreglo de columnas a `whereFullText`:
 
 ```php
 $articles = Article::whereFullText(
@@ -98,22 +98,22 @@ $articles = Article::whereFullText(
 )->get();
 ```
 
-The `orWhereFullText` method may be used to add a full-text search clause as an "or" condition. For complete details, consult the [query builder documentation](/docs/{{version}}/queries#full-text-where-clauses).
+El método `orWhereFullText` se puede usar para agregar una cláusula de búsqueda de texto completo como condición "or". Para obtener todos los detalles, consulta la [documentación del constructor de consultas](/docs/{{version}}/queries#full-text-where-clauses).
 
 <a name="semantic-vector-search"></a>
-## Semantic / Vector Search
+## Búsqueda semántica / vectorial
 
-Full-text search relies on matching keywords — the words in the query must appear (in some form) in the data. Semantic search takes a fundamentally different approach: it uses AI-generated vector embeddings to represent the *meaning* of text as arrays of numbers, and then finds results whose meaning is most similar to the query. For example, a search for "best wineries in Napa Valley" can surface an article titled "Top Vineyards to Visit" — even though the words don't overlap at all.
+La búsqueda de texto completo se basa en la coincidencia de palabras clave: las palabras de la consulta deben aparecer (en alguna forma) en los datos. La búsqueda semántica adopta un enfoque fundamentalmente diferente: usa embeddings vectoriales generados por IA para representar el *significado* del texto como arreglos de números y luego encuentra los resultados cuyo significado es más similar a la consulta. Por ejemplo, una búsqueda de "best wineries in Napa Valley" puede mostrar un artículo titulado "Top Vineyards to Visit", aunque las palabras no coincidan en absoluto.
 
-The basic workflow for vector search is: generate an embedding (a numeric array) for each piece of content and store it alongside your data, then at search time, generate an embedding for the user's query and find the stored embeddings that are closest to it in vector space.
+El flujo de trabajo básico para la búsqueda vectorial es: generar un embedding (un arreglo numérico) para cada contenido y almacenarlo junto a tus datos; luego, en el momento de la búsqueda, generar un embedding para la consulta del usuario y encontrar los embeddings almacenados que estén más cerca de él en el espacio vectorial.
 
 > [!NOTE]
-> Vector search requires the [Laravel AI SDK](/docs/{{version}}/ai-sdk) and is supported by PostgreSQL (requires the `pgvector` extension), MariaDB 11.7 or later, and MongoDB (requires the [Laravel MongoDB package](https://laravel.com/docs/13.x/mongodb)). All Postgres databases on [Laravel Cloud](https://laravel.com/cloud) already have `pgvector` installed.
+> La búsqueda vectorial requiere el [Laravel AI SDK](/docs/{{version}}/ai-sdk) y es compatible con PostgreSQL (requiere la extensión `pgvector`), MariaDB 11.7 o posterior y MongoDB (requiere el [paquete Laravel MongoDB](https://laravel.com/docs/13.x/mongodb)). Todas las bases de datos de Postgres en [Laravel Cloud](https://laravel.com/cloud) ya tienen `pgvector` instalado.
 
 <a name="generating-embeddings"></a>
-### Generating Embeddings
+### Generar embeddings
 
-An embedding is a high-dimensional numeric array (typically hundreds or thousands of numbers) that represents the semantic meaning of a piece of text. You may generate embeddings for a string using the `toEmbeddings` method available on Laravel's `Stringable` class:
+Un embedding es un arreglo numérico de alta dimensión (normalmente cientos o miles de números) que representa el significado semántico de un texto. Puedes generar embeddings para una cadena mediante el método `toEmbeddings` disponible en la clase `Stringable` de Laravel:
 
 ```php
 use Illuminate\Support\Str;
@@ -121,7 +121,7 @@ use Illuminate\Support\Str;
 $embedding = Str::of('Napa Valley has great wine.')->toEmbeddings();
 ```
 
-To generate embeddings for multiple inputs at once — which is more efficient than generating them one at a time since it requires only a single API call to the embedding provider — use the `Embeddings` class:
+Para generar embeddings para varias entradas a la vez, lo cual es más eficiente que generarlos uno por uno ya que solo requiere una única llamada a la API al proveedor de embeddings, usa la clase `Embeddings`:
 
 ```php
 use Laravel\Ai\Embeddings;
@@ -134,12 +134,12 @@ $response = Embeddings::for([
 $response->embeddings; // [[0.123, 0.456, ...], [0.789, 0.012, ...]]
 ```
 
-For more details on configuring embedding providers, customizing dimensions, and caching, consult the [AI SDK documentation](/docs/{{version}}/ai-sdk#embeddings).
+Para obtener más detalles sobre la configuración de proveedores de embeddings, la personalización de dimensiones y el almacenamiento en caché, consulta la [documentación del AI SDK](/docs/{{version}}/ai-sdk#embeddings).
 
 <a name="storing-and-indexing-vectors"></a>
-### Storing and Indexing Vectors
+### Almacenar e indexar vectores
 
-To store vector embeddings, define a `vector` column in your migration, specifying the number of dimensions that matches your embedding provider's output (for example, 1536 for OpenAI's `text-embedding-3-small` model). You should also call `index` on the column to create an HNSW (Hierarchical Navigable Small World) index, which dramatically speeds up similarity searches on large datasets:
+Para almacenar embeddings vectoriales, define una columna `vector` en tu migración, indicando el número de dimensiones que coincide con la salida de tu proveedor de embeddings (por ejemplo, 1536 para el modelo `text-embedding-3-small` de OpenAI). También debes llamar a `index` en la columna para crear un índice HNSW (Hierarchical Navigable Small World), que acelera enormemente las búsquedas por similitud en conjuntos de datos grandes:
 
 ```php
 Schema::ensureVectorExtensionExists();
@@ -153,9 +153,9 @@ Schema::create('documents', function (Blueprint $table) {
 });
 ```
 
-The `Schema::ensureVectorExtensionExists` method ensures the `pgvector` extension is enabled on your PostgreSQL database before creating the table.
+El método `Schema::ensureVectorExtensionExists` garantiza que la extensión `pgvector` esté habilitada en tu base de datos PostgreSQL antes de crear la tabla.
 
-On your Eloquent model, use the `AsVector` cast so that Laravel automatically handles the conversion between PHP arrays and the database's vector format:
+En tu modelo de Eloquent, usa el cast `AsVector` para que Laravel gestione automáticamente la conversión entre los arreglos de PHP y el formato vectorial de la base de datos:
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsVector;
@@ -168,12 +168,12 @@ protected function casts(): array
 }
 ```
 
-For more details on vector columns and indexes, consult the [migration documentation](/docs/{{version}}/migrations#available-column-types).
+Para obtener más detalles sobre las columnas y los índices vectoriales, consulta la [documentación de migraciones](/docs/{{version}}/migrations#available-column-types).
 
 <a name="querying-by-similarity"></a>
-### Querying by Similarity
+### Consultar por similitud
 
-Once you have stored embeddings for your content, you can search for similar records using the `whereVectorSimilarTo` method. This method compares the given embedding against the stored vectors using cosine similarity, filters out results below the `minSimilarity` threshold, and automatically orders the results by relevance — with the most similar records first. The threshold should be a value between `0.0` and `1.0`, where `1.0` means the vectors are identical:
+Una vez que hayas almacenado los embeddings de tu contenido, puedes buscar registros similares mediante el método `whereVectorSimilarTo`. Este método compara el embedding proporcionado con los vectores almacenados utilizando la similitud del coseno, filtra los resultados por debajo del umbral `minSimilarity` y ordena automáticamente los resultados por relevancia, con los registros más similares primero. El umbral debe ser un valor entre `0.0` y `1.0`, donde `1.0` significa que los vectores son idénticos:
 
 ```php
 $documents = Document::query()
@@ -182,7 +182,7 @@ $documents = Document::query()
     ->get();
 ```
 
-As a convenience, when a plain string is given instead of an embedding array, Laravel will automatically generate the embedding for you using your configured embedding provider. This means you can pass the user's search query directly without manually converting it to an embedding first:
+Como comodidad, cuando se proporciona una cadena simple en lugar de un arreglo de embedding, Laravel generará automáticamente el embedding por ti utilizando tu proveedor de embeddings configurado. Esto significa que puedes pasar directamente la consulta de búsqueda del usuario sin convertirla manualmente primero a un embedding:
 
 ```php
 $documents = Document::query()
@@ -191,16 +191,16 @@ $documents = Document::query()
     ->get();
 ```
 
-For lower-level control over vector queries, the `whereVectorDistanceLessThan`, `selectVectorDistance`, and `orderByVectorDistance` methods are also available. These methods let you work directly with distance values rather than similarity scores, select the computed distance as a column in your results, or manually control the ordering. For complete details, consult the [query builder documentation](/docs/{{version}}/queries#vector-similarity-clauses) and the [AI SDK documentation](/docs/{{version}}/ai-sdk#querying-embeddings).
+Para un control de menor nivel sobre las consultas vectoriales, también están disponibles los métodos `whereVectorDistanceLessThan`, `selectVectorDistance` y `orderByVectorDistance`. Estos métodos te permiten trabajar directamente con valores de distancia en lugar de puntuaciones de similitud, seleccionar la distancia calculada como una columna en tus resultados o controlar manualmente el orden. Para obtener todos los detalles, consulta la [documentación del constructor de consultas](/docs/{{version}}/queries#vector-similarity-clauses) y la [documentación del AI SDK](/docs/{{version}}/ai-sdk#querying-embeddings).
 
 <a name="reranking-results"></a>
-## Reranking Results
+## Reordenar resultados
 
-Reranking is a technique where an AI model reorders a set of results by how semantically relevant each result is to a given query. Unlike vector search, which requires you to pre-compute and store embeddings, reranking works on any collection of text — it takes the raw content and the query as input and returns the items sorted by relevance.
+El reordenamiento es una técnica en la que un modelo de IA reordena un conjunto de resultados según lo semánticamente relevante que es cada resultado para una consulta determinada. A diferencia de la búsqueda vectorial, que requiere que precalcules y almacenes embeddings, el reordenamiento funciona con cualquier colección de texto: toma el contenido sin procesar y la consulta como entrada y devuelve los elementos ordenados por relevancia.
 
-Reranking is especially powerful as a second stage after a fast initial retrieval step. For example, you might use full-text search to quickly narrow thousands of records down to the top 50 candidates, and then use reranking to put the most relevant results at the top. This "retrieve then rerank" pattern gives you both speed and semantic accuracy.
+El reordenamiento es especialmente potente como segunda etapa después de un paso inicial rápido de recuperación. Por ejemplo, podrías usar la búsqueda de texto completo para reducir rápidamente miles de registros a los 50 candidatos principales y luego usar el reordenamiento para colocar los resultados más relevantes en la parte superior. Este patrón de "recuperar y luego reordenar" te da tanto velocidad como precisión semántica.
 
-You may rerank an array of strings using the `Reranking` class:
+Puedes reordenar un arreglo de cadenas mediante la clase `Reranking`:
 
 ```php
 use Laravel\Ai\Reranking;
@@ -214,26 +214,26 @@ $response = Reranking::of([
 $response->first()->document; // "Laravel is a PHP web application framework."
 ```
 
-Laravel collections also have a `rerank` macro that accepts a field name (or closure) and a query, making it easy to rerank Eloquent results:
+Las colecciones de Laravel también tienen una macro `rerank` que acepta un nombre de campo (o un cierre) y una consulta, lo que facilita reordenar resultados de Eloquent:
 
 ```php
 $articles = Article::all()
     ->rerank('body', 'Laravel tutorials');
 ```
 
-For complete details on configuring reranking providers and available options, consult the [AI SDK documentation](/docs/{{version}}/ai-sdk#reranking).
+Para obtener todos los detalles sobre la configuración de proveedores de reordenamiento y las opciones disponibles, consulta la [documentación del AI SDK](/docs/{{version}}/ai-sdk#reranking).
 
 <a name="laravel-scout"></a>
 ## Laravel Scout
 
-The search techniques described above are all query builder methods that you call directly in your code. [Laravel Scout](/docs/{{version}}/scout) takes a different approach: it provides a `Searchable` trait that you add to your Eloquent models, and Scout automatically keeps your search indexes in sync as records are created, updated, and deleted. This is particularly convenient when you want your models to always be searchable without manually managing index updates.
+Las técnicas de búsqueda descritas anteriormente son métodos del constructor de consultas que llamas directamente en tu código. [Laravel Scout](/docs/{{version}}/scout) adopta un enfoque diferente: proporciona un rasgo `Searchable` que agregas a tus modelos de Eloquent, y Scout mantiene automáticamente tus índices de búsqueda sincronizados a medida que se crean, actualizan y eliminan registros. Esto es especialmente conveniente cuando quieres que tus modelos siempre se puedan buscar sin gestionar manualmente las actualizaciones de los índices.
 
 <a name="database-engine"></a>
-### Database Engine
+### Motor de base de datos
 
-Scout's built-in database engine performs full-text and `LIKE` searches against your existing database — no external service or extra infrastructure required. Simply add the `Searchable` trait to your model and define a `toSearchableArray` method that returns the columns you want to be searchable.
+El motor de base de datos integrado de Scout realiza búsquedas de texto completo y `LIKE` en tu base de datos existente, sin necesidad de un servicio externo ni infraestructura adicional. Simplemente agrega el rasgo `Searchable` a tu modelo y define un método `toSearchableArray` que devuelva las columnas que quieres que se puedan buscar.
 
-You may use PHP attributes to control the search strategy for each column. `SearchUsingFullText` will use your database's full-text index, `SearchUsingPrefix` will only match from the beginning of the string (`example%`), and any columns without an attribute use a default `LIKE` strategy with wildcards on both sides (`%example%`):
+Puedes usar atributos de PHP para controlar la estrategia de búsqueda de cada columna. `SearchUsingFullText` usará el índice de texto completo de tu base de datos, `SearchUsingPrefix` solo coincidirá desde el principio de la cadena (`example%`), y cualquier columna sin atributo usa una estrategia `LIKE` predeterminada con comodines a ambos lados (`%example%`):
 
 ```php
 <?php
@@ -263,38 +263,38 @@ class Article extends Model
 ```
 
 > [!WARNING]
-> Before specifying that a column should use full-text query constraints, ensure that the column has been assigned a [full-text index](/docs/{{version}}/migrations#available-index-types).
+> Antes de especificar que una columna debe usar restricciones de consulta de texto completo, asegúrate de que a la columna se le haya asignado un [índice de texto completo](/docs/{{version}}/migrations#available-index-types).
 
-Once the trait is added, you may search your model using Scout's `search` method. Scout's database engine will automatically order results by relevance, even on PostgreSQL:
+Una vez agregado el rasgo, puedes buscar en tu modelo mediante el método `search` de Scout. El motor de base de datos de Scout ordenará automáticamente los resultados por relevancia, incluso en PostgreSQL:
 
 ```php
 $articles = Article::search('Laravel')->get();
 ```
 
-The database engine is a great choice when your search needs are moderate and you want the convenience of Scout's automatic index syncing without deploying an external service. It handles the most common search use cases well, including filtering, pagination, and soft-deleted record handling. For complete details, consult the [Scout documentation](/docs/{{version}}/scout#database-engine).
+El motor de base de datos es una excelente opción cuando tus necesidades de búsqueda son moderadas y quieres la comodidad de la sincronización automática de índices de Scout sin implementar un servicio externo. Maneja bien los casos de uso de búsqueda más comunes, incluidos el filtrado, la paginación y la gestión de registros eliminados suavemente. Para obtener todos los detalles, consulta la [documentación de Scout](/docs/{{version}}/scout#database-engine).
 
-On PostgreSQL, Scout also supports [weighted full-text search and typo tolerance](/docs/{{version}}/scout#postgresql-full-text-search) using stored `tsvector` columns and the `pg_trgm` extension.
+En PostgreSQL, Scout también es compatible con la [búsqueda de texto completo ponderada y la tolerancia a errores tipográficos](/docs/{{version}}/scout#postgresql-full-text-search) mediante columnas `tsvector` almacenadas y la extensión `pg_trgm`.
 
 <a name="third-party-engines"></a>
-### Third-Party Engines
+### Motores de terceros
 
-Scout also supports third-party search engines such as [Algolia](https://www.algolia.com/), [Meilisearch](https://www.meilisearch.com), and [Typesense](https://typesense.org). These dedicated search services offer advanced features like typo tolerance, faceted filtering, geo-search, and custom ranking rules — features that become important at very large scale or when you need a highly polished search-as-you-type experience.
+Scout también es compatible con motores de búsqueda de terceros como [Algolia](https://www.algolia.com/), [Meilisearch](https://www.meilisearch.com) y [Typesense](https://typesense.org). Estos servicios de búsqueda dedicados ofrecen funciones avanzadas como tolerancia a errores tipográficos, filtrado facetado, búsqueda geográfica y reglas de clasificación personalizadas: funciones que cobran importancia a muy gran escala o cuando necesitas una experiencia de búsqueda mientras escribes muy pulida.
 
-Since Scout provides a unified API across all of its drivers, switching from the database engine to a third-party engine later requires minimal code changes. You may start with the database engine and migrate to a third-party service only if your application's needs outgrow what the database can provide.
+Dado que Scout proporciona una API unificada en todos sus controladores, cambiar más adelante del motor de base de datos a un motor de terceros requiere cambios mínimos en el código. Puedes empezar con el motor de base de datos y migrar a un servicio de terceros solo si las necesidades de tu aplicación superan lo que la base de datos puede ofrecer.
 
-For complete details on configuring third-party engines, consult the [Scout documentation](/docs/{{version}}/scout).
+Para obtener todos los detalles sobre la configuración de motores de terceros, consulta la [documentación de Scout](/docs/{{version}}/scout).
 
 > [!NOTE]
-> Many applications never need an external search engine. The built-in techniques described on this page cover the vast majority of use cases.
+> Muchas aplicaciones nunca necesitan un motor de búsqueda externo. Las técnicas integradas descritas en esta página cubren la gran mayoría de los casos de uso.
 
 <a name="combining-techniques"></a>
-## Combining Techniques
+## Combinar técnicas
 
-The search techniques described on this page are not mutually exclusive — combining them often produces the best results. Here are two common patterns that demonstrate how these tools work together.
+Las técnicas de búsqueda descritas en esta página no son mutuamente excluyentes: combinarlas a menudo produce los mejores resultados. Aquí hay dos patrones comunes que demuestran cómo funcionan juntas estas herramientas.
 
-**Full-Text Retrieval + Reranking**
+**Recuperación de texto completo + reordenamiento**
 
-Use full-text search to quickly narrow a large dataset down to a candidate set, then apply reranking to sort those candidates by semantic relevance. This gives you the speed of database-native full-text search with the accuracy of AI-powered relevance scoring:
+Usa la búsqueda de texto completo para reducir rápidamente un conjunto de datos grande a un conjunto de candidatos y luego aplica el reordenamiento para ordenar esos candidatos por relevancia semántica. Esto te da la velocidad de la búsqueda de texto completo nativa de la base de datos con la precisión de la puntuación de relevancia impulsada por IA:
 
 ```php
 $articles = Article::query()
@@ -304,9 +304,9 @@ $articles = Article::query()
     ->rerank('body', $request->input('query'), limit: 10);
 ```
 
-**Vector Search + Traditional Filters**
+**Búsqueda vectorial + filtros tradicionales**
 
-Combine vector similarity with standard `where` clauses to scope semantic search to a subset of records. This is useful when you want meaning-based search but need to restrict results by ownership, category, or any other attribute:
+Combina la similitud vectorial con cláusulas `where` estándar para limitar la búsqueda semántica a un subconjunto de registros. Esto es útil cuando quieres una búsqueda basada en el significado pero necesitas restringir los resultados por propiedad, categoría o cualquier otro atributo:
 
 ```php
 $documents = Document::query()

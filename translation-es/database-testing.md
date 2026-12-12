@@ -1,20 +1,20 @@
-# Database Testing
+# Pruebas de base de datos
 
-- [Introduction](#introduction)
-    - [Resetting the Database After Each Test](#resetting-the-database-after-each-test)
-- [Model Factories](#model-factories)
-- [Running Seeders](#running-seeders)
-- [Available Assertions](#available-assertions)
+- [Introducción](#introduction)
+    - [Restablecimiento de la base de datos después de cada prueba](#resetting-the-database-after-each-test)
+- [Fábricas de modelos](#model-factories)
+- [Ejecución de seeders](#running-seeders)
+- [Aserciones disponibles](#available-assertions)
 
 <a name="introduction"></a>
-## Introduction
+## Introducción
 
-Laravel provides a variety of helpful tools and assertions to make it easier to test your database driven applications. In addition, Laravel model factories and seeders make it painless to create test database records using your application's Eloquent models and relationships. We'll discuss all of these powerful features in the following documentation.
+Laravel proporciona una variedad de herramientas y aserciones útiles para facilitar la prueba de sus aplicaciones basadas en bases de datos. Además, las fábricas de modelos y los seeders de Laravel facilitan la creación de registros de prueba en la base de datos utilizando los modelos y las relaciones de Eloquent de su aplicación. En la siguiente documentación se analizarán todas estas potentes características.
 
 <a name="resetting-the-database-after-each-test"></a>
-### Resetting the Database After Each Test
+### Restablecimiento de la base de datos después de cada prueba
 
-Before proceeding much further, let's discuss how to reset your database after each of your tests so that data from a previous test does not interfere with subsequent tests. Laravel's included `Illuminate\Foundation\Testing\RefreshDatabase` trait will take care of this for you. Simply use the trait on your test class:
+Antes de continuar mucho más, conversemos sobre cómo restablecer su base de datos después de cada una de sus pruebas para que los datos de una prueba anterior no interfieran con las pruebas siguientes. El trait `Illuminate\Foundation\Testing\RefreshDatabase` incluido en Laravel se encargará de esto por usted. Simplemente use el trait en su clase de prueba:
 
 ```php tab=Pest
 <?php
@@ -54,16 +54,16 @@ class ExampleTest extends TestCase
 }
 ```
 
-The `Illuminate\Foundation\Testing\RefreshDatabase` trait does not migrate your database if your schema is up to date. Instead, it will only execute the test within a database transaction. Therefore, any records added to the database by test cases that do not use this trait may still exist in the database.
+El trait `Illuminate\Foundation\Testing\RefreshDatabase` no migra su base de datos si su esquema está actualizado. En su lugar, solo ejecutará la prueba dentro de una transacción de base de datos. Por lo tanto, es posible que cualquier registro agregado a la base de datos por los casos de prueba que no utilizan este trait siga existiendo en la base de datos.
 
-If you would like to totally reset the database, you may use the `Illuminate\Foundation\Testing\DatabaseMigrations` or `Illuminate\Foundation\Testing\DatabaseTruncation` traits instead. However, both of these options are significantly slower than the `RefreshDatabase` trait.
+Si desea restablecer totalmente la base de datos, puede usar en su lugar los traits `Illuminate\Foundation\Testing\DatabaseMigrations` o `Illuminate\Foundation\Testing\DatabaseTruncation`. Sin embargo, ambas opciones son significativamente más lentas que el trait `RefreshDatabase`.
 
 <a name="model-factories"></a>
-## Model Factories
+## Fábricas de modelos
 
-When testing, you may need to insert a few records into your database before executing your test. Instead of manually specifying the value of each column when you create this test data, Laravel allows you to define a set of default attributes for each of your [Eloquent models](/docs/{{version}}/eloquent) using [model factories](/docs/{{version}}/eloquent-factories).
+Al probar, es posible que necesite insertar algunos registros en su base de datos antes de ejecutar su prueba. En lugar de especificar manualmente el valor de cada columna al crear estos datos de prueba, Laravel le permite definir un conjunto de atributos predeterminados para cada uno de sus [modelos de Eloquent](/docs/{{version}}/eloquent) utilizando [fábricas de modelos](/docs/{{version}}/eloquent-factories).
 
-To learn more about creating and utilizing model factories to create models, please consult the complete [model factory documentation](/docs/{{version}}/eloquent-factories). Once you have defined a model factory, you may utilize the factory within your test to create models:
+Para obtener más información sobre la creación y utilización de fábricas de modelos para crear modelos, consulte la [documentación completa de fábricas de modelos](/docs/{{version}}/eloquent-factories). Una vez que haya definido una fábrica de modelos, puede utilizar la fábrica dentro de su prueba para crear modelos:
 
 ```php tab=Pest
 use App\Models\User;
@@ -87,9 +87,9 @@ public function test_models_can_be_instantiated(): void
 ```
 
 <a name="running-seeders"></a>
-## Running Seeders
+## Ejecución de seeders
 
-If you would like to use [database seeders](/docs/{{version}}/seeding) to populate your database during a feature test, you may invoke the `seed` method. By default, the `seed` method will execute the `DatabaseSeeder`, which should execute all of your other seeders. Alternatively, you pass a specific seeder class name to the `seed` method:
+Si desea utilizar [seeders de base de datos](/docs/{{version}}/seeding) para poblar su base de datos durante una prueba de funcionalidad, puede invocar el método `seed`. De forma predeterminada, el método `seed` ejecutará el `DatabaseSeeder`, que deberá ejecutar todos sus demás seeders. Como alternativa, puede pasar un nombre de clase de seeder específico al método `seed`:
 
 ```php tab=Pest
 <?php
@@ -155,7 +155,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-Alternatively, you may instruct Laravel to automatically seed the database before each test that uses the `RefreshDatabase` trait. You may accomplish this by adding the `Seed` attribute to your base test class:
+Como alternativa, puede instruir a Laravel para que siembre automáticamente la base de datos antes de cada prueba que utilice el trait `RefreshDatabase`. Puede lograrlo agregando el atributo `Seed` a su clase de prueba base:
 
 ```php
 <?php
@@ -171,7 +171,7 @@ abstract class TestCase extends BaseTestCase
 }
 ```
 
-When the `Seed` attribute is present, the test will run the `Database\Seeders\DatabaseSeeder` class before each test that uses the `RefreshDatabase` trait. However, you may specify a specific seeder that should be executed by using the `Seeder` attribute on your test class:
+Cuando el atributo `Seed` esté presente, la prueba ejecutará la clase `Database\Seeders\DatabaseSeeder` antes de cada prueba que utilice el trait `RefreshDatabase`. Sin embargo, puede especificar un seeder específico que deberá ejecutarse utilizando el atributo `Seeder` en su clase de prueba:
 
 ```php
 <?php
@@ -193,20 +193,20 @@ class OrderTest extends TestCase
 ```
 
 <a name="available-assertions"></a>
-## Available Assertions
+## Aserciones disponibles
 
-Laravel provides several database assertions for your [Pest](https://pestphp.com) or [PHPUnit](https://phpunit.de) feature tests. We'll discuss each of these assertions below.
+Laravel proporciona varias aserciones de base de datos para sus pruebas de funcionalidad de [Pest](https://pestphp.com) o [PHPUnit](https://phpunit.de). A continuación se analizará cada una de estas aserciones.
 
 <a name="assert-database-count"></a>
 #### assertDatabaseCount
 
-Assert that a table in the database contains the given number of records:
+Afirma que una tabla de la base de datos contiene el número de registros indicado:
 
 ```php
 $this->assertDatabaseCount('users', 5);
 ```
 
-You may also pass an array of tables and their expected record counts to assert the counts of several tables at once. Model class names may be used in place of table names:
+También puede pasar un arreglo de tablas y sus cantidades de registros esperadas para afirmar las cantidades de varias tablas a la vez. Los nombres de clases de modelos pueden utilizarse en lugar de los nombres de tablas:
 
 ```php
 $this->assertDatabaseCount([
@@ -218,7 +218,7 @@ $this->assertDatabaseCount([
 <a name="assert-database-empty"></a>
 #### assertDatabaseEmpty
 
-Assert that a table in the database contains no records:
+Afirma que una tabla de la base de datos no contiene registros:
 
 ```php
 $this->assertDatabaseEmpty('users');
@@ -227,7 +227,7 @@ $this->assertDatabaseEmpty('users');
 <a name="assert-database-has"></a>
 #### assertDatabaseHas
 
-Assert that a table in the database contains records matching the given key / value query constraints:
+Afirma que una tabla de la base de datos contiene registros que coinciden con las restricciones de consulta de clave / valor dadas:
 
 ```php
 $this->assertDatabaseHas('users', [
@@ -238,7 +238,7 @@ $this->assertDatabaseHas('users', [
 <a name="assert-database-missing"></a>
 #### assertDatabaseMissing
 
-Assert that a table in the database does not contain records matching the given key / value query constraints:
+Afirma que una tabla de la base de datos no contiene registros que coinciden con las restricciones de consulta de clave / valor dadas:
 
 ```php
 $this->assertDatabaseMissing('users', [
@@ -249,7 +249,7 @@ $this->assertDatabaseMissing('users', [
 <a name="assert-deleted"></a>
 #### assertSoftDeleted
 
-The `assertSoftDeleted` method may be used to assert a given Eloquent model has been "soft deleted":
+El método `assertSoftDeleted` puede utilizarse para afirmar que un modelo de Eloquent dado ha sido "eliminado lógicamente":
 
 ```php
 $this->assertSoftDeleted($user);
@@ -258,7 +258,7 @@ $this->assertSoftDeleted($user);
 <a name="assert-not-deleted"></a>
 #### assertNotSoftDeleted
 
-The `assertNotSoftDeleted` method may be used to assert a given Eloquent model hasn't been "soft deleted":
+El método `assertNotSoftDeleted` puede utilizarse para afirmar que un modelo de Eloquent dado no ha sido "eliminado lógicamente":
 
 ```php
 $this->assertNotSoftDeleted($user);
@@ -267,7 +267,7 @@ $this->assertNotSoftDeleted($user);
 <a name="assert-model-exists"></a>
 #### assertModelExists
 
-Assert that a given model or collection of models exist in the database:
+Afirma que un modelo dado o una colección de modelos existe en la base de datos:
 
 ```php
 use App\Models\User;
@@ -280,7 +280,7 @@ $this->assertModelExists($user);
 <a name="assert-model-missing"></a>
 #### assertModelMissing
 
-Assert that a given model or collection of models do not exist in the database:
+Afirma que un modelo dado o una colección de modelos no existe en la base de datos:
 
 ```php
 use App\Models\User;
@@ -295,7 +295,7 @@ $this->assertModelMissing($user);
 <a name="expects-database-query-count"></a>
 #### expectsDatabaseQueryCount
 
-The `expectsDatabaseQueryCount` method may be invoked at the beginning of your test to specify the total number of database queries that you expect to be run during the test. If the actual number of executed queries does not exactly match this expectation, the test will fail:
+El método `expectsDatabaseQueryCount` puede invocarse al principio de su prueba para especificar el número total de consultas de base de datos que espera que se ejecuten durante la prueba. Si el número real de consultas ejecutadas no coincide exactamente con esta expectativa, la prueba fallará:
 
 ```php
 $this->expectsDatabaseQueryCount(5);
