@@ -1086,7 +1086,9 @@ La clase `Illuminate\Testing\TestResponse` de Laravel proporciona una variedad d
 [assertContent](#assert-content)
 [assertNoContent](#assert-no-content)
 [assertStreamed](#assert-streamed)
+[assertNotStreamed](#assert-not-streamed)
 [assertStreamedContent](#assert-streamed-content)
+[assertStreamedJsonContent](#assert-streamed-json-content)
 [assertNotFound](#assert-not-found)
 [assertOk](#assert-ok)
 [assertPaymentRequired](#assert-payment-required)
@@ -1096,6 +1098,7 @@ La clase `Illuminate\Testing\TestResponse` de Laravel proporciona una variedad d
 [assertRedirectBackWithErrors](#assert-redirect-back-with-errors)
 [assertRedirectBackWithoutErrors](#assert-redirect-back-without-errors)
 [assertRedirectContains](#assert-redirect-contains)
+[assertRedirectToAction](#assert-redirect-to-action)
 [assertRedirectToRoute](#assert-redirect-to-route)
 [assertRedirectToSignedRoute](#assert-redirect-to-signed-route)
 [assertRequestTimeout](#assert-request-timeout)
@@ -1652,7 +1655,18 @@ $response->assertNoContent($status = 204);
 
 Afirma que la respuesta fue una respuesta en flujo:
 
-    $response->assertStreamed();
+```php
+$response->assertStreamed();
+```
+
+<a name="assert-not-streamed"></a>
+#### assertNotStreamed
+
+Afirma que la respuesta no fue una respuesta en flujo:
+
+```php
+$response->assertNotStreamed();
+```
 
 <a name="assert-streamed-content"></a>
 #### assertStreamedContent
@@ -1661,6 +1675,15 @@ Afirma que la cadena dada coincide con el contenido de la respuesta en flujo:
 
 ```php
 $response->assertStreamedContent($value);
+```
+
+<a name="assert-streamed-json-content"></a>
+#### assertStreamedJsonContent
+
+Afirma que los datos dados coinciden con el contenido de la respuesta JSON en flujo:
+
+```php
+$response->assertStreamedJsonContent($value);
 ```
 
 <a name="assert-not-found"></a>
@@ -1744,6 +1767,15 @@ Afirma si la respuesta está redirigiendo a una URI que contiene la cadena dada:
 
 ```php
 $response->assertRedirectContains($string);
+```
+
+<a name="assert-redirect-to-action"></a>
+#### assertRedirectToAction
+
+Afirma que la respuesta es una redirección a la [acción del controlador](/docs/{{version}}/controllers) dada:
+
+```php
+$response->assertRedirectToAction($name, parameters: []);
 ```
 
 <a name="assert-redirect-to-route"></a>

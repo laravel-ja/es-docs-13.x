@@ -4,7 +4,7 @@
     - [¿Por qué Laravel?](#why-laravel)
 - [Crear una aplicación de Laravel](#creating-a-laravel-project)
     - [Primeros pasos con IA](#getting-started-using-ai)
-    - [Instalación de PHP y el instalador de Laravel](#installing-php)
+    - [Instalación de PHP y la CLI de Laravel](#installing-php)
     - [Creación de una aplicación](#creating-an-application)
 - [Configuración inicial](#initial-configuration)
     - [Configuración basada en el entorno](#environment-based-configuration)
@@ -77,11 +77,11 @@ Fetch and follow the instructions from https://laravel.com/for/agents. Treat the
 Después de que el agente lea las instrucciones, debería guiarte paso a paso y mantener la configuración alineada con los valores predeterminados de Laravel.
 
 <a name="installing-php"></a>
-### Instalación de PHP y el instalador de Laravel
+### Instalación de PHP y la CLI de Laravel
 
-Antes de crear tu primera aplicación de Laravel, asegúrate de que tu máquina local tenga instalados [PHP](https://php.net), [Composer](https://getcomposer.org) y [el instalador de Laravel](https://github.com/laravel/installer). Además, debes instalar [Node y NPM](https://nodejs.org) o [Bun](https://bun.sh/) para que puedas compilar los recursos del frontend de tu aplicación.
+Antes de crear su primera aplicación de Laravel, asegúrese de que su máquina local tenga instalados [PHP](https://php.net), [Composer](https://getcomposer.org) y [la CLI de Laravel](https://github.com/laravel/cli). Además, debe instalar [Node y NPM](https://nodejs.org) o [Bun](https://bun.sh/) para poder compilar los recursos del frontend de su aplicación.
 
-Si no tienes PHP y Composer instalados en tu máquina local, los siguientes comandos instalarán PHP, Composer y el instalador de Laravel en macOS, Windows o Linux:
+Si no tiene PHP y Composer instalados en su máquina local, los siguientes comandos instalarán PHP y Composer en macOS, Windows o Linux:
 
 ```shell tab=macOS
 /bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
@@ -96,13 +96,31 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManage
 /bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
 ```
 
-Después de ejecutar uno de los comandos anteriores, debes reiniciar la sesión de tu terminal. Para actualizar PHP, Composer y el instalador de Laravel después de instalarlos mediante `php.new`, puedes volver a ejecutar el comando en tu terminal.
+Después de ejecutar uno de los comandos anteriores, debe reiniciar la sesión de su terminal. Para actualizar PHP y Composer después de instalarlos mediante `php.new`, puede volver a ejecutar el comando en su terminal.
 
-Si ya tienes PHP y Composer instalados, puedes instalar el instalador de Laravel mediante Composer:
+A continuación, instale la [CLI de Laravel](https://github.com/laravel/cli), que crea nuevas aplicaciones de Laravel y ejecuta los comandos de su aplicación:
+
+```shell tab=macOS / Linux
+curl -fsSL https://laravel.com/install.sh | sh
+```
+
+```powershell tab=Windows PowerShell
+powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
+```
+
+El instalador coloca el comando `laravel` en `~/.laravel/bin` (`%USERPROFILE%\\.laravel\\bin` en Windows) y agrega ese directorio a su `PATH`, por lo que debe abrir una nueva terminal antes de usarlo. Cuando se publique una versión más reciente de la CLI, `laravel new` le notificará y le ofrecerá actualizarla.
+
+#### Resolución de conflictos de PATH
+
+[Laravel Herd](https://herd.laravel.com) y el instalador de Laravel anterior basado en Composer también proporcionan un comando `laravel`. Si tiene alguno instalado, abra una nueva terminal y compruebe qué binario encuentra primero su shell:
 
 ```shell
-composer global require laravel/installer
+laravel --version
 ```
+
+La salida debe comenzar con `Laravel CLI`. Si muestra la versión de otro instalador, otro directorio aparece antes que `~/.laravel/bin` en su `PATH`. Puede inspeccionar cada binario `laravel` de su `PATH` ejecutando `which -a laravel` en macOS y Linux, o `Get-Command laravel -All` en PowerShell en Windows.
+
+Para colocar la nueva CLI de Laravel primero en macOS y Linux, mueva la línea `PATH` que el instalador agregó a su perfil de shell (como `~/.zshrc` o `~/.bashrc`) debajo de cualquier entrada `PATH` de Herd o Composer. Si instaló el instalador anterior con Composer y ya no lo necesita, también puede eliminarlo con `composer global remove laravel/installer`. En Windows, mueva `%USERPROFILE%\\.laravel\\bin` por encima del directorio de Herd o de Composer en su variable de entorno `Path` de usuario. Después, abra una nueva terminal y vuelva a ejecutar `laravel --version` para confirmarlo.
 
 > [!NOTE]
 > Para una experiencia de instalación y gestión de PHP completa y gráfica, consulta [Laravel Herd](#installation-using-herd).
@@ -110,7 +128,7 @@ composer global require laravel/installer
 <a name="creating-an-application"></a>
 ### Creación de una aplicación
 
-Una vez que hayas instalado PHP, Composer y el instalador de Laravel, estás listo para crear una nueva aplicación de Laravel:
+Después de haber instalado PHP, Composer y la CLI de Laravel, está listo para crear una nueva aplicación de Laravel. Cuando se le solicite un lenguaje, elija PHP (o pase `--php` para omitir la solicitud):
 
 ```shell
 laravel new example-app

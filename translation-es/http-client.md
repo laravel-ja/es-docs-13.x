@@ -756,6 +756,8 @@ Http::fake([
 ]);
 ```
 
+Volver a llamar a `fake` no reemplaza los stubs que ya ha registrado. Los nuevos stubs se agregan después de los existentes, y el primer stub que coincide con la URL de una solicitud proporciona su respuesta. Por lo tanto, si una prueba falsifica una URL y luego llama a `fake` con el mismo patrón de URL, el stub anterior sigue respondiendo. Cada stub coincidente se sigue invocando en cada solicitud, por lo que una [secuencia de respuestas](#faking-response-sequences) registrada para la misma URL se consume incluso cuando un stub anterior proporciona la respuesta.
+
 <a name="faking-connection-exceptions"></a>
 #### Falsificar excepciones
 
