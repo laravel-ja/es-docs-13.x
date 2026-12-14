@@ -381,23 +381,24 @@ class VipsDriver implements Driver
 }
 ```
 
-> [!NOTE]
-> Para comprender mejor cómo implementar un driver de imágenes personalizado, puedes revisar la clase `Illuminate\Image\Drivers\InterventionDriver` integrada en el framework.
+Una vez que haya implementado su driver personalizado, puede registrarlo utilizando el método `extend` de la fachada `Image`. Normalmente, esto debe hacerse en el método `boot` de un proveedor de servicios. Si su aplicación utiliza trabajadores de cola, registre los drivers personalizados con `Image::resolved()` para que se vuelvan a aplicar después de que las instancias con ámbito se vacíen entre trabajos:
 
-Una vez que hayas implementado tu driver personalizado, puedes registrarlo usando el método `extend` de la facade `Image`. Normalmente, esto debe hacerse en el método `boot` de un proveedor de servicios:
 
 ```php
 use App\Images\VipsDriver;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\Image;
+use Illuminate\Image\ImageManager;
 
 /**
  * Bootstrap any application services.
  */
 public function boot(): void
 {
-    Image::extend('vips', function (Application $app) {
-        return new VipsDriver;
+    Image::resolved(function (ImageManager $images) {
+        $images->extend('vips', function (Application $app) {
+            return new VipsDriver;
+        });
     });
 }
 ```
@@ -438,15 +439,18 @@ class Pixelate implements Transformation
 }
 ```
 
-A continuación, registra un manejador para la transformación y el driver usando el método `transformUsing` de la facade `Image`. Normalmente, esto debe hacerse en el método `boot` de un proveedor de servicios:
+A continuación, registre un manejador para la transformación y el driver utilizando el método `transformUsing` de la fachada `Image`. Normalmente, esto debe hacerse en el método `boot` de un proveedor de servicios. Si su aplicación utiliza trabajadores de cola, registre los manejadores de transformación con `Image::resolved()` para que se vuelvan a aplicar después de que las instancias con ámbito se vacíen entre trabajos:
 
 ```php
 use App\Images\Transformations\Pixelate;
+use Illuminate\Image\ImageManager;
 use Illuminate\Support\Facades\Image;
 use Intervention\Image\Interfaces\ImageInterface;
 
-Image::transformUsing('gd', Pixelate::class, function (ImageInterface $image, Pixelate $transformation) {
-    return $image->pixelate($transformation->size);
+Image::resolved(function (ImageManager $images) {
+    $images->transformUsing('gd', Pixelate::class, function (ImageInterface $image, Pixelate $transformation) {
+        return $image->pixelate($transformation->size);
+    });
 });
 ```
 

@@ -700,6 +700,31 @@ public function handle(Request $request): array
 }
 ```
 
+<a name="embedded-resource-responses"></a>
+#### Respuestas de recursos incrustados
+
+Las herramientas y las indicaciones pueden incrustar el contenido de un recurso directamente en su respuesta utilizando el método `embeddedResource`. La URI, el tipo MIME, las anotaciones y el contenido se toman del método `handle` del recurso, por lo que el cliente de IA recibe el mismo contenido que recibiría al leer el recurso, sin realizar una solicitud separada:
+
+```php
+return Response::embeddedResource(WeatherGuidelinesResource::class);
+```
+
+Al incrustar una [plantilla de recurso](#resource-templates), pase las variables de la plantilla como segundo argumento. También puede sobrescribir las anotaciones del recurso utilizando el argumento `annotations`:
+
+```php
+return Response::embeddedResource(UserFileResource::class, ['userId' => 42, 'fileId' => 'notes.md']);
+
+return Response::embeddedResource(WeatherGuidelinesResource::class, annotations: ['priority' => 0.9]);
+```
+
+Para incrustar contenido de texto o blob que no pertenece a una clase de recurso, encadene el método `asResource` a una respuesta `text` o `blob`, proporcionando la URI y un tipo MIME opcional:
+
+```php
+return Response::text($report)->asResource('file:///reports/weather.md', 'text/markdown');
+
+return Response::blob($radar)->asResource('file:///images/radar.png', 'image/png');
+```
+
 <a name="structured-responses"></a>
 #### Respuestas estructuradas
 
@@ -1708,6 +1733,36 @@ class ReleaseChecklist extends Skill
 
 Solo `SKILL.md` aparece en `resources/list`, mientras que todos los archivos de soporte del directorio son legibles a través de `resources/read`. Los archivos ocultos y los enlaces simbólicos se omiten, y cada habilidad está limitada a 512 archivos y 16 MiB.
 
+Si sus habilidades no se almacenan en disco, como las habilidades almacenadas en su base de datos, puede definirlas desde su contenido utilizando el método `Skill::make`. El frontmatter `SKILL.md` se genera a partir del nombre y la descripción dados, y las claves del arreglo `files` son las rutas de los archivos de soporte dentro de la habilidad. Dado que la propiedad `$skills` se lee después de que se ejecuta el método `boot` de su servidor, puede construir la lista para cada solicitud:
+
+```php
+use App\Models\SkillRecord;
+use Laravel\Mcp\Server;
+use Laravel\Mcp\Server\Skill;
+
+class ProjectServer extends Server
+{
+    /**
+     * Bootstrap the server.
+     */
+    protected function boot(): void
+    {
+        $this->skills = SkillRecord::all()
+            ->map(fn (SkillRecord $record) => Skill::make(
+                name: $record->name,
+                description: $record->description,
+                instructions: $record->instructions,
+                files: [
+                    'references/checklist.md' => $record->checklist,
+                ],
+            ))
+            ->all();
+    }
+}
+```
+
+Las habilidades definidas utilizando `Skill::make` se sirven en `skill://{name}/SKILL.md` y siguen las mismas reglas de nomenclatura y los mismos límites que los directorios de habilidades.
+
 <a name="metadata"></a>
 ## Metadatos
 
@@ -1837,6 +1892,20 @@ public function handle(Request $request): Response
 ```
 
 Los objetos de capacidad declarados como arreglos (incluidos los objetos vacíos como `['sampling' => ['tools' => []]]`) se evalúan como `true`. Los indicadores booleanos de capacidad se devuelven tal como se declararon, por lo que `['roots' => ['listChanged' => true]]` devuelve `true` para `roots.listChanged`, mientras que `['sampling' => ['enabled' => false]]` devuelve `false` para `sampling.enabled`.
+
+Dado que los identificadores de extensión como `io.modelcontextprotocol/ui` contienen puntos, debe utilizar el método `clientSupportsExtension` para determinar si el cliente declaró una extensión. Este método acepta un caso `Laravel\\Mcp\\Enums\\Extension` o una cadena identificadora de extensión:
+
+```php
+use Laravel\Mcp\Enums\Extension;
+
+if ($request->clientSupportsExtension(Extension::Ui)) {
+    // ...
+}
+
+if ($request->clientSupportsExtension('io.modelcontextprotocol/tasks')) {
+    // ...
+}
+```
 
 <a name="authentication"></a>
 ## Autenticación

@@ -47,6 +47,9 @@ El constructor de consultas de Laravel utiliza la vinculación de parámetros de
 > [!WARNING]
 > PDO no admite la vinculación de nombres de columnas. Por lo tanto, nunca debe permitir que la entrada del usuario determine los nombres de columna a los que hacen referencia sus consultas, incluidas las columnas de "order by".
 
+> [!WARNING]
+> Solo el valor de una cláusula where se vincula como parámetro de consulta. Al pasar la entrada del usuario a un método que acepta tanto un operador como un valor, como `whereNot`, `whereRelation` o `wherePivot`, siempre debe especificar el operador explícitamente. Por ejemplo, utilice `whereNot('email', '=', $email)` en lugar de `whereNot('email', $email)`. Cuando se omite el operador, estos métodos pueden interpretar un valor como `<>` como el operador.
+
 <a name="running-database-queries"></a>
 ## Ejecución de consultas de base de datos
 
@@ -615,6 +618,14 @@ $products = DB::table('products')
         $query->where('clearance', true)
             ->orWhere('price', '<', 10);
         })
+    ->get();
+```
+
+Los métodos `whereNot` y `orWhereNot` también aceptan una columna, un operador y un valor:
+
+```php
+$users = DB::table('users')
+    ->whereNot('email', '=', $email)
     ->get();
 ```
 

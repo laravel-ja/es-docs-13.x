@@ -129,7 +129,6 @@ Laravel Boost proporciona un servidor MCP (Model Context Protocol) que expone he
 
 | Nombre                 | Notas                                                                                                       |
 | -------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Información de la aplicación     | Leer las versiones de PHP y Laravel, el motor de base de datos, la lista de paquetes del ecosistema con sus versiones y los modelos de Eloquent |
 | Registros del navegador         | Leer registros y errores del navegador                                                                       |
 | Conexiones de base de datos | Inspeccionar las conexiones de base de datos disponibles, incluida la conexión predeterminada                                    |
 | Consulta de base de datos       | Ejecutar una consulta en la base de datos                                                                        |

@@ -14,7 +14,7 @@ A veces puede necesitar ejecutar varias tareas lentas que no dependen entre sí.
 <a name="how-it-works"></a>
 #### Cómo funciona
 
-Laravel logra la concurrencia serializando los closures indicados y enviándolos a un comando oculto de la CLI de Artisan, que los deserializa y los invoca dentro de su propio proceso de PHP. Una vez invocado el closure, el valor resultante se serializa de vuelta al proceso principal.
+Laravel logra la concurrencia serializando los closures indicados y despachándolos a un comando oculto de la CLI de Artisan, que deserializa cada closure y lo invoca dentro de su propio proceso de PHP. Una vez invocado el closure, el valor resultante se serializa de vuelta al proceso principal.
 
 La fachada `Concurrency` admite tres controladores: `process` (el predeterminado), `fork` y `sync`.
 

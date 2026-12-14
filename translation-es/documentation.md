@@ -77,9 +77,12 @@
     - [Serialización](/docs/{{version}}/eloquent-serialization)
     - [Fábricas](/docs/{{version}}/eloquent-factories)
 - ## IA
+    - [Primeros pasos](/docs/{{version}}/ai-getting-started)
     - [SDK de IA](/docs/{{version}}/ai-sdk)
+    - [Converse](/docs/{{version}}/converse)
     - [MCP](/docs/{{version}}/mcp)
     - [Boost](/docs/{{version}}/boost)
+    - [Agent Kit](/docs/{{version}}/agent-kit)
 - ## Pruebas
     - [Primeros pasos](/docs/{{version}}/testing)
     - [Pruebas HTTP](/docs/{{version}}/http-tests)
