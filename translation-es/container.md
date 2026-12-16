@@ -95,7 +95,7 @@ Route::get('/', function (Request $request) {
 });
 ```
 
-En muchos casos, gracias a la inyección de dependencias automática y a las [fachadas](/docs/{{version}}/facades), puedes construir aplicaciones de Laravel sin tener que vincular ni resolver nada manualmente desde el contenedor. **Entonces, ¿cuándo necesitarías interactuar manualmente con el contenedor?** Examinemos dos situaciones.
+En muchos casos, gracias a la inyección de dependencias automática y a las [facades](/docs/{{version}}/facades), puedes construir aplicaciones de Laravel sin tener que vincular ni resolver nada manualmente desde el contenedor. **Entonces, ¿cuándo necesitarías interactuar manualmente con el contenedor?** Examinemos dos situaciones.
 
 Primero, si escribes una clase que implementa una interfaz y deseas indicar el tipo de esa interfaz en una ruta o en el constructor de una clase, debes [indicarle al contenedor cómo resolver esa interfaz](#binding-interfaces-to-implementations). En segundo lugar, si estás [escribiendo un paquete de Laravel](/docs/{{version}}/packages) que planeas compartir con otros desarrolladores de Laravel, es posible que necesites vincular los servicios de tu paquete en el contenedor.
 

@@ -124,7 +124,7 @@ $image = Storage::disk('public')->image('avatars/photo.jpg');
 <a name="other-sources"></a>
 ### Otras fuentes
 
-La fachada `Image` también incluye métodos para crear instancias de imagen desde bytes sin procesar, rutas de archivos locales, URL remotas y cadenas codificadas en Base64:
+La facade `Image` también incluye métodos para crear instancias de imagen desde bytes sin procesar, rutas de archivos locales, URL remotas y cadenas codificadas en Base64:
 
 ```php
 use Illuminate\Support\Facades\Image;
@@ -325,7 +325,7 @@ Estos métodos operan sobre la imagen procesada. Por ejemplo, llamar a `width` d
 <a name="custom-image-drivers"></a>
 ### Drivers de imágenes personalizados
 
-El administrador de imágenes de Laravel extiende la clase base `Illuminate\Support\Manager` de Laravel. Esto significa que puedes registrar drivers de imágenes personalizados usando el método `extend` disponible en el administrador de imágenes y en la fachada `Image`.
+El administrador de imágenes de Laravel extiende la clase base `Illuminate\Support\Manager` de Laravel. Esto significa que puedes registrar drivers de imágenes personalizados usando el método `extend` disponible en el administrador de imágenes y en la facade `Image`.
 
 Los drivers de imágenes personalizados deben implementar la interfaz `Illuminate\Contracts\Image\Driver`. El método `process` recibe el contenido original de la imagen y el `Illuminate\Image\ImagePipeline` ordenado que debe aplicarse a la imagen, y debe devolver los bytes de la imagen procesada. El método `dimensions` debe devolver el ancho y el alto de la imagen, mientras que el método `dominantColor` debe devolver el color promedio de la imagen como una cadena hexadecimal:
 
