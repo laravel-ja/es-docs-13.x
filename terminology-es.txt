@@ -15,3 +15,6 @@
 # 禁止表現の種（地域差のある言い回しや混同しやすい訳語）
 # ordenador, movil, vale, vosotros系の形は使わない（方向性は中立スペイン語）
 #
+# 2026-12-15 追加（散文の出現数で確認: fachada 205 / facade 23、marca 34 / bandera 1）
+fachada : facade
+marca : bandera

@@ -1,21 +1,21 @@
 # Fachadas
 
 - [Introducción](#introduction)
-- [Cuándo utilizar facades](#when-to-use-facades)
+- [Cuándo utilizar fachadas](#when-to-use-facades)
     - [Facades vs. inyección de dependencias](#facades-vs-dependency-injection)
     - [Facades vs. funciones auxiliares](#facades-vs-helper-functions)
-- [Cómo funcionan las facades](#how-facades-work)
-- [Facades en tiempo real](#real-time-facades)
-- [Referencia de clases de facades](#facade-class-reference)
+- [Cómo funcionan las fachadas](#how-facades-work)
+- [Fachadas en tiempo real](#real-time-facades)
+- [Referencia de clases de fachadas](#facade-class-reference)
 
 <a name="introduction"></a>
 ## Introducción
 
 En toda la documentación de Laravel, verás ejemplos de código que interactúa con las funciones de Laravel mediante "fachadas". Las fachadas proporcionan una interfaz "estática" para las clases que están disponibles en el [contenedor de servicios](/docs/{{version}}/container) de la aplicación. Laravel incluye muchas fachadas que proporcionan acceso a casi todas las funciones de Laravel.
 
-Las facades de Laravel funcionan como "proxies estáticos" hacia las clases subyacentes del contenedor de servicios, lo que ofrece una sintaxis concisa y expresiva, manteniendo a la vez una mayor capacidad de prueba y flexibilidad que los métodos estáticos tradicionales. No hay ningún problema si no entiendes por completo cómo funcionan las facades: simplemente déjate llevar y continúa aprendiendo sobre Laravel.
+Las fachadas de Laravel funcionan como "proxies estáticos" hacia las clases subyacentes del contenedor de servicios, lo que ofrece una sintaxis concisa y expresiva, manteniendo a la vez una mayor capacidad de prueba y flexibilidad que los métodos estáticos tradicionales. No hay ningún problema si no entiendes por completo cómo funcionan las fachadas: simplemente déjate llevar y continúa aprendiendo sobre Laravel.
 
-Todas las facades de Laravel están definidas en el espacio de nombres `Illuminate\Support\Facades`. Por lo tanto, podemos acceder fácilmente a una facade de la siguiente manera:
+Todas las fachadas de Laravel están definidas en el espacio de nombres `Illuminate\Support\Facades`. Por lo tanto, podemos acceder fácilmente a una fachada de la siguiente manera:
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -26,14 +26,14 @@ Route::get('/cache', function () {
 });
 ```
 
-En toda la documentación de Laravel, muchos de los ejemplos utilizarán facades para demostrar diversas funciones del framework.
+En toda la documentación de Laravel, muchos de los ejemplos utilizarán fachadas para demostrar diversas funciones del framework.
 
 <a name="helper-functions"></a>
 #### Funciones auxiliares
 
-Para complementar las facades, Laravel ofrece una variedad de "funciones auxiliares" globales que facilitan aún más la interacción con las funciones habituales de Laravel. Algunas de las funciones auxiliares comunes con las que puedes interactuar son `view`, `response`, `url`, `config` y más. Cada función auxiliar ofrecida por Laravel está documentada junto con su función correspondiente; sin embargo, una lista completa está disponible en la [documentación de funciones auxiliares](/docs/{{version}}/helpers) dedicada.
+Para complementar las fachadas, Laravel ofrece una variedad de "funciones auxiliares" globales que facilitan aún más la interacción con las funciones habituales de Laravel. Algunas de las funciones auxiliares comunes con las que puedes interactuar son `view`, `response`, `url`, `config` y más. Cada función auxiliar ofrecida por Laravel está documentada junto con su función correspondiente; sin embargo, una lista completa está disponible en la [documentación de funciones auxiliares](/docs/{{version}}/helpers) dedicada.
 
-Por ejemplo, en lugar de utilizar la facade `Illuminate\Support\Facades\Response` para generar una respuesta JSON, podemos utilizar simplemente la función `response`. Como las funciones auxiliares están disponibles de forma global, no necesitas importar ninguna clase para utilizarlas:
+Por ejemplo, en lugar de utilizar la fachada `Illuminate\Support\Facades\Response` para generar una respuesta JSON, podemos utilizar simplemente la función `response`. Como las funciones auxiliares están disponibles de forma global, no necesitas importar ninguna clase para utilizarlas:
 
 ```php
 use Illuminate\Support\Facades\Response;
@@ -52,18 +52,18 @@ Route::get('/users', function () {
 ```
 
 <a name="when-to-use-facades"></a>
-## Cuándo utilizar facades
+## Cuándo utilizar fachadas
 
 Las fachadas tienen muchas ventajas. Proporcionan una sintaxis concisa y fácil de recordar que te permite utilizar las funciones de Laravel sin tener que memorizar nombres largos de clases que deben inyectarse o configurarse manualmente. Además, gracias al uso particular que hacen de los métodos dinámicos de PHP, son fáciles de probar.
 
-Sin embargo, hay que tener cierto cuidado al utilizar facades. El principal peligro de las facades es la "expansión del alcance" de la clase. Como las facades son muy fáciles de utilizar y no requieren inyección, puede resultar fácil permitir que tus clases sigan creciendo y utilizar muchas facades en una sola clase. Con la inyección de dependencias, este riesgo se mitiga gracias a la retroalimentación visual que te proporciona un constructor grande cuando tu clase está creciendo demasiado. Por lo tanto, al utilizar facades, presta especial atención al tamaño de tu clase para que su ámbito de responsabilidad se mantenga reducido. Si tu clase se está haciendo demasiado grande, considera dividirla en varias clases más pequeñas.
+Sin embargo, hay que tener cierto cuidado al utilizar fachadas. El principal peligro de las fachadas es la "expansión del alcance" de la clase. Como las fachadas son muy fáciles de utilizar y no requieren inyección, puede resultar fácil permitir que tus clases sigan creciendo y utilizar muchas fachadas en una sola clase. Con la inyección de dependencias, este riesgo se mitiga gracias a la retroalimentación visual que te proporciona un constructor grande cuando tu clase está creciendo demasiado. Por lo tanto, al utilizar fachadas, presta especial atención al tamaño de tu clase para que su ámbito de responsabilidad se mantenga reducido. Si tu clase se está haciendo demasiado grande, considera dividirla en varias clases más pequeñas.
 
 <a name="facades-vs-dependency-injection"></a>
-### Facades vs. inyección de dependencias
+### Fachadas vs. inyección de dependencias
 
 Uno de los principales beneficios de la inyección de dependencias es la posibilidad de intercambiar las implementaciones de la clase inyectada. Esto resulta útil durante las pruebas, ya que puedes inyectar un mock o un stub y comprobar que se han llamado diversos métodos en el stub.
 
-Normalmente, no sería posible crear un mock o un stub de un método de clase realmente estático. Sin embargo, como las facades utilizan métodos dinámicos para delegar las llamadas a métodos a los objetos resueltos desde el contenedor de servicios, en realidad podemos probar las facades del mismo modo que probaríamos una instancia de clase inyectada. Por ejemplo, dada la siguiente ruta:
+Normalmente, no sería posible crear un mock o un stub de un método de clase realmente estático. Sin embargo, como las fachadas utilizan métodos dinámicos para delegar las llamadas a métodos a los objetos resueltos desde el contenedor de servicios, en realidad podemos probar las fachadas del mismo modo que probaríamos una instancia de clase inyectada. Por ejemplo, dada la siguiente ruta:
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -73,7 +73,7 @@ Route::get('/cache', function () {
 });
 ```
 
-Utilizando los métodos de prueba de facades de Laravel, podemos escribir la siguiente prueba para verificar que el método `Cache::get` fue llamado con el argumento que esperábamos:
+Utilizando los métodos de prueba de fachadas de Laravel, podemos escribir la siguiente prueba para verificar que el método `Cache::get` fue llamado con el argumento que esperábamos:
 
 ```php tab=Pest
 use Illuminate\Support\Facades\Cache;
@@ -108,9 +108,9 @@ public function test_basic_example(): void
 ```
 
 <a name="facades-vs-helper-functions"></a>
-### Facades vs. funciones auxiliares
+### Fachadas vs. funciones auxiliares
 
-Además de las facades, Laravel incluye una variedad de funciones "auxiliares" que pueden realizar tareas habituales, como generar vistas, disparar eventos, despachar trabajos o enviar respuestas HTTP. Muchas de estas funciones auxiliares realizan la misma función que una facade correspondiente. Por ejemplo, esta llamada a una facade y esta llamada a una función auxiliar son equivalentes:
+Además de las fachadas, Laravel incluye una variedad de funciones "auxiliares" que pueden realizar tareas habituales, como generar vistas, disparar eventos, despachar trabajos o enviar respuestas HTTP. Muchas de estas funciones auxiliares realizan la misma función que una fachada correspondiente. Por ejemplo, esta llamada a una fachada y esta llamada a una función auxiliar son equivalentes:
 
 ```php
 return Illuminate\Support\Facades\View::make('profile');
@@ -118,7 +118,7 @@ return Illuminate\Support\Facades\View::make('profile');
 return view('profile');
 ```
 
-No hay absolutamente ninguna diferencia práctica entre las facades y las funciones auxiliares. Al utilizar funciones auxiliares, aún puedes probarlas exactamente como lo harías con la facade correspondiente. Por ejemplo, dada la siguiente ruta:
+No hay absolutamente ninguna diferencia práctica entre las fachadas y las funciones auxiliares. Al utilizar funciones auxiliares, aún puedes probarlas exactamente como lo harías con la fachada correspondiente. Por ejemplo, dada la siguiente ruta:
 
 ```php
 Route::get('/cache', function () {
@@ -126,7 +126,7 @@ Route::get('/cache', function () {
 });
 ```
 
-La función auxiliar `cache` llamará al método `get` en la clase subyacente a la facade `Cache`. Por lo tanto, aunque estemos utilizando la función auxiliar, podemos escribir la siguiente prueba para verificar que el método fue llamado con el argumento que esperábamos:
+La función auxiliar `cache` llamará al método `get` en la clase subyacente a la fachada `Cache`. Por lo tanto, aunque estemos utilizando la función auxiliar, podemos escribir la siguiente prueba para verificar que el método fue llamado con el argumento que esperábamos:
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -147,11 +147,11 @@ public function test_basic_example(): void
 ```
 
 <a name="how-facades-work"></a>
-## Cómo funcionan las facades
+## Cómo funcionan las fachadas
 
-En una aplicación de Laravel, una facade es una clase que proporciona acceso a un objeto del contenedor. El mecanismo que hace que esto funcione está en la clase `Facade`. Las facades de Laravel, y cualquier facade personalizada que crees, extenderán la clase base `Illuminate\Support\Facades\Facade`.
+En una aplicación de Laravel, una fachada es una clase que proporciona acceso a un objeto del contenedor. El mecanismo que hace que esto funcione está en la clase `Facade`. Las fachadas de Laravel, y cualquier fachada personalizada que crees, extenderán la clase base `Illuminate\Support\Facades\Facade`.
 
-La clase base `Facade` utiliza el método mágico `__callStatic()` para delegar las llamadas realizadas desde tu facade a un objeto resuelto desde el contenedor. En el ejemplo siguiente, se realiza una llamada al sistema de caché de Laravel. Al echar un vistazo a este código, podría suponerse que se está llamando al método estático `get` en la clase `Cache`:
+La clase base `Facade` utiliza el método mágico `__callStatic()` para delegar las llamadas realizadas desde tu fachada a un objeto resuelto desde el contenedor. En el ejemplo siguiente, se realiza una llamada al sistema de caché de Laravel. Al echar un vistazo a este código, podría suponerse que se está llamando al método estático `get` en la clase `Cache`:
 
 ```php
 <?php
@@ -175,7 +175,7 @@ class UserController extends Controller
 }
 ```
 
-Observa que cerca del inicio del archivo estamos "importando" la facade `Cache`. Esta facade funciona como un proxy para acceder a la implementación subyacente de la interfaz `Illuminate\Contracts\Cache\Factory`. Cualquier llamada que realicemos utilizando la facade se pasará a la instancia subyacente del servicio de caché de Laravel.
+Observa que cerca del inicio del archivo estamos "importando" la fachada `Cache`. Esta fachada funciona como un proxy para acceder a la implementación subyacente de la interfaz `Illuminate\Contracts\Cache\Factory`. Cualquier llamada que realicemos utilizando la fachada se pasará a la instancia subyacente del servicio de caché de Laravel.
 
 Si observas esa clase `Illuminate\Support\Facades\Cache`, verás que no existe ningún método estático `get`:
 
@@ -192,12 +192,12 @@ class Cache extends Facade
 }
 ```
 
-En su lugar, la facade `Cache` extiende la clase base `Facade` y define el método `getFacadeAccessor()`. La función de este método es devolver el nombre de un enlace del contenedor de servicios. Cuando un usuario hace referencia a cualquier método estático en la facade `Cache`, Laravel resuelve el enlace `cache` desde el [contenedor de servicios](/docs/{{version}}/container) y ejecuta el método solicitado (en este caso, `get`) sobre ese objeto.
+En su lugar, la fachada `Cache` extiende la clase base `Facade` y define el método `getFacadeAccessor()`. La función de este método es devolver el nombre de un enlace del contenedor de servicios. Cuando un usuario hace referencia a cualquier método estático en la fachada `Cache`, Laravel resuelve el enlace `cache` desde el [contenedor de servicios](/docs/{{version}}/container) y ejecuta el método solicitado (en este caso, `get`) sobre ese objeto.
 
 <a name="real-time-facades"></a>
-## Facades en tiempo real
+## Fachadas en tiempo real
 
-Al utilizar facades en tiempo real, puedes tratar cualquier clase de tu aplicación como si fuera una facade. Para ilustrar cómo se puede utilizar esto, primero examinemos algo de código que no utiliza facades en tiempo real. Por ejemplo, supongamos que nuestro modelo `Podcast` tiene un método `publish`. Sin embargo, para publicar el podcast, necesitamos inyectar una instancia de `Publisher`:
+Al utilizar fachadas en tiempo real, puedes tratar cualquier clase de tu aplicación como si fuera una fachada. Para ilustrar cómo se puede utilizar esto, primero examinemos algo de código que no utiliza fachadas en tiempo real. Por ejemplo, supongamos que nuestro modelo `Podcast` tiene un método `publish`. Sin embargo, para publicar el podcast, necesitamos inyectar una instancia de `Publisher`:
 
 ```php
 <?php
@@ -221,7 +221,7 @@ class Podcast extends Model
 }
 ```
 
-Inyectar una implementación del publisher en el método nos permite probar fácilmente el método de forma aislada, ya que podemos crear un mock del publisher inyectado. Sin embargo, esto requiere pasar siempre una instancia del publisher cada vez que llamamos al método `publish`. Al utilizar facades en tiempo real, podemos mantener la misma capacidad de prueba sin necesidad de pasar explícitamente una instancia de `Publisher`. Para generar una facade en tiempo real, antepón el espacio de nombres de la clase importada con `Facades`:
+Inyectar una implementación del publisher en el método nos permite probar fácilmente el método de forma aislada, ya que podemos crear un mock del publisher inyectado. Sin embargo, esto requiere pasar siempre una instancia del publisher cada vez que llamamos al método `publish`. Al utilizar fachadas en tiempo real, podemos mantener la misma capacidad de prueba sin necesidad de pasar explícitamente una instancia de `Publisher`. Para generar una fachada en tiempo real, antepón el espacio de nombres de la clase importada con `Facades`:
 
 ```php
 <?php
@@ -248,7 +248,7 @@ class Podcast extends Model
 }
 ```
 
-Cuando se utiliza la facade en tiempo real, la implementación del publisher se resolverá desde el contenedor de servicios utilizando la parte del nombre de la interfaz o de la clase que aparece después del prefijo `Facades`. Al realizar pruebas, podemos utilizar los auxiliares de prueba de facades integrados de Laravel para crear un mock de esta llamada a método:
+Cuando se utiliza la fachada en tiempo real, la implementación del publisher se resolverá desde el contenedor de servicios utilizando la parte del nombre de la interfaz o de la clase que aparece después del prefijo `Facades`. Al realizar pruebas, podemos utilizar los auxiliares de prueba de fachadas integrados de Laravel para crear un mock de esta llamada a método:
 
 ```php tab=Pest
 <?php
@@ -297,13 +297,13 @@ class PodcastTest extends TestCase
 ```
 
 <a name="facade-class-reference"></a>
-## Referencia de clases de facades
+## Referencia de clases de fachadas
 
-A continuación encontrarás cada facade y su clase subyacente. Esta es una herramienta útil para consultar rápidamente la documentación de la API de una raíz de facade determinada. La clave del [enlace del contenedor de servicios](/docs/{{version}}/container) también se incluye cuando corresponde.
+A continuación encontrarás cada fachada y su clase subyacente. Esta es una herramienta útil para consultar rápidamente la documentación de la API de una raíz de fachada determinada. La clave del [enlace del contenedor de servicios](/docs/{{version}}/container) también se incluye cuando corresponde.
 
 <div class="overflow-auto">
 
-| Facade | Clase | Enlace del contenedor de servicios |
+| Fachada | Clase | Enlace del contenedor de servicios |
 | --- | --- | --- |
 | App | [Illuminate\Foundation\Application](https://api.laravel.com/docs/{{version}}/Illuminate/Foundation/Application.html) | `app` |
 | Artisan | [Illuminate\Contracts\Console\Kernel](https://api.laravel.com/docs/{{version}}/Illuminate/Contracts/Console/Kernel.html) | &nbsp; |

@@ -2,7 +2,7 @@
 
 - [Introducción](#introduction)
 - [Simulación de objetos](#mocking-objects)
-- [Simulación de facades](#mocking-facades)
+- [Simulación de fachadas](#mocking-facades)
     - [Espías de facades](#facade-spies)
 - [Interacción con el tiempo](#interacting-with-time)
 
@@ -111,7 +111,7 @@ class UserController extends Controller
 }
 ```
 
-Podemos simular la llamada a la fachada `Cache` usando el método `expects`, que devolverá una instancia de un mock de [Mockery](https://github.com/padraic/mockery). Como las facades en realidad las resuelve y gestiona el [contenedor de servicios](/docs/{{version}}/container) de Laravel, tienen mucha más capacidad de prueba que una clase estática típica. Por ejemplo, simulemos nuestra llamada al método `get` de la facade `Cache`:
+Podemos simular la llamada a la fachada `Cache` usando el método `expects`, que devolverá una instancia de un mock de [Mockery](https://github.com/padraic/mockery). Como las fachadas en realidad las resuelve y gestiona el [contenedor de servicios](/docs/{{version}}/container) de Laravel, tienen mucha más capacidad de prueba que una clase estática típica. Por ejemplo, simulemos nuestra llamada al método `get` de la fachada `Cache`:
 
 ```php tab=Pest
 <?php
@@ -156,7 +156,7 @@ class UserControllerTest extends TestCase
 > No deberías simular la fachada `Request`. En su lugar, pasa la entrada que quieras a los [métodos de prueba HTTP](/docs/{{version}}/http-tests), como `get` y `post`, al ejecutar la prueba. Del mismo modo, en lugar de simular la fachada `Config`, llama al método `Config::set` en tus pruebas.
 
 <a name="facade-spies"></a>
-### Espías de facades
+### Espías de fachadas
 
 Si quieres [espiar](http://docs.mockery.io/en/latest/reference/spies.html) una fachada, puedes llamar al método `spy` en la fachada correspondiente. Los espías son similares a los objetos simulados, pero registran las interacciones entre el espía y el código bajo prueba, lo que permite hacer aserciones después de ejecutar el código:
 

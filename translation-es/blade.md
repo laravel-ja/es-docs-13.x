@@ -1514,7 +1514,7 @@ Puede usar el carácter `.` para indicar si un componente está anidado más pro
 <x-inputs.button/>
 ```
 
-Para crear un componente anónimo mediante Artisan, puede usar la bandera `--view` al invocar el comando `make:component`:
+Para crear un componente anónimo mediante Artisan, puede usar la marca `--view` al invocar el comando `make:component`:
 
 ```shell
 php artisan make:component forms.input --view
