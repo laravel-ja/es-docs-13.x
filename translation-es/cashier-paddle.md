@@ -35,10 +35,10 @@
     - [Suscripciones múltiples](#multiple-subscriptions)
     - [Pausa de suscripciones](#pausing-subscriptions)
     - [Cancelación de suscripciones](#canceling-subscriptions)
-- [Periodos de prueba de suscripción](#subscription-trials)
+- [Períodos de prueba de suscripción](#subscription-trials)
     - [Con método de pago por adelantado](#with-payment-method-up-front)
     - [Sin método de pago por adelantado](#without-payment-method-up-front)
-    - [Extender o activar un periodo de prueba](#extend-or-activate-a-trial)
+    - [Extender o activar un período de prueba](#extend-or-activate-a-trial)
 - [Gestión de webhooks de Paddle](#handling-paddle-webhooks)
     - [Definición de manejadores de eventos de webhook](#defining-webhook-event-handlers)
     - [Verificación de firmas de webhook](#verifying-webhook-signatures)
@@ -56,7 +56,7 @@
 > [!WARNING]
 > Esta documentación corresponde a la integración de Cashier Paddle 2.x con Paddle Billing. Si todavía utilizas Paddle Classic, debes utilizar [Cashier Paddle 1.x](https://github.com/laravel/cashier-paddle/tree/1.x).
 
-[Laravel Cashier Paddle](https://github.com/laravel/cashier-paddle) proporciona una interfaz expresiva y fluida para los servicios de facturación por suscripción de [Paddle](https://paddle.com). Gestiona casi todo el código repetitivo de facturación por suscripción que temes tener que escribir. Además de la gestión básica de suscripciones, Cashier puede gestionar: el intercambio de suscripciones, las "cantidades" de suscripción, la pausa de suscripciones, los periodos de gracia por cancelación y mucho más.
+[Laravel Cashier Paddle](https://github.com/laravel/cashier-paddle) proporciona una interfaz expresiva y fluida para los servicios de facturación por suscripción de [Paddle](https://paddle.com). Gestiona casi todo el código repetitivo de facturación por suscripción que temes tener que escribir. Además de la gestión básica de suscripciones, Cashier puede gestionar: el intercambio de suscripciones, las "cantidades" de suscripción, la pausa de suscripciones, los períodos de gracia por cancelación y mucho más.
 
 Antes de adentrarte en Cashier Paddle, te recomendamos revisar también las [guías de conceptos](https://developer.paddle.com/concepts/overview) y la [documentación de la API](https://developer.paddle.com/api-reference/overview) de Paddle.
 
@@ -433,7 +433,7 @@ Route::put('/subscription/cancel', function (Request $request, $price) {
 })->name('subscription.cancel');
 ```
 
-Y ahora tu suscripción se cancelará al final de su periodo de facturación.
+Y ahora tu suscripción se cancelará al final de su período de facturación.
 
 > [!NOTE]
 > Siempre que hayas configurado la gestión de webhooks de Cashier, Cashier mantendrá automáticamente sincronizadas las tablas de base de datos relacionadas con Cashier de tu aplicación inspeccionando los webhooks entrantes de Paddle. Por ejemplo, cuando cancelas la suscripción de un cliente mediante el panel de Paddle, Cashier recibirá el webhook correspondiente y marcará la suscripción como "cancelada" en la base de datos de tu aplicación.
@@ -778,7 +778,7 @@ Después de que el usuario haya finalizado su pago, Paddle enviará un webhook `
 <a name="checking-subscription-status"></a>
 ### Comprobación del estado de la suscripción
 
-Una vez que un usuario está suscrito a tu aplicación, puedes comprobar su estado de suscripción utilizando distintos métodos convenientes. Primero, el método `subscribed` devuelve `true` si el usuario tiene una suscripción válida, incluso si la suscripción se encuentra actualmente dentro de su periodo de prueba:
+Una vez que un usuario está suscrito a tu aplicación, puedes comprobar su estado de suscripción utilizando distintos métodos convenientes. Primero, el método `subscribed` devuelve `true` si el usuario tiene una suscripción válida, incluso si la suscripción se encuentra actualmente dentro de su período de prueba:
 
 ```php
 if ($user->subscribed()) {
@@ -824,7 +824,7 @@ class EnsureUserIsSubscribed
 }
 ```
 
-Si deseas determinar si un usuario sigue dentro de su periodo de prueba, puedes utilizar el método `onTrial`. Este método puede ser útil para determinar si debes mostrarle al usuario una advertencia de que todavía está en su periodo de prueba:
+Si deseas determinar si un usuario sigue dentro de su período de prueba, puedes utilizar el método `onTrial`. Este método puede ser útil para determinar si debes mostrarle al usuario una advertencia de que todavía está en su período de prueba:
 
 ```php
 if ($user->subscription()->onTrial()) {
@@ -840,7 +840,7 @@ if ($user->subscribedToPrice($monthly = 'pri_123', 'default')) {
 }
 ```
 
-El método `recurring` puede utilizarse para determinar si el usuario tiene actualmente una suscripción activa y ya no está dentro de su periodo de prueba ni en un periodo de gracia:
+El método `recurring` puede utilizarse para determinar si el usuario tiene actualmente una suscripción activa y ya no está dentro de su período de prueba ni en un período de gracia:
 
 ```php
 if ($user->subscription()->recurring()) {
@@ -859,7 +859,7 @@ if ($user->subscription()->canceled()) {
 }
 ```
 
-También puedes determinar si un usuario ha cancelado su suscripción, pero todavía está en su "periodo de gracia" hasta que la suscripción expire por completo. Por ejemplo, si un usuario cancela una suscripción el 5 de marzo que originalmente estaba previsto que expirara el 10 de marzo, el usuario está en su "periodo de gracia" hasta el 10 de marzo. Además, el método `subscribed` seguirá devolviendo `true` durante este tiempo:
+También puedes determinar si un usuario ha cancelado su suscripción, pero todavía está en su "período de gracia" hasta que la suscripción expire por completo. Por ejemplo, si un usuario cancela una suscripción el 5 de marzo que originalmente estaba previsto que expirara el 10 de marzo, el usuario está en su "período de gracia" hasta el 10 de marzo. Además, el método `subscribed` seguirá devolviendo `true` durante este tiempo:
 
 ```php
 if ($user->subscription()->onGracePeriod()) {
@@ -1141,7 +1141,7 @@ $user->subscription()->pause();
 
 Cuando una suscripción está pausada, Cashier establecerá automáticamente la columna `paused_at` en tu base de datos. Esta columna se utiliza para determinar cuándo el método `paused` debe empezar a devolver `true`. Por ejemplo, si un cliente pausa una suscripción el 1 de marzo, pero la suscripción no estaba programada para renovarse hasta el 5 de marzo, el método `paused` seguirá devolviendo `false` hasta el 5 de marzo. Esto se debe a que normalmente se permite a un usuario seguir utilizando una aplicación hasta el final de su ciclo de facturación.
 
-De forma predeterminada, la pausa se produce en el siguiente intervalo de facturación para que el cliente pueda utilizar el resto del periodo que ya pagó. Si quieres pausar una suscripción inmediatamente, puedes utilizar el método `pauseNow`:
+De forma predeterminada, la pausa se produce en el siguiente intervalo de facturación para que el cliente pueda utilizar el resto del período que ya pagó. Si quieres pausar una suscripción inmediatamente, puedes utilizar el método `pauseNow`:
 
 ```php
 $user->subscription()->pauseNow();
@@ -1159,7 +1159,7 @@ O puedes utilizar el método `pauseNowUntil` para pausar la suscripción inmedia
 $user->subscription()->pauseNowUntil(now()->plus(months: 1));
 ```
 
-Puedes determinar si un usuario ha pausado su suscripción pero todavía está en su "periodo de gracia" utilizando el método `onPausedGracePeriod`:
+Puedes determinar si un usuario ha pausado su suscripción pero todavía está en su "período de gracia" utilizando el método `onPausedGracePeriod`:
 
 ```php
 if ($user->subscription()->onPausedGracePeriod()) {
@@ -1187,7 +1187,7 @@ $user->subscription()->cancel();
 
 Cuando se cancela una suscripción, Cashier establecerá automáticamente la columna `ends_at` en tu base de datos. Esta columna se utiliza para determinar cuándo el método `subscribed` debe empezar a devolver `false`. Por ejemplo, si un cliente cancela una suscripción el 1 de marzo, pero la suscripción no estaba programada para terminar hasta el 5 de marzo, el método `subscribed` seguirá devolviendo `true` hasta el 5 de marzo. Esto se hace porque normalmente se permite a un usuario seguir utilizando una aplicación hasta el final de su ciclo de facturación.
 
-Puedes determinar si un usuario ha cancelado su suscripción pero todavía está en su "periodo de gracia" utilizando el método `onGracePeriod`:
+Puedes determinar si un usuario ha cancelado su suscripción pero todavía está en su "período de gracia" utilizando el método `onGracePeriod`:
 
 ```php
 if ($user->subscription()->onGracePeriod()) {
@@ -1201,7 +1201,7 @@ Si deseas cancelar una suscripción inmediatamente, puedes llamar al método `ca
 $user->subscription()->cancelNow();
 ```
 
-Para evitar que una suscripción en su periodo de gracia se cancele, puedes invocar el método `stopCancelation`:
+Para evitar que una suscripción en su período de gracia se cancele, puedes invocar el método `stopCancelation`:
 
 ```php
 $user->subscription()->stopCancelation();
@@ -1211,12 +1211,12 @@ $user->subscription()->stopCancelation();
 > Las suscripciones de Paddle no pueden reanudarse después de la cancelación. Si tu cliente desea reanudar su suscripción, tendrá que crear una nueva suscripción.
 
 <a name="subscription-trials"></a>
-## Periodos de prueba de suscripción
+## Períodos de prueba de suscripción
 
 <a name="with-payment-method-up-front"></a>
 ### Con método de pago por adelantado
 
-Si deseas ofrecer periodos de prueba a tus clientes recopilando aún la información del método de pago por adelantado, debes establecer un tiempo de prueba en el panel de Paddle en el precio al que se está suscribiendo tu cliente. Después, inicia la sesión de pago como de costumbre:
+Si deseas ofrecer períodos de prueba a tus clientes recopilando aún la información del método de pago por adelantado, debes establecer un tiempo de prueba en el panel de Paddle en el precio al que se está suscribiendo tu cliente. Después, inicia la sesión de pago como de costumbre:
 
 ```php
 use Illuminate\Http\Request;
@@ -1230,12 +1230,12 @@ Route::get('/user/subscribe', function (Request $request) {
 });
 ```
 
-Cuando tu aplicación reciba el evento `subscription_created`, Cashier establecerá la fecha de finalización del periodo de prueba en el registro de la suscripción dentro de la base de datos de tu aplicación, además de indicar a Paddle que no comience a cobrar al cliente hasta después de esa fecha.
+Cuando tu aplicación reciba el evento `subscription_created`, Cashier establecerá la fecha de finalización del período de prueba en el registro de la suscripción dentro de la base de datos de tu aplicación, además de indicar a Paddle que no comience a cobrar al cliente hasta después de esa fecha.
 
 > [!WARNING]
-> Si la suscripción del cliente no se cancela antes de la fecha de finalización del periodo de prueba, se le cobrará tan pronto como expire el periodo de prueba, por lo que debes asegurarte de notificar a tus usuarios su fecha de finalización del periodo de prueba.
+> Si la suscripción del cliente no se cancela antes de la fecha de finalización del período de prueba, se le cobrará tan pronto como expire el período de prueba, por lo que debes asegurarte de notificar a tus usuarios su fecha de finalización del período de prueba.
 
-Puedes determinar si el usuario está dentro de su periodo de prueba utilizando el método `onTrial` de la instancia del usuario:
+Puedes determinar si el usuario está dentro de su período de prueba utilizando el método `onTrial` de la instancia del usuario:
 
 ```php
 if ($user->onTrial()) {
@@ -1243,7 +1243,7 @@ if ($user->onTrial()) {
 }
 ```
 
-Para determinar si un periodo de prueba existente ha expirado, puedes utilizar los métodos `hasExpiredTrial`:
+Para determinar si un período de prueba existente ha expirado, puedes utilizar los métodos `hasExpiredTrial`:
 
 ```php
 if ($user->hasExpiredTrial()) {
@@ -1251,7 +1251,7 @@ if ($user->hasExpiredTrial()) {
 }
 ```
 
-Para determinar si un usuario está en periodo de prueba para un tipo de suscripción específico, puedes proporcionar el tipo a los métodos `onTrial` o `hasExpiredTrial`:
+Para determinar si un usuario está en período de prueba para un tipo de suscripción específico, puedes proporcionar el tipo a los métodos `onTrial` o `hasExpiredTrial`:
 
 ```php
 if ($user->onTrial('default')) {
@@ -1266,7 +1266,7 @@ if ($user->hasExpiredTrial('default')) {
 <a name="without-payment-method-up-front"></a>
 ### Sin método de pago por adelantado
 
-Si deseas ofrecer periodos de prueba sin recopilar la información del método de pago del usuario por adelantado, puedes establecer la columna `trial_ends_at` en el registro de cliente adjunto a tu usuario con la fecha de finalización del periodo de prueba deseada. Esto suele hacerse durante el registro del usuario:
+Si deseas ofrecer períodos de prueba sin recopilar la información del método de pago del usuario por adelantado, puedes establecer la columna `trial_ends_at` en el registro de cliente adjunto a tu usuario con la fecha de finalización del período de prueba deseada. Esto suele hacerse durante el registro del usuario:
 
 ```php
 use App\Models\User;
@@ -1302,7 +1302,7 @@ Route::get('/user/subscribe', function (Request $request) {
 });
 ```
 
-Para recuperar la fecha de finalización del periodo de prueba del usuario, puedes utilizar el método `trialEndsAt`. Este método devolverá una instancia de fecha de Carbon si un usuario está en un periodo de prueba o `null` si no lo está. También puedes pasar un parámetro opcional de tipo de suscripción si deseas obtener la fecha de finalización del periodo de prueba para una suscripción específica distinta de la predeterminada:
+Para recuperar la fecha de finalización del período de prueba del usuario, puedes utilizar el método `trialEndsAt`. Este método devolverá una instancia de fecha de Carbon si un usuario está en un período de prueba o `null` si no lo está. También puedes pasar un parámetro opcional de tipo de suscripción si deseas obtener la fecha de finalización del período de prueba para una suscripción específica distinta de la predeterminada:
 
 ```php
 if ($user->onTrial('default')) {
@@ -1310,7 +1310,7 @@ if ($user->onTrial('default')) {
 }
 ```
 
-Puedes utilizar el método `onGenericTrial` si deseas saber específicamente que el usuario está dentro de su periodo de prueba "genérica" y todavía no ha creado una suscripción real:
+Puedes utilizar el método `onGenericTrial` si deseas saber específicamente que el usuario está dentro de su período de prueba "genérica" y todavía no ha creado una suscripción real:
 
 ```php
 if ($user->onGenericTrial()) {
@@ -1319,15 +1319,15 @@ if ($user->onGenericTrial()) {
 ```
 
 <a name="extend-or-activate-a-trial"></a>
-### Extender o activar un periodo de prueba
+### Extender o activar un período de prueba
 
-Puedes extender un periodo de prueba existente en una suscripción invocando el método `extendTrial` y especificando el momento en que debe terminar el periodo de prueba:
+Puedes extender un período de prueba existente en una suscripción invocando el método `extendTrial` y especificando el momento en que debe terminar el período de prueba:
 
 ```php
 $user->subscription()->extendTrial(now()->plus(days: 5));
 ```
 
-O puedes activar inmediatamente una suscripción finalizando su periodo de prueba llamando al método `activate` en la suscripción:
+O puedes activar inmediatamente una suscripción finalizando su período de prueba llamando al método `activate` en la suscripción:
 
 ```php
 $user->subscription()->activate();

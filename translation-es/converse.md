@@ -2353,7 +2353,7 @@ También puede pasar archivos directamente a `send`, y un mensaje puede contener
 send("Here is the receipt.", { files: [file] });
 ```
 
-Los archivos adjuntos aparecen de inmediato en el mensaje del usuario como partes `file`. Su propiedad `url` contiene una URL de objeto del navegador para los archivos recién enviados y una URL de descarga firmada para los archivos almacenados. Las URL firmadas solo son accesibles para el propietario del hilo y caducan al cabo de un día de forma predeterminada, o tras `url_ttl` segundos en el arreglo `attachments` de `config/converse.php`. Los navegadores muestran imágenes, audio y vídeo en línea y descargan otros tipos de archivo.
+Los archivos adjuntos aparecen de inmediato en el mensaje del usuario como partes `file`. Su propiedad `url` contiene una URL de objeto del navegador para los archivos recién enviados y una URL de descarga firmada para los archivos almacenados. Las URL firmadas solo son accesibles para el propietario del hilo y caducan al cabo de un día de forma predeterminada, o tras `url_ttl` segundos en el arreglo `attachments` de `config/converse.php`. Los navegadores muestran imágenes, audio y video en línea y descargan otros tipos de archivo.
 
 Converse guarda las subidas del navegador en su disco de archivos adjuntos junto con los [archivos adjuntos de otras plataformas](#attachments). Los controladores los leen mediante `$message->attachments()`, y los [agentes](#ai-agents) los reciben como adjuntos de indicación. Dado que su trabajador de cola escribe cada archivo mientras su servidor web lo devuelve al navegador, configure [almacenamiento de objetos](#database-and-cache) como S3 cuando se ejecuten en servidores separados.
 
