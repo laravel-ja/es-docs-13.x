@@ -95,7 +95,7 @@ APP_NAME="My Application"
 <a name="retrieving-environment-configuration"></a>
 ### Obtener la configuración del entorno
 
-Todas las variables enumeradas en el archivo `.env` se cargarán en la superglobal `$_ENV` de PHP cuando su aplicación reciba una solicitud. Sin embargo, puede usar la función `env` para recuperar valores de estas variables en sus archivos de configuración. De hecho, si revisa los archivos de configuración de Laravel, notará que muchas de las opciones ya utilizan esta función:
+Todas las variables enumeradas en el archivo `.env` se cargarán en la super-global `$_ENV` de PHP cuando su aplicación reciba una solicitud. Sin embargo, puede usar la función `env` para recuperar valores de estas variables en sus archivos de configuración. De hecho, si revisa los archivos de configuración de Laravel, notará que muchas de las opciones ya utilizan esta función:
 
 ```php
 'debug' => (bool) env('APP_DEBUG', false),
