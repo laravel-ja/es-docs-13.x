@@ -118,6 +118,21 @@ Scout::removeFromSearchUsing(RemoveFromSearchUniquely::class);
 
 Estos trabajos usan los [bloqueos de trabajos únicos](/docs/{{version}}/queues#unique-jobs) de Laravel para evitar enviar operaciones de indexación en cola duplicadas para los mismos registros de modelos buscables mientras ya hay un trabajo coincidente en cola.
 
+<a name="job-attempts-and-backoff"></a>
+#### Intentos y tiempo de espera de los trabajos
+
+Algunos motores de búsqueda pueden no estar disponibles ocasionalmente o tardar en responder, lo que provoca que los trabajos de indexación de Scout fallen. Para dar tiempo a que su motor de búsqueda se recupere, puede configurar los [intentos máximos](/docs/{{version}}/queues#max-attempts), el [tiempo de espera](/docs/{{version}}/queues#dealing-with-failed-jobs) y el [número máximo de excepciones](/docs/{{version}}/queues#max-exceptions) de los trabajos `MakeSearchable` y `RemoveFromSearch` agregando una opción `jobs` a su archivo de configuración `config/scout.php`:
+
+```php
+'jobs' => [
+    'tries' => 3,
+    'backoff' => [1, 5, 10],
+    'max_exceptions' => 2,
+],
+```
+
+Si ha registrado clases de trabajo personalizadas usando los métodos `Scout::makeSearchableUsing` o `Scout::removeFromSearchUsing`, cualquier valor de `tries`, `backoff` o `maxExceptions` definido por esas clases tendrá prioridad sobre estas opciones.
+
 <a name="driver-prerequisites"></a>
 ## Requisitos previos del controlador
 
@@ -231,6 +246,47 @@ class Post extends Model
 }
 ```
 
+Alternativamente, puede listar los campos buscables del modelo usando el atributo `SearchUsing`. Scout construirá el arreglo buscable del modelo a partir de estos campos, por lo que no necesita definir un método `toSearchableArray`. Puede incluir los atributos de modelos relacionados usando la notación de puntos, y valores dentro de columnas JSON usando el operador `->`:
+
+```php
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Laravel\Scout\Attributes\SearchUsing;
+use Laravel\Scout\Searchable;
+
+#[SearchUsing(['title', 'body', 'meta->subtitle', 'author.name', 'tags.name'])]
+class Post extends Model
+{
+    use Searchable;
+}
+```
+
+El arreglo buscable de este modelo contendrá el `title` y el `body` de la publicación, el `subtitle` dentro de su columna JSON `meta`, el nombre de su autor y una lista de los nombres de sus etiquetas. Scout cargará de forma anticipada las relaciones `author` y `tags` antes de que los modelos se indexen. Cuando se usa el [motor de base de datos](#database-engine), los campos relacionados se buscan usando una consulta "where exists" contra la tabla del modelo relacionado.
+
+El atributo `SearchUsing` se hereda, por lo que los modelos que extienden `Post` se buscarán usando los mismos campos.
+
+Los campos relacionados y JSON se indexan como objetos anidados, por lo que el arreglo buscable anterior contiene un objeto `author` con una clave `name`. Si desea indexar un campo bajo un nombre plano en su lugar, asígnele un alias usando una clave de cadena:
+
+```php
+#[SearchUsing(['title', 'body', 'subtitle' => 'meta->subtitle', 'author' => 'author.name', 'tags' => 'tags.name'])]
+class Post extends Model
+{
+    use Searchable;
+}
+```
+
+Un campo con alias se indexa bajo su alias, por lo que el arreglo buscable de este modelo contiene las claves `subtitle`, `author` y `tags`. Puede usar el alias en [cláusulas where](#where-clauses) en todos los motores, y en cualquier lugar donde se acepte la ruta del campo, como el atributo `SearchUsingPrefix`. Cuando se usan los motores de base de datos o de colección, Scout traduce una cláusula where sobre un alias en una consulta contra el modelo relacionado o la columna JSON:
+
+```php
+$posts = Post::search('Laravel')->where('author', 'Taylor Otwell')->get();
+```
+
+> [!NOTE]
+> Los motores de terceros solo pueden filtrar por los campos del arreglo buscable de un modelo, por lo que cualquier campo por el que filtre debe estar incluido en el atributo `SearchUsing`.
+
 <a name="configuring-search-engines-per-model"></a>
 #### Configuración de motores por modelo
 
@@ -325,6 +381,24 @@ public function toSearchableArray(): array
     ];
 }
 ```
+
+Estos atributos también pueden asignarse a la clase del modelo, junto con el atributo [SearchUsing](#configuring-searchable-data). Si se asigna el mismo atributo al método `toSearchableArray`, el atributo del método tiene prioridad:
+
+```php
+use Laravel\Scout\Attributes\SearchUsing;
+use Laravel\Scout\Attributes\SearchUsingFullText;
+use Laravel\Scout\Attributes\SearchUsingPrefix;
+
+#[SearchUsing(['id', 'name', 'email', 'bio', 'company.name'])]
+#[SearchUsingPrefix(['id', 'email', 'company.name'])]
+#[SearchUsingFullText(['bio'])]
+class User extends Model
+{
+    use Searchable;
+}
+```
+
+Al buscar un campo relacionado, como `company.name`, Scout usa las estrategias de búsqueda del modelo relacionado. Por ejemplo, si el modelo `Company` asigna el atributo `SearchUsingFullText` a su columna `name`, el campo `company.name` se buscará usando el índice de texto completo. También puede asignar el atributo `SearchUsingPrefix` directamente a un campo relacionado.
 
 > [!WARNING]
 > Antes de especificar que una columna debe usar restricciones de consulta de texto completo, asegúrese de que a la columna se le haya asignado un [índice de texto completo](/docs/{{version}}/migrations#available-index-types).

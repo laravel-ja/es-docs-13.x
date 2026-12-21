@@ -284,9 +284,10 @@ Por conveniencia, también puedes proporcionar un arreglo como primer argumento 
 $response = Http::retry([100, 200])->post(/* ... */);
 ```
 
-Si es necesario, puedes pasar un tercer argumento al método `retry`. El tercer argumento debe ser una función invocable (callable) que determina si los reintentos deben realizarse realmente. Por ejemplo, es posible que solo desees reintentar la solicitud si la solicitud inicial encuentra una `ConnectionException`:
+Si es necesario, puedes pasar un tercer argumento al método `retry`. El tercer argumento debe ser un callable que determine si los reintentos deben realizarse realmente. Por ejemplo, es posible que desees reintentar la solicitud solo si la solicitud inicial genera una `ConnectionException`:
 
 ```php
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Throwable;
 

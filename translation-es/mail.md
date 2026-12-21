@@ -1028,6 +1028,9 @@ Mail::to($request->user())
     ->later(now()->plus(minutes: 10), new OrderShipped($order));
 ```
 
+> [!WARNING]
+> El servicio de cola de Amazon SQS permite un retraso máximo de 15 minutos.
+
 <a name="pushing-to-specific-queues"></a>
 #### Enviar a colas específicas
 

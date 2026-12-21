@@ -3002,6 +3002,9 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
+> [!NOTE]
+> Al utilizar Amazon SQS, el tiempo de espera antes de reintentar un trabajo puede ser de hasta 12 horas.
+
 <a name="cleaning-up-after-failed-jobs"></a>
 ### Limpieza después de trabajos fallidos
 
@@ -3562,6 +3565,16 @@ Bus::assertBatched(function (PendingBatch $batch) {
         fn (ProcessCsvRow $job) => $job->row === 3,
     ]);
 });
+```
+
+Si solo necesita afirmar que un trabajo determinado se envió dentro de un lote, puede utilizar el método `assertBatchedJob`. Este método busca los trabajos en cada lote enviado, incluidos los trabajos dentro de cadenas. Al igual que el método `assertDispatched`, puede pasar un número entero para afirmar que el trabajo se incluyó en un lote un número determinado de veces, un arreglo de valores de propiedad esperados o un cierre que recibe la instancia del trabajo:
+
+```php
+Bus::assertBatchedJob(ProcessCsvRow::class, 3);
+
+Bus::assertBatchedJob(ProcessCsvRow::class, ['row' => 1]);
+
+Bus::assertBatchedJob(fn (ProcessCsvRow $job) => $job->row === 2);
 ```
 
 Puede utilizar el método `assertBatchCount` para afirmar que se envió una cantidad determinada de lotes:
