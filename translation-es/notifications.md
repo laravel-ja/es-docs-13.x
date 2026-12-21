@@ -210,6 +210,9 @@ public function withDelay(object $notifiable): array
 }
 ```
 
+> [!WARNING]
+> El servicio de cola Amazon SQS tiene un tiempo máximo de retraso de 15 minutos.
+
 <a name="customizing-the-notification-queue-connection"></a>
 #### Personalizar la conexión de cola de la notificación
 

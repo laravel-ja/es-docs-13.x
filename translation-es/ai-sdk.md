@@ -605,6 +605,16 @@ $response->userMessageId;
 $response->assistantMessageId;
 ```
 
+De forma predeterminada, el SDK de IA genera un título para cada nueva conversación realizando una solicitud adicional a la IA. Si desea desactivar los títulos de conversación generados por IA, puede establecer la opción de configuración `ai.conversations.generate_title` en `false` en el archivo de configuración `config/ai.php` de su aplicación:
+
+```php
+'conversations' => [
+    'generate_title' => false,
+],
+```
+
+Cuando los títulos de conversación generados por IA están desactivados, se utilizará en su lugar una versión truncada del prompt inicial como título de la conversación.
+
 <a name="conversation-participants"></a>
 #### Participantes de la conversación
 
@@ -3330,7 +3340,6 @@ Para falsificar las respuestas de un agente durante las pruebas, llame al métod
 
 ```php
 use App\Ai\Agents\SalesCoach;
-use Laravel\Ai\Prompts\AgentPrompt;
 
 // Automatically generate a fixed response for every prompt...
 SalesCoach::fake();
@@ -3342,8 +3351,8 @@ SalesCoach::fake([
 ]);
 
 // Dynamically handle prompt responses based on the incoming prompt...
-SalesCoach::fake(function (AgentPrompt $prompt) {
-    return 'Response for: '.$prompt->prompt;
+SalesCoach::fake(function (string $prompt) {
+    return 'Response for: '.$prompt;
 });
 ```
 

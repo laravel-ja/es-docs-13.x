@@ -341,7 +341,7 @@ El número máximo de herramientas que pueden ejecutarse en una llamada a `execu
 <a name="tool-name-title-description"></a>
 #### Nombre, título y descripción de la herramienta
 
-De forma predeterminada, el nombre y el título de la herramienta se derivan del nombre de la clase. Por ejemplo, `CurrentWeatherTool` tendrá el nombre `current-weather` y el título `Current Weather Tool`. Puede personalizar estos valores con los atributos `Name` y `Title`:
+Por defecto, el nombre y el título de la herramienta se derivan del nombre de la clase. Por ejemplo, `CurrentWeatherTool` tendrá el nombre `current-weather-tool` y el título `Current Weather Tool`. Puede personalizar estos valores utilizando los atributos `Name` y `Title`:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -870,7 +870,7 @@ class WeatherServer extends Server
 <a name="prompt-name-title-and-description"></a>
 #### Nombre, título y descripción de la indicación
 
-De forma predeterminada, el nombre y el título de la indicación se derivan del nombre de la clase. Por ejemplo, `DescribeWeatherPrompt` tendrá el nombre `describe-weather` y el título `Describe Weather Prompt`. Puede personalizar estos valores con los atributos `Name` y `Title`:
+Por defecto, el nombre y el título de la indicación se derivan del nombre de la clase. Por ejemplo, `DescribeWeatherPrompt` tendrá el nombre `describe-weather-prompt` y el título `Describe Weather Prompt`. Puede personalizar estos valores utilizando los atributos `Name` y `Title`:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -1134,7 +1134,7 @@ class WeatherServer extends Server
 <a name="resource-name-title-and-description"></a>
 #### Nombre, título y descripción del recurso
 
-De forma predeterminada, el nombre y el título del recurso se derivan del nombre de la clase. Por ejemplo, `WeatherGuidelinesResource` tendrá el nombre `weather-guidelines` y el título `Weather Guidelines Resource`. Puede personalizar estos valores con los atributos `Name` y `Title`:
+Por defecto, el nombre y el título del recurso se derivan del nombre de la clase. Por ejemplo, `WeatherGuidelinesResource` tendrá el nombre `weather-guidelines-resource` y el título `Weather Guidelines Resource`. Puede personalizar estos valores utilizando los atributos `Name` y `Title`:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -1271,7 +1271,7 @@ El objeto `Request` proporciona tanto las variables extraídas como la URI origi
 
 Cada recurso se identifica mediante una URI única y tiene un tipo MIME asociado que ayuda a los clientes de IA a comprender el formato del recurso.
 
-De forma predeterminada, la URI del recurso se genera a partir del nombre del recurso, por lo que `WeatherGuidelinesResource` tendrá la URI `weather://resources/weather-guidelines`. El tipo MIME predeterminado es `text/plain`.
+Por defecto, la URI del recurso se genera a partir del nombre del recurso, por lo que `WeatherGuidelinesResource` tendrá una URI de `file://resources/weather-guidelines-resource`. El tipo MIME predeterminado es `text/plain`.
 
 Puede personalizar estos valores con los atributos `Uri` y `MimeType`:
 
@@ -2524,7 +2524,7 @@ $response->assertErrorCode(-32021, [
 Puede afirmar que una respuesta contiene metadatos concretos utilizando los métodos `assertName()`, `assertTitle()` y `assertDescription()`:
 
 ```php
-$response->assertName('current-weather');
+$response->assertName('current-weather-tool');
 $response->assertTitle('Current Weather Tool');
 $response->assertDescription('Fetches the current weather forecast for a specified location.');
 ```
