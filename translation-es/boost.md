@@ -135,7 +135,7 @@ Laravel Boost proporciona un servidor MCP (Model Context Protocol) que expone he
 | Esquema de la base de datos      | Leer el esquema de la base de datos                                                                                    |
 | Obtener URL absoluta     | Convertir URI de rutas relativas en absolutas para que los agentes generen URL válidas                                        |
 | Último error           | Leer el último error de los archivos de registro de la aplicación                                                        |
-| Leer entradas del registro     | Leer las últimas N entradas del registro                                                                                 |
+| Leer entradas de registro     | Leer las últimas N entradas de registro, de un canal de registro específico, si se indica                                         |
 | Registrar regla          | Registrar una [regla del proyecto](#project-rules) duradera en `.ai/rules` para que los agentes futuros la hereden                |
 | Search Docs          | Consultar el servicio de API de documentación alojado de Laravel para recuperar documentación según los paquetes instalados    |
 

@@ -214,6 +214,9 @@ Si el marcador de posición contiene todas las letras en mayúscula, o solo tien
 'goodbye' => 'Goodbye, :Name', // Goodbye, Dayle
 ```
 
+> [!WARNING]
+> La función `__` no escapa la cadena de traducción ni sus valores de reemplazo. Al mostrar una cadena de traducción en una plantilla Blade, se debe usar la sintaxis de eco `{{ }}` para que la salida se escape. Las directivas Blade `@lang` y `@choice` muestran la cadena de traducción sin escaparla, como la sintaxis `{!! !!}`, por lo que se deben escapar manualmente los valores de reemplazo proporcionados por el usuario: `@lang('messages.welcome', ['name' => e($user->name)])`.
+
 <a name="object-replacement-formatting"></a>
 #### Formato de reemplazo de objetos
 

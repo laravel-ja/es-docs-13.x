@@ -17,6 +17,7 @@
     - [Habilitación y deshabilitación de funciones](#enabling-and-disabling-features)
     - [Personalización de la creación de usuarios y el restablecimiento de contraseña](#customizing-actions)
     - [Autenticación en dos factores](#two-factor-authentication)
+    - [Claves de acceso](#passkeys)
     - [Limitación de tasa](#rate-limiting)
 - [Equipos](#teams)
 - [Autenticación con WorkOS AuthKit](#workos)
@@ -410,6 +411,9 @@ use Laravel\Fortify\Features;
         'confirm' => true,
         'confirmPassword' => true,
     ]),
+    Features::passkeys([
+        'confirmPassword' => true,
+    ]),
 ],
 ```
 
@@ -459,6 +463,13 @@ public function create(array $input): User
 Los kits de inicio incluyen autenticación en dos factores (2FA) integrada, lo que permite a los usuarios proteger sus cuentas utilizando cualquier aplicación autenticadora compatible con TOTP. La autenticación en dos factores está habilitada de forma predeterminada mediante `Features::twoFactorAuthentication()` en el archivo de configuración `config/fortify.php` de su aplicación.
 
 La opción `confirm` requiere que los usuarios verifiquen un código antes de que la autenticación en dos factores esté completamente habilitada, mientras que `confirmPassword` requiere la confirmación de la contraseña antes de habilitar o deshabilitar la autenticación en dos factores. Para obtener más información, consulte la [documentación sobre la autenticación en dos factores de Fortify](/docs/{{version}}/fortify#two-factor-authentication).
+
+<a name="passkeys"></a>
+### Claves de acceso
+
+Los kits de inicio incluyen compatibilidad integrada con claves de acceso, lo que permite a los usuarios iniciar sesión con Face ID, Touch ID, Windows Hello o una clave de seguridad de hardware en lugar de una contraseña. Las claves de acceso están habilitadas de forma predeterminada mediante `Features::passkeys()` en el archivo de configuración `config/fortify.php` de su aplicación.
+
+La opción `confirmPassword` requiere la confirmación de la contraseña antes de que un usuario registre o elimine una clave de acceso. Para obtener más detalles, consulte la [documentación sobre las claves de acceso de Fortify](/docs/{{version}}/fortify#passkeys).
 
 <a name="rate-limiting"></a>
 ### Limitación de tasa

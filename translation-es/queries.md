@@ -1601,6 +1601,15 @@ DB::table('users')
     ->get();
 ```
 
+Al utilizar PostgreSQL, puede usar el método `lockForNoKeyUpdate` para adquirir un bloqueo "for no key update" más débil. Este bloqueo sigue evitando que los registros seleccionados se modifiquen, pero no bloquea las inserciones en otras tablas cuyas claves foráneas hagan referencia a esos registros. En otras bases de datos, este método se comporta igual que `lockForUpdate`:
+
+```php
+DB::table('users')
+    ->where('votes', '>', 100)
+    ->lockForNoKeyUpdate()
+    ->get();
+```
+
 Si bien no es obligatorio, se recomienda incluir los bloqueos pesimistas en una [transacción](/docs/{{version}}/database#database-transactions). Esto garantiza que los datos recuperados permanezcan sin cambios en la base de datos hasta que se complete toda la operación. En caso de falla, la transacción revertirá cualquier cambio y liberará los bloqueos automáticamente:
 
 ```php
