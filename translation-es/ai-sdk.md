@@ -103,6 +103,7 @@ DEEPSEEK_API_KEY=
 ELEVENLABS_API_KEY=
 GEMINI_API_KEY=
 GROQ_API_KEY=
+LARAVEL_CLOUD_MODEL_GATEWAY_API_KEY=
 MISTRAL_API_KEY=
 OLLAMA_API_KEY=
 OPENAI_API_KEY=
@@ -307,13 +308,13 @@ El SDK de IA admite una variedad de proveedores en sus distintas característica
 
 | Característica | Proveedores |
 |---|---|
-| Texto | OpenAI, OpenAI Compatible, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere |
+| Texto | OpenAI, OpenAI Compatible, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere, Laravel Cloud |
 | Imágenes | OpenAI, Gemini, xAI, Azure, Bedrock, OpenRouter |
 | TTS | OpenAI, ElevenLabs, Gemini, Mistral, OpenRouter |
 | STT | OpenAI, OpenAI Compatible, ElevenLabs, Groq, Mistral, Gemini, OpenRouter |
-| Embeddings | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter |
+| Embeddings | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter, Laravel Cloud |
 | Reordenamiento | Cohere, Jina, VoyageAI, Bedrock, OpenRouter |
-| Clasificación | OpenAI, OpenAI Compatible, Gemini, TypeSafe, OpenRouter |
+| Clasificación | OpenAI, OpenAI Compatible, Gemini, TypeSafe, OpenRouter, Laravel Cloud |
 | Archivos | OpenAI, Anthropic, Gemini, Azure, OpenRouter |
 
 </div>
@@ -2124,8 +2125,26 @@ Los prefijos almacenados en caché se conservan durante cinco minutos de forma p
 
 Como alternativa, la caché automática de Anthropic se puede habilitar mediante una opción de [proveedor](#provider-options) `cache_control` de nivel superior. Esto coloca un único punto de corte después del último bloque de la solicitud, por lo que el punto de corte avanza a medida que crece la conversación y cada turno lee los turnos anteriores desde la caché. Ambos mecanismos se pueden combinar.
 
+El atributo `CacheMessages` es el equivalente como atributo de la caché automática. Coloca un punto de corte después del último mensaje, por lo que el punto de corte avanza a medida que crece la conversación, y acepta un TTL opcional de `'1h'`. Es compatible con los proveedores `anthropic`, `bedrock` y `openrouter`:
+
+```php
+use Laravel\Ai\Attributes\CacheMessages;
+use Laravel\Ai\Attributes\CacheToolDefinitions;
+
+#[CacheToolDefinitions]
+#[CacheMessages]
+class SalesCoach implements Agent
+{
+    use Promptable;
+
+    // ...
+}
+```
+
+Si además pasa una opción de proveedor `cache_control` de nivel superior, esta tiene precedencia sobre el atributo `CacheMessages`.
+
 > [!WARNING]
-> Dado que los proveedores construyen los prompts en el orden herramientas, instrucciones y mensajes, almacenar las instrucciones en caché durante una hora también requiere almacenar en caché las definiciones de herramientas durante una hora. Mezclar ambas cosas lanza una `InvalidArgumentException`.
+> Los proveedores construyen los prompts en el orden herramientas, instrucciones y mensajes, por lo que un punto de corte de una hora puede quedar antes que otro de menor duración. Por ejemplo, `#[CacheToolDefinitions('1h')]` con `#[CacheInstructions('5m')]` está permitido, pero `#[CacheInstructions('1h')]` con `#[CacheToolDefinitions('5m')]` lanza una `InvalidArgumentException`. Del mismo modo, un atributo `CacheMessages` de una hora o una opción `cache_control` de nivel superior lanzan una excepción si las instrucciones o definiciones de herramientas se almacenan en caché por menos de una hora.
 
 <a name="human-tool-approval"></a>
 ## Aprobación humana de herramientas
@@ -2889,7 +2908,7 @@ $result->meta->provider;
 <a name="classifying-images"></a>
 ### Clasificación de imágenes
 
-Al usar los proveedores OpenAI, OpenAI Compatible, Gemini, TypeSafe u OpenRouter, las imágenes se pueden clasificar junto con el contenido dado pasándolas como segundo argumento al método `of`. Las imágenes se pueden crear usando las mismas [clases de archivo usadas para los archivos adjuntos](#attachments):
+Al usar los proveedores OpenAI, compatibles con OpenAI, Gemini, TypeSafe, OpenRouter o Laravel Cloud, las imágenes se pueden clasificar junto con el contenido indicado pasándolas como el segundo argumento del método `of`. Las imágenes se pueden crear usando las mismas [clases de archivo que se usan para los archivos adjuntos](#attachments):
 
 ```php
 use Laravel\Ai\Classification;
