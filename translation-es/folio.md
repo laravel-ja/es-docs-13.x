@@ -167,7 +167,7 @@ Al capturar varios segmentos, los segmentos capturados se inyectarán en la pág
 <a name="route-model-binding"></a>
 ## Enlace de modelos de ruta
 
-Si un segmento comodín del nombre de archivo de la plantilla de tu página corresponde a uno de los modelos Eloquent de tu aplicación, Folio aprovechará automáticamente las capacidades de enlace de modelos de ruta de Laravel e intentará inyectar la instancia del modelo resuelto en tu página:
+Si un segmento comodín del nombre de archivo de tu plantilla de página corresponde a uno de los modelos Eloquent de tu aplicación, Folio aprovechará automáticamente las capacidades de Laravel para enlazar modelos de rutas e intentará inyectar la instancia del modelo resuelto en tu página:
 
 ```shell
 php artisan folio:page "users/[User]"
