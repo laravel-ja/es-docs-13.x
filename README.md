@@ -36,17 +36,23 @@ La interfaz de PayPal se muestra en el idioma de su navegador. El antiguo botón
 
 > Por favor, no haga informes mientras la traducción no esté concluida.
 
-* Al informar errores de traducción, erratas, partes no traducidas, etc., incluya la siguiente información:
+* Al informar errores de traducción, erratas, partes no traducidas, etc., incluya la siguiente información: (En la página de readouble.com, la página, el original y la traducción actual se rellenan automáticamente.)
     * La página (capítulo): URL de GitHub o de readouble.com, título de la página (“Colas”, “Autenticación”), etc. El formato no importa, siempre que la página sea identificable. (No es necesario pegar un enlace con número de línea, pues eso da más trabajo para el relato.)
     * El texto en español incorrecto y, si es posible, su sugerencia de texto correcto (busque el fragmento en el editor).
 * Para inconsistencias de terminología técnica, la búsqueda se realiza en todo el proyecto, por lo que no es necesario indicar la página. Para otras variaciones de ortografía, indique la página correspondiente. (Las variaciones de expresión no pueden corregirse de una sola vez; se irán ajustando poco a poco, conforme se vayan percibiendo.)
 * Este repositorio gestiona únicamente la traducción al español de la versión 13.x. La información sobre la versión en español publicada en readouble.com se divulgará posteriormente.
 
-#### Para informar por issue
+#### Cómo informar
 
-Informar por Issue es la forma más sencilla.
+Use una de las siguientes formas.
 
-Haga clic en “New issue” en la página <https://github.com/laravel-ja/es-docs-13.x/issues> y envíe su informe.
+* Informar desde la página de readouble.com
+
+  En la página correspondiente, abra el menú contextual (clic con el botón derecho) sobre el párrafo y seleccione “Informar un error o mejora de traducción”. Se abre un formulario con la URL de la página, el original y la traducción actual ya rellenados; escriba la traducción sugerida y el motivo, y envíelo. El contenido enviado se registra como una issue de informe.
+
+* Informar mediante la issue de este repositorio
+
+  Haga clic en “New issue” en la página <https://github.com/laravel-ja/es-docs-13.x/issues> y envíe su informe.
 
 > La documentación de paquetes de terceros incorporados, como el Cashier-mollie, no está incluida ni en el original en inglés ni en este repositorio de traducción. Como el número de usuarios de esta documentación es pequeño, en principio no traducimos documentación de paquetes de terceros, como la del mollie.
 
