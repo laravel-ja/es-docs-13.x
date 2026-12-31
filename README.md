@@ -60,3 +60,13 @@ Use una de las siguientes formas.
 * El original de la versión traducida está en la carpeta original-en. Tenga en cuenta que no es la versión más reciente del repositorio de documentación de Laravel.
 * No modifique la estructura de carpetas/archivos.
 * Mantenga la estructura del texto idéntica a la del original. Original y traducción mantienen exactamente la misma estructura línea a línea (líneas en blanco, títulos, etc.). Esto facilita encontrar a qué parte del original corresponde cada fragmento traducido y también ayuda a automatizar la aplicación de los cambios del original a la traducción.
+
+## Política de traducción
+
+La traducción está pensada para quienes tienen dificultades para leer inglés: ingenieros que leen mal el inglés. Por ello, respetamos los términos ya establecidos en la comunidad técnica hispanohablante. Los términos técnicos ingleses consolidados se mantienen como extranjerismos o con la forma adaptada al español (por ejemplo, petición, evento), y cuando aún no existe un término adecuado, se adopta la pronunciación del inglés estadounidense como base para el término traducido.
+
+Hacer el texto fácil para principiantes resulta verboso para ingenieros ya formados. Quienes necesitan esta traducción son, en su mayoría, desarrolladores con experiencia, no principiantes. Por eso, en lugar de facilitar la lectura a los principiantes, elegimos términos técnicos que un ingeniero con cierto nivel ya conoce o puede consultar.
+
+Sobre las listas de validación y similares, hay opiniones de que es mejor mantener el original. Yo también decido en cada revisión si traducir o mantener el original; en este momento, siguiendo la política básica, los traduzco a términos técnicos (de informática, matemáticas y desarrollo de software).
+
+Al abrir una issue pidiendo cambios de traducción, considérelo desde el punto de vista del “ingeniero que lee mal el inglés”. Muchas personas que abren issues pueden leer inglés y utilizan la traducción como apoyo a la documentación oficial; yo también la uso así, pero la política básica es que la traducción sirva para ayudar a los ingenieros que tienen dificultad para leer la documentación oficial en inglés, no como apoyo para leer en inglés.
