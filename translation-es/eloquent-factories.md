@@ -262,7 +262,7 @@ $user = User::factory()->make([
 ]);
 ```
 
-Como alternativa, el método `state` puede llamarse directamente en la instancia de fábrica para realizar una transformación de estado en línea:
+Como alternativa, el método `state` puede llamarse directamente en la instancia de fábrica para transformar el estado en línea:
 
 ```php
 $user = User::factory()->state([
@@ -369,7 +369,7 @@ $user = User::factory()
     ->create();
 ```
 
-Por convención, al pasar un modelo `Post` al método `has`, Laravel asumirá que el modelo `User` debe tener un método `posts` que define la relación. Si es necesario, puede especificar explícitamente el nombre de la relación que desea manipular:
+Por convención, al pasar un modelo `Post` al método `has`, Laravel supondrá que el modelo `User` debe tener un método `posts` que define la relación. Si es necesario, puede especificar explícitamente el nombre de la relación que desea manipular:
 
 ```php
 $user = User::factory()

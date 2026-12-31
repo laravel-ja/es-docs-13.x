@@ -872,7 +872,7 @@ $browser->keys('.app', ['{command}', 'j']);
 <a name="fluent-keyboard-interactions"></a>
 #### Interacciones fluidas con el teclado
 
-Dusk también proporciona un método `withKeyboard`, que le permite realizar interacciones complejas con el teclado de forma fluida mediante la clase `Laravel\Dusk\Keyboard`. La clase `Keyboard` proporciona métodos `press`, `release`, `type` y `pause`:
+Dusk también proporciona un método `withKeyboard`, que le permite interactuar con el teclado de forma fluida, incluso en interacciones complejas, mediante la clase `Laravel\Dusk\Keyboard`. La clase `Keyboard` proporciona métodos `press`, `release`, `type` y `pause`:
 
 ```php
 use Laravel\Dusk\Keyboard;

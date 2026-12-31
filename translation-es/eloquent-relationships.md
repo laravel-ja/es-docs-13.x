@@ -103,13 +103,13 @@ El primer argumento pasado al método `hasOne` es el nombre de la clase del mode
 $phone = User::find(1)->phone;
 ```
 
-Eloquent determina la clave externa de la relación según el nombre del modelo padre. En este caso, se asume automáticamente que el modelo `Phone` tiene una clave externa `user_id`. Si se desea anular esta convención, se puede pasar un segundo argumento al método `hasOne`:
+Eloquent determina la clave externa de la relación según el nombre del modelo padre. En este caso, se supone automáticamente que el modelo `Phone` tiene una clave externa `user_id`. Si se desea anular esta convención, se puede pasar un segundo argumento al método `hasOne`:
 
 ```php
 return $this->hasOne(Phone::class, 'foreign_key');
 ```
 
-Además, Eloquent asume que la clave externa debe tener un valor que coincida con la columna de clave primaria del padre. En otras palabras, Eloquent buscará el valor de la columna `id` del usuario en la columna `user_id` del registro `Phone`. Si se desea que la relación use un valor de clave primaria distinto de `id` o de la clave primaria del modelo, se puede pasar un tercer argumento al método `hasOne`:
+Además, Eloquent supone que la clave externa debe tener un valor que coincida con la columna de clave primaria del padre. En otras palabras, Eloquent buscará el valor de la columna `id` del usuario en la columna `user_id` del registro `Phone`. Si se desea que la relación use un valor de clave primaria distinto de `id` o de la clave primaria del modelo, se puede pasar un tercer argumento al método `hasOne`:
 
 ```php
 return $this->hasOne(Phone::class, 'foreign_key', 'local_key');
@@ -142,7 +142,7 @@ class Phone extends Model
 
 Al invocar el método `user`, Eloquent intentará encontrar un modelo `User` que tenga un `id` coincidente con la columna `user_id` del modelo `Phone`.
 
-Eloquent determina el nombre de la clave externa examinando el nombre del método de relación y añadiendo el sufijo `_id` al nombre del método. En este caso, Eloquent asume que el modelo `Phone` tiene una columna `user_id`. Sin embargo, si la clave externa del modelo `Phone` no es `user_id`, se puede pasar un nombre de clave personalizado como segundo argumento al método `belongsTo`:
+Eloquent determina el nombre de la clave externa examinando el nombre del método de relación y añadiendo el sufijo `_id` al nombre del método. En este caso, Eloquent supone que el modelo `Phone` tiene una columna `user_id`. Sin embargo, si la clave externa del modelo `Phone` no es `user_id`, se puede pasar un nombre de clave personalizado como segundo argumento al método `belongsTo`:
 
 ```php
 /**
@@ -191,7 +191,7 @@ class Post extends Model
 }
 ```
 
-Recuerde que Eloquent determinará automáticamente la columna de clave externa adecuada para el modelo `Comment`. Por convención, Eloquent tomará el nombre "snake case" del modelo padre y le añadirá el sufijo `_id`. En este ejemplo, Eloquent asumirá que la columna de clave externa del modelo `Comment` es `post_id`.
+Recuerde que Eloquent determinará automáticamente la columna de clave externa adecuada para el modelo `Comment`. Por convención, Eloquent tomará el nombre "snake case" del modelo padre y le añadirá el sufijo `_id`. En este ejemplo, Eloquent supondrá que la columna de clave externa del modelo `Comment` es `post_id`.
 
 Una vez definido el método de relación, se puede acceder a la [colección](/docs/{{version}}/eloquent-collections) de comentarios relacionados accediendo a la propiedad `comments`. Recuerde que, como Eloquent proporciona "propiedades dinámicas de relación", se pueden acceder a los métodos de relación como si estuvieran definidos como propiedades en el modelo:
 
@@ -307,7 +307,7 @@ return $comment->post->title;
 
 En el ejemplo anterior, Eloquent intentará encontrar un modelo `Post` que tenga un `id` coincidente con la columna `post_id` del modelo `Comment`.
 
-Eloquent determina el nombre predeterminado de la clave externa examinando el nombre del método de relación y añadiendo al nombre del método un `_` seguido del nombre de la columna de clave primaria del modelo padre. En este ejemplo, Eloquent asumirá que la clave externa del modelo `Post` en la tabla `comments` es `post_id`.
+Eloquent determina el nombre predeterminado de la clave externa examinando el nombre del método de relación y añadiendo al nombre del método un `_` seguido del nombre de la columna de clave primaria del modelo padre. En este ejemplo, Eloquent supondrá que la clave externa del modelo `Post` en la tabla `comments` es `post_id`.
 
 Sin embargo, si la clave externa de la relación no sigue estas convenciones, se puede pasar un nombre de clave externa personalizado como segundo argumento al método `belongsTo`:
 
@@ -1850,7 +1850,7 @@ foreach ($posts as $post) {
 }
 ```
 
-Pasando un array al método `withCount`, se pueden añadir los "conteos" de múltiples relaciones, así como añadir restricciones adicionales a las consultas:
+Si se pasa un array al método `withCount`, se pueden añadir los "conteos" de múltiples relaciones, así como añadir restricciones adicionales a las consultas:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1955,7 +1955,7 @@ $posts = Post::select(['title', 'body'])
 
 Si se desea cargar de forma anticipada una relación "morph to", así como los conteos de modelos relacionados de las distintas entidades que esa relación puede devolver, se puede utilizar el método `with` en combinación con el método `morphWithCount` de la relación `morphTo`.
 
-En este ejemplo, supongamos que los modelos `Photo` y `Post` pueden crear modelos `ActivityFeed`. Asumiremos que el modelo `ActivityFeed` define una relación "morph to" denominada `parentable` que permite recuperar el modelo padre `Photo` o `Post` para una instancia determinada de `ActivityFeed`. Además, supongamos que los modelos `Photo` "tienen muchos" modelos `Tag` y los modelos `Post` "tienen muchos" modelos `Comment`.
+En este ejemplo, supongamos que los modelos `Photo` y `Post` pueden crear modelos `ActivityFeed`. Supondremos que el modelo `ActivityFeed` define una relación "morph to" denominada `parentable` que permite recuperar el modelo padre `Photo` o `Post` para una instancia determinada de `ActivityFeed`. Además, supongamos que los modelos `Photo` "tienen muchos" modelos `Tag` y los modelos `Post` "tienen muchos" modelos `Comment`.
 
 Ahora, imaginemos que se desea recuperar instancias de `ActivityFeed` y cargar de forma anticipada los modelos padre `parentable` de cada instancia de `ActivityFeed`. Además, se desea recuperar el número de etiquetas asociadas a cada foto padre y el número de comentarios asociados a cada publicación padre:
 

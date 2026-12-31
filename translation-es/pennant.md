@@ -972,7 +972,7 @@ public function test_it_can_control_feature_values()
 }
 ```
 
-El mismo enfoque puede utilizarse para las funcionalidades basadas en clases:
+Ese enfoque también se puede usar para las funcionalidades basadas en clases:
 
 ```php tab=Pest
 use Laravel\Pennant\Feature;

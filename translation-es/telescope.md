@@ -355,7 +355,7 @@ El observador de volcados registra y muestra sus volcados de variables en Telesc
 <a name="event-watcher"></a>
 ### Observador de eventos
 
-El observador de eventos registra la carga útil, los escuchadores y los datos de difusión de cualquier [evento](/docs/{{version}}/events) despachado por su aplicación. Los eventos internos del framework de Laravel son ignorados por el observador de eventos.
+El observador de eventos registra la carga útil, los escuchadores y los datos de difusión de cualquier [evento](/docs/{{version}}/events) despachado por su aplicación. El observador de eventos ignora los eventos internos del framework de Laravel.
 
 <a name="exception-watcher"></a>
 ### Observador de excepciones
@@ -461,7 +461,7 @@ El observador de consultas registra el SQL sin procesar, los bindings y el tiemp
 <a name="redis-watcher"></a>
 ### Observador de Redis
 
-El observador de Redis registra todos los comandos de [Redis](/docs/{{version}}/redis) ejecutados por su aplicación. Si está utilizando Redis para el almacenamiento en caché, los comandos de caché también serán registrados por el observador de Redis.
+El observador de Redis registra todos los comandos de [Redis](/docs/{{version}}/redis) ejecutados por su aplicación. Si está utilizando Redis para el almacenamiento en caché, el observador de Redis también registrará los comandos de caché.
 
 <a name="request-watcher"></a>
 ### Observador de solicitudes

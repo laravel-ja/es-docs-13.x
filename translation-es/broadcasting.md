@@ -963,7 +963,7 @@ class ServerCreated implements ShouldBroadcast, ShouldDispatchAfterCommit
 <a name="authorizing-channels"></a>
 ## Autorización de canales
 
-Los canales privados requieren que autorice que el usuario autenticado actualmente realmente pueda escuchar en el canal. Esto se logra realizando una solicitud HTTP a su aplicación de Laravel con el nombre del canal y permitiendo que su aplicación determine si el usuario puede escuchar en ese canal. Cuando usa [Laravel Echo](#client-side-installation), la solicitud HTTP para autorizar suscripciones a canales privados se realizará automáticamente.
+Los canales privados requieren que autorice que el usuario autenticado actualmente pueda escuchar en el canal. Esto se logra haciendo una solicitud HTTP a su aplicación de Laravel con el nombre del canal y permitiendo que su aplicación determine si el usuario puede escuchar en ese canal. Cuando usa [Laravel Echo](#client-side-installation), la solicitud HTTP para autorizar suscripciones a canales privados se realizará automáticamente.
 
 Cuando se instala la difusión, Laravel intenta registrar automáticamente la ruta `/broadcasting/auth` para gestionar las solicitudes de autorización. Si Laravel no logra registrar estas rutas automáticamente, puede registrarlas manualmente en el archivo `/bootstrap/app.php` de su aplicación:
 
@@ -978,7 +978,7 @@ Cuando se instala la difusión, Laravel intenta registrar automáticamente la ru
 <a name="defining-authorization-callbacks"></a>
 ### Definición de devoluciones de llamada de autorización
 
-A continuación, debemos definir la lógica que determinará realmente si el usuario autenticado actualmente puede escuchar en un canal determinado. Esto se realiza en el archivo `routes/channels.php` creado por el comando de Artisan `install:broadcasting`. En este archivo, puede usar el método `Broadcast::channel` para registrar devoluciones de llamada de autorización de canales:
+A continuación, debemos definir la lógica que determinará si el usuario autenticado actualmente puede escuchar en un canal determinado. Esto se realiza en el archivo `routes/channels.php` creado por el comando de Artisan `install:broadcasting`. En este archivo, puede usar el método `Broadcast::channel` para registrar devoluciones de llamada de autorización de canales:
 
 ```php
 use App\Models\User;
@@ -1291,7 +1291,7 @@ Echo.leave(`orders.${this.order.id}`);
 <a name="namespaces"></a>
 ### Espacios de nombres
 
-Es posible que haya notado en los ejemplos anteriores que no especificamos el espacio de nombres completo `App\Events` para las clases de evento. Esto se debe a que Echo asumirá automáticamente que los eventos se encuentran en el espacio de nombres `App\Events`. Sin embargo, puede configurar el espacio de nombres raíz al instanciar Echo pasando una opción de configuración `namespace`:
+Es posible que haya notado en los ejemplos anteriores que no especificamos el espacio de nombres completo `App\Events` para las clases de evento. Esto se debe a que Echo supondrá automáticamente que los eventos se encuentran en el espacio de nombres `App\Events`. Sin embargo, puede configurar el espacio de nombres raíz al instanciar Echo pasando una opción de configuración `namespace`:
 
 ```js
 window.Echo = new Echo({

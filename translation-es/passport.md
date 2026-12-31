@@ -1293,7 +1293,7 @@ Passport::hasScope('orders:create');
 <a name="spa-authentication"></a>
 ## Autenticación de SPA
 
-Al crear una API, puede ser extremadamente útil poder consumir su propia API desde su aplicación JavaScript. Este enfoque para el desarrollo de API permite a su propia aplicación consumir la misma API que comparte con el mundo. La misma API puede ser consumida por su aplicación web, aplicaciones móviles, aplicaciones de terceros y cualquier SDK que pueda publicar en diversos gestores de paquetes.
+Al crear una API, puede ser extremadamente útil poder consumir su propia API desde su aplicación JavaScript. Este enfoque para el desarrollo de API permite a su propia aplicación consumir la misma API que comparte con el mundo. Su aplicación web, sus aplicaciones móviles, las aplicaciones de terceros y cualquier SDK que publique en los distintos gestores de paquetes pueden consumir esa API.
 
 Normalmente, si desea consumir su API desde su aplicación JavaScript, necesita enviar manualmente un token de acceso a la aplicación y pasarlo con cada solicitud a su aplicación. Sin embargo, Passport incluye un middleware que puede encargarse de esto por usted. Solo necesita agregar el middleware `CreateFreshApiToken` al grupo de middleware `web` en el archivo `bootstrap/app.php` de su aplicación:
 

@@ -158,7 +158,7 @@ App::bind(function (Application $app): Transistor {
 <a name="binding-a-singleton"></a>
 #### Vincular un singleton
 
-El método `singleton` vincula en el contenedor una clase o interfaz que solo debe resolverse una vez. Una vez que se resuelve una vinculación de singleton, la misma instancia del objeto se devolverá en llamadas posteriores al contenedor:
+El método `singleton` vincula en el contenedor una clase o interfaz que solo debe resolverse una vez. Una vez que se resuelve una vinculación de singleton, se devolverá la misma instancia del objeto en llamadas posteriores al contenedor:
 
 ```php
 use App\Services\Transistor;

@@ -493,7 +493,7 @@ Puedes determinar si una solicitud de envío de formulario está en curso inspec
 <a name="repopulating-old-form-data"></a>
 #### Repoblación de datos anteriores del formulario
 
-En el ejemplo de creación de usuarios analizado anteriormente, estamos usando Precognition para realizar la validación en vivo; sin embargo, estamos realizando un envío tradicional del formulario en el servidor. Por lo tanto, el formulario debe completarse con cualquier entrada "old" y los errores de validación devueltos desde el envío del formulario en el servidor:
+En el ejemplo de creación de usuarios analizado anteriormente, estamos usando Precognition para validar en vivo; sin embargo, enviamos el formulario de forma tradicional en el servidor. Por lo tanto, el formulario debe completarse con cualquier entrada "old" y los errores de validación devueltos desde el envío del formulario en el servidor:
 
 ```html
 <form x-data="{

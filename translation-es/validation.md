@@ -180,7 +180,7 @@ $request->validate([
 
 ¿Qué ocurre entonces si los campos de la solicitud entrante no superan las reglas de validación indicadas? Como se mencionó anteriormente, Laravel redirigirá automáticamente al usuario a su ubicación anterior. Además, todos los errores de validación y la [entrada de la solicitud](/docs/{{version}}/requests#retrieving-old-input) se [almacenarán temporalmente en la sesión](/docs/{{version}}/session#flash-data).
 
-Una variable `$errors` es compartida con todas las vistas de su aplicación por el middleware `Illuminate\View\Middleware\ShareErrorsFromSession`, proporcionado por el grupo de middleware `web`. Cuando se aplica este middleware, una variable `$errors` estará siempre disponible en sus vistas, lo que le permite asumir cómodamente que la variable `$errors` está siempre definida y puede utilizarse de forma segura. La variable `$errors` será una instancia de `Illuminate\Support\MessageBag`. Para obtener más información sobre el trabajo con este objeto, [consulte su documentación](#working-with-error-messages).
+El middleware `Illuminate\View\Middleware\ShareErrorsFromSession`, proporcionado por el grupo de middleware `web`, comparte una variable `$errors` con todas las vistas de su aplicación. Cuando se aplica este middleware, una variable `$errors` estará siempre disponible en sus vistas, lo que le permite suponer cómodamente que la variable `$errors` está siempre definida y puede utilizarse de forma segura. La variable `$errors` será una instancia de `Illuminate\Support\MessageBag`. Para obtener más información sobre el trabajo con este objeto, [consulte su documentación](#working-with-error-messages).
 
 Así, en nuestro ejemplo, el usuario será redirigido al método `create` de nuestro controlador cuando falle la validación, lo que nos permitirá mostrar los mensajes de error en la vista:
 
@@ -372,7 +372,7 @@ Si la validación falla, se generará una respuesta de redirección para enviar 
 <a name="performing-additional-validation-on-form-requests"></a>
 #### Realización de una validación adicional
 
-A veces necesita realizar una validación adicional después de completar la validación inicial. Puede lograrlo utilizando el método `after` de la solicitud de formulario.
+A veces necesita validar datos adicionales después de completar la validación inicial. Puede lograrlo utilizando el método `after` de la solicitud de formulario.
 
 El método `after` debe devolver un arreglo de invocables o closures que se invocarán después de completar la validación. Los invocables indicados recibirán una instancia de `Illuminate\Validation\Validator`, lo que le permite generar mensajes de error adicionales si es necesario:
 
@@ -809,7 +809,7 @@ $validator = Validator::make($input, $rules, $messages, [
 <a name="performing-additional-validation"></a>
 ### Realización de una validación adicional
 
-A veces necesita realizar una validación adicional después de completar la validación inicial. Puede lograrlo utilizando el método `after` del validador. El método `after` acepta una closure o un arreglo de invocables que se invocarán después de completar la validación. Los invocables indicados recibirán una instancia de `Illuminate\Validation\Validator`, lo que le permite generar mensajes de error adicionales si es necesario:
+A veces necesita validar datos adicionales después de completar la validación inicial. Puede lograrlo utilizando el método `after` del validador. El método `after` acepta una closure o un arreglo de invocables que se invocarán después de completar la validación. Los invocables indicados recibirán una instancia de `Illuminate\Validation\Validator`, lo que le permite generar mensajes de error adicionales si es necesario:
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1287,7 +1287,7 @@ El campo que se está validando debe ser un valor posterior a una fecha determin
 'start_date' => ['required', 'date', 'after:tomorrow']
 ```
 
-En lugar de pasar una cadena de fecha que será evaluada por `strtotime`, puede especificar otro campo con el que comparar la fecha:
+En lugar de pasar una cadena de fecha que `strtotime` evaluará, puede especificar otro campo con el que comparar la fecha:
 
 ```php
 'finish_date' => ['required', 'date', 'after:start_date']
@@ -1739,7 +1739,7 @@ El ejemplo anterior aplicará las validaciones `RFCValidation` y `DNSCheckValida
 - `dns`: `DNSCheckValidation` - Asegurar que el dominio de la dirección de correo electrónico tenga un registro MX válido.
 - `spoof`: `SpoofCheckValidation` - Asegurar que la dirección de correo electrónico no contenga caracteres Unicode homógrafos o engañosos.
 - `filter`: `FilterEmailValidation` - Asegurar que la dirección de correo electrónico sea válida según la función `filter_var` de PHP.
-- `filter_unicode`: `FilterEmailValidation::unicode()` - Asegurar que la dirección de correo electrónico sea válida según la función `filter_var` de PHP, permitiendo algunos caracteres Unicode.
+- `filter_unicode`: `FilterEmailValidation::unicode()` - Asegurar que la dirección de correo electrónico sea válida según la función `filter_var` de PHP, que permite algunos caracteres Unicode.
 
 </div>
 
@@ -3209,7 +3209,7 @@ $fail('validation.location')->translate([
 
 #### Acceso a datos adicionales
 
-Si su clase de regla de validación personalizada necesita acceder a todos los demás datos que se están validando, su clase de regla puede implementar la interfaz `Illuminate\Contracts\Validation\DataAwareRule`. Esta interfaz requiere que su clase defina un método `setData`. Este método será invocado automáticamente por Laravel (antes de que proceda la validación) con todos los datos que se están validando:
+Si su clase de regla de validación personalizada necesita acceder a todos los demás datos que se están validando, su clase de regla puede implementar la interfaz `Illuminate\Contracts\Validation\DataAwareRule`. Esta interfaz requiere que su clase defina un método `setData`. Laravel invocará automáticamente este método (antes de que proceda la validación) con todos los datos que se están validando:
 
 ```php
 <?php

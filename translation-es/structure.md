@@ -122,7 +122,7 @@ El directorio `Console` contiene todos los comandos personalizados de Artisan de
 <a name="the-events-directory"></a>
 ### El directorio Events
 
-Este directorio no existe de forma predeterminada, pero será creado para ti por los comandos de Artisan `event:generate` y `make:event`. El directorio `Events` alberga las [clases de eventos](/docs/{{version}}/events). Los eventos pueden utilizarse para avisar a otras partes de tu aplicación de que se ha producido una acción determinada, lo que proporciona una gran flexibilidad y desacoplamiento.
+Este directorio no existe de forma predeterminada, pero los comandos de Artisan `event:generate` y `make:event` lo crearán para ti. El directorio `Events` alberga las [clases de eventos](/docs/{{version}}/events). Los eventos pueden utilizarse para avisar a otras partes de tu aplicación de que se ha producido una acción determinada, lo que proporciona una gran flexibilidad y desacoplamiento.
 
 <a name="the-exceptions-directory"></a>
 ### El directorio Exceptions

@@ -1784,7 +1784,7 @@ public function handle(Request $request): Response
 }
 ```
 
-Para los metadatos a nivel de resultado que se aplican a todo el contenedor de la respuesta, envuelva sus respuestas con `Response::make` y llame a `withMeta` en la instancia de fábrica de respuestas devuelta:
+Para los metadatos del resultado que se aplican a todo el contenedor de la respuesta, envuelva sus respuestas con `Response::make` y llame a `withMeta` en la instancia de fábrica de respuestas devuelta:
 
 ```php
 use Laravel\Mcp\Request;

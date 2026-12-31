@@ -530,7 +530,7 @@ Además, debe configurar la URL de la página de inicio de la aplicación en su 
 <a name="configuring-authkit-authentication-methods"></a>
 #### Configuración de los métodos de autenticación de AuthKit
 
-Cuando utilice un kit de inicio con tecnología de WorkOS, le recomendamos que deshabilite la autenticación con «Email + Password» en la configuración de WorkOS AuthKit de su aplicación, permitiendo que los usuarios se autentiquen únicamente mediante proveedores de autenticación social, claves de acceso, «Magic Auth» y SSO. Esto permite que su aplicación evite por completo gestionar las contraseñas de los usuarios.
+Cuando utilice un kit de inicio con tecnología de WorkOS, le recomendamos que deshabilite la autenticación con «Email + Password» en la configuración de WorkOS AuthKit de su aplicación, de modo que los usuarios solo se autentiquen mediante proveedores de autenticación social, claves de acceso, «Magic Auth» y SSO. Esto permite que su aplicación evite por completo gestionar las contraseñas de los usuarios.
 
 <a name="configuring-authkit-session-timeouts"></a>
 #### Configuración de los tiempos de espera de la sesión en AuthKit

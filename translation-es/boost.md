@@ -395,7 +395,7 @@ Para registrar una regla, simplemente puedes pedirle a tu agente que la recuerde
 Remember that all money values are stored as integer cents, never as floats.
 ```
 
-El agente invocará la herramienta MCP `record-rule` de Boost con un `glob`, un `title` breve y una `note`. Boost archivará entonces la regla en el área coincidente, creando el archivo de reglas si es necesario, y actualizará el índice.
+El agente invocará la herramienta MCP `record-rule` de Boost con un `glob`, un `title` breve y una `note`. Boost archivará entonces la regla en el área coincidente y creará el archivo de reglas si es necesario; también actualizará el índice.
 
 Siempre debes registrar las reglas utilizando la herramienta `record-rule` en lugar de crear archivos de reglas manualmente. Boost regenera `.ai/rules/index.md` como parte del registro de una regla, y los agentes dependen de ese índice para descubrir qué reglas se aplican al archivo en el que están trabajando. Un archivo de reglas agregado manualmente no se descubrirá hasta que el índice se regenere la próxima vez.
 

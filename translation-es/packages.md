@@ -62,7 +62,7 @@ El archivo `bootstrap/providers.php` de una aplicación de Laravel contiene la l
 },
 ```
 
-Una vez que tu paquete haya sido configurado para el descubrimiento, Laravel registrará automáticamente sus proveedores de servicios y fachadas cuando se instale, creando una experiencia de instalación cómoda para los usuarios de tu paquete.
+Una vez que tu paquete haya sido configurado para el descubrimiento, Laravel registrará automáticamente sus proveedores de servicios y fachadas cuando se instale, lo que creará una experiencia de instalación cómoda para los usuarios de tu paquete.
 
 <a name="opting-out-of-package-discovery"></a>
 #### Cómo excluirse del descubrimiento de paquetes

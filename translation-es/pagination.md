@@ -121,7 +121,7 @@ $users = User::where('votes', '>', 100)->paginate(
 <a name="cursor-pagination"></a>
 ### Paginación por cursor
 
-Aunque `paginate` y `simplePaginate` crean consultas utilizando la cláusula SQL "offset", la paginación por cursor funciona construyendo cláusulas "where" que comparan los valores de las columnas ordenadas contenidas en la consulta, ofreciendo el rendimiento de base de datos más eficiente disponible entre todos los métodos de paginación de Laravel. Este método de paginación es especialmente adecuado para conjuntos de datos grandes e interfaces de usuario de desplazamiento "infinito".
+Aunque `paginate` y `simplePaginate` crean consultas utilizando la cláusula SQL "offset", la paginación por cursor funciona construyendo cláusulas "where" que comparan los valores de las columnas ordenadas contenidas en la consulta, y ofrece el rendimiento de base de datos más eficiente disponible entre todos los métodos de paginación de Laravel. Este método de paginación es especialmente adecuado para conjuntos de datos grandes e interfaces de usuario de desplazamiento "infinito".
 
 A diferencia de la paginación basada en offset, que incluye un número de página en la cadena de consulta de las URL generadas por el paginador, la paginación basada en cursor coloca una cadena de "cursor" en la cadena de consulta. El cursor es una cadena codificada que contiene la ubicación desde la que debe comenzar la siguiente consulta paginada y la dirección en la que debe paginar:
 

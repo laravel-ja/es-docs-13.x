@@ -98,7 +98,7 @@ O bien, si usas la copia incluida del instalador de Laravel en [Laravel Herd](ht
 
 Los prefijos predeterminados de caché de Laravel y de claves de Redis ahora usan sufijos separados por guiones.
 
-En la mayoría de las aplicaciones, este cambio no se aplicará porque los archivos de configuración a nivel de aplicación ya definen estos valores. Afecta principalmente a las aplicaciones que dependen de la configuración de reserva a nivel de framework cuando no hay valores de configuración de aplicación correspondientes.
+En la mayoría de las aplicaciones, este cambio no se aplicará porque los archivos de configuración de la aplicación ya definen estos valores. Afecta principalmente a las aplicaciones que dependen de la configuración de reserva del framework cuando no hay valores de configuración de aplicación correspondientes.
 
 Si tu aplicación depende de estos valores predeterminados generados, las claves de caché y los nombres de cookies de sesión pueden cambiar después de la actualización:
 

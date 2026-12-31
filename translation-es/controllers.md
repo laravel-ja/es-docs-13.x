@@ -248,7 +248,7 @@ class UserController
 }
 ```
 
-Los atributos `WithoutMiddleware` a nivel de clase son heredados por los controladores hijos. El atributo solo puede eliminar middleware de ruta y no se aplica al [middleware global](/docs/{{version}}/middleware#global-middleware).
+Los controladores hijos heredan los atributos `WithoutMiddleware` de clase. El atributo solo puede eliminar middleware de ruta y no se aplica al [middleware global](/docs/{{version}}/middleware#global-middleware).
 
 <a name="authorization-attributes"></a>
 ### Atributos de autorización
@@ -535,7 +535,7 @@ Esta ruta registrará un recurso anidado delimitado al que se podrá acceder con
 /photos/{photo}/comments/{comment:slug}
 ```
 
-Al utilizar una vinculación implícita con clave personalizada como parámetro de ruta anidado, Laravel delimitará automáticamente la consulta para recuperar el modelo anidado por su padre utilizando convenciones para inferir el nombre de la relación en el padre. En este caso, se asumirá que el modelo `Photo` tiene una relación denominada `comments` (el plural del nombre del parámetro de ruta) que puede utilizarse para recuperar el modelo `Comment`.
+Al utilizar una vinculación implícita con clave personalizada como parámetro de ruta anidado, Laravel delimitará automáticamente la consulta para recuperar el modelo anidado por su padre utilizando convenciones para inferir el nombre de la relación en el padre. En este caso, se supondrá que el modelo `Photo` tiene una relación denominada `comments` (el plural del nombre del parámetro de ruta) que puede utilizarse para recuperar el modelo `Comment`.
 
 <a name="restful-localizing-resource-uris"></a>
 ### Localización de los URI de recursos

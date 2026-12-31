@@ -112,7 +112,7 @@ alias sail='sh $([ -f sail ] && echo sail || echo vendor/bin/sail)'
 
 Para asegurarte de que esté siempre disponible, puedes agregar esto a tu archivo de configuración de shell en tu directorio de inicio, como `~/.zshrc` o `~/.bashrc`, y luego reiniciar tu shell.
 
-Una vez que el alias de shell esté configurado, puedes ejecutar comandos de Sail simplemente escribiendo `sail`. El resto de los ejemplos de esta documentación asumirán que has configurado este alias:
+Una vez que el alias de shell esté configurado, puedes ejecutar comandos de Sail simplemente escribiendo `sail`. El resto de los ejemplos de esta documentación supondrán que has configurado este alias:
 
 ```shell
 sail up
@@ -148,7 +148,7 @@ sail stop
 
 Al usar Laravel Sail, tu aplicación se ejecuta dentro de un contenedor de Docker y está aislada de tu computadora local. Sin embargo, Sail proporciona una forma práctica de ejecutar diversos comandos en tu aplicación, como comandos arbitrarios de PHP, comandos de Artisan, comandos de Composer y comandos de Node / NPM.
 
-**Al leer la documentación de Laravel, a menudo verás referencias a comandos de Composer, Artisan y Node / NPM que no hacen referencia a Sail.** Esos ejemplos asumen que estas herramientas están instaladas en tu computadora local. Si estás usando Sail para tu entorno local de desarrollo de Laravel, debes ejecutar esos comandos usando Sail:
+**Al leer la documentación de Laravel, a menudo verás referencias a comandos de Composer, Artisan y Node / NPM que no hacen referencia a Sail.** Esos ejemplos suponen que estas herramientas están instaladas en tu computadora local. Si estás usando Sail para tu entorno local de desarrollo de Laravel, debes ejecutar esos comandos usando Sail:
 
 ```shell
 # Running Artisan commands locally...

@@ -281,7 +281,7 @@ public function viaQueues(): array
 <a name="customizing-queued-notification-job-properties"></a>
 #### Personalizar los atributos del trabajo de notificación en cola
 
-Puedes personalizar el comportamiento del trabajo en cola subyacente definiendo atributos de cola en tu clase de notificación. Estos atributos serán heredados por el trabajo en cola que envía la notificación:
+Puedes personalizar el comportamiento del trabajo en cola subyacente definiendo atributos de cola en tu clase de notificación. El trabajo en cola que envía la notificación heredará estos atributos:
 
 ```php
 <?php
@@ -1872,7 +1872,7 @@ Notification::assertSentOnDemand(OrderShipped::class);
 Notification::assertSentOnDemandOnce(OrderShipped::class);
 ```
 
-Pasando un closure como segundo argumento al método `assertSentOnDemand`, puedes determinar si una notificación bajo demanda se envió a la dirección de "ruta" correcta:
+Si pasas un closure como segundo argumento al método `assertSentOnDemand`, puedes determinar si una notificación bajo demanda se envió a la dirección de "ruta" correcta:
 
 ```php
 Notification::assertSentOnDemand(

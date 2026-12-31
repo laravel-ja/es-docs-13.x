@@ -52,7 +52,7 @@ El archivo `.env` predeterminado de Laravel contiene algunos valores de configur
 Si está desarrollando con un equipo, es posible que desee seguir incluyendo y actualizando el archivo `.env.example` junto con su aplicación. Al agregar valores de marcador de posición en el archivo de configuración de ejemplo, los demás desarrolladores de su equipo podrán ver claramente qué variables de entorno se necesitan para ejecutar su aplicación.
 
 > [!NOTE]
-> Cualquier variable de su archivo `.env` puede ser reemplazada por variables de entorno externas, como las variables de entorno a nivel de servidor o a nivel de sistema.
+> Cualquier variable de su archivo `.env` puede ser reemplazada por variables de entorno externas, como las variables de entorno del servidor o del sistema.
 
 <a name="environment-file-security"></a>
 #### Seguridad de los archivos de entorno
@@ -127,7 +127,7 @@ if (App::environment(['local', 'staging'])) {
 ```
 
 > [!NOTE]
-> La detección del entorno actual de la aplicación puede reemplazarse definiendo una variable de entorno `APP_ENV` a nivel de servidor.
+> La detección del entorno actual de la aplicación puede reemplazarse definiendo una variable de entorno `APP_ENV` en el servidor.
 
 <a name="encrypting-environment-files"></a>
 ### Cifrar archivos de entorno
@@ -278,7 +278,7 @@ Para acelerar su aplicación, debe almacenar en caché todos sus archivos de con
 
 Normalmente, debe ejecutar el comando `php artisan config:cache` como parte de su proceso de implementación en producción. El comando no debe ejecutarse durante el desarrollo local, ya que las opciones de configuración deberán modificarse con frecuencia durante el desarrollo de su aplicación.
 
-Una vez que la configuración se haya almacenado en caché, el framework no cargará el archivo `.env` de su aplicación durante las solicitudes o los comandos Artisan; por lo tanto, la función `env` solo devolverá variables de entorno externas a nivel de sistema.
+Una vez que la configuración se haya almacenado en caché, el framework no cargará el archivo `.env` de su aplicación durante las solicitudes o los comandos Artisan; por lo tanto, la función `env` solo devolverá variables de entorno externas del sistema.
 
 Por esta razón, debe asegurarse de llamar a la función `env` únicamente desde los archivos de configuración (`config`) de su aplicación. Puede ver muchos ejemplos de esto al examinar los archivos de configuración predeterminados de Laravel. Se puede acceder a los valores de configuración desde cualquier lugar de su aplicación mediante la función `config` [descrita anteriormente](#accessing-configuration-values).
 
@@ -289,7 +289,7 @@ php artisan config:clear
 ```
 
 > [!WARNING]
-> Si ejecuta el comando `config:cache` durante su proceso de implementación, debe asegurarse de llamar a la función `env` únicamente desde sus archivos de configuración. Una vez que la configuración se haya almacenado en caché, el archivo `.env` no se cargará; por lo tanto, la función `env` solo devolverá variables de entorno externas a nivel de sistema.
+> Si ejecuta el comando `config:cache` durante su proceso de implementación, debe asegurarse de llamar a la función `env` únicamente desde sus archivos de configuración. Una vez que la configuración se haya almacenado en caché, el archivo `.env` no se cargará; por lo tanto, la función `env` solo devolverá variables de entorno externas del sistema.
 
 <a name="configuration-publishing"></a>
 ## Publicación de la configuración

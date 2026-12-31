@@ -1801,7 +1801,7 @@ $multiplied->all();
 <a name="method-mapinto"></a>
 #### `mapInto()` {.collection-method}
 
-El método `mapInto()` itera sobre la colección, creando una nueva instancia de la clase dada pasando el valor al constructor:
+El método `mapInto()` itera sobre la colección, crea una nueva instancia de la clase dada y pasa el valor al constructor:
 
 ```php
 class Currency
@@ -3438,7 +3438,7 @@ $collection->toPrettyJson();
 <a name="method-transform"></a>
 #### `transform()` {.collection-method}
 
-El método `transform` itera sobre la colección y llama al callback dado con cada elemento de la colección. Los elementos de la colección serán reemplazados por los valores devueltos por el callback:
+El método `transform` itera sobre la colección y llama al callback dado con cada elemento de la colección. Los valores devueltos por el callback reemplazarán a los elementos de la colección:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);

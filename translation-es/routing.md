@@ -145,7 +145,7 @@ Recuerde que cualquier formulario HTML que apunte a rutas `POST`, `PUT`, `PATCH`
 <a name="redirect-routes"></a>
 ### Rutas de redirección
 
-Si está definiendo una ruta que redirige a otra URI, puede utilizar el método `Route::redirect`. Este método proporciona un acceso directo conveniente para que no tenga que definir una ruta o un controlador completo para realizar una redirección simple:
+Si está definiendo una ruta que redirige a otra URI, puede utilizar el método `Route::redirect`. Este método proporciona un acceso directo conveniente para que no tenga que definir una ruta o un controlador completo para redirigir de forma sencilla:
 
 ```php
 Route::redirect('/here', '/there');
@@ -219,7 +219,7 @@ php artisan route:list --only-vendor
 <a name="routing-customization"></a>
 ### Personalización del enrutamiento
 
-De forma predeterminada, las rutas de su aplicación son configuradas y cargadas por el archivo `bootstrap/app.php`:
+De forma predeterminada, el archivo `bootstrap/app.php` configura y carga las rutas de su aplicación:
 
 ```php
 <?php
@@ -664,7 +664,7 @@ Route::get('/users/{user}/posts/{post:slug}', function (User $user, Post $post) 
 });
 ```
 
-Al utilizar una vinculación implícita con clave personalizada como parámetro de ruta anidado, Laravel limitará automáticamente la consulta para recuperar el modelo anidado por su padre utilizando convenciones para adivinar el nombre de la relación en el padre. En este caso, se asumirá que el modelo `User` tiene una relación denominada `posts` (la forma plural del nombre del parámetro de ruta) que se puede utilizar para recuperar el modelo `Post`.
+Al utilizar una vinculación implícita con clave personalizada como parámetro de ruta anidado, Laravel limitará automáticamente la consulta para recuperar el modelo anidado por su padre utilizando convenciones para adivinar el nombre de la relación en el padre. En este caso, se supondrá que el modelo `User` tiene una relación denominada `posts` (la forma plural del nombre del parámetro de ruta) que se puede utilizar para recuperar el modelo `Post`.
 
 Si lo desea, puede indicar a Laravel que limite las vinculaciones "hijas" incluso cuando no se proporciona una clave personalizada. Para hacerlo, puede invocar el método `scopeBindings` al definir su ruta:
 
@@ -1039,7 +1039,7 @@ Puede consultar la documentación de la API tanto de la [clase subyacente de la 
 <a name="cors"></a>
 ## Uso compartido de recursos entre orígenes (CORS)
 
-Laravel puede responder automáticamente a las solicitudes HTTP CORS `OPTIONS` con los valores que configure. Las solicitudes `OPTIONS` serán gestionadas automáticamente por el [middleware](/docs/{{version}}/middleware) `HandleCors` que se incluye automáticamente en la pila global de middleware de su aplicación.
+Laravel puede responder automáticamente a las solicitudes HTTP CORS `OPTIONS` con los valores que configure. El [middleware](/docs/{{version}}/middleware) `HandleCors`, que se incluye automáticamente en la pila global de middleware de su aplicación, gestionará automáticamente las solicitudes `OPTIONS`.
 
 A veces, puede necesitar personalizar los valores de configuración de CORS para su aplicación. Puede hacerlo publicando el archivo de configuración `cors` utilizando el comando Artisan `config:publish`:
 

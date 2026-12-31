@@ -137,7 +137,7 @@ if (Gate::none(['update-post', 'delete-post'], $post)) {
 <a name="authorizing-or-throwing-exceptions"></a>
 #### Autorizar o lanzar excepciones
 
-Si deseas intentar autorizar una acción y lanzar automáticamente una `Illuminate\Auth\Access\AuthorizationException` si al usuario no se le permite realizar la acción determinada, puedes usar el método `authorize` de la fachada `Gate`. Las instancias de `AuthorizationException` son convertidas automáticamente por Laravel a una respuesta HTTP 403:
+Si deseas intentar autorizar una acción y lanzar automáticamente una `Illuminate\Auth\Access\AuthorizationException` si al usuario no se le permite realizar la acción determinada, puedes usar el método `authorize` de la fachada `Gate`. Laravel convierte automáticamente las instancias de `AuthorizationException` en una respuesta HTTP 403:
 
 ```php
 Gate::authorize('update-post', $post);
@@ -284,7 +284,7 @@ Gate::allowIf(fn (User $user) => $user->isAdministrator());
 Gate::denyIf(fn (User $user) => $user->banned());
 ```
 
-Si la acción no está autorizada o si no hay ningún usuario actualmente autenticado, Laravel lanzará automáticamente una excepción `Illuminate\Auth\Access\AuthorizationException`. Las instancias de `AuthorizationException` son convertidas automáticamente a una respuesta HTTP 403 por el manejador de excepciones de Laravel.
+Si la acción no está autorizada o si no hay ningún usuario actualmente autenticado, Laravel lanzará automáticamente una excepción `Illuminate\Auth\Access\AuthorizationException`. El manejador de excepciones de Laravel convierte automáticamente las instancias de `AuthorizationException` en una respuesta HTTP 403.
 
 <a name="creating-policies"></a>
 ## Crear políticas

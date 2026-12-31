@@ -2162,7 +2162,7 @@ $invoice = $user->findInvoice($invoiceId);
 <a name="displaying-invoice-information"></a>
 #### Visualización de la información de la factura
 
-Al enumerar las facturas del cliente, puedes usar los métodos de la factura para mostrar la información relevante de la factura. Por ejemplo, es posible que desees enumerar cada factura en una tabla, permitiendo al usuario descargar cualquiera de ellas fácilmente:
+Al enumerar las facturas del cliente, puedes usar los métodos de la factura para mostrar la información relevante de la factura. Por ejemplo, es posible que desees enumerar cada factura en una tabla, para que el usuario pueda descargar cualquiera de ellas fácilmente:
 
 ```blade
 <table>

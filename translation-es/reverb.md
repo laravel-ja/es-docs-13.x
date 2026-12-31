@@ -323,7 +323,7 @@ Una vez que hayas habilitado la opción de escalado de Reverb y configurado un s
 
 Reverb despacha eventos internos durante el ciclo de vida de una conexión y la gestión de mensajes. Puedes [escuchar estos eventos](/docs/{{version}}/events) para realizar acciones cuando se gestionan las conexiones o se intercambian los mensajes.
 
-Los siguientes eventos son despachados por Reverb:
+Reverb despacha los siguientes eventos:
 
 #### `Laravel\Reverb\Events\ChannelCreated`
 

@@ -617,7 +617,7 @@ laravel({
 })
 ```
 
-Estos recursos ahora serán procesados por Vite al ejecutar `npm run build`. Luego puedes referenciar estos recursos en plantillas Blade usando el método `Vite::asset`, que devolverá la URL versionada de un recurso dado:
+Vite procesará ahora estos recursos al ejecutar `npm run build`. Luego puedes referenciar estos recursos en plantillas Blade usando el método `Vite::asset`, que devolverá la URL versionada de un recurso dado:
 
 ```blade
 <img src="{{ Vite::asset('resources/images/logo.png') }}">

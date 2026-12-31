@@ -290,7 +290,7 @@ $posts = Post::search('Laravel')->where('author', 'Taylor Otwell')->get();
 <a name="configuring-search-engines-per-model"></a>
 #### Configuración de motores por modelo
 
-Al realizar una búsqueda, Scout normalmente usará el motor de búsqueda predeterminado especificado en el archivo de configuración `scout` de su aplicación. Sin embargo, el motor de búsqueda de un modelo específico se puede cambiar sobrescribiendo el método `searchableUsing` en el modelo:
+Al buscar, Scout normalmente usará el motor de búsqueda predeterminado especificado en el archivo de configuración `scout` de su aplicación. Sin embargo, el motor de búsqueda de un modelo específico se puede cambiar sobrescribiendo el método `searchableUsing` en el modelo:
 
 ```php
 <?php
@@ -614,7 +614,7 @@ class User extends Model
 
 A veces puede desear configurar ajustes adicionales en sus índices de Algolia. Aunque puede gestionar estos ajustes mediante la interfaz de usuario de Algolia, a veces resulta más eficiente gestionar el estado deseado de la configuración de su índice directamente desde el archivo de configuración `config/scout.php` de su aplicación.
 
-Este enfoque le permite desplegar estos ajustes mediante el proceso de despliegue automatizado de su aplicación, evitando la configuración manual y garantizando la consistencia entre múltiples entornos. Puede configurar atributos filtrables, la clasificación, el facetado o [cualquier otro ajuste compatible](https://www.algolia.com/doc/rest-api/search/#tag/Indices/operation/setSettings).
+Este enfoque le permite desplegar estos ajustes mediante el proceso de despliegue automatizado de su aplicación, lo que evita la configuración manual y garantiza la consistencia entre múltiples entornos. Puede configurar atributos filtrables, la clasificación, el facetado o [cualquier otro ajuste compatible](https://www.algolia.com/doc/rest-api/search/#tag/Indices/operation/setSettings).
 
 Para empezar, agregue ajustes para cada índice en el archivo de configuración `config/scout.php` de su aplicación:
 
@@ -867,7 +867,7 @@ public function toSearchableEmbedding(): string|array
 <a name="typesense-dynamic-search-parameters"></a>
 #### Parámetros de búsqueda dinámicos
 
-Typesense le permite modificar sus [parámetros de búsqueda](https://typesense.org/docs/latest/api/search.html#search-parameters) dinámicamente al realizar una operación de búsqueda mediante el método `options`:
+Typesense le permite modificar sus [parámetros de búsqueda](https://typesense.org/docs/latest/api/search.html#search-parameters) dinámicamente al buscar mediante el método `options`:
 
 ```php
 use App\Models\Todo;
@@ -1381,7 +1381,7 @@ $orders = Order::search('Star Trek')->onlyTrashed()->get();
 <a name="customizing-engine-searches"></a>
 ### Personalización de búsquedas con motores
 
-Si necesita realizar una personalización avanzada del comportamiento de búsqueda de un motor, puede pasar una clausura como segundo argumento al método `search`. Por ejemplo, puede usar esta devolución de llamada para agregar datos de geolocalización a sus opciones de búsqueda antes de que la consulta de búsqueda se pase a Algolia:
+Si necesita personalizar a fondo el comportamiento de búsqueda de un motor, puede pasar una clausura como segundo argumento al método `search`. Por ejemplo, puede usar esta devolución de llamada para agregar datos de geolocalización a sus opciones de búsqueda antes de que la consulta de búsqueda se pase a Algolia:
 
 ```php
 use Algolia\AlgoliaSearch\SearchIndex;

@@ -22,7 +22,7 @@ El objetivo de este documento es ofrecerte un buen resumen general de alto nivel
 <a name="first-steps"></a>
 ### Primeros pasos
 
-El punto de entrada de todas las solicitudes a una aplicación Laravel es el archivo `public/index.php`. Todas las solicitudes son dirigidas a este archivo por la configuración de tu servidor web (Apache/Nginx). El archivo `index.php` no contiene mucho código. Más bien, es un punto de partida para cargar el resto del framework.
+El punto de entrada de todas las solicitudes a una aplicación Laravel es el archivo `public/index.php`. La configuración de tu servidor web (Apache/Nginx) dirige todas las solicitudes a este archivo. El archivo `index.php` no contiene mucho código. Más bien, es un punto de partida para cargar el resto del framework.
 
 El archivo `index.php` carga la definición del autoloader generada por Composer y luego recupera una instancia de la aplicación Laravel desde `bootstrap/app.php`. La primera acción que realiza Laravel es crear una instancia de la aplicación/[contenedor de servicios](/docs/{{version}}/container).
 
@@ -31,7 +31,7 @@ El archivo `index.php` carga la definición del autoloader generada por Composer
 
 A continuación, la solicitud entrante se envía al kernel HTTP o al kernel de consola, utilizando los métodos `handleRequest` o `handleCommand` de la instancia de la aplicación, según el tipo de solicitud que ingresa a la aplicación. Estos dos kernels sirven como el punto central a través del cual fluyen todas las solicitudes. Por ahora, centrémonos solo en el kernel HTTP, que es una instancia de `Illuminate\Foundation\Http\Kernel`.
 
-El kernel HTTP define un arreglo de `bootstrappers` que se ejecutarán antes de que se procese la solicitud. Estos bootstrappers configuran el manejo de errores y el registro, [detectan el entorno de la aplicación](/docs/{{version}}/configuration#environment-configuration) y realizan otras tareas que deben llevarse a cabo antes de que la solicitud se maneje realmente. Normalmente, estas clases gestionan la configuración interna de Laravel, de la cual no necesitas preocuparte.
+El kernel HTTP define un arreglo de `bootstrappers` que se ejecutarán antes de que se procese la solicitud. Estos bootstrappers configuran el manejo de errores y el registro, [detectan el entorno de la aplicación](/docs/{{version}}/configuration#environment-configuration) y realizan otras tareas que deben completarse antes de que la solicitud se maneje realmente. Normalmente, estas clases gestionan la configuración interna de Laravel, de la cual no necesitas preocuparte.
 
 El kernel HTTP también es responsable de pasar la solicitud a través de la pila de middleware de la aplicación. Estos middleware se encargan de leer y escribir la [sesión HTTP](/docs/{{version}}/session), determinar si la aplicación está en modo de mantenimiento, [verificar el token CSRF](/docs/{{version}}/csrf) y más. Hablaremos más sobre esto pronto.
 
@@ -44,7 +44,7 @@ Una de las acciones de inicialización del kernel más importantes es cargar los
 
 Laravel recorrerá esta lista de proveedores e instanciará cada uno de ellos. Después de instanciar los proveedores, se llamará al método `register` en todos los proveedores. Luego, una vez que todos los proveedores se hayan registrado, se llamará al método `boot` en cada proveedor. Esto se debe a que los proveedores de servicios pueden depender de que cada enlace del contenedor esté registrado y disponible cuando se ejecute su método `boot`.
 
-Esencialmente, cada característica principal que ofrece Laravel es inicializada y configurada por un proveedor de servicios. Dado que inicializan y configuran tantas características que ofrece el framework, los proveedores de servicios son el aspecto más importante de todo el proceso de inicialización de Laravel.
+Esencialmente, un proveedor de servicios inicializa y configura cada característica principal que ofrece Laravel. Dado que inicializan y configuran tantas características que ofrece el framework, los proveedores de servicios son el aspecto más importante de todo el proceso de inicialización de Laravel.
 
 Aunque el framework utiliza internamente decenas de proveedores de servicios, también tienes la opción de crear los tuyos. Puedes encontrar una lista de los proveedores de servicios definidos por el usuario o de terceros que utiliza tu aplicación en el archivo `bootstrap/providers.php`.
 

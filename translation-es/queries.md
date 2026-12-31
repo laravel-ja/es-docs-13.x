@@ -526,7 +526,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-Por conveniencia, si desea verificar que una columna es igual (`=`) a un valor dado, puede pasar el valor como el segundo argumento al método `where`. Laravel asumirá que desea utilizar el operador `=`:
+Por conveniencia, si desea verificar que una columna es igual (`=`) a un valor dado, puede pasar el valor como el segundo argumento al método `where`. Laravel supondrá que desea utilizar el operador `=`:
 
 ```php
 $users = DB::table('users')->where('votes', 100)->get();

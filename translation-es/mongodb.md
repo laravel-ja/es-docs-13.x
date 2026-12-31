@@ -15,7 +15,7 @@
 
 En lugar de almacenar los datos en tablas de filas o columnas como las bases de datos SQL, cada registro en una base de datos MongoDB es un documento descrito en BSON, una representación binaria de los datos. Las aplicaciones pueden luego recuperar esta información en formato JSON. Admite una amplia variedad de tipos de datos, incluidos documentos, arreglos, documentos incrustados y datos binarios.
 
-Antes de usar MongoDB con Laravel, recomendamos instalar y usar el paquete `mongodb/laravel-mongodb` mediante Composer. El paquete `laravel-mongodb` es mantenido oficialmente por MongoDB y, aunque MongoDB cuenta con soporte nativo en PHP mediante el controlador de MongoDB, el paquete [Laravel MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/) ofrece una integración más completa con Eloquent y otras características de Laravel:
+Antes de usar MongoDB con Laravel, recomendamos instalar y usar el paquete `mongodb/laravel-mongodb` mediante Composer. MongoDB mantiene oficialmente el paquete `laravel-mongodb` y, aunque MongoDB cuenta con soporte nativo en PHP mediante el controlador de MongoDB, el paquete [Laravel MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/) ofrece una integración más completa con Eloquent y otras características de Laravel:
 
 ```shell
 composer require mongodb/laravel-mongodb

@@ -835,7 +835,7 @@ sudo apt-get -y \
 <a name="user-customizations"></a>
 ### Personalizaciones del usuario
 
-Cuando utilizas Homestead con tu equipo, es posible que desees ajustar Homestead para adaptarlo mejor a tu estilo de desarrollo personal. Para lograrlo, puedes crear un archivo `user-customizations.sh` en la raíz de tu directorio de Homestead (el mismo directorio que contiene tu archivo `Homestead.yaml`). Dentro de este archivo, puedes realizar la personalización que desees; sin embargo, `user-customizations.sh` no debe estar bajo control de versiones.
+Cuando utilizas Homestead con tu equipo, es posible que desees ajustar Homestead para adaptarlo mejor a tu estilo de desarrollo personal. Para lograrlo, puedes crear un archivo `user-customizations.sh` en la raíz de tu directorio de Homestead (el directorio que contiene tu archivo `Homestead.yaml`). Dentro de este archivo, puedes personalizarlo como desees; sin embargo, `user-customizations.sh` no debe estar bajo control de versiones.
 
 <a name="provider-specific-settings"></a>
 ## Configuración específica del proveedor

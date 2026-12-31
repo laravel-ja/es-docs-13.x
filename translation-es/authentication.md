@@ -314,7 +314,7 @@ if (Auth::attempt([
 > [!NOTE]
 > En estos ejemplos, `email` no es una opción obligatoria, solo se utiliza como ejemplo. Debe utilizar el nombre de columna que corresponda a un «nombre de usuario» en su tabla de la base de datos.
 
-El método `attemptWhen`, que recibe un cierre como segundo argumento, puede utilizarse para realizar una inspección más exhaustiva del usuario potencial antes de autenticar realmente al usuario. El cierre recibe al usuario potencial y debe devolver `true` o `false` para indicar si el usuario puede autenticarse:
+El método `attemptWhen`, que recibe un cierre como segundo argumento, puede utilizarse para inspeccionar más a fondo al usuario potencial antes de autenticarlo realmente. El cierre recibe al usuario potencial y debe devolver `true` o `false` para indicar si el usuario puede autenticarse:
 
 ```php
 if (Auth::attemptWhen([
@@ -428,7 +428,7 @@ Route::get('/profile', function () {
 })->middleware('auth.basic');
 ```
 
-Una vez que el middleware se ha adjuntado a la ruta, se le solicitarán automáticamente las credenciales al acceder a la ruta en su navegador. De forma predeterminada, el middleware `auth.basic` asumirá que la columna `email` de su tabla `users` de la base de datos es el «nombre de usuario» del usuario.
+Una vez que el middleware se ha adjuntado a la ruta, se le solicitarán automáticamente las credenciales al acceder a la ruta en su navegador. De forma predeterminada, el middleware `auth.basic` supondrá que la columna `email` de su tabla `users` de la base de datos es el «nombre de usuario» del usuario.
 
 <a name="a-note-on-fastcgi"></a>
 #### Nota sobre FastCGI

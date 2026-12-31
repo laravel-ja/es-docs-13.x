@@ -81,7 +81,7 @@ Las nuevas características **mayores** o las características con cambios incom
 <a name="compiled-assets"></a>
 ## Archivos compilados
 
-Si envía un cambio que afectará a un archivo compilado, como la mayoría de los archivos de `resources/css` o `resources/js` del repositorio `laravel/laravel`, no incluya los archivos compilados en el commit. Debido a su gran tamaño, un mantenedor no puede revisarlos de forma realista. Esto podría aprovecharse como una forma de inyectar código malicioso en Laravel. Para evitarlo de manera defensiva, todos los archivos compilados serán generados e incluidos en el repositorio por los mantenedores de Laravel.
+Si envía un cambio que afectará a un archivo compilado, como la mayoría de los archivos de `resources/css` o `resources/js` del repositorio `laravel/laravel`, no incluya los archivos compilados en el commit. Debido a su gran tamaño, un mantenedor no puede revisarlos de forma realista. Esto podría aprovecharse como una forma de inyectar código malicioso en Laravel. Para evitarlo de manera defensiva, los mantenedores de Laravel generarán e incluirán todos los archivos compilados en el repositorio.
 
 <a name="ai-generated-contributions"></a>
 ## Contribuciones generadas por IA
@@ -172,7 +172,7 @@ El código de conducta de Laravel se deriva del código de conducta de Ruby. Cua
 
 - Los participantes serán tolerantes con los puntos de vista opuestos.
 - Los participantes deben garantizar que su lenguaje y sus acciones estén libres de ataques personales y comentarios personales despectivos.
-- Al interpretar las palabras y acciones de los demás, los participantes siempre deben asumir buenas intenciones.
-- El comportamiento que razonablemente pueda considerarse acoso no será tolerado.
+- Al interpretar las palabras y acciones de los demás, los participantes siempre deben presuponer buenas intenciones.
+- No toleraremos el comportamiento que razonablemente pueda considerarse acoso.
 
 </div>

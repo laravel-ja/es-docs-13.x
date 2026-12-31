@@ -309,7 +309,7 @@ php artisan config:publish cors
 
 A continuación, debes asegurarte de que la configuración CORS de tu aplicación devuelva el encabezado `Access-Control-Allow-Credentials` con un valor de `True`. Esto se puede lograr estableciendo la opción `supports_credentials` dentro del archivo de configuración `config/cors.php` de tu aplicación en `true`.
 
-Además, debes habilitar las opciones `withCredentials` y `withXSRFToken` en la instancia global `axios` de tu aplicación. Esto se puede realizar en tu archivo `resources/js/app.js`. Si no estás usando Axios para realizar solicitudes HTTP desde tu frontend, debes realizar la configuración equivalente en tu propio cliente HTTP:
+Además, debes habilitar las opciones `withCredentials` y `withXSRFToken` en la instancia global `axios` de tu aplicación. Esto se puede hacer en tu archivo `resources/js/app.js`. Si no estás usando Axios para hacer solicitudes HTTP desde tu frontend, debes aplicar la configuración equivalente en tu propio cliente HTTP:
 
 ```js
 axios.defaults.withCredentials = true;

@@ -876,7 +876,7 @@ App\View\Components\Card\Header
 App\View\Components\Card\Body
 ```
 
-Como el componente raíz `Card` está anidado dentro de un directorio `Card`, podría esperar que tuviera que renderizar el componente mediante `<x-card.card>`. Sin embargo, cuando el nombre de archivo de un componente coincide con el nombre del directorio del componente, Laravel asume automáticamente que ese componente es el componente "raíz" y le permite renderizar el componente sin repetir el nombre del directorio:
+Como el componente raíz `Card` está anidado dentro de un directorio `Card`, podría esperar que tuviera que renderizar el componente mediante `<x-card.card>`. Sin embargo, cuando el nombre de archivo de un componente coincide con el nombre del directorio del componente, Laravel supone automáticamente que ese componente es el componente "raíz" y le permite renderizar el componente sin repetir el nombre del directorio:
 
 ```blade
 <x-card>
@@ -976,7 +976,7 @@ Dado que algunos frameworks de JavaScript, como Alpine.js, también usan atribut
 </x-button>
 ```
 
-El siguiente HTML será renderizado por Blade:
+Blade renderizará el siguiente HTML:
 
 ```blade
 <button :class="{ danger: isDeleting }">
@@ -1773,7 +1773,7 @@ Al definir una vista hija, use la directiva `@extends` de Blade para especificar
 @endsection
 ```
 
-En este ejemplo, la sección `sidebar` utiliza la directiva `@@parent` para agregar (en lugar de sobrescribir) contenido a la barra lateral del layout. La directiva `@@parent` será reemplazada por el contenido del layout cuando se renderice la vista.
+En este ejemplo, la sección `sidebar` utiliza la directiva `@@parent` para agregar (en lugar de sobrescribir) contenido a la barra lateral del layout. El contenido del layout reemplazará la directiva `@@parent` cuando se renderice la vista.
 
 > [!NOTE]
 > Al contrario que en el ejemplo anterior, esta sección `sidebar` termina con `@endsection` en lugar de `@show`. La directiva `@endsection` solo definirá una sección, mientras que `@show` definirá la sección y la **mostrará inmediatamente**.

@@ -130,7 +130,7 @@ public function isValid(string $value): bool
 <a name="deduplicating-reported-exceptions"></a>
 #### Deduplicación de excepciones reportadas
 
-Si usas la función `report` en toda tu aplicación, ocasionalmente puedes reportar la misma excepción varias veces, creando entradas duplicadas en tus registros.
+Si usas la función `report` en toda tu aplicación, ocasionalmente puedes reportar la misma excepción varias veces y crear entradas duplicadas en tus registros.
 
 Si deseas asegurarte de que una sola instancia de una excepción solo se reporte una vez, puedes invocar el método de excepción `dontReportDuplicates` en el archivo `bootstrap/app.php` de tu aplicación:
 

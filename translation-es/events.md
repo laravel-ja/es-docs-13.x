@@ -114,7 +114,7 @@ php artisan event:list
 <a name="event-discovery-in-production"></a>
 #### Descubrimiento de eventos en producción
 
-Para acelerar su aplicación, debe almacenar en caché un manifiesto de todos los escuchadores de su aplicación usando los comandos de Artisan `optimize` o `event:cache`. Por lo general, este comando debe ejecutarse como parte del [proceso de despliegue](/docs/{{version}}/deployment#optimization) de su aplicación. Este manifiesto será utilizado por el framework para acelerar el proceso de registro de eventos. El comando `event:clear` puede usarse para eliminar la caché de eventos.
+Para acelerar su aplicación, debe almacenar en caché un manifiesto de todos los escuchadores de su aplicación usando los comandos de Artisan `optimize` o `event:cache`. Por lo general, este comando debe ejecutarse como parte del [proceso de despliegue](/docs/{{version}}/deployment#optimization) de su aplicación. El framework usará este manifiesto para acelerar el proceso de registro de eventos. El comando `event:clear` puede usarse para eliminar la caché de eventos.
 
 <a name="dynamic-event-discovery"></a>
 #### Descubrimiento dinámico de eventos
@@ -481,7 +481,7 @@ class SendShipmentNotification implements ShouldQueueAfterCommit
 <a name="queued-listener-middleware"></a>
 ### Middleware de escuchadores en cola
 
-Los escuchadores en cola también pueden utilizar [middleware de trabajos](/docs/{{version}}/queues#job-middleware). El middleware de trabajos le permite envolver con lógica personalizada la ejecución de escuchadores en cola, reduciendo el código repetitivo en los propios escuchadores. Después de crear el middleware de trabajos, pueden adjuntarse a un escuchador devolviéndolos desde el método `middleware` del escuchador:
+Los escuchadores en cola también pueden utilizar [middleware de trabajos](/docs/{{version}}/queues#job-middleware). El middleware de trabajos le permite envolver con lógica personalizada la ejecución de escuchadores en cola, lo que reduce el código repetitivo en los propios escuchadores. Después de crear el middleware de trabajos, pueden adjuntarse a un escuchador devolviéndolos desde el método `middleware` del escuchador:
 
 ```php
 <?php

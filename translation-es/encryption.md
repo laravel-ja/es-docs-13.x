@@ -18,7 +18,7 @@ Antes de utilizar el encriptador de Laravel, debe establecer la opción de confi
 <a name="gracefully-rotating-encryption-keys"></a>
 ### Rotación sin interrupción de las claves de cifrado
 
-Si cambia la clave de cifrado de su aplicación, se cerrará la sesión de todos los usuarios autenticados en su aplicación. Esto se debe a que todas las cookies, incluidas las cookies de sesión, son cifradas por Laravel. Además, ya no será posible descifrar ningún dato que se haya cifrado con su clave de cifrado anterior.
+Si cambia la clave de cifrado de su aplicación, se cerrará la sesión de todos los usuarios autenticados en su aplicación. Esto se debe a que Laravel cifra todas las cookies, incluidas las cookies de sesión. Además, ya no será posible descifrar ningún dato que se haya cifrado con su clave de cifrado anterior.
 
 Para mitigar este problema, Laravel le permite incluir sus claves de cifrado anteriores en la variable de entorno `APP_PREVIOUS_KEYS` de su aplicación. Esta variable puede contener una lista de todas sus claves de cifrado anteriores delimitada por comas:
 

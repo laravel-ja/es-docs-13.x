@@ -366,7 +366,7 @@ Head::defaults(fn (HeadBuilder $head) => $head->twitter(
 ));
 ```
 
-A continuación, define los metadatos a nivel de página:
+A continuación, define los metadatos de página:
 
 ```php
 Head::title('Introducing Laravel Head')
@@ -694,7 +694,7 @@ Las aplicaciones de Livewire usan la misma directiva `@head` en el diseño de su
 </body>
 ```
 
-No se requiere configuración específica de Livewire. Los metadatos de Laravel Head se resuelven por solicitud y el mecanismo de resolución tiene ámbito de solicitud. Por lo tanto, cada visita con `wire:navigate` obtiene un documento nuevo cuya salida de `@head` refleja los metadatos de la ruta de destino. Las páginas visitadas usando `wire:navigate` reciben los metadatos de ruta, en tiempo de ejecución y de error adecuados sin requerir código de head a nivel de componente.
+No se requiere configuración específica de Livewire. Los metadatos de Laravel Head se resuelven por solicitud y el mecanismo de resolución tiene ámbito de solicitud. Por lo tanto, cada visita con `wire:navigate` obtiene un documento nuevo cuya salida de `@head` refleja los metadatos de la ruta de destino. Las páginas visitadas usando `wire:navigate` reciben los metadatos de ruta, en tiempo de ejecución y de error adecuados sin requerir código de head del componente.
 
 <a name="inertia"></a>
 ### Inertia

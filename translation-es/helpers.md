@@ -15,7 +15,7 @@
 <a name="introduction"></a>
 ## Introducción
 
-Laravel incluye una variedad de funciones auxiliares globales de PHP. Muchas de estas funciones son utilizadas por el propio framework; sin embargo, puede utilizarlas libremente en sus propias aplicaciones si le resultan útiles.
+Laravel incluye una variedad de funciones auxiliares globales de PHP. El propio framework usa muchas de estas funciones; sin embargo, puede utilizarlas libremente en sus propias aplicaciones si le resultan útiles.
 
 <a name="available-methods"></a>
 ## Métodos disponibles
@@ -2326,7 +2326,7 @@ Para obtener más información sobre el trabajo con la función `url`, consulte 
 <a name="method-abort"></a>
 #### `abort()` {.collection-method}
 
-La función `abort` lanza [una excepción HTTP](/docs/{{version}}/errors#http-exceptions) que será renderizada por el [controlador de excepciones](/docs/{{version}}/errors#handling-exceptions):
+La función `abort` lanza [una excepción HTTP](/docs/{{version}}/errors#http-exceptions) que el [controlador de excepciones](/docs/{{version}}/errors#handling-exceptions) renderizará:
 
 ```php
 abort(403);
@@ -2781,7 +2781,7 @@ $value = old('value');
 $value = old('value', 'default');
 ```
 
-Dado que el "valor predeterminado" proporcionado como segundo argumento a la función `old` suele ser un atributo de un modelo de Eloquent, Laravel le permite simplemente pasar el modelo Eloquent completo como segundo argumento a la función `old`. Al hacerlo, Laravel asumirá que el primer argumento proporcionado a la función `old` es el nombre del atributo de Eloquent que se debe considerar el "valor predeterminado":
+Dado que el "valor predeterminado" proporcionado como segundo argumento a la función `old` suele ser un atributo de un modelo de Eloquent, Laravel le permite simplemente pasar el modelo Eloquent completo como segundo argumento a la función `old`. Al hacerlo, Laravel supondrá que el primer argumento proporcionado a la función `old` es el nombre del atributo de Eloquent que se debe considerar el "valor predeterminado":
 
 ```blade
 {{ old('name', $user->name) }}
@@ -3326,7 +3326,7 @@ Cache::put('metrics', $metrics, minutes(10));
 
 Si bien los [trabajos en cola](/docs/{{version}}/queues) de Laravel le permiten poner tareas en cola para su procesamiento en segundo plano, a veces puede tener tareas simples que desee diferir sin configurar ni mantener un trabajador de cola de larga duración.
 
-Las funciones diferidas le permiten diferir la ejecución de un closure hasta después de que la respuesta HTTP se haya enviado al usuario, haciendo que su aplicación se perciba rápida y ágil. Para diferir la ejecución de un closure, simplemente pase el closure a la función `Illuminate\Support\defer`:
+Las funciones diferidas le permiten diferir la ejecución de un closure hasta después de que la respuesta HTTP se haya enviado al usuario, para que su aplicación se perciba rápida y ágil. Para diferir la ejecución de un closure, simplemente pase el closure a la función `Illuminate\Support\defer`:
 
 ```php
 use App\Services\Metrics;

@@ -128,7 +128,7 @@ class Flight extends Model
 <a name="table-names"></a>
 ### Nombres de tablas
 
-Después de echar un vistazo al ejemplo anterior, es posible que haya notado que no le dijimos a Eloquent qué tabla de la base de datos corresponde a nuestro modelo `Flight`. Por convención, el nombre en "snake case" y en plural de la clase se usará como nombre de la tabla, a menos que se especifique explícitamente otro nombre. Por lo tanto, en este caso, Eloquent asumirá que el modelo `Flight` almacena registros en la tabla `flights`, mientras que un modelo `AirTrafficController` almacenaría registros en una tabla `air_traffic_controllers`.
+Después de echar un vistazo al ejemplo anterior, es posible que haya notado que no le dijimos a Eloquent qué tabla de la base de datos corresponde a nuestro modelo `Flight`. Por convención, el nombre en "snake case" y en plural de la clase se usará como nombre de la tabla, a menos que se especifique explícitamente otro nombre. Por lo tanto, en este caso, Eloquent supondrá que el modelo `Flight` almacena registros en la tabla `flights`, mientras que un modelo `AirTrafficController` almacenaría registros en una tabla `air_traffic_controllers`.
 
 Si la tabla de la base de datos correspondiente a un modelo no sigue esta convención, puede especificar manualmente el nombre de la tabla del modelo usando el atributo `Table`:
 
@@ -151,7 +151,7 @@ class Flight extends Model
 <a name="primary-keys"></a>
 ### Claves primarias
 
-Eloquent también asumirá que la tabla de la base de datos correspondiente a cada modelo tiene una columna de clave primaria llamada `id`. Si es necesario, puede especificar una columna diferente que servirá como clave primaria del modelo usando el argumento `key` en el atributo `Table`:
+Eloquent también supondrá que la tabla de la base de datos correspondiente a cada modelo tiene una columna de clave primaria llamada `id`. Si es necesario, puede especificar una columna diferente que servirá como clave primaria del modelo usando el argumento `key` en el atributo `Table`:
 
 ```php
 <?php
@@ -168,7 +168,7 @@ class Flight extends Model
 }
 ```
 
-Además, Eloquent asume que la clave primaria es un valor entero con autoincremento, lo que significa que Eloquent convertirá automáticamente la clave primaria a un entero. Si desea usar una clave primaria sin autoincremento o no numérica, debe especificar los argumentos `keyType` e `incrementing` en el atributo `Table`:
+Además, Eloquent supone que la clave primaria es un valor entero con autoincremento, lo que significa que Eloquent convertirá automáticamente la clave primaria a un entero. Si desea usar una clave primaria sin autoincremento o no numérica, debe especificar los argumentos `keyType` e `incrementing` en el atributo `Table`:
 
 ```php
 <?php
