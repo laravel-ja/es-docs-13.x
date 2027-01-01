@@ -239,7 +239,7 @@ class ProcessPodcast implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * Crear una nueva instancia de trabajo
      */
     public function __construct(
         public Podcast $podcast,
@@ -250,7 +250,7 @@ class ProcessPodcast implements ShouldQueue
      */
     public function handle(AudioProcessor $processor): void
     {
-        // Process uploaded podcast...
+        // Procesar el podcast subido
     }
 }
 ```
@@ -309,7 +309,7 @@ Si está utilizando [Promoción de propiedad del constructor PHP](https://www.ph
 use Illuminate\Queue\Attributes\WithoutRelations;
 
 /**
- * Create a new job instance.
+ * Crear una nueva instancia de trabajo
  */
 public function __construct(
     #[WithoutRelations]
@@ -336,7 +336,7 @@ class ProcessPodcast implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * Crear una nueva instancia de trabajo
      */
     public function __construct(
         public Podcast $podcast,
@@ -387,14 +387,14 @@ use Illuminate\Queue\Attributes\UniqueFor;
 class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
 {
     /**
-     * The product instance.
+     * La instancia del producto
      *
      * @var \App\Models\Product
      */
     public $product;
 
     /**
-     * Get the unique ID for the job.
+     * Obtener el ID único para el trabajo
      */
     public function uniqueId(): string
     {
@@ -438,7 +438,7 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
     // ...
 
     /**
-     * Get the cache driver for the unique job lock.
+     * Obtener el controlador de caché para el bloqueo único del trabajo
      */
     public function uniqueVia(): Repository
     {
@@ -470,14 +470,14 @@ class UpdateSearchIndex implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * Crear una nueva instancia de trabajo
      */
     public function __construct(public int $productId)
     {
     }
 
     /**
-     * Get the debounce ID for the job.
+     * Obtener el ID de debounce para el trabajo
      */
     public function debounceId(): string
     {
@@ -575,7 +575,7 @@ use Illuminate\Support\Facades\Redis;
 class RateLimited
 {
     /**
-     * Process the queued job.
+     * Procesar el trabajo en cola
      *
      * @param  \Closure(object): void  $next
      */
@@ -604,7 +604,7 @@ Puede generar una nueva clase de middleware de trabajo utilizando el comando Art
 use App\Jobs\Middleware\RateLimited;
 
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  *
  * @return array<int, object>
  */
@@ -629,7 +629,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Support\Facades\RateLimiter;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -653,7 +653,7 @@ Una vez definido el límite de tasa, puede adjuntar el limitador de tasa a su tr
 use Illuminate\Queue\Middleware\RateLimited;
 
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  *
  * @return array<int, object>
  */
@@ -669,7 +669,7 @@ Usando el método `releaseAfter`, también puede especificar la cantidad de segu
 
 ```php
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  *
  * @return array<int, object>
  */
@@ -683,7 +683,7 @@ Si no desea volver a intentar un trabajo cuando alcance el límite de tasa, pued
 
 ```php
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  *
  * @return array<int, object>
  */
@@ -724,7 +724,7 @@ Por ejemplo, imaginemos que tiene un trabajo en cola que actualiza el puntaje cr
 use Illuminate\Queue\Middleware\WithoutOverlapping;
 
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  *
  * @return array<int, object>
  */
@@ -740,7 +740,7 @@ Cualquier trabajo superpuesto del mismo tipo se devolverá a la cola. También p
 
 ```php
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  *
  * @return array<int, object>
  */
@@ -754,7 +754,7 @@ Si desea eliminar inmediatamente cualquier trabajo superpuesto para que no se vu
 
 ```php
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  *
  * @return array<int, object>
  */
@@ -768,7 +768,7 @@ El middleware `WithoutOverlapping` funciona con la función de bloqueo atómico 
 
 ```php
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  *
  * @return array<int, object>
  */
@@ -826,7 +826,7 @@ use DateTime;
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  *
  * @return array<int, object>
  */
@@ -836,7 +836,7 @@ public function middleware(): array
 }
 
 /**
- * Determine the time at which the job should timeout.
+ * Determinar el momento en que el trabajo debe agotar el tiempo de espera
  */
 public function retryUntil(): DateTime
 {
@@ -852,7 +852,7 @@ Cuando un trabajo genera una excepción pero aún no se ha alcanzado el umbral d
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  *
  * @return array<int, object>
  */
@@ -870,7 +870,7 @@ use Illuminate\Queue\Middleware\ThrottlesExceptions;
 use Throwable;
 
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  *
  * @return array<int, object>
  */
@@ -890,7 +890,7 @@ Internamente, este middleware usa el sistema de caché de Laravel para limitar l
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  *
  * @return array<int, object>
  */
@@ -907,7 +907,7 @@ use Illuminate\Http\Client\HttpClientException;
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  *
  * @return array<int, object>
  */
@@ -926,7 +926,7 @@ use App\Exceptions\CustomerDeletedException;
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  *
  * @return array<int, object>
  */
@@ -943,7 +943,7 @@ use Illuminate\Http\Client\HttpClientException;
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  *
  * @return array<int, object>
  */
@@ -984,7 +984,7 @@ El middleware `Release` le permite devolver un trabajo a la cola sin ejecutarlo.
 use Illuminate\Queue\Middleware\Release;
 
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  */
 public function middleware(): array
 {
@@ -1023,7 +1023,7 @@ El middleware `Skip` le permite especificar que un trabajo debe omitirse o elimi
 use Illuminate\Queue\Middleware\Skip;
 
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  */
 public function middleware(): array
 {
@@ -1039,7 +1039,7 @@ También puede pasar un `Closure` a los métodos `when` y `unless` para una eval
 use Illuminate\Queue\Middleware\Skip;
 
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  */
 public function middleware(): array
 {
@@ -1069,7 +1069,7 @@ use Illuminate\Http\Request;
 class PodcastController extends Controller
 {
     /**
-     * Store a new podcast.
+     * Almacenar un nuevo podcast
      */
     public function store(Request $request): RedirectResponse
     {
@@ -1112,7 +1112,7 @@ use Illuminate\Http\Request;
 class PodcastController extends Controller
 {
     /**
-     * Store a new podcast.
+     * Almacenar un nuevo podcast
      */
     public function store(Request $request): RedirectResponse
     {
@@ -1155,7 +1155,7 @@ use Illuminate\Http\Request;
 class PodcastController extends Controller
 {
     /**
-     * Store a new podcast.
+     * Almacenar un nuevo podcast
      */
     public function store(Request $request): RedirectResponse
     {
@@ -1221,14 +1221,14 @@ class SyncPodcasts implements PreparesForDispatch, ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * Crear una nueva instancia de trabajo
      */
     public function __construct(
         public array $podcastIds,
     ) {}
 
     /**
-     * Prepare the job before dispatching.
+     * Preparar el trabajo antes de despacharlo
      */
     public function prepareForDispatch(): bool
     {
@@ -1337,7 +1337,7 @@ public function handle(): void
 {
     // ...
 
-    // Prepend to the current chain, run job immediately after current job...
+    // Anteponer a la cadena actual, ejecutar el trabajo inmediatamente después del trabajo actual
     $this->prependToChain(new TranscribePodcast);
 
     // Append to the current chain, run job at end of chain...
@@ -1359,7 +1359,7 @@ Bus::chain([
     new OptimizePodcast,
     new ReleasePodcast,
 ])->catch(function (Throwable $e) {
-    // A job within the chain has failed...
+    // Un trabajo dentro de la cadena ha fallado
 })->dispatch();
 ```
 
@@ -1387,7 +1387,7 @@ use Illuminate\Http\Request;
 class PodcastController extends Controller
 {
     /**
-     * Store a new podcast.
+     * Almacenar un nuevo podcast
      */
     public function store(Request $request): RedirectResponse
     {
@@ -1417,7 +1417,7 @@ class ProcessPodcast implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * Crear una nueva instancia de trabajo
      */
     public function __construct()
     {
@@ -1444,7 +1444,7 @@ use Illuminate\Http\Request;
 class PodcastController extends Controller
 {
     /**
-     * Store a new podcast.
+     * Almacenar un nuevo podcast
      */
     public function store(Request $request): RedirectResponse
     {
@@ -1482,7 +1482,7 @@ class ProcessPodcast implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * Crear una nueva instancia de trabajo
      */
     public function __construct()
     {
@@ -1508,7 +1508,7 @@ use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Support\Facades\Queue;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -1692,12 +1692,12 @@ class ProcessPodcast implements ShouldQueue
     use Queueable;
 
     /**
-     * Execute the job.
+     * Ejecutar el trabajo
      */
     public function handle(): void
     {
         Redis::throttle('key')->allow(10)->every(60)->then(function () {
-            // Lock obtained, process the podcast...
+            // Bloqueo obtenido, procesar el podcast
         }, function () {
             // Unable to obtain lock...
             return $this->release(10);
@@ -1844,7 +1844,7 @@ class ProcessSubscriptionRenewal implements ShouldQueue
     // ...
 
     /**
-     * Get the job's deduplication ID.
+     * Obtener el ID de deduplicación del trabajo
      */
     public function deduplicationId(): string
     {
@@ -1875,7 +1875,7 @@ class ProcessOrder implements ShouldQueue
     // ...
 
     /**
-     * Get the job's message group.
+     * Obtener el grupo de mensajes del trabajo
      */
     public function messageGroup(): string
     {
@@ -1904,7 +1904,7 @@ class SendShipmentNotification
     // ...
 
     /**
-     * Get the job's message group.
+     * Obtener el grupo de mensajes del trabajo
      */
     public function messageGroup(): string
     {
@@ -1912,7 +1912,7 @@ class SendShipmentNotification
     }
 
     /**
-     * Get the job's deduplicator.
+     * Obtener el deduplicador del trabajo
      */
     public function deduplicator(OrderShipped $event): Closure
     {
@@ -2024,7 +2024,7 @@ use Illuminate\Queue\Attributes\Backoff;
 class CheckPaymentStatus implements ShouldQueue
 {
     /**
-     * Execute the job.
+     * Ejecutar el trabajo
      */
     public function handle(): void
     {
@@ -2091,7 +2091,7 @@ class SyncChatHistory implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * Crear una nueva instancia de trabajo
      */
     public function __construct(
         public User $user,
@@ -2112,7 +2112,7 @@ class SyncChatHistory implements ShouldQueue
     }
 
     /**
-     * Get the middleware the job should pass through.
+     * Obtener el middleware que el trabajo debe atravesar
      */
     public function middleware(): array
     {
@@ -2155,7 +2155,7 @@ class ImportCsv implements ShouldQueue
     use Batchable, Queueable;
 
     /**
-     * Execute the job.
+     * Ejecutar el trabajo
      */
     public function handle(): void
     {
@@ -2165,7 +2165,7 @@ class ImportCsv implements ShouldQueue
             return;
         }
 
-        // Import a portion of the CSV file...
+        // Importar una parte del archivo CSV
     }
 }
 ```
@@ -2192,15 +2192,15 @@ $batch = Bus::batch([
     new ImportCsv(301, 400),
     new ImportCsv(401, 500),
 ])->before(function (Batch $batch) {
-    // The batch has been created but no jobs have been added...
+    // El lote se ha creado pero no se han agregado trabajos
 })->progress(function (Batch $batch) {
-    // A single job has completed successfully...
+    // Un solo trabajo se ha completado correctamente
 })->then(function (Batch $batch) {
     // All jobs completed successfully...
 })->catch(function (Batch $batch, Throwable $e) {
     // Batch job failure detected...
 })->finally(function (Batch $batch) {
-    // The batch has finished executing...
+    // El lote ha terminado de ejecutarse
 })->dispatch();
 
 return $batch->id;
@@ -2220,7 +2220,7 @@ Algunas herramientas como [Laravel Horizon](/docs/{{version}}/horizon) y [Larave
 $batch = Bus::batch([
     // ...
 ])->then(function (Batch $batch) {
-    // All jobs completed successfully...
+    // Todos los trabajos se completaron correctamente
 })->name('Import CSV')->dispatch();
 ```
 
@@ -2233,7 +2233,7 @@ Si desea especificar la conexión y la cola que se deben usar para los trabajos 
 $batch = Bus::batch([
     // ...
 ])->then(function (Batch $batch) {
-    // All jobs completed successfully...
+    // Todos los trabajos se completaron correctamente
 })->onConnection('redis')->onQueue('imports')->dispatch();
 ```
 
@@ -2258,7 +2258,7 @@ Bus::batch([
         new SendPodcastReleaseNotification(2),
     ],
 ])->then(function (Batch $batch) {
-    // All jobs completed successfully...
+    // Todos los trabajos se completaron correctamente
 })->dispatch();
 ```
 
@@ -2294,7 +2294,7 @@ $batch = Bus::batch([
     new LoadImportBatch,
     new LoadImportBatch,
 ])->then(function (Batch $batch) {
-    // All jobs completed successfully...
+    // Todos los trabajos se completaron correctamente
 })->name('Import Contacts')->dispatch();
 ```
 
@@ -2346,10 +2346,10 @@ $batch->failedJobs;
 // The number of jobs that have been processed thus far...
 $batch->processedJobs();
 
-// The completion percentage of the batch (0-100)...
+// El porcentaje de finalización del lote (0-100)
 $batch->progress();
 
-// Indicates if the batch has finished executing...
+// Indica si el lote ha terminado de ejecutarse
 $batch->finished();
 
 // Cancel the execution of the batch...
@@ -2404,7 +2404,7 @@ Como habrá notado en los ejemplos anteriores, los trabajos por lotes normalment
 use Illuminate\Queue\Middleware\SkipIfBatchCancelled;
 
 /**
- * Get the middleware the job should pass through.
+ * Obtener el middleware que el trabajo debe atravesar
  */
 public function middleware(): array
 {
@@ -2426,7 +2426,7 @@ Cuando falla un trabajo dentro de un lote, Laravel marcará automáticamente el 
 $batch = Bus::batch([
     // ...
 ])->then(function (Batch $batch) {
-    // All jobs completed successfully...
+    // Todos los trabajos se completaron correctamente
 })->allowFailures()->dispatch();
 ```
 
@@ -2534,7 +2534,7 @@ Si definió su tabla de DynamoDB con un atributo `ttl`, puede definir parámetro
     'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     'table' => 'job_batches',
     'ttl_attribute' => 'ttl',
-    'ttl' => 60 * 60 * 24 * 7, // 7 days...
+    'ttl' => 60 * 60 * 24 * 7, // 7 días
 ],
 ```
 
@@ -2745,7 +2745,7 @@ class ImportProducts implements ShouldQueue, Interruptible
     protected bool $shouldStop = false;
 
     /**
-     * Create a new job instance.
+     * Crear una nueva instancia de trabajo
      */
     public function __construct(
         public Import $import,
@@ -2768,7 +2768,7 @@ class ImportProducts implements ShouldQueue, Interruptible
     }
 
     /**
-     * Handle a signal received by the queue worker.
+     * Manejar una señal recibida por el trabajador de la cola
      */
     public function interrupted(int $signal): void
     {
@@ -2848,7 +2848,7 @@ Si necesita optimizar el rendimiento y no necesita estas funciones de interrupci
 use Illuminate\Support\Facades\Queue;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -2862,7 +2862,7 @@ Como alternativa, puede desactivar por separado el sondeo de reinicio o el de pa
 use Illuminate\Queue\Worker;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -2978,7 +2978,7 @@ Si necesita una lógica más compleja para determinar el tiempo de espera del tr
 
 ```php
 /**
- * Calculate the number of seconds to wait before retrying the job.
+ * Calcular el número de segundos de espera antes de reintentar el trabajo
  */
 public function backoff(): int
 {
@@ -3026,7 +3026,7 @@ class ProcessPodcast implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * Crear una nueva instancia de trabajo
      */
     public function __construct(
         public Podcast $podcast,
@@ -3037,15 +3037,15 @@ class ProcessPodcast implements ShouldQueue
      */
     public function handle(AudioProcessor $processor): void
     {
-        // Process uploaded podcast...
+        // Procesar el podcast subido
     }
 
     /**
-     * Handle a job failure.
+     * Manejar un fallo del trabajo
      */
     public function failed(?Throwable $exception): void
     {
-        // Send user notification of failure, etc...
+        // Enviar notificación al usuario del fallo, entre otros
     }
 }
 ```
@@ -3206,7 +3206,7 @@ use Illuminate\Queue\Events\JobFailed;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registrar los servicios de la aplicación
      */
     public function register(): void
     {
@@ -3214,7 +3214,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Inicializar los servicios de la aplicación
      */
     public function boot(): void
     {
@@ -3268,7 +3268,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Notification;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -3300,9 +3300,9 @@ use Illuminate\Support\Facades\Queue;
 test('orders can be shipped', function () {
     Queue::fake();
 
-    // Perform order shipping...
+    // Realizar el envío del pedido
 
-    // Assert that no jobs were pushed...
+    // Afirmar que no se insertaron trabajos
     Queue::assertNothingPushed();
 
     // Assert a job was pushed to a given queue...
@@ -3347,9 +3347,9 @@ class ExampleTest extends TestCase
     {
         Queue::fake();
 
-        // Perform order shipping...
+        // Realizar el envío del pedido
 
-        // Assert that no jobs were pushed...
+        // Afirmar que no se insertaron trabajos
         Queue::assertNothingPushed();
 
         // Assert a job was pushed to a given queue...
@@ -3414,9 +3414,9 @@ test('orders can be shipped', function () {
         ShipOrder::class,
     ]);
 
-    // Perform order shipping...
+    // Realizar el envío del pedido
 
-    // Assert a job was pushed twice...
+    // Afirmar que un trabajo se insertó dos veces
     Queue::assertPushedTimes(ShipOrder::class, 2);
 });
 ```
@@ -3428,9 +3428,9 @@ public function test_orders_can_be_shipped(): void
         ShipOrder::class,
     ]);
 
-    // Perform order shipping...
+    // Realizar el envío del pedido
 
-    // Assert a job was pushed twice...
+    // Afirmar que un trabajo se insertó dos veces
     Queue::assertPushedTimes(ShipOrder::class, 2);
 }
 ```
@@ -3644,7 +3644,7 @@ use Illuminate\Queue\Events\JobProcessing;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registrar los servicios de la aplicación
      */
     public function register(): void
     {
@@ -3652,7 +3652,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Inicializar los servicios de la aplicación
      */
     public function boot(): void
     {

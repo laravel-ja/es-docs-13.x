@@ -86,7 +86,7 @@ use App\Models\Sanctum\PersonalAccessToken;
 use Laravel\Sanctum\Sanctum;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -178,7 +178,7 @@ El middleware `abilities` se puede asignar a una ruta para verificar que el toke
 
 ```php
 Route::get('/orders', function () {
-    // Token has both "check-status" and "place-orders" abilities...
+    // El token tiene ambas habilidades "check-status" y "place-orders"
 })->middleware(['auth:sanctum', 'abilities:check-status,place-orders']);
 ```
 
@@ -230,7 +230,7 @@ Puedes "revocar" tokens eliminándolos de tu base de datos usando la relación `
 // Revoke all tokens...
 $user->tokens()->delete();
 
-// Revoke the token that was used to authenticate the current request...
+// Revocar el token que se utilizó para autenticar la solicitud actual
 $request->user()->currentAccessToken()->delete();
 
 // Revoke a specific token...

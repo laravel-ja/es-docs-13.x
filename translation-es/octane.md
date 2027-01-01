@@ -581,7 +581,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 /**
- * Handle an incoming request.
+ * Manejar una solicitud entrante
  */
 public function index(Request $request): array
 {

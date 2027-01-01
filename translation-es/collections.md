@@ -4405,7 +4405,7 @@ Invoice::pending()->cursor()
 Mientras que el método `each` llama al callback dado para cada elemento de la colección de inmediato, el método `tapEach` solo llama al callback dado a medida que los elementos se van extrayendo de la lista uno por uno:
 
 ```php
-// Nothing has been dumped so far...
+// No se ha volcado nada hasta ahora
 $lazyCollection = LazyCollection::times(INF)->tapEach(function (int $value) {
     dump($value);
 });
@@ -4430,7 +4430,7 @@ User::where('vip', true)
     ->cursor()
     ->throttle(seconds: 1)
     ->each(function (User $user) {
-        // Call external API...
+        // Llamar a la API externa
     });
 ```
 
@@ -4440,14 +4440,14 @@ User::where('vip', true)
 El método `remember` devuelve una nueva colección perezosa que recordará cualquier valor que ya se haya enumerado y no lo recuperará de nuevo en enumeraciones posteriores de la colección:
 
 ```php
-// No query has been executed yet...
+// Aún no se ha ejecutado ninguna consulta
 $users = User::cursor()->remember();
 
 // The query is executed...
-// The first 5 users are hydrated from the database...
+// Los primeros 5 usuarios se hidratan desde la base de datos
 $users->take(5)->all();
 
-// First 5 users come from the collection's cache...
+// Los primeros 5 usuarios provienen de la caché de la colección
 // The rest are hydrated from the database...
 $users->take(20)->all();
 ```

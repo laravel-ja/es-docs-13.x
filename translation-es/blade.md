@@ -107,7 +107,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * Inicializar los servicios de la aplicación
      */
     public function boot(): void
     {
@@ -159,7 +159,7 @@ El símbolo `@` también puede usarse para escapar directivas de Blade:
 {{-- Blade template --}}
 @@if()
 
-<!-- HTML output -->
+<!-- Salida HTML-->
 @if()
 ```
 
@@ -238,7 +238,7 @@ Además de las directivas condicionales ya tratadas, las directivas `@isset` y `
 
 ```blade
 @isset($records)
-    // $records is defined and is not null...
+    // $records está definido y no es null
 @endisset
 
 @empty($records)
@@ -280,7 +280,7 @@ Puede comprobar si la aplicación se ejecuta en el entorno de producción median
 
 ```blade
 @production
-    // Production specific content...
+    // Contenido específico de producción
 @endproduction
 ```
 
@@ -817,7 +817,7 @@ Como alternativa, puede usar el método `componentNamespace` para cargar automá
 use Illuminate\Support\Facades\Blade;
 
 /**
- * Bootstrap your package's services.
+ * Inicializar los servicios de tu paquete
  */
 public function boot(): void
 {
@@ -907,7 +907,7 @@ use Illuminate\View\View;
 class Alert extends Component
 {
     /**
-     * Create the component instance.
+     * Crear la instancia del componente
      */
     public function __construct(
         public string $type,
@@ -915,7 +915,7 @@ class Alert extends Component
     ) {}
 
     /**
-     * Get the view / contents that represent the component.
+     * Obtener la vista / el contenido que representa el componente
      */
     public function render(): View
     {
@@ -939,7 +939,7 @@ Los argumentos del constructor del componente deben especificarse usando `camelC
 
 ```php
 /**
- * Create the component instance.
+ * Crear la instancia del componente
  */
 public function __construct(
     public string $alertType,
@@ -961,7 +961,7 @@ Al pasar atributos a componentes, también puede usar una sintaxis de "atributo 
 {{-- Short attribute syntax... --}}
 <x-profile :$userId :$name />
 
-{{-- Is equivalent to... --}}
+{{-- Es equivalente a--}}
 <x-profile :user-id="$userId" :name="$name" />
 ```
 
@@ -991,7 +991,7 @@ Además de las variables públicas disponibles en la plantilla del componente, s
 
 ```php
 /**
- * Determine if the given option is the currently selected option.
+ * Determinar si la opción dada es la opción seleccionada actualmente
  */
 public function isSelected(string $option): bool
 {
@@ -1016,7 +1016,7 @@ Si su componente requiere dependencias del [contenedor de servicios](/docs/{{ver
 use App\Services\AlertCreator;
 
 /**
- * Create the component instance.
+ * Crear la instancia del componente
  */
 public function __construct(
     public AlertCreator $creator,
@@ -1040,14 +1040,14 @@ use Illuminate\View\Component;
 class Alert extends Component
 {
     /**
-     * The properties / methods that should not be exposed to the component template.
+     * Las propiedades / métodos que no deben exponerse a la plantilla del componente
      *
      * @var array
      */
     protected $except = ['type'];
 
     /**
-     * Create the component instance.
+     * Crear la instancia del componente
      */
     public function __construct(
         public string $type,
@@ -1482,7 +1482,7 @@ Como alternativa, puede usar el método `componentNamespace` para cargar automá
 use Illuminate\Support\Facades\Blade;
 
 /**
- * Bootstrap your package's services.
+ * Inicializar los servicios de tu paquete
  */
 public function boot(): void
 {
@@ -2017,7 +2017,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registrar los servicios de la aplicación
      */
     public function register(): void
     {
@@ -2025,7 +2025,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Inicializar los servicios de la aplicación
      */
     public function boot(): void
     {
@@ -2057,7 +2057,7 @@ use Illuminate\Support\Facades\Blade;
 use Money\Money;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -2082,7 +2082,7 @@ Programar una directiva personalizada a veces es más complejo de lo necesario a
 use Illuminate\Support\Facades\Blade;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {

@@ -2004,7 +2004,7 @@ El método `Number::useLocale` establece globalmente la configuración regional 
 use Illuminate\Support\Number;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -2034,7 +2034,7 @@ El método `Number::useCurrency` establece globalmente la moneda predeterminada,
 use Illuminate\Support\Number;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -2786,7 +2786,7 @@ Dado que el "valor predeterminado" proporcionado como segundo argumento a la fun
 ```blade
 {{ old('name', $user->name) }}
 
-// Is equivalent to...
+// Es equivalente a
 
 {{ old('name', $user) }}
 ```
@@ -2805,7 +2805,7 @@ function random(): int
 }
 
 random(); // 123
-random(); // 123 (cached result)
+random(); // 123 (resultado en caché)
 random(); // 123 (cached result)
 ```
 
@@ -2983,7 +2983,7 @@ La función `retry` intenta ejecutar la devolución de llamada dada hasta que se
 
 ```php
 return retry(5, function () {
-    // Attempt 5 times while resting 100ms between attempts...
+    // Intentar 5 veces con una pausa de 100ms entre intentos
 }, 100);
 ```
 
@@ -2993,7 +2993,7 @@ La duración de la pausa también acepta una instancia de `CarbonInterval`:
 use function Illuminate\Support\seconds;
 
 return retry(5, function () {
-    // Attempt 5 times while resting 5 seconds between attempts...
+    // Intentar 5 veces con una pausa de 5 segundos entre intentos
 }, seconds(5));
 ```
 
@@ -3443,13 +3443,13 @@ DB::whenQueryingForLongerThan(
 Laravel proporciona algunos métodos simples para permitirle probar fácilmente las invocaciones de lotería de su aplicación:
 
 ```php
-// Lottery will always win...
+// La lotería siempre ganará
 Lottery::alwaysWin();
 
 // Lottery will always lose...
 Lottery::alwaysLose();
 
-// Lottery will win then lose, and finally return to normal behavior...
+// La lotería ganará, luego perderá y finalmente volverá al comportamiento normal
 Lottery::fix([true, false]);
 
 // Lottery will return to normal behavior...
@@ -3531,13 +3531,13 @@ while ($waiting) {
 La clase `Sleep` ofrece una variedad de métodos que le permiten trabajar con diferentes unidades de tiempo:
 
 ```php
-// Return a value after sleeping...
+// Devolver un valor después de dormir
 $result = Sleep::for(1)->second()->then(fn () => 1 + 1);
 
 // Sleep while a given value is true...
 Sleep::for(1)->second()->while(fn () => shouldKeepSleeping());
 
-// Pause execution for 90 seconds...
+// Pausar la ejecución durante 90 segundos
 Sleep::for(1.5)->minutes();
 
 // Pause execution for 2 seconds...
@@ -3549,10 +3549,10 @@ Sleep::for(500)->milliseconds();
 // Pause execution for 5,000 microseconds...
 Sleep::for(5000)->microseconds();
 
-// Pause execution until a given time...
+// Pausar la ejecución hasta una hora determinada
 Sleep::until(now()->plus(minutes: 1));
 
-// Alias of PHP's native "sleep" function...
+// Alias de la función nativa "sleep" de PHP
 Sleep::sleep(2);
 
 // Alias of PHP's native "usleep" function...
@@ -3648,10 +3648,10 @@ Sleep::assertSlept(function (Duration $duration): bool {
     return /* ... */;
 }, times: 1);
 
-// Assert that the Sleep class was never invoked...
+// Comprobar que la clase Sleep nunca fue invocada
 Sleep::assertNeverSlept();
 
-// Assert that, even if Sleep was called, no execution paused occurred...
+// Comprobar que, incluso si se llamó a Sleep, no se produjo ninguna pausa de ejecución
 Sleep::assertInsomniac();
 ```
 
@@ -3726,7 +3726,7 @@ $uri = Uri::temporarySignedRoute('user.index', now()->plus(minutes: 5));
 $uri = Uri::action([UserController::class, 'index']);
 $uri = Uri::action(InvokableController::class);
 
-// Generate a URI instance from the current request URL...
+// Generar una instancia de URI a partir de la URL de la solicitud actual
 $uri = $request->uri();
 ```
 

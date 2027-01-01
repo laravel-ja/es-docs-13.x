@@ -113,7 +113,7 @@ A continuación se muestra un ejemplo de un bloque de documentación válido de 
 
 ```php
 /**
- * Register a binding with the container.
+ * Registrar un enlace en el contenedor
  *
  * @param  string|array  $abstract
  * @param  \Closure|string|null  $concrete
@@ -132,7 +132,7 @@ Cuando los atributos `@param` o `@return` son redundantes debido al uso de tipos
 
 ```php
 /**
- * Execute the job.
+ * Ejecutar el trabajo
  * [tl! remove]
  * @return void [tl! remove]
  */
@@ -146,7 +146,7 @@ Sin embargo, cuando el tipo nativo es genérico, indique el tipo genérico media
 
 ```php
 /**
- * Get the attachments for the message.
+ * Obtener los adjuntos del mensaje
  * [tl! add]
  * @return array<int, \Illuminate\Mail\Mailables\Attachment> [tl! add]
  */

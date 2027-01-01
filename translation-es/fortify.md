@@ -133,7 +133,7 @@ Toda la lógica de renderizado de la vista de autenticación se puede personaliz
 use Laravel\Fortify\Fortify;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -165,7 +165,7 @@ use Illuminate\Support\Facades\Hash;
 use Laravel\Fortify\Fortify;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -344,7 +344,7 @@ Para empezar a implementar la funcionalidad de autenticación en dos factores, n
 use Laravel\Fortify\Fortify;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -542,7 +542,7 @@ Toda la lógica de renderización de vistas de Fortify se puede personalizar uti
 use Laravel\Fortify\Fortify;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -581,7 +581,7 @@ Toda la lógica de renderización de vistas de Fortify se puede personalizar uti
 use Laravel\Fortify\Fortify;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -628,7 +628,7 @@ use Laravel\Fortify\Fortify;
 use Illuminate\Http\Request;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -679,7 +679,7 @@ Toda la lógica de renderización de vistas de Fortify se puede personalizar uti
 use Laravel\Fortify\Fortify;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -734,7 +734,7 @@ Toda la lógica de renderización de vistas de Fortify se puede personalizar uti
 use Laravel\Fortify\Fortify;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {

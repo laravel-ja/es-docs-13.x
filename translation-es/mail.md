@@ -390,7 +390,7 @@ Dentro del método `content` de una clase mailable, puedes definir la `view`, es
 
 ```php
 /**
- * Get the message content definition.
+ * Obtener la definición del contenido del mensaje
  */
 public function content(): Content
 {
@@ -454,14 +454,14 @@ class OrderShipped extends Mailable
     use Queueable, SerializesModels;
 
     /**
-     * Create a new message instance.
+     * Crear una nueva instancia de mensaje
      */
     public function __construct(
         public Order $order,
     ) {}
 
     /**
-     * Get the message content definition.
+     * Obtener la definición del contenido del mensaje
      */
     public function content(): Content
     {
@@ -501,14 +501,14 @@ class OrderShipped extends Mailable
     use Queueable, SerializesModels;
 
     /**
-     * Create a new message instance.
+     * Crear una nueva instancia de mensaje
      */
     public function __construct(
         protected Order $order,
     ) {}
 
     /**
-     * Get the message content definition.
+     * Obtener la definición del contenido del mensaje
      */
     public function content(): Content
     {
@@ -577,7 +577,7 @@ Si has almacenado un archivo en uno de tus [discos del sistema de archivos](/doc
 
 ```php
 /**
- * Get the attachments for the message.
+ * Obtener los adjuntos del mensaje
  *
  * @return array<int, \Illuminate\Mail\Mailables\Attachment>
  */
@@ -593,7 +593,7 @@ Por supuesto, también puedes especificar el nombre del adjunto y su tipo MIME:
 
 ```php
 /**
- * Get the attachments for the message.
+ * Obtener los adjuntos del mensaje
  *
  * @return array<int, \Illuminate\Mail\Mailables\Attachment>
  */
@@ -611,7 +611,7 @@ El método `fromStorageDisk` puede usarse si necesitas especificar un disco de a
 
 ```php
 /**
- * Get the attachments for the message.
+ * Obtener los adjuntos del mensaje
  *
  * @return array<int, \Illuminate\Mail\Mailables\Attachment>
  */
@@ -632,7 +632,7 @@ El método de adjunto `fromData` permite adjuntar una cadena de bytes sin proces
 
 ```php
 /**
- * Get the attachments for the message.
+ * Obtener los adjuntos del mensaje
  *
  * @return array<int, \Illuminate\Mail\Mailables\Attachment>
  */
@@ -1105,7 +1105,7 @@ class OrderShipped extends Mailable implements ShouldQueue
     use Queueable, SerializesModels;
 
     /**
-     * Create a new message instance.
+     * Crear una nueva instancia de mensaje
      */
     public function __construct()
     {
@@ -1137,7 +1137,7 @@ class OrderDelayed extends Mailable implements ShouldQueue
     use SerializesModels;
 
     /**
-     * Handle a queued email's failure.
+     * Manejar el fallo de un correo electrónico en cola
      */
     public function failed(Throwable $exception): void
     {
@@ -1307,9 +1307,9 @@ use Illuminate\Support\Facades\Mail;
 test('orders can be shipped', function () {
     Mail::fake();
 
-    // Perform order shipping...
+    // Realizar el envío del pedido
 
-    // Assert that no mailables were sent...
+    // Afirmar que no se envió ningún mailable
     Mail::assertNothingSent();
 
     // Assert that a mailable was sent...
@@ -1353,9 +1353,9 @@ class ExampleTest extends TestCase
     {
         Mail::fake();
 
-        // Perform order shipping...
+        // Realizar el envío del pedido
 
-        // Assert that no mailables were sent...
+        // Afirmar que no se envió ningún mailable
         Mail::assertNothingSent();
 
         // Assert that a mailable was sent...
@@ -1538,7 +1538,7 @@ use Symfony\Component\Mime\MessageConverter;
 class MailchimpTransport extends AbstractTransport
 {
     /**
-     * Create a new Mailchimp transport instance.
+     * Crear una nueva instancia de transporte de Mailchimp
      */
     public function __construct(
         protected ApiClient $client,
@@ -1564,7 +1564,7 @@ class MailchimpTransport extends AbstractTransport
     }
 
     /**
-     * Get the string representation of the transport.
+     * Obtener la representación en cadena del transporte
      */
     public function __toString(): string
     {
@@ -1581,7 +1581,7 @@ use Illuminate\Support\Facades\Mail;
 use MailchimpTransactional\ApiClient;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -1630,7 +1630,7 @@ use Symfony\Component\Mailer\Bridge\Brevo\Transport\BrevoTransportFactory;
 use Symfony\Component\Mailer\Transport\Dsn;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {

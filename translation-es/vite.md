@@ -456,7 +456,7 @@ resources/
 El siguiente ejemplo muestra cómo Vite tratará las URL relativas y absolutas:
 
 ```html
-<!-- This asset is not handled by Vite and will not be included in the build -->
+<!-- Este recurso no es manejado por Vite y no se incluirá en la compilación-->
 <img src="/taylor.png">
 
 <!-- This asset will be re-written, versioned, and bundled by Vite -->
@@ -730,7 +730,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registrar los servicios de la aplicación
      */
     public function register(): void
     {
@@ -738,7 +738,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Inicializar los servicios de la aplicación
      */
     public function boot(): void
     {
@@ -751,7 +751,7 @@ En el ejemplo anterior, los recursos se precargarán anticipadamente con un máx
 
 ```php
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -763,7 +763,7 @@ De forma predeterminada, la precarga anticipada comenzará cuando se dispare el 
 
 ```php
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -928,7 +928,7 @@ use Symfony\Component\HttpFoundation\Response;
 class AddContentSecurityPolicyHeaders
 {
     /**
-     * Handle an incoming request.
+     * Manejar una solicitud entrante
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -1066,7 +1066,7 @@ export default defineConfig({
         laravel({
             hotFile: 'storage/vite.hot', // Customize the "hot" file...
             buildDirectory: 'bundle', // Customize the build directory...
-            input: ['resources/js/app.js'], // Specify the entry points...
+            input: ['resources/js/app.js'], // Especificar los puntos de entrada
         }),
     ],
     build: {

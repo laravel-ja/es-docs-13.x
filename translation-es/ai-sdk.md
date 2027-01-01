@@ -378,7 +378,7 @@ class SalesCoach implements Agent, Conversational, HasTools, HasStructuredOutput
     }
 
     /**
-     * Get the list of messages comprising the conversation so far.
+     * Obtener la lista de mensajes que componen la conversación hasta el momento
      */
     public function messages(): iterable
     {
@@ -393,7 +393,7 @@ class SalesCoach implements Agent, Conversational, HasTools, HasStructuredOutput
     }
 
     /**
-     * Get the tools available to the agent.
+     * Obtener las herramientas disponibles para el agente
      *
      * @return Tool[]
      */
@@ -405,7 +405,7 @@ class SalesCoach implements Agent, Conversational, HasTools, HasStructuredOutput
     }
 
     /**
-     * Get the agent's structured output schema definition.
+     * Obtener la definición del esquema de salida estructurada del agente
      */
     public function schema(JsonSchema $schema): array
     {
@@ -916,7 +916,7 @@ use Laravel\Ai\Responses\StreamedAgentResponse;
 (new SalesCoach)
     ->stream('Analyze this sales transcript...')
     ->then(function (StreamedAgentResponse $response) {
-        $response->reasoning; // '' unless the model returned reasoning text...
+        $response->reasoning; // '' a menos que el modelo haya devuelto texto de razonamiento
         $response->meta->citations;
     });
 ```
@@ -1146,7 +1146,7 @@ use Stringable;
 class RandomNumberGenerator implements Tool
 {
     /**
-     * Get the description of the tool's purpose.
+     * Obtener la descripción del propósito de la herramienta
      */
     public function description(): Stringable|string
     {
@@ -1162,7 +1162,7 @@ class RandomNumberGenerator implements Tool
     }
 
     /**
-     * Get the tool's schema definition.
+     * Obtener la definición del esquema de la herramienta
      */
     public function schema(JsonSchema $schema): array
     {
@@ -1678,7 +1678,7 @@ class CustomerSupportAgent implements Agent, HasTools
     }
 
     /**
-     * Get the tools available to the agent.
+     * Obtener las herramientas disponibles para el agente
      *
      * @return Tool[]
      */
@@ -1710,7 +1710,7 @@ class RefundsAgent implements Agent, CanActAsTool, HasTools
     }
 
     /**
-     * Get the agent's tool description.
+     * Obtener la descripción de la herramienta del agente
      */
     public function description(): string
     {
@@ -1888,7 +1888,7 @@ public function middleware(): array
         // Stop when the user has pressed the "stop" button...
         Stop::when(fn (PendingStep $step) => Cache::has("chat:{$this->user->id}:stopped")),
 
-        // Stop when the run has used at least 50,000 input tokens...
+        // Detener cuando la ejecución haya usado al menos 50,000 tokens de entrada
         Stop::unless(fn (PendingStep $step) => $step->usage->inputTokens < 50_000),
     ];
 }
@@ -2003,7 +2003,7 @@ class ComplexReasoner implements Agent
 {
     use Promptable;
 
-    // Will use the most capable model (e.g., Opus)...
+    // Usará el modelo más capaz (por ejemplo, Opus)
 }
 ```
 
@@ -2172,7 +2172,7 @@ class DeleteFile implements Approvable, Tool
     use InteractsWithApprovals;
 
     /**
-     * Get the description of the tool's purpose.
+     * Obtener la descripción del propósito de la herramienta
      */
     public function description(): Stringable|string
     {
@@ -2180,7 +2180,7 @@ class DeleteFile implements Approvable, Tool
     }
 
     /**
-     * Execute the tool.
+     * Ejecutar la herramienta
      */
     public function handle(Request $request): Stringable|string
     {
@@ -2190,7 +2190,7 @@ class DeleteFile implements Approvable, Tool
     }
 
     /**
-     * Get the tool's schema definition.
+     * Obtener la definición del esquema de la herramienta
      */
     public function schema(JsonSchema $schema): array
     {
@@ -2761,7 +2761,7 @@ $response = Embeddings::for(['Napa Valley has great wine.'])
 El método de Stringable `toEmbeddings` también acepta un argumento `cache`:
 
 ```php
-// Cache with default duration...
+// Almacenar en caché con la duración predeterminada
 $embeddings = Str::of('Napa Valley has great wine.')->toEmbeddings(cache: true);
 
 // Cache for a specific duration...
@@ -2784,10 +2784,10 @@ $response = Reranking::of([
     'React is a JavaScript library for building user interfaces.',
 ])->rerank('PHP frameworks');
 
-// Access the top result...
+// Acceder al resultado principal
 $response->first()->document; // "Laravel is a PHP web application framework."
 $response->first()->score;    // 0.95
-$response->first()->index;    // 1 (original position)
+$response->first()->index;    // 1 (posición original)
 ```
 
 El método `limit` se puede usar para restringir el número de resultados devueltos, mientras que el método `timeout` se puede usar para especificar el tiempo de espera HTTP en segundos, que por defecto es 30:
@@ -2809,10 +2809,10 @@ Por comodidad, las colecciones de Laravel se pueden reordenar usando la macro `r
 $posts = Post::all()
     ->rerank('body', 'Laravel tutorials');
 
-// Rerank by multiple fields (sent as JSON)...
+// Reordenar por varios campos (enviados como JSON)
 $reranked = $posts->rerank(['title', 'body'], 'Laravel tutorials');
 
-// Rerank using a closure to build the document...
+// Reordenar usando un closure para construir el documento
 $reranked = $posts->rerank(
     fn ($post) => $post->title.': '.$post->body,
     'Laravel tutorials'
@@ -3360,7 +3360,7 @@ Para falsificar las respuestas de un agente durante las pruebas, llame al métod
 ```php
 use App\Ai\Agents\SalesCoach;
 
-// Automatically generate a fixed response for every prompt...
+// Generar automáticamente una respuesta fija para cada prompt
 SalesCoach::fake();
 
 // Provide a list of prompt responses...
@@ -3369,7 +3369,7 @@ SalesCoach::fake([
     'Second response',
 ]);
 
-// Dynamically handle prompt responses based on the incoming prompt...
+// Manejar dinámicamente las respuestas a prompts según el prompt entrante
 SalesCoach::fake(function (string $prompt) {
     return 'Response for: '.$prompt;
 });
@@ -3493,7 +3493,7 @@ use Laravel\Ai\Image;
 use Laravel\Ai\Prompts\ImagePrompt;
 use Laravel\Ai\Prompts\QueuedImagePrompt;
 
-// Automatically generate a fixed response for every prompt...
+// Generar automáticamente una respuesta fija para cada prompt
 Image::fake();
 
 // Provide a list of prompt responses...
@@ -3552,7 +3552,7 @@ use Laravel\Ai\Audio;
 use Laravel\Ai\Prompts\AudioPrompt;
 use Laravel\Ai\Prompts\QueuedAudioPrompt;
 
-// Automatically generate a fixed response for every prompt...
+// Generar automáticamente una respuesta fija para cada prompt
 Audio::fake();
 
 // Provide a list of prompt responses...
@@ -3611,7 +3611,7 @@ use Laravel\Ai\Transcription;
 use Laravel\Ai\Prompts\TranscriptionPrompt;
 use Laravel\Ai\Prompts\QueuedTranscriptionPrompt;
 
-// Automatically generate a fixed response for every prompt...
+// Generar automáticamente una respuesta fija para cada prompt
 Transcription::fake();
 
 // Provide a list of prompt responses...
@@ -3620,7 +3620,7 @@ Transcription::fake([
     'Second transcription text.',
 ]);
 
-// Dynamically handle prompt responses based on the incoming prompt...
+// Manejar dinámicamente las respuestas a prompts según el prompt entrante
 Transcription::fake(function (TranscriptionPrompt $prompt) {
     return 'Transcribed text...';
 });
@@ -3673,13 +3673,13 @@ use Laravel\Ai\Prompts\QueuedEmbeddingsPrompt;
 // Automatically generate fake embeddings of the proper dimensions for every prompt...
 Embeddings::fake();
 
-// Provide a list of prompt responses...
+// Proporcionar una lista de respuestas a prompts
 Embeddings::fake([
     [$firstEmbeddingVector],
     [$secondEmbeddingVector],
 ]);
 
-// Dynamically handle prompt responses based on the incoming prompt...
+// Manejar dinámicamente las respuestas a prompts según el prompt entrante
 Embeddings::fake(function (EmbeddingsPrompt $prompt) {
     return array_map(
         fn () => Embeddings::fakeEmbedding($prompt->dimensions),
@@ -3735,7 +3735,7 @@ use Laravel\Ai\Responses\Data\RankedDocument;
 // Automatically generate a fake reranked responses...
 Reranking::fake();
 
-// Provide custom responses...
+// Proporcionar respuestas personalizadas
 Reranking::fake([
     [
         new RankedDocument(index: 0, document: 'First', score: 0.95),
@@ -3772,7 +3772,7 @@ use Laravel\Ai\Responses\Data\ChoiceAnswer;
 // Automatically generate fake answers...
 Classification::fake();
 
-// Provide answers for specific questions...
+// Proporcionar respuestas para preguntas específicas
 Classification::fake([
     [
         'urgent' => new BooleanAnswer(0.94),
@@ -3784,7 +3784,7 @@ Classification::fake([
     ],
 ]);
 
-// Build answers from the prompt...
+// Construir respuestas a partir del prompt
 Classification::fake(fn (ClassificationPrompt $prompt) => [
     'urgent' => new BooleanAnswer($prompt->contains('ASAP') ? 1.0 : 0.0),
 ]);
@@ -3828,7 +3828,7 @@ Document::fromString('Hello, Laravel!', mimeType: 'text/plain')
     ->as('hello.txt')
     ->put();
 
-// Make assertions...
+// Hacer aserciones
 Files::assertStored(fn (StorableFile $file) =>
     (string) $file === 'Hello, Laravel!' &&
         $file->mimeType() === 'text/plain'

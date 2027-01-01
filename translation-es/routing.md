@@ -380,7 +380,7 @@ Si desea que un parámetro de ruta esté siempre restringido por una expresión 
 use Illuminate\Support\Facades\Route;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -392,7 +392,7 @@ Una vez definido el patrón, se aplica automáticamente a todas las rutas que ut
 
 ```php
 Route::get('/user/{id}', function (string $id) {
-    // Only executed if {id} is numeric...
+    // Solo se ejecuta si {id} es numérico
 });
 ```
 
@@ -484,7 +484,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Handle an incoming request.
+ * Manejar una solicitud entrante
  *
  * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
  */
@@ -601,7 +601,7 @@ Por supuesto, la vinculación implícita también es posible al utilizar método
 use App\Http\Controllers\UserController;
 use App\Models\User;
 
-// Route definition...
+// Definición de ruta
 Route::get('/users/{user}', [UserController::class, 'show']);
 
 // Controller method definition...
@@ -750,7 +750,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -782,7 +782,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -852,7 +852,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -870,7 +870,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -965,7 +965,7 @@ RateLimiter::for('resource-not-found', function (Request $request) {
     return Limit::perMinute(10)
         ->by($request->user()?->id ?: $request->ip())
         ->after(function (Response $response) {
-            // Only count 404 responses toward the rate limit to prevent enumeration...
+            // Contar solo las respuestas 404 en el límite de velocidad para evitar la enumeración
             return $response->status() === 404;
         });
 });

@@ -494,7 +494,7 @@ Para configurar las opciones predeterminadas de todas las solicitudes salientes,
 use Illuminate\Support\Facades\Http;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -601,15 +601,15 @@ $responses = Http::batch(fn (Batch $batch) => [
     $batch->get('http://localhost/second'),
     $batch->get('http://localhost/third'),
 ])->before(function (Batch $batch) {
-    // The batch has been created but no requests have been initialized...
+    // El lote se ha creado pero no se ha inicializado ninguna solicitud
 })->progress(function (Batch $batch, int|string $key, Response $response) {
-    // An individual request has completed successfully...
+    // Una solicitud individual se ha completado correctamente
 })->then(function (Batch $batch, array $results) {
     // All requests completed successfully...
 })->catch(function (Batch $batch, int|string $key, Response|RequestException|ConnectionException $response) {
     // Batch request failure detected...
 })->finally(function (Batch $batch, array $results) {
-    // The batch has finished executing...
+    // El lote ha terminado de ejecutarse
 })->send();
 ```
 
@@ -651,7 +651,7 @@ $batch->failedRequests;
 // The number of requests that have been processed thus far...
 $batch->processedRequests();
 
-// Indicates if the batch has finished executing...
+// Indica si el lote ha terminado de ejecutarse
 $batch->finished();
 
 // Indicates if the batch has request failures...
@@ -671,7 +671,7 @@ $responses = Http::batch(fn (Batch $batch) => [
     $batch->get('http://localhost/second'),
     $batch->get('http://localhost/third'),
 ])->then(function (Batch $batch, array $results) {
-    // All requests completed successfully...
+    // Todas las solicitudes se completaron correctamente
 })->defer();
 ```
 
@@ -739,7 +739,7 @@ Cualquier solicitud realizada a una URL que no se haya falsificado se ejecutará
 
 ```php
 Http::fake([
-    // Stub a JSON response for GitHub endpoints...
+    // Simular una respuesta JSON para los endpoints de GitHub
     'github.com/*' => Http::response(['foo' => 'bar'], 200, ['Headers']),
 
     // Stub a string response for all other endpoints...
@@ -787,7 +787,7 @@ A veces es posible que necesites especificar que una sola URL debe devolver una 
 
 ```php
 Http::fake([
-    // Stub a series of responses for GitHub endpoints...
+    // Simular una serie de respuestas para los endpoints de GitHub
     'github.com/*' => Http::sequence()
         ->push('Hello World', 200)
         ->push(['foo' => 'bar'], 200)
@@ -799,7 +799,7 @@ Cuando se hayan consumido todas las respuestas de una secuencia de respuestas, c
 
 ```php
 Http::fake([
-    // Stub a series of responses for GitHub endpoints...
+    // Simular una serie de respuestas para los endpoints de GitHub
     'github.com/*' => Http::sequence()
         ->push('Hello World', 200)
         ->push(['foo' => 'bar'], 200)
@@ -946,7 +946,7 @@ Http::fake([
 // An "ok" response is returned...
 Http::get('https://github.com/laravel/framework');
 
-// An exception is thrown...
+// Se lanza una excepción
 Http::get('https://laravel.com');
 ```
 
@@ -964,7 +964,7 @@ Http::allowStrayRequests([
 // This request is executed...
 Http::get('http://127.0.0.1:5000/generate');
 
-// An exception is thrown...
+// Se lanza una excepción
 Http::get('https://laravel.com');
 ```
 

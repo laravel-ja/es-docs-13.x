@@ -231,7 +231,7 @@ class Post extends Model
     use Searchable;
 
     /**
-     * Get the indexable data array for the model.
+     * Obtener el arreglo de datos indexables para el modelo
      *
      * @return array<string, mixed>
      */
@@ -239,7 +239,7 @@ class Post extends Model
     {
         $array = $this->toArray();
 
-        // Customize the data array...
+        // Personalizar el arreglo de datos
 
         return $array;
     }
@@ -307,7 +307,7 @@ class User extends Model
     use Searchable;
 
     /**
-     * Get the engine used to index the model.
+     * Obtener el motor utilizado para indexar el modelo
      */
     public function searchableUsing(): Engine
     {
@@ -425,7 +425,7 @@ A continuación, aplique el atributo `SearchUsingFullText` al método `toSearcha
 use Laravel\Scout\Attributes\SearchUsingFullText;
 
 /**
- * Get the indexable data array for the model.
+ * Obtener el arreglo de datos indexables para el modelo
  *
  * @return array<string, mixed>
  */
@@ -533,7 +533,7 @@ class Post extends Model
     use Searchable;
 
     /**
-     * Get the name of the index associated with the model.
+     * Obtener el nombre del índice asociado con el modelo
      */
     public function searchableAs(): string
     {
@@ -581,7 +581,7 @@ class User extends Model
     use Searchable;
 
     /**
-     * Get the value used to index the model.
+     * Obtener el valor utilizado para indexar el modelo
      */
     public function getScoutKey(): mixed
     {
@@ -589,7 +589,7 @@ class User extends Model
     }
 
     /**
-     * Get the key name used to index the model.
+     * Obtener el nombre de la clave utilizado para indexar el modelo
      */
     public function getScoutKeyName(): mixed
     {
@@ -597,7 +597,7 @@ class User extends Model
     }
 
     /**
-     * Get the key type used to query the model.
+     * Obtener el tipo de clave utilizado para consultar el modelo
      */
     public function getScoutKeyType(): string
     {

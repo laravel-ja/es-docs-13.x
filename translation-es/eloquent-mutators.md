@@ -82,7 +82,7 @@ use App\Support\Address;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 
 /**
- * Interact with the user's address.
+ * Interactuar con la dirección del usuario
  */
 protected function address(): Attribute
 {
@@ -126,7 +126,7 @@ Si deseas deshabilitar el comportamiento de caché de objetos de los atributos, 
 
 ```php
 /**
- * Interact with the user's address.
+ * Interactuar con la dirección del usuario
  */
 protected function address(): Attribute
 {
@@ -189,7 +189,7 @@ use App\Support\Address;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 
 /**
- * Interact with the user's address.
+ * Interactuar con la dirección del usuario
  */
 protected function address(): Attribute
 {
@@ -254,7 +254,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Get the attributes that should be cast.
+     * Obtener los atributos que deben convertirse
      *
      * @return array<string, string>
      */
@@ -305,7 +305,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Get the attributes that should be cast.
+     * Obtener los atributos que deben convertirse
      *
      * @return array<string, string>
      */
@@ -333,7 +333,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Get the attributes that should be cast.
+     * Obtener los atributos que deben convertirse
      *
      * @return array<string, string>
      */
@@ -469,7 +469,7 @@ use App\Collections\OptionCollection;
 use Illuminate\Database\Eloquent\Casts\AsCollection;
 
 /**
- * Get the attributes that should be cast.
+ * Obtener los atributos que deben convertirse
  *
  * @return array<string, string>
  */
@@ -488,7 +488,7 @@ use App\ValueObjects\Option;
 use Illuminate\Database\Eloquent\Casts\AsCollection;
 
 /**
- * Get the attributes that should be cast.
+ * Obtener los atributos que deben convertirse
  *
  * @return array<string, string>
  */
@@ -517,7 +517,7 @@ class Option implements Arrayable, JsonSerializable
     public bool $isLocked;
 
     /**
-     * Create a new Option instance.
+     * Crear una nueva instancia de Option
      */
     public function __construct(array $data)
     {
@@ -527,7 +527,7 @@ class Option implements Arrayable, JsonSerializable
     }
 
     /**
-     * Get the instance as an array.
+     * Obtener la instancia como un array
      *
      * @return array{name: string, data: string, is_locked: bool}
      */
@@ -541,7 +541,7 @@ class Option implements Arrayable, JsonSerializable
     }
 
     /**
-     * Specify the data which should be serialized to JSON.
+     * Especificar los datos que deben serializarse a JSON
      *
      * @return array{name: string, data: string, is_locked: bool}
      */
@@ -561,7 +561,7 @@ Puedes usar la clase de cast `Illuminate\Database\Eloquent\Casts\AsVector` para 
 use Illuminate\Database\Eloquent\Casts\AsVector;
 
 /**
- * Get the attributes that should be cast.
+ * Obtener los atributos que deben convertirse
  *
  * @return array<string, string>
  */
@@ -584,7 +584,7 @@ Si tu modelo de Eloquent tiene una columna `uuid` o `ulid` de [tipo binario](/do
 use Illuminate\Database\Eloquent\Casts\AsBinary;
 
 /**
- * Get the attributes that should be cast.
+ * Obtener los atributos que deben convertirse
  *
  * @return array<string, string>
  */
@@ -636,7 +636,7 @@ Puedes personalizar el formato de serialización predeterminado para todas las f
 
 ```php
 /**
- * Prepare a date for array / JSON serialization.
+ * Preparar una fecha para la serialización a array / JSON
  */
 protected function serializeDate(DateTimeInterface $date): string
 {
@@ -704,7 +704,7 @@ use App\Enums\ServerStatus;
 use Illuminate\Database\Eloquent\Casts\AsEnumCollection;
 
 /**
- * Get the attributes that should be cast.
+ * Obtener los atributos que deben convertirse
  *
  * @return array<string, string>
  */
@@ -778,7 +778,7 @@ use Illuminate\Database\Eloquent\Model;
 class AsJson implements CastsAttributes
 {
     /**
-     * Cast the given value.
+     * Convertir el valor dado
      *
      * @param  array<string, mixed>  $attributes
      * @return array<string, mixed>
@@ -793,7 +793,7 @@ class AsJson implements CastsAttributes
     }
 
     /**
-     * Prepare the given value for storage.
+     * Preparar el valor dado para el almacenamiento
      *
      * @param  array<string, mixed>  $attributes
      */
@@ -821,7 +821,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Get the attributes that should be cast.
+     * Obtener los atributos que deben convertirse
      *
      * @return array<string, string>
      */
@@ -854,7 +854,7 @@ use InvalidArgumentException;
 class AsAddress implements CastsAttributes
 {
     /**
-     * Cast the given value.
+     * Convertir el valor dado
      *
      * @param  array<string, mixed>  $attributes
      */
@@ -871,7 +871,7 @@ class AsAddress implements CastsAttributes
     }
 
     /**
-     * Prepare the given value for storage.
+     * Preparar el valor dado para el almacenamiento
      *
      * @param  array<string, mixed>  $attributes
      * @return array<string, string>
@@ -972,14 +972,14 @@ use Illuminate\Database\Eloquent\Model;
 class AsHash implements CastsInboundAttributes
 {
     /**
-     * Create a new cast class instance.
+     * Crear una nueva instancia de la clase de cast
      */
     public function __construct(
         protected string|null $algorithm = null,
     ) {}
 
     /**
-     * Prepare the given value for storage.
+     * Preparar el valor dado para el almacenamiento
      *
      * @param  array<string, mixed>  $attributes
      */
@@ -1003,7 +1003,7 @@ Al adjuntar un cast personalizado a un modelo, los parámetros de cast pueden es
 
 ```php
 /**
- * Get the attributes that should be cast.
+ * Obtener los atributos que deben convertirse
  *
  * @return array<string, string>
  */

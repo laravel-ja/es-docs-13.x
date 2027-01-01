@@ -610,7 +610,7 @@ use Illuminate\Support\Stringable;
 Schedule::command('emails:send')
     ->daily()
     ->onSuccess(function (Stringable $output) {
-        // The task succeeded...
+        // La tarea se completó correctamente
     })
     ->onFailure(function (Stringable $output) {
         // The task failed...

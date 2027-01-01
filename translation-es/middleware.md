@@ -41,7 +41,7 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureTokenIsValid
 {
     /**
-     * Handle an incoming request.
+     * Manejar una solicitud entrante
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -463,7 +463,7 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureUserHasRole
 {
     /**
-     * Handle an incoming request.
+     * Manejar una solicitud entrante
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -513,7 +513,7 @@ use Symfony\Component\HttpFoundation\Response;
 class TerminatingMiddleware
 {
     /**
-     * Handle an incoming request.
+     * Manejar una solicitud entrante
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -523,7 +523,7 @@ class TerminatingMiddleware
     }
 
     /**
-     * Handle tasks after the response has been sent to the browser.
+     * Manejar tareas después de que la respuesta se haya enviado al navegador
      */
     public function terminate(Request $request, Response $response): void
     {

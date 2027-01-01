@@ -125,7 +125,7 @@ resources/js/
 ├── components/    # Reusable React components
 ├── hooks/         # React hooks
 ├── layouts/       # Application layouts
-├── lib/           # Utility functions and configuration
+├── lib/           # Funciones de utilidad y configuración
 ├── pages/         # Page components
 └── types/         # TypeScript definitions
 ```
@@ -195,7 +195,7 @@ La mayor parte del código del frontend se encuentra en el directorio `resources
 resources/js/
 ├── components/    # Reusable Svelte components
 ├── layouts/       # Application layouts
-├── lib/           # Utility functions and configuration and Svelte rune modules
+├── lib/           # Funciones de utilidad y configuración y módulos de runas de Svelte
 ├── pages/         # Page components
 └── types/         # TypeScript definitions
 ```
@@ -262,7 +262,7 @@ resources/js/
 ├── components/    # Reusable Vue components
 ├── composables/   # Vue composables / hooks
 ├── layouts/       # Application layouts
-├── lib/           # Utility functions and configuration
+├── lib/           # Funciones de utilidad y configuración
 ├── pages/         # Page components
 └── types/         # TypeScript definitions
 ```
@@ -333,7 +333,7 @@ resources/views
 ├── layouts               # Application layouts
 ├── pages                 # Livewire pages
 ├── partials              # Reusable Blade partials
-├── dashboard.blade.php   # Authenticated user dashboard
+├── dashboard.blade.php   # Panel de usuario autenticado
 ├── welcome.blade.php     # Guest user welcome page
 ```
 

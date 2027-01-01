@@ -79,7 +79,7 @@ test('console command', function () {
 
 ```php tab=PHPUnit
 /**
- * Test a console command.
+ * Probar un comando de consola
  */
 public function test_console_command(): void
 {
@@ -108,7 +108,7 @@ test('console command', function () {
 
 ```php tab=PHPUnit
 /**
- * Test a console command.
+ * Probar un comando de consola
  */
 public function test_console_command(): void
 {
@@ -134,7 +134,7 @@ test('console command', function () {
 
 ```php tab=PHPUnit
 /**
- * Test a console command.
+ * Probar un comando de consola
  */
 public function test_console_command(): void
 {
@@ -156,7 +156,7 @@ test('console command', function () {
 
 ```php tab=PHPUnit
 /**
- * Test a console command.
+ * Probar un comando de consola
  */
 public function test_console_command(): void
 {

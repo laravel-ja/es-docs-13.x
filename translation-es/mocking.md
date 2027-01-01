@@ -98,7 +98,7 @@ use Illuminate\Support\Facades\Cache;
 class UserController extends Controller
 {
     /**
-     * Retrieve a list of all users of the application.
+     * Recuperar una lista de todos los usuarios de la aplicación
      */
     public function index(): array
     {
@@ -210,10 +210,10 @@ test('time can be manipulated', function () {
     // Travel into the past...
     $this->travel(-5)->hours();
 
-    // Travel to an explicit time...
+    // Desplazarse a un momento explícito
     $this->travelTo(now()->minus(hours: 6));
 
-    // Return back to the present time...
+    // Volver al momento actual
     $this->travelBack();
 });
 ```
@@ -233,10 +233,10 @@ public function test_time_can_be_manipulated(): void
     // Travel into the past...
     $this->travel(-5)->hours();
 
-    // Travel to an explicit time...
+    // Desplazarse a un momento explícito
     $this->travelTo(now()->minus(hours: 6));
 
-    // Return back to the present time...
+    // Volver al momento actual
     $this->travelBack();
 }
 ```
@@ -245,11 +245,11 @@ También puedes proporcionar un closure a los distintos métodos de viaje en el 
 
 ```php
 $this->travel(5)->days(function () {
-    // Test something five days into the future...
+    // Probar algo cinco días en el futuro
 });
 
 $this->travelTo(now()->minus(days: 10), function () {
-    // Test something during a given moment...
+    // Probar algo durante un momento determinado
 });
 ```
 
@@ -258,7 +258,7 @@ El método `freezeTime` puede usarse para congelar la hora actual. Del mismo mod
 ```php
 use Illuminate\Support\Carbon;
 
-// Freeze time and resume normal time after executing closure...
+// Congelar el tiempo y reanudar el tiempo normal después de ejecutar el closure
 $this->freezeTime(function (Carbon $time) {
     // ...
 });

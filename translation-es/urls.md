@@ -69,7 +69,7 @@ echo urldecode($url);
 Si no se proporciona ninguna ruta al auxiliar `url`, se devuelve una instancia de `Illuminate\Routing\UrlGenerator`, lo que te permite acceder a la información sobre la URL actual:
 
 ```php
-// Get the current URL without the query string...
+// Obtener la URL actual sin la cadena de consulta
 echo url()->current();
 
 // Get the current URL including the query string...
@@ -90,7 +90,7 @@ echo URL::current();
 A veces es útil conocer la URL anterior desde la que llega el usuario. Puedes acceder a la URL anterior a través de los métodos `previous` y `previousPath` del auxiliar `url`:
 
 ```php
-// Get the full URL for the previous request...
+// Obtener la URL completa de la solicitud anterior
 echo url()->previous();
 
 // Get the path for the previous request...
@@ -291,7 +291,7 @@ $uri = Uri::temporarySignedRoute('user.index', now()->plus(minutes: 5));
 $uri = Uri::action([UserController::class, 'index']);
 $uri = Uri::action(InvokableController::class);
 
-// Generate a URI instance from the current request URL...
+// Generar una instancia de URI a partir de la URL de la solicitud actual
 $uri = $request->uri();
 
 // Generate a URI instance from the previous request URL...
@@ -338,7 +338,7 @@ use Symfony\Component\HttpFoundation\Response;
 class SetDefaultLocaleForUrls
 {
     /**
-     * Handle an incoming request.
+     * Manejar una solicitud entrante
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */

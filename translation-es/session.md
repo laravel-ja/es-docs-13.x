@@ -84,7 +84,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show the profile for the given user.
+     * Mostrar el perfil del usuario dado
      */
     public function show(Request $request, string $id): View
     {
@@ -119,7 +119,7 @@ Route::get('/home', function () {
     // Retrieve a piece of data from the session...
     $value = session('key');
 
-    // Specifying a default value...
+    // Especificar un valor predeterminado
     $value = session('key', 'default');
 
     // Store a piece of data in the session...
@@ -252,7 +252,7 @@ $request->session()->now('status', 'Task was successful!');
 El método `forget` eliminará un dato de la sesión. Si deseas eliminar todos los datos de la sesión, puedes usar el método `flush`:
 
 ```php
-// Forget a single key...
+// Olvidar una sola clave
 $request->session()->forget('name');
 
 // Forget multiple keys...
@@ -386,7 +386,7 @@ use Illuminate\Support\ServiceProvider;
 class SessionServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registrar los servicios de la aplicación
      */
     public function register(): void
     {
@@ -394,12 +394,12 @@ class SessionServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Inicializar los servicios de la aplicación
      */
     public function boot(): void
     {
         Session::extend('mongo', function (Application $app) {
-            // Return an implementation of SessionHandlerInterface...
+            // Devolver una implementación de SessionHandlerInterface
             return new MongoSessionHandler;
         });
     }

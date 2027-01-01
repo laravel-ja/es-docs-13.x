@@ -336,7 +336,7 @@ Algunas aplicaciones que utilizan otros frameworks pueden depender de variables 
 <?php
 
 return [
-    // Set $_SERVER['key'] to "value" for the laravel.test site...
+    // Establecer $_SERVER['key'] en "value" para el sitio laravel.test
     'laravel' => [
         'key' => 'value',
     ],
@@ -453,7 +453,7 @@ use Valet\Drivers\LaravelValetDriver;
 class LocalValetDriver extends LaravelValetDriver
 {
     /**
-     * Determine if the driver serves the request.
+     * Determinar si el controlador atiende la solicitud
      */
     public function serves(string $sitePath, string $siteName, string $uri): bool
     {
@@ -461,7 +461,7 @@ class LocalValetDriver extends LaravelValetDriver
     }
 
     /**
-     * Get the fully resolved path to the application's front controller.
+     * Obtener la ruta completamente resuelta al controlador frontal de la aplicación
      */
     public function frontControllerPath(string $sitePath, string $siteName, string $uri): string
     {

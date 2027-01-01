@@ -212,7 +212,7 @@ A veces puede que desees redirigir al usuario a su ubicación anterior, por ejem
 
 ```php
 Route::post('/user/profile', function () {
-    // Validate the request...
+    // Validar la solicitud
 
     return back()->withInput();
 });
@@ -408,7 +408,7 @@ Route::get('/stream', function () {
             echo $string;
             ob_flush();
             flush();
-            sleep(2); // Simulate delay between chunks...
+            sleep(2); // Simular un retraso entre fragmentos
         }
     }, 200, ['X-Accel-Buffering' => 'no']);
 });
@@ -1088,7 +1088,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * Inicializar los servicios de la aplicación
      */
     public function boot(): void
     {

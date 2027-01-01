@@ -156,7 +156,7 @@ Si tu paquete contiene rutas, puedes cargarlas usando el método `loadRoutesFrom
 
 ```php
 /**
- * Bootstrap any package services.
+ * Inicializar los servicios de cualquier paquete
  */
 public function boot(): void
 {
@@ -171,7 +171,7 @@ Si tu paquete contiene [migraciones de base de datos](/docs/{{version}}/migratio
 
 ```php
 /**
- * Bootstrap any package services.
+ * Inicializar los servicios de cualquier paquete
  */
 public function boot(): void
 {
@@ -206,7 +206,7 @@ Puedes registrar archivos de traducción JSON para tu paquete usando el método 
 
 ```php
 /**
- * Bootstrap any package services.
+ * Inicializar los servicios de cualquier paquete
  */
 public function boot(): void
 {
@@ -317,7 +317,7 @@ Como alternativa, puedes usar el método `componentNamespace` para cargar autom�
 use Illuminate\Support\Facades\Blade;
 
 /**
- * Bootstrap your package's services.
+ * Inicializar los servicios de tu paquete
  */
 public function boot(): void
 {
@@ -370,7 +370,7 @@ use Courier\Console\Commands\InstallCommand;
 use Courier\Console\Commands\NetworkCommand;
 
 /**
- * Bootstrap any package services.
+ * Inicializar los servicios de cualquier paquete
  */
 public function boot(): void
 {
@@ -390,7 +390,7 @@ El [comando optimize](/docs/{{version}}/deployment#optimization) de Laravel alma
 
 ```php
 /**
- * Bootstrap any package services.
+ * Inicializar los servicios de cualquier paquete
  */
 public function boot(): void
 {

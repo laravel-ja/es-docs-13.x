@@ -122,7 +122,7 @@ Si es necesario, puede definir la ruta desde la que deben cargarse las claves de
 
 ```php
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -168,7 +168,7 @@ De manera predeterminada, Passport emite tokens de acceso de larga duración que
 use Carbon\CarbonInterval;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -206,7 +206,7 @@ use App\Models\Passport\Token;
 use Laravel\Passport\Passport;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -261,11 +261,11 @@ use Inertia\Inertia;
 use Laravel\Passport\Passport;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
-    // By providing a view name...
+    // Al proporcionar un nombre de vista
     Passport::authorizationView('auth.oauth.authorize');
 
     // By providing a closure...
@@ -323,7 +323,7 @@ $client = app(ClientRepository::class)->createAuthorizationCodeGrantClient(
     enableDeviceFlow: true
 );
 
-// Retrieving all the OAuth app clients that belong to the user...
+// Recuperar todos los clientes de aplicaciones OAuth que pertenecen al usuario
 $clients = $user->oauthApps()->get();
 ```
 
@@ -384,7 +384,7 @@ use Laravel\Passport\Client as BaseClient;
 class Client extends BaseClient
 {
     /**
-     * Determine if the client should skip the authorization prompt.
+     * Determinar si el cliente debe omitir el aviso de autorización
      *
      * @param  \Laravel\Passport\Scope[]  $scopes
      */
@@ -449,7 +449,7 @@ $tokens = $user->tokens()
     ->where('expires_at', '>', Date::now())
     ->get();
 
-// Retrieving all the user's connections to third-party OAuth app clients...
+// Recuperar todas las conexiones del usuario a clientes de aplicaciones OAuth de terceros
 $connections = $tokens->load('client')
     ->reject(fn (Token $token) => $token->client->firstParty())
     ->groupBy('client_id')
@@ -473,7 +473,7 @@ $response = Http::asForm()->post('https://passport-app.test/oauth/token', [
     'grant_type' => 'refresh_token',
     'refresh_token' => 'the-refresh-token',
     'client_id' => 'your-client-id',
-    'client_secret' => 'your-client-secret', // Required for confidential clients only...
+    'client_secret' => 'your-client-secret', // Requerido solo para clientes confidenciales
     'scope' => 'user:read orders:create',
 ]);
 
@@ -647,11 +647,11 @@ use Inertia\Inertia;
 use Laravel\Passport\Passport;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
-    // By providing a view name...
+    // Al proporcionar un nombre de vista
     Passport::deviceUserCodeView('auth.oauth.device.user-code');
     Passport::deviceAuthorizationView('auth.oauth.device.authorize');
 
@@ -748,7 +748,7 @@ do {
     $response = Http::asForm()->post('https://passport-app.test/oauth/token', [
         'grant_type' => 'urn:ietf:params:oauth:grant-type:device_code',
         'client_id' => 'your-client-id',
-        'client_secret' => 'your-client-secret', // Required for confidential clients only...
+        'client_secret' => 'your-client-secret', // Requerido solo para clientes confidenciales
         'device_code' => 'the-device-code',
     ]);
 
@@ -802,7 +802,7 @@ use Illuminate\Support\Facades\Http;
 $response = Http::asForm()->post('https://passport-app.test/oauth/token', [
     'grant_type' => 'password',
     'client_id' => 'your-client-id',
-    'client_secret' => 'your-client-secret', // Required for confidential clients only...
+    'client_secret' => 'your-client-secret', // Requerido solo para clientes confidenciales
     'username' => 'taylor@laravel.com',
     'password' => 'my-password',
     'scope' => 'user:read orders:create',
@@ -825,7 +825,7 @@ use Illuminate\Support\Facades\Http;
 $response = Http::asForm()->post('https://passport-app.test/oauth/token', [
     'grant_type' => 'password',
     'client_id' => 'your-client-id',
-    'client_secret' => 'your-client-secret', // Required for confidential clients only...
+    'client_secret' => 'your-client-secret', // Requerido solo para clientes confidenciales
     'username' => 'taylor@laravel.com',
     'password' => 'my-password',
     'scope' => '*',
@@ -858,7 +858,7 @@ class User extends Authenticatable implements OAuthenticatable
     use HasApiTokens, Notifiable;
 
     /**
-     * Find the user instance for the given username.
+     * Encontrar la instancia de usuario para el nombre de usuario dado
      */
     public function findForPassport(string $username, Client $client): User
     {
@@ -1038,7 +1038,7 @@ $token = $user->createToken('My Token', ['user:read', 'orders:create'])->accessT
 // Creating a token with all scopes...
 $token = $user->createToken('My Token', ['*'])->accessToken;
 
-// Retrieving all the valid personal access tokens that belong to the user...
+// Recuperar todos los tokens de acceso personal válidos que pertenecen al usuario
 $tokens = $user->tokens()
     ->with('client')
     ->where('revoked', false)
@@ -1122,7 +1122,7 @@ Puede definir los ámbitos de su API utilizando el método `Passport::tokensCan`
 
 ```php
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -1326,7 +1326,7 @@ Si es necesario, puede personalizar el nombre de la cookie `laravel_token` utili
 
 ```php
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {

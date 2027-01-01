@@ -81,7 +81,7 @@ use Illuminate\View\View;
 class PostController extends Controller
 {
     /**
-     * Show the form to create a new blog post.
+     * Mostrar el formulario para crear una nueva publicación de blog
      */
     public function create(): View
     {
@@ -89,7 +89,7 @@ class PostController extends Controller
     }
 
     /**
-     * Store a new blog post.
+     * Almacenar una nueva publicación de blog
      */
     public function store(Request $request): RedirectResponse
     {
@@ -345,20 +345,20 @@ Entonces, ¿cómo se evalúan las reglas de validación? Solo tiene que indicar 
 
 ```php
 /**
- * Store a new blog post.
+ * Almacenar una nueva publicación de blog
  */
 public function store(StorePostRequest $request): RedirectResponse
 {
-    // The incoming request is valid...
+    // La solicitud entrante es válida
 
-    // Retrieve the validated input data...
+    // Recuperar los datos de entrada validados
     $validated = $request->validated();
 
     // Retrieve a portion of the validated input data...
     $validated = $request->safe()->only(['name', 'email']);
     $validated = $request->safe()->except(['name', 'email']);
 
-    // Store the blog post...
+    // Almacenar la publicación de blog
 
     return redirect('/posts');
 }
@@ -405,7 +405,7 @@ use App\Validation\ValidateUserStatus;
 use Illuminate\Validation\Validator;
 
 /**
- * Get the "after" validation callables for the request.
+ * Obtener los invocables de validación "after" para la solicitud
  */
 public function after(): array
 {
@@ -471,7 +471,7 @@ También puede activar este comportamiento globalmente para todas las solicitude
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -683,7 +683,7 @@ use Illuminate\Support\Facades\Validator;
 class PostController extends Controller
 {
     /**
-     * Store a new blog post.
+     * Almacenar una nueva publicación de blog
      */
     public function store(Request $request): RedirectResponse
     {
@@ -705,7 +705,7 @@ class PostController extends Controller
         $validated = $validator->safe()->only(['name', 'email']);
         $validated = $validator->safe()->except(['name', 'email']);
 
-        // Store the blog post...
+        // Almacenar la publicación de blog
 
         return redirect('/posts');
     }
@@ -2481,7 +2481,7 @@ El campo que se está validando debe tener un tamaño que coincida con el _valor
 // Validate that an array has exactly 5 elements...
 'tags' => ['array', 'size:5'];
 
-// Validate that an uploaded file is exactly 512 kilobytes...
+// Validar que un archivo subido tenga exactamente 512 kilobytes
 'image' => ['file', 'size:512'];
 ```
 
@@ -3129,7 +3129,7 @@ use Illuminate\JsonSchema\JsonSchema;
 class StoreUserRequest extends FormRequest
 {
     /**
-     * Get the validation rules that apply to the request.
+     * Obtener las reglas de validación que se aplican a la solicitud
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
@@ -3231,7 +3231,7 @@ class Uppercase implements DataAwareRule, ValidationRule
     // ...
 
     /**
-     * Set the data under validation.
+     * Establecer los datos que se están validando
      *
      * @param  array<string, mixed>  $data
      */
@@ -3267,7 +3267,7 @@ class Uppercase implements ValidationRule, ValidatorAwareRule
     // ...
 
     /**
-     * Set the current validator.
+     * Establecer el validador actual
      */
     public function setValidator(Validator $validator): static
     {

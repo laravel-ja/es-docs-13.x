@@ -52,7 +52,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Gate;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -69,7 +69,7 @@ use App\Policies\PostPolicy;
 use Illuminate\Support\Facades\Gate;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -95,7 +95,7 @@ use Illuminate\Support\Facades\Gate;
 class PostController extends Controller
 {
     /**
-     * Update the given post.
+     * Actualizar la publicación dada
      */
     public function update(Request $request, Post $post): RedirectResponse
     {
@@ -193,7 +193,7 @@ Incluso cuando devuelves una respuesta de autorización desde tu gate, el métod
 $response = Gate::inspect('edit-settings');
 
 if ($response->allowed()) {
-    // The action is authorized...
+    // La acción está autorizada
 } else {
     echo $response->message();
 }
@@ -335,7 +335,7 @@ use App\Policies\OrderPolicy;
 use Illuminate\Support\Facades\Gate;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -382,7 +382,7 @@ use App\Models\User;
 class PostPolicy
 {
     /**
-     * Determine if the given post can be updated by the user.
+     * Determinar si el usuario puede actualizar la publicación dada
      */
     public function update(User $user, Post $post): bool
     {
@@ -409,7 +409,7 @@ use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
 /**
- * Determine if the given post can be updated by the user.
+ * Determinar si el usuario puede actualizar la publicación dada
  */
 public function update(User $user, Post $post): Response
 {
@@ -427,7 +427,7 @@ use Illuminate\Support\Facades\Gate;
 $response = Gate::inspect('update', $post);
 
 if ($response->allowed()) {
-    // The action is authorized...
+    // La acción está autorizada
 } else {
     echo $response->message();
 }
@@ -452,7 +452,7 @@ use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
 /**
- * Determine if the given post can be updated by the user.
+ * Determinar si el usuario puede actualizar la publicación dada
  */
 public function update(User $user, Post $post): Response
 {
@@ -470,7 +470,7 @@ use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
 /**
- * Determine if the given post can be updated by the user.
+ * Determinar si el usuario puede actualizar la publicación dada
  */
 public function update(User $user, Post $post): Response
 {
@@ -511,7 +511,7 @@ use App\Models\User;
 class PostPolicy
 {
     /**
-     * Determine if the given post can be updated by the user.
+     * Determinar si el usuario puede actualizar la publicación dada
      */
     public function update(?User $user, Post $post): bool
     {
@@ -566,7 +566,7 @@ use Illuminate\Http\Request;
 class PostController extends Controller
 {
     /**
-     * Update the given post.
+     * Actualizar la publicación dada
      */
     public function update(Request $request, Post $post): RedirectResponse
     {
@@ -635,7 +635,7 @@ use Illuminate\Support\Facades\Gate;
 class PostController extends Controller
 {
     /**
-     * Update the given blog post.
+     * Actualizar la publicación de blog dada
      *
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
@@ -643,7 +643,7 @@ class PostController extends Controller
     {
         Gate::authorize('update', $post);
 
-        // The current user can update the blog post...
+        // El usuario actual puede actualizar la publicación de blog
 
         return redirect('/posts');
     }
@@ -662,7 +662,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 /**
- * Create a new blog post.
+ * Crear una nueva publicación de blog
  *
  * @throws \Illuminate\Auth\Access\AuthorizationException
  */
@@ -670,7 +670,7 @@ public function create(Request $request): RedirectResponse
 {
     Gate::authorize('create', Post::class);
 
-    // The current user can create blog posts...
+    // El usuario actual puede crear publicaciones de blog
 
     return redirect('/posts');
 }
@@ -820,7 +820,7 @@ public function update(Request $request, Post $post): RedirectResponse
 {
     Gate::authorize('update', [$post, $request->category]);
 
-    // The current user can update the blog post...
+    // El usuario actual puede actualizar la publicación de blog
 
     return redirect('/posts');
 }
@@ -847,7 +847,7 @@ class HandleInertiaRequests extends Middleware
     // ...
 
     /**
-     * Define the props that are shared by default.
+     * Definir los props que se comparten de forma predeterminada
      *
      * @return array<string, mixed>
      */

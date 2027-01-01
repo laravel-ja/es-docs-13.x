@@ -50,7 +50,7 @@ use Illuminate\Contracts\Redis\Factory;
 class CacheOrderInformation
 {
     /**
-     * Create the event listener.
+     * Crear el oyente de eventos
      */
     public function __construct(
         protected Factory $redis,

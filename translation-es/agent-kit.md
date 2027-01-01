@@ -96,7 +96,7 @@ class Assistant implements Agent, Conversational, HasTools
     }
 
     /**
-     * Get the tools available to the agent.
+     * Obtener las herramientas disponibles para el agente
      *
      * @return list<Agent|Tool|ProviderTool>
      */
@@ -160,7 +160,7 @@ use Stringable;
 class CurrentWeatherTool implements Tool
 {
     /**
-     * Get the description of the tool's purpose.
+     * Obtener la descripción del propósito de la herramienta
      */
     public function description(): Stringable|string
     {
@@ -168,7 +168,7 @@ class CurrentWeatherTool implements Tool
     }
 
     /**
-     * Execute the tool.
+     * Ejecutar la herramienta
      */
     public function handle(Request $request): Stringable|string
     {
@@ -193,7 +193,7 @@ class CurrentWeatherTool implements Tool
     }
 
     /**
-     * Get the tool's schema definition.
+     * Obtener la definición del esquema de la herramienta
      */
     public function schema(JsonSchema $schema): array
     {

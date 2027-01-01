@@ -85,7 +85,7 @@ use Laravel\Pennant\Feature;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * Inicializar los servicios de la aplicación
      */
     public function boot(): void
     {
@@ -132,7 +132,7 @@ use Illuminate\Support\Lottery;
 class NewApi
 {
     /**
-     * Resolve the feature's initial value.
+     * Resolver el valor inicial de la característica
      */
     public function resolve(User $user): mixed
     {
@@ -192,7 +192,7 @@ use Laravel\Pennant\Feature;
 class PodcastController
 {
     /**
-     * Display a listing of the resource.
+     * Mostrar un listado del recurso
      */
     public function index(Request $request): Response
     {
@@ -253,7 +253,7 @@ use Laravel\Pennant\Feature;
 class PodcastController
 {
     /**
-     * Display a listing of the resource.
+     * Mostrar un listado del recurso
      */
     public function index(Request $request): Response
     {
@@ -284,7 +284,7 @@ use Laravel\Pennant\Feature;
 class PodcastController
 {
     /**
-     * Display a listing of the resource.
+     * Mostrar un listado del recurso
      */
     public function index(Request $request): Response
     {
@@ -352,7 +352,7 @@ $user->features()->inactive('new-api');
 $user->features()->allAreInactive(['new-api', 'server-api']);
 $user->features()->someAreInactive(['new-api', 'server-api']);
 
-// Conditional execution...
+// Ejecución condicional
 $user->features()->when('new-api',
     fn () => /* ... */,
     fn () => /* ... */,
@@ -439,7 +439,7 @@ use Illuminate\Support\Lottery;
 class NewApi
 {
     /**
-     * Run an always-in-memory check before the stored value is retrieved.
+     * Ejecutar una comprobación siempre en memoria antes de recuperar el valor almacenado
      */
     public function before(User $user): mixed
     {
@@ -449,7 +449,7 @@ class NewApi
     }
 
     /**
-     * Resolve the feature's initial value.
+     * Resolver el valor inicial de la característica
      */
     public function resolve(User $user): mixed
     {
@@ -475,7 +475,7 @@ use Illuminate\Support\Facades\Config;
 class NewApi
 {
     /**
-     * Run an always-in-memory check before the stored value is retrieved.
+     * Ejecutar una comprobación siempre en memoria antes de recuperar el valor almacenado
      */
     public function before(User $user): mixed
     {
@@ -576,7 +576,7 @@ use Laravel\Pennant\Feature;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * Inicializar los servicios de la aplicación
      */
     public function boot(): void
     {
@@ -641,7 +641,7 @@ use Laravel\Pennant\Contracts\FeatureScopeable;
 class User extends Model implements FeatureScopeable
 {
     /**
-     * Cast the object to a feature scope identifier for the given driver.
+     * Convertir el objeto a un identificador de ámbito de característica para el controlador dado
      */
     public function toFeatureIdentifier(string $driver): mixed
     {
@@ -770,7 +770,7 @@ use Laravel\Pennant\Feature;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * Inicializar los servicios de la aplicación
      */
     public function boot(): void
     {
@@ -1065,7 +1065,7 @@ use Laravel\Pennant\Feature;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registrar los servicios de la aplicación
      */
     public function register(): void
     {
@@ -1073,7 +1073,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Inicializar los servicios de la aplicación
      */
     public function boot(): void
     {
@@ -1115,7 +1115,7 @@ use Laravel\Pennant\Contracts\DefinesFeaturesExternally;
 class FeatureFlagServiceDriver implements Driver, DefinesFeaturesExternally
 {
     /**
-     * Get the features defined for the given scope.
+     * Obtener las características definidas para el ámbito dado
      */
     public function definedFeaturesForScope(mixed $scope): array {}
 
@@ -1155,7 +1155,7 @@ use Laravel\Pennant\Events\UnknownFeatureResolved;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * Inicializar los servicios de la aplicación
      */
     public function boot(): void
     {
@@ -1181,7 +1181,7 @@ use Illuminate\Support\Facades\Log;
 use Laravel\Pennant\Events\UnexpectedNullScopeEncountered;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {

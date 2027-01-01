@@ -658,7 +658,7 @@ class RenderVideo implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * Crear una nueva instancia de trabajo
      */
     public function __construct(
         public Video $video,
@@ -735,7 +735,7 @@ Si deseas recibir una notificación cuando una de tus colas tenga un tiempo de e
 
 ```php
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {

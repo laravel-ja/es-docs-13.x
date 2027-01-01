@@ -128,7 +128,7 @@ A continuación, puede modificar el método `driver` para conectarse a la URL y 
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 
 /**
- * Create the RemoteWebDriver instance.
+ * Crear la instancia de RemoteWebDriver
  */
 protected function driver(): RemoteWebDriver
 {
@@ -271,7 +271,7 @@ protected function beforeTruncatingDatabase(): void
 }
 
 /**
- * Perform any work that should take place after the database has finished truncating.
+ * Realizar cualquier trabajo que deba llevarse a cabo después de que la base de datos haya terminado de truncarse
  */
 protected function afterTruncatingDatabase(): void
 {
@@ -326,7 +326,7 @@ Además, si inicia ChromeDriver en un puerto distinto de 9515, debe modificar el
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 
 /**
- * Create the RemoteWebDriver instance.
+ * Crear la instancia de RemoteWebDriver
  */
 protected function driver(): RemoteWebDriver
 {
@@ -903,7 +903,7 @@ use Laravel\Dusk\OperatingSystem;
 class DuskServiceProvider extends ServiceProvider
 {
     /**
-     * Register Dusk's browser macros.
+     * Registrar las macros de navegador de Dusk
      */
     public function boot(): void
     {
@@ -1203,7 +1203,7 @@ $browser->whenAvailable('.modal', function (Browser $modal) {
 El método `waitForText` puede utilizarse para esperar hasta que el texto indicado se muestre en la página:
 
 ```php
-// Wait a maximum of five seconds for the text...
+// Esperar un máximo de cinco segundos por el texto
 $browser->waitForText('Hello World');
 
 // Wait a maximum of one second for the text...
@@ -1226,7 +1226,7 @@ $browser->waitUntilMissingText('Hello World', 1);
 El método `waitForLink` puede utilizarse para esperar hasta que el texto del enlace indicado se muestre en la página:
 
 ```php
-// Wait a maximum of five seconds for the link...
+// Esperar un máximo de cinco segundos por el enlace
 $browser->waitForLink('Create');
 
 // Wait a maximum of one second for the link...
@@ -1239,7 +1239,7 @@ $browser->waitForLink('Create', 1);
 El método `waitForInput` puede utilizarse para esperar hasta que el campo de entrada indicado sea visible en la página:
 
 ```php
-// Wait a maximum of five seconds for the input...
+// Esperar un máximo de cinco segundos por la entrada
 $browser->waitForInput($field);
 
 // Wait a maximum of one second for the input...
@@ -1344,7 +1344,7 @@ También puede esperar eventos en los objetos `document` y `window`:
 // Wait until the document is scrolled...
 $browser->waitForEvent('scroll', 'document');
 
-// Wait a maximum of five seconds until the window is resized...
+// Esperar un máximo de cinco segundos hasta que se redimensione la ventana
 $browser->waitForEvent('resize', 'window', 5);
 ```
 
@@ -2201,7 +2201,7 @@ test('vue', function () {
 
 ```php tab=PHPUnit
 /**
- * A basic Vue test example.
+ * Un ejemplo básico de prueba de Vue
  */
 public function test_vue(): void
 {
@@ -2372,7 +2372,7 @@ class Dashboard extends Page
     // Other page methods...
 
     /**
-     * Create a new playlist.
+     * Crear una nueva lista de reproducción
      */
     public function createPlaylist(Browser $browser, string $name): void
     {
@@ -2420,7 +2420,7 @@ use Laravel\Dusk\Component as BaseComponent;
 class DatePicker extends BaseComponent
 {
     /**
-     * Get the root selector for the component.
+     * Obtener el selector raíz del componente
      */
     public function selector(): string
     {
@@ -2428,7 +2428,7 @@ class DatePicker extends BaseComponent
     }
 
     /**
-     * Assert that the browser page contains the component.
+     * Afirmar que la página del navegador contiene el componente
      */
     public function assert(Browser $browser): void
     {
@@ -2436,7 +2436,7 @@ class DatePicker extends BaseComponent
     }
 
     /**
-     * Get the element shortcuts for the component.
+     * Obtener los atajos de elementos para el componente
      *
      * @return array<string, string>
      */
@@ -2451,7 +2451,7 @@ class DatePicker extends BaseComponent
     }
 
     /**
-     * Select the given date.
+     * Seleccionar la fecha dada
      */
     public function selectDate(Browser $browser, int $year, int $month, int $day): void
     {
@@ -2651,7 +2651,7 @@ environment:
   php: 8.2
   node: 16
 
-# Include Chrome in the build environment
+# Incluir Chrome en el entorno de compilación
 services:
   - dusk
 
@@ -2667,7 +2667,7 @@ pipeline:
       composer install --no-interaction --prefer-dist --optimize-autoloader
       php artisan key:generate
 
-      # Create a dusk env file, ensuring APP_URL uses BUILD_HOST
+      # Crear un archivo env de Dusk, asegurando que APP_URL use BUILD_HOST
       cp -v .env .env.dusk.ci
       sed -i "s@APP_URL=.*@APP_URL=http://$BUILD_HOST:8000@g" .env.dusk.ci
 

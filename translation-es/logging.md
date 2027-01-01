@@ -212,7 +212,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show the profile for the given user.
+     * Mostrar el perfil del usuario dado
      */
     public function show(string $id): View
     {
@@ -252,7 +252,7 @@ use Symfony\Component\HttpFoundation\Response;
 class AssignRequestId
 {
     /**
-     * Handle an incoming request.
+     * Manejar una solicitud entrante
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -289,7 +289,7 @@ use Symfony\Component\HttpFoundation\Response;
 class AssignRequestId
 {
     /**
-     * Handle an incoming request.
+     * Manejar una solicitud entrante
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -461,10 +461,10 @@ Si deseas personalizar los procesadores para un controlador `monolog`, agrega un
         'stream' => 'php://stderr',
     ],
     'processors' => [
-        // Simple syntax...
+        // Sintaxis simple
         Monolog\Processor\MemoryUsageProcessor::class,
 
-        // With options...
+        // Con opciones
         [
             'processor' => Monolog\Processor\PsrLogMessageProcessor::class,
             'with' => ['removeUsedContextFields' => true],

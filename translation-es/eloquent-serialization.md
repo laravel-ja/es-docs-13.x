@@ -166,7 +166,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Determine if the user is an administrator.
+     * Determinar si el usuario es administrador
      */
     protected function isAdmin(): Attribute
     {
@@ -225,7 +225,7 @@ Puede personalizar el formato de serialización predeterminado reemplazando el m
 
 ```php
 /**
- * Prepare a date for array / JSON serialization.
+ * Preparar una fecha para la serialización a array / JSON
  */
 protected function serializeDate(DateTimeInterface $date): string
 {

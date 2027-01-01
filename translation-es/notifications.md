@@ -232,7 +232,7 @@ class InvoicePaid extends Notification implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new notification instance.
+     * Crear una nueva instancia de notificación
      */
     public function __construct()
     {
@@ -334,7 +334,7 @@ Además de definir estos atributos directamente en tu clase de notificación, ta
 use DateTime;
 
 /**
- * Calculate the number of seconds to wait before retrying the notification.
+ * Calcular el número de segundos que hay que esperar antes de reintentar la notificación
  */
 public function backoff(): int
 {
@@ -342,7 +342,7 @@ public function backoff(): int
 }
 
 /**
- * Determine the time at which the notification should timeout.
+ * Determinar el momento en que la notificación debe agotar el tiempo de espera
  */
 public function retryUntil(): DateTime
 {
@@ -405,7 +405,7 @@ class InvoicePaid extends Notification implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new notification instance.
+     * Crear una nueva instancia de notificación
      */
     public function __construct()
     {
@@ -558,7 +558,7 @@ Puedes especificar una vista de texto plano para el mensaje de correo pasando el
 
 ```php
 /**
- * Get the mail representation of the notification.
+ * Obtener la representación de correo de la notificación
  */
 public function toMail(object $notifiable): MailMessage
 {
@@ -573,7 +573,7 @@ O, si tu mensaje solo tiene una vista de texto plano, puedes utilizar el método
 
 ```php
 /**
- * Get the mail representation of the notification.
+ * Obtener la representación de correo de la notificación
  */
 public function toMail(object $notifiable): MailMessage
 {
@@ -619,7 +619,7 @@ class User extends Authenticatable
     use Notifiable;
 
     /**
-     * Route notifications for the mail channel.
+     * Enrutar las notificaciones para el canal de correo
      *
      * @return  array<string, string>|string
      */
@@ -718,7 +718,7 @@ Cuando sea necesario, se pueden adjuntar varios archivos a un mensaje usando el 
 
 ```php
 /**
- * Get the mail representation of the notification.
+ * Obtener la representación de correo de la notificación
  */
 public function toMail(object $notifiable): MailMessage
 {
@@ -740,7 +740,7 @@ Puedes usar el método `attachFromStorageDisk` para adjuntar un archivo que exis
 use App\Mail\InvoicePaid as InvoicePaidMailable;
 
 /**
- * Get the mail representation of the notification.
+ * Obtener la representación de correo de la notificación
  */
 public function toMail(object $notifiable): Mailable
 {
@@ -759,7 +759,7 @@ El método `attachData` se puede usar para adjuntar una cadena sin formato de by
 
 ```php
 /**
- * Get the mail representation of the notification.
+ * Obtener la representación de correo de la notificación
  */
 public function toMail(object $notifiable): MailMessage
 {
@@ -778,7 +778,7 @@ Algunos proveedores de correo electrónico de terceros, como Mailgun y Postmark,
 
 ```php
 /**
- * Get the mail representation of the notification.
+ * Obtener la representación de correo de la notificación
  */
 public function toMail(object $notifiable): MailMessage
 {
@@ -802,7 +802,7 @@ El método `withSymfonyMessage` de la clase `MailMessage` te permite registrar u
 use Symfony\Component\Mime\Email;
 
 /**
- * Get the mail representation of the notification.
+ * Obtener la representación de correo de la notificación
  */
 public function toMail(object $notifiable): MailMessage
 {
@@ -1050,7 +1050,7 @@ public function databaseType(object $notifiable): string
 }
 
 /**
- * Get the initial value for the "read_at" column.
+ * Obtener el valor inicial de la columna "read_at"
  */
 public function initialDatabaseReadAtValue(): ?Carbon
 {
@@ -1320,7 +1320,7 @@ class User extends Authenticatable
     use Notifiable;
 
     /**
-     * The channels the user receives notification broadcasts on.
+     * Los canales en los que el usuario recibe difusiones de notificaciones
      */
     public function receivesBroadcastNotificationsOn(): string
     {
@@ -1443,7 +1443,7 @@ class User extends Authenticatable
     use Notifiable;
 
     /**
-     * Route notifications for the Vonage channel.
+     * Enrutar las notificaciones para el canal de Vonage
      */
     public function routeNotificationForVonage(Notification $notification): string
     {
@@ -1585,10 +1585,10 @@ public function toSlack(object $notifiable): SlackMessage
             $block->text('An invoice has been paid.');
         })
         ->actionsBlock(function (ActionsBlock $block) {
-             // ID defaults to "button_acknowledge_invoice"...
+             // El ID tiene como valor predeterminado "button_acknowledge_invoice"
             $block->button('Acknowledge Invoice')->primary();
 
-            // Manually configure the ID...
+            // Configurar manualmente el ID
             $block->button('Deny')->danger()->id('deny_invoice');
         });
 }
@@ -1671,7 +1671,7 @@ class User extends Authenticatable
     use Notifiable;
 
     /**
-     * Route notifications for the Slack channel.
+     * Enrutar las notificaciones para el canal de Slack
      */
     public function routeNotificationForSlack(Notification $notification): mixed
     {
@@ -1775,9 +1775,9 @@ use Illuminate\Support\Facades\Notification;
 test('orders can be shipped', function () {
     Notification::fake();
 
-    // Perform order shipping...
+    // Realizar el envío del pedido
 
-    // Assert that no notifications were sent...
+    // Afirmar que no se enviaron notificaciones
     Notification::assertNothingSent();
 
     // Assert a notification was sent to the given users...
@@ -1816,9 +1816,9 @@ class ExampleTest extends TestCase
     {
         Notification::fake();
 
-        // Perform order shipping...
+        // Realizar el envío del pedido
 
-        // Assert that no notifications were sent...
+        // Afirmar que no se enviaron notificaciones
         Notification::assertNothingSent();
 
         // Assert a notification was sent to the given users...
@@ -1984,7 +1984,7 @@ use Illuminate\Notifications\Notification;
 class VoiceChannel
 {
     /**
-     * Send the given notification.
+     * Enviar la notificación dada
      */
     public function send(object $notifiable, Notification $notification): void
     {
@@ -2013,7 +2013,7 @@ class InvoicePaid extends Notification
     use Queueable;
 
     /**
-     * Get the notification channels.
+     * Obtener los canales de notificación
      */
     public function via(object $notifiable): string
     {
@@ -2021,7 +2021,7 @@ class InvoicePaid extends Notification
     }
 
     /**
-     * Get the voice representation of the notification.
+     * Obtener la representación de voz de la notificación
      */
     public function toVoice(object $notifiable): VoiceMessage
     {

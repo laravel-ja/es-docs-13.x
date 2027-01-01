@@ -36,7 +36,7 @@ use Symfony\Component\HttpFoundation\Response;
 class AddContext
 {
     /**
-     * Handle an incoming request.
+     * Manejar una solicitud entrante
      */
     public function handle(Request $request, Closure $next): Response
     {
@@ -63,11 +63,11 @@ User authenticated. {"auth_id":27} {"url":"https://example.com/login","trace_id"
 La información agregada al contexto también está disponible para los trabajos enviados a la cola. Por ejemplo, imagina que enviamos un trabajo `ProcessPodcast` a la cola después de agregar información al contexto:
 
 ```php
-// In our middleware...
+// En nuestro middleware
 Context::add('url', $request->url());
 Context::add('trace_id', Str::uuid()->toString());
 
-// In our controller...
+// En nuestro controlador
 ProcessPodcast::dispatch($podcast);
 ```
 
@@ -81,7 +81,7 @@ class ProcessPodcast implements ShouldQueue
     // ...
 
     /**
-     * Execute the job.
+     * Ejecutar el trabajo
      */
     public function handle(): void
     {
@@ -411,7 +411,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Context;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -437,7 +437,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Context;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {

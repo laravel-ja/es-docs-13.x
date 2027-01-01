@@ -229,7 +229,7 @@ use Illuminate\Support\Facades\Lang;
 use Money\Money;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {

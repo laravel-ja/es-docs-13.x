@@ -146,7 +146,7 @@ use Illuminate\Http\Request;
 class FlightController extends Controller
 {
     /**
-     * Update the flight information for an existing flight.
+     * Actualizar la información del vuelo para un vuelo existente
      */
     public function update(Request $request): RedirectResponse
     {
@@ -197,7 +197,7 @@ use Illuminate\Http\Request;
 ->withMiddleware(function (Middleware $middleware): void {
     $middleware->redirectGuestsTo('/login');
 
-    // Using a closure...
+    // Usando un closure
     $middleware->redirectGuestsTo(fn (Request $request) => route('login'));
 })
 ```
@@ -213,7 +213,7 @@ use Illuminate\Http\Request;
 ->withMiddleware(function (Middleware $middleware): void {
     $middleware->redirectUsersTo('/panel');
 
-    // Using a closure...
+    // Usando un closure
     $middleware->redirectUsersTo(fn (Request $request) => route('panel'));
 })
 ```
@@ -256,7 +256,7 @@ use Illuminate\Support\Facades\Auth;
 class LoginController extends Controller
 {
     /**
-     * Handle an authentication attempt.
+     * Manejar un intento de autenticación
      */
     public function authenticate(Request $request): RedirectResponse
     {
@@ -307,7 +307,7 @@ if (Auth::attempt([
     'password' => $password,
     fn (Builder $query) => $query->has('activeSubscription'),
 ])) {
-    // Authentication was successful...
+    // La autenticación fue exitosa
 }
 ```
 
@@ -323,7 +323,7 @@ if (Auth::attemptWhen([
 ], function (User $user) {
     return $user->isNotBanned();
 })) {
-    // Authentication was successful...
+    // La autenticación fue exitosa
 }
 ```
 
@@ -458,7 +458,7 @@ use Symfony\Component\HttpFoundation\Response;
 class AuthenticateOnceWithBasicAuth
 {
     /**
-     * Handle an incoming request.
+     * Manejar una solicitud entrante
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -618,12 +618,12 @@ class AppServiceProvider extends ServiceProvider
     // ...
 
     /**
-     * Bootstrap any application services.
+     * Inicializar los servicios de la aplicación
      */
     public function boot(): void
     {
         Auth::extend('jwt', function (Application $app, string $name, array $config) {
-            // Return an instance of Illuminate\Contracts\Auth\Guard...
+            // Devolver una instancia de Illuminate\Contracts\Auth\Guard
 
             return new JwtGuard(Auth::createUserProvider($config['provider']));
         });
@@ -655,7 +655,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -703,12 +703,12 @@ class AppServiceProvider extends ServiceProvider
     // ...
 
     /**
-     * Bootstrap any application services.
+     * Inicializar los servicios de la aplicación
      */
     public function boot(): void
     {
         Auth::provider('mongo', function (Application $app, array $config) {
-            // Return an instance of Illuminate\Contracts\Auth\UserProvider...
+            // Devolver una instancia de Illuminate\Contracts\Auth\UserProvider
 
             return new MongoUserProvider($app->make('mongo.connection'));
         });

@@ -267,7 +267,7 @@ use Predis\Retry\Strategy\ExponentialBackoff;
         ExponentialBackoff::class => [
             env('REDIS_BACKOFF_BASE', 100),
             env('REDIS_BACKOFF_CAP', 1000),
-            true, // Enable jitter...
+            true, // Habilitar jitter
         ],
     ],
     'max_retries' => env('REDIS_MAX_RETRIES', 3),
@@ -347,7 +347,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show the profile for the given user.
+     * Mostrar el perfil del usuario dado
      */
     public function show(string $id): View
     {

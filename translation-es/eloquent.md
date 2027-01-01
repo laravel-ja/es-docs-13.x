@@ -246,7 +246,7 @@ public function newUniqueId(): string
 }
 
 /**
- * Get the columns that should receive a unique identifier.
+ * Obtener las columnas que deben recibir un identificador único
  *
  * @return array<int, string>
  */
@@ -409,7 +409,7 @@ use Illuminate\Database\Eloquent\Model;
 class Flight extends Model
 {
     /**
-     * The model's default values for attributes.
+     * Los valores predeterminados del modelo para los atributos
      *
      * @var array<string, mixed>
      */
@@ -454,7 +454,7 @@ Primero, el método `preventLazyLoading` acepta un argumento booleano opcional q
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -826,7 +826,7 @@ use Illuminate\Http\Request;
 class FlightController extends Controller
 {
     /**
-     * Store a new flight in the database.
+     * Almacenar un nuevo vuelo en la base de datos
      */
     public function store(Request $request): RedirectResponse
     {
@@ -989,7 +989,7 @@ $user->name = 'Jack';
 $user->name; // Jack
 
 $user->getOriginal('name'); // John
-$user->getOriginal(); // Array of original attributes...
+$user->getOriginal(); // Array de atributos originales
 ```
 
 El método `getChanges` devuelve un arreglo que contiene los atributos que cambiaron cuando el modelo se guardó por última vez, mientras que el método `getPrevious` devuelve un arreglo que contiene los valores originales de los atributos antes de que el modelo se guardara por última vez:
@@ -1116,7 +1116,7 @@ Si lo desea, puede instruir a Laravel para que lance una excepción al intentar 
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -1537,7 +1537,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * The "booted" method of the model.
+     * El método "booted" del modelo
      */
     protected static function booted(): void
     {
@@ -1568,7 +1568,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * The "booted" method of the model.
+     * El método "booted" del modelo
      */
     protected static function booted(): void
     {
@@ -1630,7 +1630,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Scope a query to only include popular users.
+     * Limitar una consulta para incluir solo usuarios populares
      */
     #[Scope]
     protected function popular(Builder $query): void
@@ -1639,7 +1639,7 @@ class User extends Model
     }
 
     /**
-     * Scope a query to only include active users.
+     * Limitar una consulta para incluir solo usuarios activos
      */
     #[Scope]
     protected function active(Builder $query): void
@@ -1691,7 +1691,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Scope a query to only include users of a given type.
+     * Limitar una consulta para incluir solo usuarios de un tipo dado
      */
     #[Scope]
     protected function ofType(Builder $query, string $type): void
@@ -1726,7 +1726,7 @@ use Illuminate\Database\Eloquent\Model;
 class Post extends Model
 {
     /**
-     * Scope the query to only include drafts.
+     * Limitar la consulta para incluir solo borradores
      */
     #[Scope]
     protected function draft(Builder $query): void
@@ -1763,7 +1763,7 @@ El método `afterQuery` le permite registrar un closure que se invocará con los
 #[Scope]
 protected function matching(Builder $query, string $term): void
 {
-    // Add a blog post excerpt property on each Post in the resulting collection...
+    // Agregar una propiedad de extracto de publicación de blog en cada Post de la colección resultante
     $query->whereFullText('body', $term)->afterQuery(function (Collection $posts) use ($term) {
         $posts->each(fn (Post $post) => $post->excerpt = Str::excerpt($post->body, $term));
     });
@@ -1820,7 +1820,7 @@ class User extends Authenticatable
     use Notifiable;
 
     /**
-     * The event map for the model.
+     * El mapa de eventos para el modelo
      *
      * @var array<string, string>
      */
@@ -1851,7 +1851,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * The "booted" method of the model.
+     * El método "booted" del modelo
      */
     protected static function booted(): void
     {
@@ -1896,7 +1896,7 @@ use App\Models\User;
 class UserObserver
 {
     /**
-     * Handle the User "created" event.
+     * Manejar el evento "created" de User
      */
     public function created(User $user): void
     {
@@ -1904,7 +1904,7 @@ class UserObserver
     }
 
     /**
-     * Handle the User "updated" event.
+     * Manejar el evento "updated" de User
      */
     public function updated(User $user): void
     {
@@ -1912,7 +1912,7 @@ class UserObserver
     }
 
     /**
-     * Handle the User "deleted" event.
+     * Manejar el evento "deleted" de User
      */
     public function deleted(User $user): void
     {
@@ -1920,7 +1920,7 @@ class UserObserver
     }
 
     /**
-     * Handle the User "restored" event.
+     * Manejar el evento "restored" de User
      */
     public function restored(User $user): void
     {
@@ -1928,7 +1928,7 @@ class UserObserver
     }
 
     /**
-     * Handle the User "forceDeleted" event.
+     * Manejar el evento "forceDeleted" de User
      */
     public function forceDeleted(User $user): void
     {

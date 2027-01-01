@@ -123,7 +123,7 @@ use Inertia\Response;
 class UserController extends Controller
 {
     /**
-     * Show the profile for a given user.
+     * Mostrar el perfil de un usuario indicado
      */
     public function show(string $id): Response
     {

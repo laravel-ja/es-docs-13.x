@@ -98,7 +98,7 @@ class InvalidOrderException extends Exception
     // ...
 
     /**
-     * Get the exception's context information.
+     * Obtener la información de contexto de la excepción
      *
      * @return array<string, mixed>
      */
@@ -331,7 +331,7 @@ class InvalidOrderException extends Exception
     }
 
     /**
-     * Render the exception as an HTTP response.
+     * Renderizar la excepción como una respuesta HTTP
      */
     public function render(Request $request): Response
     {
@@ -348,7 +348,7 @@ Si tu excepción extiende una excepción que ya es renderizable, como una excepc
  */
 public function render(Request $request): Response|bool
 {
-    if (/** Determine if the exception needs custom rendering */) {
+    if (/*Determinar si la excepción necesita renderizado personalizado*/) {
 
         return response(/* ... */);
     }
@@ -365,7 +365,7 @@ Si tu excepción contiene una lógica de reporte personalizada que solo es neces
  */
 public function report(): bool
 {
-    if (/** Determine if the exception needs custom reporting */) {
+    if (/*Determinar si la excepción necesita reporte personalizado*/) {
 
         // ...
 

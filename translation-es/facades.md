@@ -93,7 +93,7 @@ test('basic example', function () {
 use Illuminate\Support\Facades\Cache;
 
 /**
- * A basic functional test example.
+ * Un ejemplo básico de prueba funcional
  */
 public function test_basic_example(): void
 {
@@ -164,7 +164,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show the profile for the given user.
+     * Mostrar el perfil del usuario dado
      */
     public function showProfile(string $id): View
     {
@@ -183,7 +183,7 @@ Si observas esa clase `Illuminate\Support\Facades\Cache`, verás que no existe n
 class Cache extends Facade
 {
     /**
-     * Get the registered name of the component.
+     * Obtener el nombre registrado del componente
      */
     protected static function getFacadeAccessor(): string
     {

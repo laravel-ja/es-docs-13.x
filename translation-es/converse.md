@@ -891,7 +891,7 @@ use Illuminate\Support\Facades\Log;
 use Laravel\Converse\Events\ApprovalResolved;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -2534,7 +2534,7 @@ use Illuminate\Http\Request;
 use Laravel\Converse\Facades\Converse;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -2660,7 +2660,7 @@ use App\Bots\Drivers\DiscordDriver;
 use Laravel\Converse\Facades\Converse;
 
 /**
- * Bootstrap any application services.
+ * Inicializar los servicios de la aplicación
  */
 public function boot(): void
 {
@@ -2697,7 +2697,7 @@ use Laravel\Converse\Thread;
 class DiscordDriver extends Driver implements ReceivesWebhooks
 {
     /**
-     * Determine if the incoming webhook is authentic.
+     * Determinar si el webhook entrante es auténtico
      */
     public function verify(Request $request): bool
     {
@@ -2705,7 +2705,7 @@ class DiscordDriver extends Driver implements ReceivesWebhooks
     }
 
     /**
-     * Convert the webhook payload into bot events.
+     * Convertir la carga útil del webhook en eventos de bot
      */
     public function events(array $payload): iterable
     {
@@ -2713,7 +2713,7 @@ class DiscordDriver extends Driver implements ReceivesWebhooks
     }
 
     /**
-     * Send a message to the given thread.
+     * Enviar un mensaje al hilo indicado
      */
     public function sendMessage(Thread $thread, Card|Markdown|string $content): SentMessage
     {
@@ -2861,18 +2861,18 @@ $fake->assertNothingSent();
 $fake->assertEdited('approved');
 $fake->assertDeleted();
 
-// Assert a reaction was added or removed...
+// Afirmar que se agregó o eliminó una reacción
 $fake->assertReactionAdded(Emoji::Eyes);
 $fake->assertReactionRemoved(Emoji::Eyes);
 
-// Assert an attachment or a direct message was sent...
+// Afirmar que se envió un adjunto o un mensaje directo
 $fake->assertAttachmentSent();
 $fake->assertDirectMessageSent('slack', 'U0000001');
 
-// Assert a typing indicator status was shown...
+// Afirmar que se mostró un estado de indicador de escritura
 $fake->assertStatus('Searching the docs...');
 
-// Assert a tool approval was requested or resolved...
+// Afirmar que se solicitó o resolvió una aprobación de herramienta
 $fake->assertApprovalRequested();
 $fake->assertApprovalRequested('SendMessage');
 $fake->assertApprovalResolved(approved: true);

@@ -219,7 +219,7 @@ use Laravel\Telescope\IncomingEntry;
 use Laravel\Telescope\Telescope;
 
 /**
- * Register any application services.
+ * Registrar los servicios de la aplicación
  */
 public function register(): void
 {
@@ -250,7 +250,7 @@ use Laravel\Telescope\IncomingEntry;
 use Laravel\Telescope\Telescope;
 
 /**
- * Register any application services.
+ * Registrar los servicios de la aplicación
  */
 public function register(): void
 {
@@ -283,7 +283,7 @@ use Laravel\Telescope\IncomingEntry;
 use Laravel\Telescope\Telescope;
 
 /**
- * Register any application services.
+ * Registrar los servicios de la aplicación
  */
 public function register(): void
 {

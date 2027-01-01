@@ -193,7 +193,7 @@ Esta regla elimina todos los comentarios y la prosa de los bloques de documentac
 
 ```php
 /**
- * Get the posts for the user. [tl! remove]
+ * Obtener las publicaciones del usuario [tl! remove]
  * [tl! remove]
  * @return HasMany<Post, $this>
  */
